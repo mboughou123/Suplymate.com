@@ -233,7 +233,9 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
 
   return (
     <div ref={rootRef}>
-      <div className={`mt-4 flex flex-wrap items-center gap-3 ${showingProviders ? "hidden" : ""}`}>
+      <div
+        className={`mt-4 flex-wrap items-center gap-3 ${showingProviders ? "hidden" : embedded ? "hidden sm:flex" : "flex"}`}
+      >
         <button
           type="button"
           onClick={() => {
@@ -277,6 +279,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
         resultCount={showingProviders ? filteredProviders.length : filtered.length}
         resultLabel={showingProviders ? tLogistics("providersFound", { count: filteredProviders.length }) : undefined}
         hideSupplierFilters={showingProviders}
+        compact={embedded}
       />
 
       {showingProviders ? (

@@ -654,6 +654,7 @@
     "anyReviews": "Any reviews",
     "verifiedOnly": "Verified only",
     "clearFilters": "Clear filters",
+    "moreFilters": "More filters",
     "suppliersFound": "{count, plural, =0 {No suppliers found} one {# supplier found} other {# suppliers found}}",
     "activeFilters": "{count, plural, one {# filter active} other {# filters active}}",
     "compareSuppliers": "Compare suppliers",

@@ -217,6 +217,14 @@ export default function OrchestratorStage() {
   const logRef = useRef<HTMLDivElement>(null);
   const { bubbles, draft, thinking, agent, fading, replay } = useDemo(steps, t("askWhat"), agentLabel, cardRef);
 
+  const railRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || !agent || rail.scrollWidth <= rail.clientWidth) return;
+    const card = rail.querySelector<HTMLElement>(`[data-agent="${agent}"]`);
+    if (card) rail.scrollTo({ left: card.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2, behavior: "smooth" });
+  }, [agent]);
+
   useEffect(() => {
     const log = logRef.current;
     if (log) log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
@@ -259,7 +267,7 @@ export default function OrchestratorStage() {
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
                   {t("online")}
                 </span>
-                <span className="ml-auto rounded-full border border-slate-200 px-2 py-0.5 text-[10px] font-medium text-ink-dim">
+                <span className="ml-auto whitespace-nowrap rounded-full border border-slate-200 px-2 py-0.5 text-[10px] font-medium text-ink-dim">
                   {t("demoBadge")}
                 </span>
                 <button
@@ -272,7 +280,7 @@ export default function OrchestratorStage() {
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden />
                 </button>
               </div>
-              <div ref={logRef} className={`h-[19rem] space-y-3 overflow-y-auto p-4 text-sm transition-opacity duration-500 sm:h-[17rem] ${fading ? "opacity-0" : "opacity-100"}`}
+              <div ref={logRef} className={`h-[16rem] space-y-3 overflow-y-auto p-3 text-sm transition-opacity duration-500 sm:h-[17rem] sm:p-4 ${fading ? "opacity-0" : "opacity-100"}`}
                 aria-live="polite">
                 {bubbles.map((b, i) => (
                   <ChatBubble key={i} bubble={b} />
@@ -309,13 +317,17 @@ export default function OrchestratorStage() {
 
       <Connectors active={agent} />
 
-      <div className="relative mt-8 grid gap-6 md:mt-0 md:grid-cols-3">
+      <div
+        ref={railRef}
+        className="relative -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:mt-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+      >
         {MODULES.map(({ key, icon: Icon, Preview }) => {
           const on = agent === key;
           return (
             <article
               key={key}
-              className={`panel-glass panel-glass-hover flex flex-col overflow-hidden transition duration-500 ${
+              data-agent={key}
+              className={`panel-glass panel-glass-hover flex w-[84%] shrink-0 snap-center flex-col overflow-hidden transition duration-500 sm:w-[60%] md:w-auto ${
                 on ? "-translate-y-1 ring-2 ring-cyan/60 shadow-glow" : ""
               }`}
             >
