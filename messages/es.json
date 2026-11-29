@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "Enviado a {agent}"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1655,5 +1656,28 @@
     "playWithSound": "Play with sound",
     "duration": "2:18",
     "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} proveedores en {countries} países"
+    },
+    "inside": {
+      "suppliersBody": "Acerías y fabricantes en {countries} países. Los que nuestro equipo ha revisado están marcados como Verificado."
+    },
+    "how": {
+      "supplierName": "Proveedor {letter}",
+      "millIn": "Acería, {country}",
+      "days": "{n} días",
+      "askHint": "Pide a {name} una cotización por 200 t.",
+      "up": "Sube {pct} % en {range}",
+      "down": "Baja {pct} % en {range}",
+      "sending": "Enviando {qty} t de {material} a proveedores",
+      "answered": "{n} de 3 proveedores respondieron",
+      "orderSent": "Pedido enviado a {name}",
+      "orderBody": "{qty} t de {material} para {to}. Pagas directamente al proveedor. Suplymate no cobra pagos ni retiene fondos."
+    },
+    "network": {
+      "step": "Paso {n}"
+    }
   }
 }
