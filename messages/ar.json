@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "تم التحويل إلى {agent}"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1655,5 +1656,28 @@
     "playWithSound": "Play with sound",
     "duration": "2:18",
     "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} مورّدًا مُدرجًا في {countries} دولة"
+    },
+    "inside": {
+      "suppliersBody": "مصانع صلب ومصنّعون في {countries} دولة. يحمل المورّدون الذين راجعهم فريقنا علامة موثَّق."
+    },
+    "how": {
+      "supplierName": "المورّد {letter}",
+      "millIn": "مصنع صلب، {country}",
+      "days": "{n} يومًا",
+      "askHint": "اطلب من {name} عرض سعر لـ 200 طن.",
+      "up": "ارتفاع بنسبة {pct}٪ خلال {range}",
+      "down": "انخفاض بنسبة {pct}٪ خلال {range}",
+      "sending": "جارٍ إرسال {qty} طن من {material} إلى المورّدين",
+      "answered": "ردّ {n} من أصل 3 مورّدين",
+      "orderSent": "تم إرسال الطلب إلى {name}",
+      "orderBody": "{qty} طن من {material} إلى {to}. تدفع للمورّد مباشرةً. لا تستلم Suplymate المدفوعات ولا تحتفظ بالأموال."
+    },
+    "network": {
+      "step": "الخطوة {n}"
+    }
   }
 }

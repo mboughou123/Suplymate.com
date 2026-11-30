@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { INDUSTRIES, KEYWORD_SECTORS } from "@/data/industries";
@@ -35,6 +35,8 @@ type Props = {
   providerLogos?: Record<string, string>;
   /** Published media-library photos per logistics provider id. */
   providerPhotos?: Record<string, string[]>;
+  /** Rendered inside a scrolling panel (homepage hero) instead of the page. */
+  embedded?: boolean;
 };
 
 const PAGE_SIZE = 12;
@@ -84,7 +86,8 @@ function reviewsOf(s: ListingSupplier): number {
   return s.googleReviews ?? s.reviewCount ?? 0;
 }
 
-export default function SuppliersClient({ initialSuppliers, providerLogos, providerPhotos }: Props) {
+export default function SuppliersClient({ initialSuppliers, providerLogos, providerPhotos, embedded = false }: Props) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("suppliers");
   const tCommon = useTranslations("common");
   const tLogistics = useTranslations("logistics");
@@ -157,6 +160,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
   // the matching directory category (or falls back to a text search). Read from
   // window.location so this statically rendered page needs no Suspense boundary.
   useEffect(() => {
+    if (embedded) return;
     const query = new URLSearchParams(window.location.search);
     const industryId = query.get("industry");
     if (!industryId) return;
@@ -207,7 +211,11 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
     setPage(n);
     setLoading(true);
     setTimeout(() => setLoading(false), 200);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (embedded) {
+      rootRef.current?.parentElement?.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function toggleCompare(id: string) {
@@ -224,8 +232,10 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
   );
 
   return (
-    <>
-      <div className={`mt-4 flex flex-wrap items-center gap-3 ${showingProviders ? "hidden" : ""}`}>
+    <div ref={rootRef}>
+      <div
+        className={`mt-4 flex-wrap items-center gap-3 ${showingProviders ? "hidden" : embedded ? "hidden sm:flex" : "flex"}`}
+      >
         <button
           type="button"
           onClick={() => {
@@ -269,6 +279,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
         resultCount={showingProviders ? filteredProviders.length : filtered.length}
         resultLabel={showingProviders ? tLogistics("providersFound", { count: filteredProviders.length }) : undefined}
         hideSupplierFilters={showingProviders}
+        compact={embedded}
       />
 
       {showingProviders ? (
@@ -336,7 +347,11 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
                     {tCommon("compare")}
                   </label>
                 )}
-                <SupplierCard supplier={supplier} priority={safePage === 1 && index === 0} />
+                <SupplierCard
+                  supplier={supplier}
+                  priority={!embedded && safePage === 1 && index === 0}
+                  hideGeneratedStats={embedded}
+                />
               </div>
             ))}
           </div>
@@ -416,6 +431,6 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
           </p>
         </>
       )}
-    </>
+    </div>
   );
 }

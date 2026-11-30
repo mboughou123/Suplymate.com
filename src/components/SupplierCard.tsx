@@ -31,6 +31,8 @@ type SupplierCardProps = {
   supplier: ListingSupplier;
   /** First visible card — LCP candidate on phones. */
   priority?: boolean;
+  /** Hide stats that `toDisplaySupplier` fills with seeded placeholders when the source has none. */
+  hideGeneratedStats?: boolean;
 };
 
 function Metric({
@@ -51,10 +53,14 @@ function Metric({
   );
 }
 
-export default function SupplierCard({ supplier, priority = false }: SupplierCardProps) {
+export default function SupplierCard({ supplier, priority = false, hideGeneratedStats = false }: SupplierCardProps) {
   const t = useTranslations("suppliers");
   const tCommon = useTranslations("common");
   const s = toDisplaySupplier(supplier);
+  const hasRating = !hideGeneratedStats || (supplier.googleRating ?? supplier.rating) !== undefined;
+  const hasReviews = !hideGeneratedStats || (supplier.googleReviews ?? supplier.reviewCount) !== undefined;
+  const hasYears = !hideGeneratedStats || supplier.yearsInBusiness !== undefined;
+  const hasStaff = !hideGeneratedStats || supplier.employees !== undefined;
 
   return (
     <article className="glass-card glass-hover flex flex-col overflow-hidden p-0">
@@ -108,14 +114,16 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
               <span aria-hidden>{s.flag}</span>
               {s.country}
             </span>
-            <span
-              className="inline-flex items-center gap-1 font-semibold text-ink"
-              aria-label={tCommon("starsRating", { rating: s.rating.toFixed(1) })}
-            >
-              <Star className="h-3.5 w-3.5 fill-mustard text-mustard" aria-hidden />
-              {s.rating.toFixed(1)}/5
-            </span>
-            <span className="text-ink-dim">({s.reviewCount} reviews)</span>
+            {hasRating && (
+              <span
+                className="inline-flex items-center gap-1 font-semibold text-ink"
+                aria-label={tCommon("starsRating", { rating: s.rating.toFixed(1) })}
+              >
+                <Star className="h-3.5 w-3.5 fill-mustard text-mustard" aria-hidden />
+                {s.rating.toFixed(1)}/5
+              </span>
+            )}
+            {hasReviews && <span className="text-ink-dim">({s.reviewCount} reviews)</span>}
           </div>
 
           {/* Tags */}
@@ -130,14 +138,18 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
               <Award className="h-3 w-3" aria-hidden />
               {s.score}/100
             </span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-ink-muted">
-              <Building2 className="h-3 w-3" aria-hidden />
-              {s.yearsInBusiness} yrs
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-ink-muted">
-              <Users className="h-3 w-3" aria-hidden />
-              {s.employees} staff
-            </span>
+            {hasYears && (
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-ink-muted">
+                <Building2 className="h-3 w-3" aria-hidden />
+                {s.yearsInBusiness} yrs
+              </span>
+            )}
+            {hasStaff && (
+              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-ink-muted">
+                <Users className="h-3 w-3" aria-hidden />
+                {s.employees} staff
+              </span>
+            )}
             <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-ink-muted">
               <MapPin className="h-3 w-3" aria-hidden />
               {s.location}
@@ -146,19 +158,21 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
         </div>
 
         {/* Marketplace metrics */}
-        <div className="grid grid-cols-3 gap-2">
-          <Metric
-            icon={Truck}
-            value={`${s.onTimeDelivery}%`}
-            label="On-time delivery"
-          />
-          <Metric icon={Clock} value={s.responseTime} label="Response time" />
-          <Metric
-            icon={RotateCcw}
-            value={`${s.reorderRate}%`}
-            label="Reorder rate"
-          />
-        </div>
+        {!hideGeneratedStats && (
+          <div className="grid grid-cols-3 gap-2">
+            <Metric
+              icon={Truck}
+              value={`${s.onTimeDelivery}%`}
+              label="On-time delivery"
+            />
+            <Metric icon={Clock} value={s.responseTime} label="Response time" />
+            <Metric
+              icon={RotateCcw}
+              value={`${s.reorderRate}%`}
+              label="Reorder rate"
+            />
+          </div>
+        )}
 
         {/* Featured products */}
         <div>

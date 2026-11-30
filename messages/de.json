@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "Weitergeleitet an {agent}"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1655,5 +1656,28 @@
     "playWithSound": "Play with sound",
     "duration": "2:18",
     "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} Lieferanten in {countries} Ländern gelistet"
+    },
+    "inside": {
+      "suppliersBody": "Stahlwerke und Hersteller in {countries} Ländern. Von unserem Team geprüfte Anbieter sind als Verifiziert markiert."
+    },
+    "how": {
+      "supplierName": "Lieferant {letter}",
+      "millIn": "Stahlwerk, {country}",
+      "days": "{n} Tage",
+      "askHint": "Fragen Sie {name} nach einem Angebot für 200 t.",
+      "up": "Plus {pct} % über {range}",
+      "down": "Minus {pct} % über {range}",
+      "sending": "{qty} t {material} werden an Lieferanten gesendet",
+      "answered": "{n} von 3 Lieferanten haben geantwortet",
+      "orderSent": "Bestellung an {name} gesendet",
+      "orderBody": "{qty} t {material} nach {to}. Sie bezahlen den Lieferanten direkt. Suplymate nimmt keine Zahlungen an und verwahrt keine Gelder."
+    },
+    "network": {
+      "step": "Schritt {n}"
+    }
   }
 }

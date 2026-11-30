@@ -251,8 +251,40 @@
     "recommend": "I recommend the Scout agent — it shortlists verified mills by spec and lead time.",
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
+    "idleHint": "Message Mate about a material, a supplier or a price",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "demoBadge": "Example conversation",
+    "online": "Online",
+    "typing": "Mate is typing",
+    "replay": "Replay the demo",
+    "send": "Send",
+    "routedTo": "Routed to {agent}",
+    "demo": [
+      {
+        "user": "HDPE pipe DN110, 270 meters, UAE or India, verified, 14-day lead.",
+        "mate": "I recommend the Scout agent. It shortlists verified mills by spec and lead time.",
+        "agent": "scout",
+        "result": "3 verified mills match: Al Gharbia Pipe Co., Ispat Alloys & Tube, AJ STEEL."
+      },
+      {
+        "user": "Can you compare offers from the three verified mills?",
+        "mate": "Handing this to the Compare agent. It lines up price, MOQ and lead time side by side.",
+        "agent": "compare",
+        "result": "Lowest price: $13.40 / m with a 14-day lead. Fastest: 10 days at $15.10 / m."
+      },
+      {
+        "user": "Tell me when the HDPE price drops before I order.",
+        "mate": "The Watch agent will track the HDPE index and alert you when it dips.",
+        "agent": "watch",
+        "result": "Alert set. The HDPE index is down 2.1% this month."
+      }
+    ],
+    "agents": {
+      "scout": "Scout agent",
+      "compare": "Compare agent",
+      "watch": "Watch agent"
+    }
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -622,6 +654,7 @@
     "anyReviews": "Any reviews",
     "verifiedOnly": "Verified only",
     "clearFilters": "Clear filters",
+    "moreFilters": "More filters",
     "suppliersFound": "{count, plural, =0 {No suppliers found} one {# supplier found} other {# suppliers found}}",
     "activeFilters": "{count, plural, one {# filter active} other {# filters active}}",
     "compareSuppliers": "Compare suppliers",
@@ -1723,5 +1756,349 @@
     "playWithSound": "Play with sound",
     "duration": "2:18",
     "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} suppliers listed in {countries} countries",
+      "titleA": "Source smarter. Build better.",
+      "titleB": "Connect with",
+      "words": [
+        "suppliers.",
+        "manufacturers.",
+        "buyers.",
+        "your industry."
+      ],
+      "lead": "Find trusted suppliers, compare prices, analyze materials, and build better sourcing strategies with AI.",
+      "emailPlaceholder": "Enter your email address",
+      "emailLabel": "Email address",
+      "join": "Join free",
+      "browse": "Browse suppliers",
+      "haveAccount": "Already on Suplymate?",
+      "login": "Log in",
+      "dirTitle": "Supplier directory",
+      "dirLive": "Same suppliers, filters and counts as the Suppliers page",
+      "openFull": "Open the full page",
+      "dirError": "The directory could not load. Open the Suppliers page to browse."
+    },
+    "marquee": "Mills and manufacturers listed on Suplymate",
+    "inside": {
+      "eyebrow": "What's inside",
+      "title": "Everything you source with, in one place",
+      "lead": "Suppliers, products and the people behind them.",
+      "suppliersTitle": "Source suppliers",
+      "suppliersBody": "Mills and manufacturers in {countries} countries. The ones our team has reviewed are marked Verified.",
+      "suppliersLink": "Search suppliers",
+      "prev": "Previous supplier",
+      "next": "Next supplier",
+      "productsTitle": "Find products",
+      "productsBody": "Real catalogue items with supplier photos, each linked to the mill that makes it.",
+      "productsLink": "Browse products",
+      "networkTitle": "Connect with your industry",
+      "soon": "Coming soon",
+      "networkBody": "Suplymate Network: offers, requests and discussions between suppliers and business owners.",
+      "networkLink": "See how it will work",
+      "posts": [
+        {
+          "av": "BC",
+          "who": "Building contractor",
+          "type": "request",
+          "text": "Need 200 t rebar B500B, delivery Dubai."
+        },
+        {
+          "av": "SM",
+          "who": "Steel mill",
+          "type": "offer",
+          "text": "Hot rolled coil, 3–12 mm. $612 / t, 500 t available."
+        },
+        {
+          "av": "PL",
+          "who": "Procurement lead",
+          "type": "discussion",
+          "text": "How are you handling longer lead times on HDPE pipe?"
+        }
+      ]
+    },
+    "types": {
+      "request": "Request",
+      "offer": "Offer",
+      "discussion": "Discussion",
+      "update": "Update"
+    },
+    "globe": {
+      "eyebrow": "Worldwide",
+      "title": "From the supplier's gate to your site",
+      "lead": "Find the mill, ask for a quote and send the order, wherever the supplier is.",
+      "toasts": [
+        {
+          "title": "Quote received",
+          "body": "Hot rolled coil, 500 t"
+        },
+        {
+          "title": "Order sent",
+          "body": "Purchase order to your supplier"
+        },
+        {
+          "title": "Price alert",
+          "body": "Steel coil is down this week"
+        }
+      ],
+      "hint": "Drag to turn the globe. Logos are suppliers listed on Suplymate; routes and notifications are examples.",
+      "suppliers": "Suppliers listed",
+      "countries": "Countries",
+      "materials": "Catalog materials",
+      "industries": "Industries"
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Compare offers, watch prices, ask for quotes",
+      "tabCompare": "Compare offers",
+      "tabPrice": "Price charts",
+      "tabRfq": "Requests for quotes",
+      "example": "Example",
+      "compareTitle": "Line up offers side by side",
+      "compareBody": "Price, minimum order and lead time in one table, so the trade-off is plain.",
+      "compareB1": "Sort by what matters for this order",
+      "compareB2": "Pick a supplier and ask for a quote",
+      "compareLink": "Open the comparison tool",
+      "compareHead": "Rebar B500B, 200 t",
+      "exampleOffers": "Example offers",
+      "sortBy": "Sort by",
+      "colSupplier": "Supplier",
+      "colPrice": "Price",
+      "colLead": "Lead time",
+      "colMoq": "Min. order",
+      "sortPrice": "Price",
+      "sortLead": "Lead time",
+      "sortMoq": "Minimum order",
+      "bestPrice": "Lowest",
+      "bestLead": "Fastest",
+      "bestMoq": "Smallest",
+      "supplierName": "Supplier {letter}",
+      "millIn": "Steel mill, {country}",
+      "days": "{n} days",
+      "pickHint": "Pick a supplier to ask for a quote.",
+      "askHint": "Ask {name} for a quote on 200 t.",
+      "requestQuote": "Request a quote",
+      "priceTitle": "Know when to buy",
+      "priceBody": "Price charts for the materials you buy, and an alert when a price moves.",
+      "priceB1": "Switch material and time range",
+      "priceB2": "Set a price alert",
+      "priceLink": "Open price charts",
+      "exampleData": "Example data",
+      "materials": [
+        "Hot rolled coil",
+        "Rebar",
+        "Aluminium ingot",
+        "Copper cathode"
+      ],
+      "perTonne": "/ t",
+      "up": "Up {pct}% over {range}",
+      "down": "Down {pct}% over {range}",
+      "range1m": "1 month",
+      "range6m": "6 months",
+      "range1y": "1 year",
+      "alertOff": "Alert me when the price drops",
+      "alertOn": "Alert on. You'd hear when it drops.",
+      "rfqTitle": "Ask once, get quotes back",
+      "rfqBody": "Describe what you need. Suppliers answer with quotes, and you send the order to the one you choose.",
+      "rfqB1": "One request reaches several suppliers",
+      "rfqB2": "You pay the supplier directly",
+      "rfqLink": "Start a request",
+      "newRequest": "New request",
+      "exampleFlow": "Example flow",
+      "step1": "1 Describe",
+      "step2": "2 Quotes",
+      "step3": "3 Order",
+      "material": "Material",
+      "quantity": "Quantity",
+      "deliverTo": "Deliver to",
+      "defaultTo": "Dubai, UAE",
+      "less": "Less",
+      "more": "More",
+      "send": "Send request",
+      "sending": "Sending {qty} t {material} to suppliers",
+      "answered": "{n} of 3 suppliers answered",
+      "allAnswered": "3 suppliers answered. Choose one to send the order.",
+      "choose": "Choose",
+      "orderSent": "Order sent to {name}",
+      "orderBody": "{qty} t {material} to {to}. You pay the supplier directly. Suplymate does not take payment or hold funds.",
+      "again": "Start again",
+      "rfqMaterials": [
+        "Rebar B500B",
+        "Hot rolled coil",
+        "Wire rod"
+      ],
+      "countries": [
+        "UAE",
+        "India",
+        "Türkiye"
+      ]
+    },
+    "network": {
+      "eyebrow": "Suplymate Network",
+      "soon": "Coming soon",
+      "lines": [
+        "Every post is an Offer, a Request, a Discussion or an Update. See only what helps your work.",
+        "Post what you need. Suppliers answer with quotes.",
+        "Your offer reaches the buyers who need it.",
+        "Ask people who buy and make the same materials. Mate sums up the answers.",
+        "Follow your industries: price moves, open requests, new discussions.",
+        "Your company page, seen by the buyers searching for what you make."
+      ],
+      "step": "Step {n}",
+      "cta": "Get early access",
+      "ctaNote": "The Network is not live yet.",
+      "search": "Search posts, people, companies, materials",
+      "post": "Post",
+      "filters": [
+        "All",
+        "Offers",
+        "Requests",
+        "Discussions",
+        "Updates",
+        "My industries"
+      ],
+      "you": "Your company",
+      "youSub": "Pipe manufacturer, UAE",
+      "views": "Profile views",
+      "quoteReqs": "Quote requests",
+      "followers": "Followers",
+      "toFollow": "Companies to follow",
+      "companies": [
+        [
+          "SM",
+          "Steel mill",
+          "Abu Dhabi, UAE"
+        ],
+        [
+          "CM",
+          "Cable maker",
+          "Delhi, India"
+        ],
+        [
+          "CP",
+          "Cement producer",
+          "Wuhu, China"
+        ]
+      ],
+      "openRequests": "Open requests",
+      "requests": [
+        [
+          "200 t rebar B500B",
+          "Building contractor, Dubai"
+        ],
+        [
+          "4 km MV power cable",
+          "Utility contractor, Riyadh"
+        ],
+        [
+          "HDPE pipe DN160",
+          "Water works, Nairobi"
+        ]
+      ],
+      "follow": "Follow",
+      "following": "Following",
+      "p1": {
+        "who": "Building contractor",
+        "meta": "Construction, Dubai, 2 h",
+        "title": "Need 200 t rebar B500B, delivery Dubai",
+        "body": "Mill test certificates needed. Delivery within four weeks.",
+        "tags": [
+          "Rebar",
+          "200 t",
+          "Dubai"
+        ],
+        "act": "Send a quote",
+        "foot": "3 quotes"
+      },
+      "p2": {
+        "who": "Steel mill",
+        "meta": "Steel and metals, Abu Dhabi, 3 h",
+        "title": "Hot rolled coil, 3–12 mm",
+        "body": "Mill test certificates included. Ready to load this month.",
+        "price": "$612 / t",
+        "qty": "500 t available",
+        "act": "Message supplier",
+        "foot": "4 replies"
+      },
+      "p3": {
+        "who": "Procurement lead",
+        "meta": "Construction company, India, 5 h",
+        "title": "How are you handling longer lead times on HDPE pipe this quarter?",
+        "sumTitle": "Mate's summary of 12 replies",
+        "sum": "Most suggest splitting orders by size and holding stock of the fast-moving sizes.",
+        "foot": "12 replies"
+      },
+      "p4": {
+        "who": "Cable maker",
+        "meta": "Cables and electrical, Delhi, 7 h",
+        "title": "Our new 33 kV XLPE line is running",
+        "body": "Capacity for medium-voltage power cable is up from this month.",
+        "foot": "2 replies"
+      },
+      "verified": "Verified",
+      "today": "Today in your industries",
+      "trends": [
+        [
+          "Hot rolled coil",
+          "Price down this week, 3 new offers"
+        ],
+        [
+          "Rebar",
+          "5 open requests"
+        ],
+        [
+          "HDPE pipe",
+          "12 replies in one discussion"
+        ]
+      ],
+      "people": "People in your industries",
+      "peopleList": [
+        [
+          "PL",
+          "Procurement lead",
+          "Construction company"
+        ],
+        [
+          "PM",
+          "Plant manager",
+          "Pipe manufacturer"
+        ],
+        [
+          "SE",
+          "Sales engineer",
+          "Cable maker"
+        ]
+      ],
+      "example": "Example posts. The Network is not live yet."
+    },
+    "direct": {
+      "title": "You buy from the supplier",
+      "titleAccent": "directly.",
+      "lead": "Suplymate does not take payment, hold funds or sit in the middle of the deal.",
+      "items": [
+        {
+          "title": "From public directories",
+          "chip": "Listed",
+          "body": "Listed suppliers come from publicly available information and are labelled as such."
+        },
+        {
+          "title": "Reviewed by our team",
+          "chip": "Verified",
+          "body": "A supplier is shown as Verified after our admin team has manually reviewed its credentials and business information."
+        },
+        {
+          "title": "Straight to the supplier",
+          "body": "Quotes, orders and payment go between you and the supplier. We help you find and compare."
+        }
+      ],
+      "link": "Supplier Verification Policy"
+    },
+    "close": {
+      "title": "Ready to make smarter buying decisions?",
+      "lead": "Join free, browse suppliers and products, and ask Mate your first questions.",
+      "join": "Join free",
+      "plans": "See plans"
+    }
   }
 }
