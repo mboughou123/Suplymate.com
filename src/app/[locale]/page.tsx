@@ -1,6 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
 import HomeTopNav from "@/components/home/HomeTopNav";
-import HomeDemoVideo from "@/components/home/HomeDemoVideo";
 import HomeOrchestratorSection from "@/components/home/HomeOrchestratorSection";
 import HomeFaqSection from "@/components/home/HomeFaqSection";
 import HomeV2Root from "@/components/home-v2/HomeV2Root";
@@ -44,7 +43,6 @@ export default async function HomePage({
       <HomeHowItWorks />
       <HomeNetworkTeaser />
       <HomeOrchestratorSection />
-      <HomeDemoVideo />
       <HomeDirectSection />
       <HomeFaqSection />
       <HomeCloseV2 />
