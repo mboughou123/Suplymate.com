@@ -1,4 +1,5 @@
 import { getSuppliersFromDb } from "@/lib/data-service";
+import { publicSupplierStats } from "@/lib/sourced-facts";
 import { toListingSupplier, type ListingSupplier } from "@/lib/supplier-listing";
 
 export type HomeSupplierLogo = { id: string; name: string; country: string; logoUrl: string };
@@ -25,10 +26,12 @@ function isLocal(url: string | undefined): url is string {
 
 /**
  * Homepage supplier facts, computed from the same listing the Suppliers page
- * renders so the totals on both pages always agree.
+ * renders, via `publicSupplierStats`, so the totals on both pages agree.
  */
 export async function getHomeV2Data(): Promise<HomeV2Data> {
-  const suppliers = (await getSuppliersFromDb()).map(toListingSupplier);
+  const all = await getSuppliersFromDb();
+  const stats = publicSupplierStats(all);
+  const suppliers = all.map(toListingSupplier);
   const withLogo = suppliers.filter((s) => isLocal(s.logoUrl));
 
   const logos = withLogo.slice(0, MARQUEE_LOGOS).map((s) => ({
@@ -51,8 +54,8 @@ export async function getHomeV2Data(): Promise<HomeV2Data> {
     }));
 
   return {
-    supplierCount: suppliers.length,
-    countryCount: new Set(suppliers.map(countryOf)).size,
+    supplierCount: stats.supplierCount,
+    countryCount: stats.countryCount,
     logos,
     showcase,
   };

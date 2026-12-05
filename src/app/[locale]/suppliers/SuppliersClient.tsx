@@ -350,7 +350,6 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
                 <SupplierCard
                   supplier={supplier}
                   priority={!embedded && safePage === 1 && index === 0}
-                  hideGeneratedStats={embedded}
                 />
               </div>
             ))}
