@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "已转交给 {agent}"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1649,5 +1650,36 @@
     "upgradeCta": "升级到 Basic",
     "trialCta": "开始 3 天免费试用",
     "comparePlans": "比较方案"
+  },
+  "homeDemoVideo": {
+    "eyebrow": "2-minute tour",
+    "title": "See Suplymate in action",
+    "subtitle": "A quick walkthrough of how Suplymate helps you find suppliers and products.",
+    "playWithSound": "Play with sound",
+    "duration": "2:18",
+    "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "已收录 {count} 家供应商，覆盖 {countries} 个国家"
+    },
+    "inside": {
+      "suppliersBody": "覆盖 {countries} 个国家的钢厂和制造商。经我们团队审核的供应商标记为“已验证”。"
+    },
+    "how": {
+      "supplierName": "供应商 {letter}",
+      "millIn": "钢厂，{country}",
+      "days": "{n} 天",
+      "askHint": "向 {name} 询价 200 吨。",
+      "up": "上涨 {pct}%（{range}）",
+      "down": "下跌 {pct}%（{range}）",
+      "sending": "正在向供应商发送 {qty} 吨 {material}",
+      "answered": "3 家供应商中已有 {n} 家回复",
+      "orderSent": "订单已发送给 {name}",
+      "orderBody": "{qty} 吨 {material}，运往 {to}。您直接向供应商付款。Suplymate 不收取付款，也不托管资金。"
+    },
+    "network": {
+      "step": "第 {n} 步"
+    }
   }
 }

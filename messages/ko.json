@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "{agent}(으)로 전달됨"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1649,5 +1650,36 @@
     "upgradeCta": "Basic으로 업그레이드",
     "trialCta": "3일 무료 체험 시작",
     "comparePlans": "요금제 비교"
+  },
+  "homeDemoVideo": {
+    "eyebrow": "2-minute tour",
+    "title": "See Suplymate in action",
+    "subtitle": "A quick walkthrough of how Suplymate helps you find suppliers and products.",
+    "playWithSound": "Play with sound",
+    "duration": "2:18",
+    "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "공급업체 {count}곳 · {countries}개국"
+    },
+    "inside": {
+      "suppliersBody": "{countries}개국의 제철소와 제조업체. 저희 팀이 검토한 공급업체에는 인증됨 표시가 붙습니다."
+    },
+    "how": {
+      "supplierName": "공급업체 {letter}",
+      "millIn": "제철소, {country}",
+      "days": "{n}일",
+      "askHint": "{name}에 200t 견적을 요청하세요.",
+      "up": "{pct}% 상승 ({range})",
+      "down": "{pct}% 하락 ({range})",
+      "sending": "{qty}t {material}을(를) 공급업체에 보내는 중",
+      "answered": "공급업체 3곳 중 {n}곳 응답",
+      "orderSent": "{name}에 주문을 보냈습니다",
+      "orderBody": "{qty}t {material}, {to}행. 대금은 공급업체에 직접 지불합니다. Suplymate는 결제를 받거나 자금을 보관하지 않습니다."
+    },
+    "network": {
+      "step": "{n}단계"
+    }
   }
 }

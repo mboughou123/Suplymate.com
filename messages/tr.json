@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "{agent} ajanına yönlendirildi"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1649,5 +1650,36 @@
     "upgradeCta": "Basic'e yükselt",
     "trialCta": "3 günlük ücretsiz denemeyi başlat",
     "comparePlans": "Planları karşılaştır"
+  },
+  "homeDemoVideo": {
+    "eyebrow": "2-minute tour",
+    "title": "See Suplymate in action",
+    "subtitle": "A quick walkthrough of how Suplymate helps you find suppliers and products.",
+    "playWithSound": "Play with sound",
+    "duration": "2:18",
+    "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} tedarikçi, {countries} ülkede listeleniyor"
+    },
+    "inside": {
+      "suppliersBody": "{countries} ülkede çelik fabrikaları ve üreticiler. Ekibimizin incelediği tedarikçiler Doğrulandı olarak işaretlenir."
+    },
+    "how": {
+      "supplierName": "Tedarikçi {letter}",
+      "millIn": "Çelik fabrikası, {country}",
+      "days": "{n} gün",
+      "askHint": "200 t için {name} firmasından teklif isteyin.",
+      "up": "%{pct} artış ({range})",
+      "down": "%{pct} düşüş ({range})",
+      "sending": "{qty} t {material} tedarikçilere gönderiliyor",
+      "answered": "3 tedarikçiden {n} tanesi yanıt verdi",
+      "orderSent": "Sipariş {name} firmasına gönderildi",
+      "orderBody": "{qty} t {material}, teslimat: {to}. Ödemeyi doğrudan tedarikçiye yaparsınız. Suplymate ödeme almaz ve para tutmaz."
+    },
+    "network": {
+      "step": "Adım {n}"
+    }
   }
 }

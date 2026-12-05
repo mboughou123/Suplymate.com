@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "Doorgestuurd naar {agent}"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1649,5 +1650,36 @@
     "upgradeCta": "Upgraden naar Basic",
     "trialCta": "Start 3 dagen gratis",
     "comparePlans": "Abonnementen vergelijken"
+  },
+  "homeDemoVideo": {
+    "eyebrow": "2-minute tour",
+    "title": "See Suplymate in action",
+    "subtitle": "A quick walkthrough of how Suplymate helps you find suppliers and products.",
+    "playWithSound": "Play with sound",
+    "duration": "2:18",
+    "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} leveranciers in {countries} landen"
+    },
+    "inside": {
+      "suppliersBody": "Staalfabrieken en fabrikanten in {countries} landen. Leveranciers die ons team heeft beoordeeld, zijn gemarkeerd als Geverifieerd."
+    },
+    "how": {
+      "supplierName": "Leverancier {letter}",
+      "millIn": "Staalfabriek, {country}",
+      "days": "{n} dagen",
+      "askHint": "Vraag {name} om een offerte voor 200 t.",
+      "up": "{pct}% gestegen over {range}",
+      "down": "{pct}% gedaald over {range}",
+      "sending": "{qty} t {material} wordt naar leveranciers gestuurd",
+      "answered": "{n} van 3 leveranciers hebben gereageerd",
+      "orderSent": "Bestelling verstuurd naar {name}",
+      "orderBody": "{qty} t {material} naar {to}. U betaalt de leverancier rechtstreeks. Suplymate neemt geen betalingen aan en beheert geen geld."
+    },
+    "network": {
+      "step": "Stap {n}"
+    }
   }
 }

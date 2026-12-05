@@ -93,7 +93,10 @@ export default function SignupForm() {
   const [role, setRole] = useState<SignupRole>(
     initialRole === "supplier" ? "supplier" : "buyer",
   );
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [form, setForm] = useState<FormState>(() => ({
+    ...INITIAL_FORM,
+    email: searchParams.get("email")?.trim().slice(0, 254) ?? "",
+  }));
   const [fieldErrors, setFieldErrors] = useState<SignupFieldErrors>({});
   const [serverFieldMessages, setServerFieldMessages] = useState<
     Partial<Record<SignupField, string>>

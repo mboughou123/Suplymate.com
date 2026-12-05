@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 
@@ -25,6 +26,8 @@ type Props = {
   resultLabel?: string;
   /** Hide country / rating / review / verified controls (e.g. for non-supplier listings). */
   hideSupplierFilters?: boolean;
+  /** Phone layout for embeds: one swipeable chip row, dropdowns behind a toggle. */
+  compact?: boolean;
 };
 
 const RATING_VALUES = [0, 4.0, 4.5] as const;
@@ -40,7 +43,9 @@ export default function SupplierFilters({
   resultCount,
   resultLabel,
   hideSupplierFilters = false,
+  compact = false,
 }: Props) {
+  const [moreOpen, setMoreOpen] = useState(false);
   const t = useTranslations("suppliers");
   const tCommon = useTranslations("common");
 
@@ -68,7 +73,7 @@ export default function SupplierFilters({
     (state.verifiedOnly ? 1 : 0);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+    <div className={`rounded-2xl border border-slate-200 bg-white shadow-card ${compact ? "p-3 sm:p-5" : "p-5"}`}>
       {/* Search */}
       <div className="relative">
         <Search
@@ -85,7 +90,13 @@ export default function SupplierFilters({
       </div>
 
       {/* Category chips */}
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div
+        className={`flex gap-2 ${
+          compact
+            ? "-mx-3 mt-3 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-4 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&>button]:shrink-0"
+            : "mt-4 flex-wrap"
+        }`}
+      >
         {[
           { value: "All", label: tCommon("all") },
           ...categories.map((c) => ({ value: c, label: c })),
@@ -108,7 +119,22 @@ export default function SupplierFilters({
       </div>
 
       {/* Dropdowns + toggles */}
-      <div className={`mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 ${hideSupplierFilters ? "hidden" : ""}`}>
+      {compact && !hideSupplierFilters && (
+        <button
+          type="button"
+          onClick={() => setMoreOpen((o) => !o)}
+          aria-expanded={moreOpen}
+          className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-ink-muted sm:hidden"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
+          {t("moreFilters")}
+        </button>
+      )}
+      <div
+        className={`mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 ${hideSupplierFilters ? "hidden" : ""} ${
+          compact && !moreOpen ? "max-sm:hidden" : ""
+        }`}
+      >
         <label className="flex flex-col gap-1 text-xs font-medium text-ink-dim">
           {t("country")}
           <select

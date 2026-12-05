@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "{agent} に引き継ぎました"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1649,5 +1650,36 @@
     "upgradeCta": "Basic にアップグレード",
     "trialCta": "3 日間の無料トライアルを開始",
     "comparePlans": "プランを比較"
+  },
+  "homeDemoVideo": {
+    "eyebrow": "2-minute tour",
+    "title": "See Suplymate in action",
+    "subtitle": "A quick walkthrough of how Suplymate helps you find suppliers and products.",
+    "playWithSound": "Play with sound",
+    "duration": "2:18",
+    "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} 社のサプライヤー・{countries} か国"
+    },
+    "inside": {
+      "suppliersBody": "{countries} か国の製鉄所とメーカー。当社チームが確認したサプライヤーには「認証済み」と表示されます。"
+    },
+    "how": {
+      "supplierName": "サプライヤー {letter}",
+      "millIn": "製鉄所、{country}",
+      "days": "{n} 日",
+      "askHint": "{name} に 200 t の見積もりを依頼。",
+      "up": "{pct}% 上昇（{range}）",
+      "down": "{pct}% 下落（{range}）",
+      "sending": "{qty} t の {material} をサプライヤーに送信中",
+      "answered": "3 社中 {n} 社が回答",
+      "orderSent": "{name} に注文を送信しました",
+      "orderBody": "{qty} t の {material}（届け先: {to}）。代金はサプライヤーに直接お支払いください。Suplymate は代金を受け取らず、資金も預かりません。"
+    },
+    "network": {
+      "step": "ステップ {n}"
+    }
   }
 }

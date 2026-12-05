@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "Encaminhado para {agent}"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1649,5 +1650,36 @@
     "upgradeCta": "Fazer upgrade para o Basic",
     "trialCta": "Começar teste grátis de 3 dias",
     "comparePlans": "Comparar planos"
+  },
+  "homeDemoVideo": {
+    "eyebrow": "2-minute tour",
+    "title": "See Suplymate in action",
+    "subtitle": "A quick walkthrough of how Suplymate helps you find suppliers and products.",
+    "playWithSound": "Play with sound",
+    "duration": "2:18",
+    "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} fornecedores em {countries} países"
+    },
+    "inside": {
+      "suppliersBody": "Siderúrgicas e fabricantes em {countries} países. Os revisados pela nossa equipe estão marcados como Verificado."
+    },
+    "how": {
+      "supplierName": "Fornecedor {letter}",
+      "millIn": "Siderúrgica, {country}",
+      "days": "{n} dias",
+      "askHint": "Peça a {name} um orçamento para 200 t.",
+      "up": "Alta de {pct}% em {range}",
+      "down": "Queda de {pct}% em {range}",
+      "sending": "Enviando {qty} t de {material} aos fornecedores",
+      "answered": "{n} de 3 fornecedores responderam",
+      "orderSent": "Pedido enviado para {name}",
+      "orderBody": "{qty} t de {material} para {to}. Você paga o fornecedor diretamente. A Suplymate não recebe pagamentos nem retém fundos."
+    },
+    "network": {
+      "step": "Etapa {n}"
+    }
   }
 }

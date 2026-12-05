@@ -164,6 +164,10 @@ const config: Config = {
         cinema: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       keyframes: {
+        "orch-flow": {
+          "0%": { strokeDashoffset: "0.12" },
+          "100%": { strokeDashoffset: "-1" },
+        },
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(16px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
@@ -225,6 +229,7 @@ const config: Config = {
         "scan-line": "scan-line 5s linear infinite",
         "nav-float": "nav-float 6s ease-in-out infinite",
         "orb-float": "orb-float 6s ease-in-out infinite",
+        "orch-flow": "orch-flow 1.1s ease-in forwards",
       },
     },
   },

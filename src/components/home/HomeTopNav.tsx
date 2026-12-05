@@ -8,10 +8,12 @@ import { Menu, X } from "lucide-react";
 import MegaMenu, { MegaMenuMobile } from "@/components/nav/MegaMenu";
 import { homeForRole } from "@/lib/roles";
 
-export default function HomeTopNav() {
+/** `light` keeps the solid, dark-text style for pages whose hero is white. */
+export default function HomeTopNav({ light = false }: { light?: boolean }) {
   const nav = useTranslations("navigation");
   const { data: session, status } = useSession();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolledPast, setScrolled] = useState(false);
+  const scrolled = light || scrolledPast;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

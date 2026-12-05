@@ -249,7 +249,8 @@
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "RFQ agent",
-    "ghostRight": "Spot quote agent"
+    "ghostRight": "Spot quote agent",
+    "routedTo": "{agent} को भेजा गया"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1649,5 +1650,36 @@
     "upgradeCta": "Basic में अपग्रेड करें",
     "trialCta": "3 दिन का मुफ़्त ट्रायल शुरू करें",
     "comparePlans": "प्लान की तुलना करें"
+  },
+  "homeDemoVideo": {
+    "eyebrow": "2-minute tour",
+    "title": "See Suplymate in action",
+    "subtitle": "A quick walkthrough of how Suplymate helps you find suppliers and products.",
+    "playWithSound": "Play with sound",
+    "duration": "2:18",
+    "videoLabel": "Suplymate product tour video"
+  },
+  "homeV2": {
+    "hero": {
+      "badge": "{count} सप्लायर, {countries} देशों में सूचीबद्ध"
+    },
+    "inside": {
+      "suppliersBody": "{countries} देशों में स्टील मिलें और निर्माता। जिनकी हमारी टीम ने समीक्षा की है, उन पर सत्यापित का निशान है।"
+    },
+    "how": {
+      "supplierName": "सप्लायर {letter}",
+      "millIn": "स्टील मिल, {country}",
+      "days": "{n} दिन",
+      "askHint": "{name} से 200 t के लिए कोटेशन माँगें।",
+      "up": "{pct}% ऊपर ({range})",
+      "down": "{pct}% नीचे ({range})",
+      "sending": "{qty} t {material} सप्लायरों को भेजा जा रहा है",
+      "answered": "3 में से {n} सप्लायरों ने जवाब दिया",
+      "orderSent": "ऑर्डर {name} को भेजा गया",
+      "orderBody": "{qty} t {material}, {to} के लिए। आप सीधे सप्लायर को भुगतान करते हैं। Suplymate भुगतान नहीं लेता और न ही धन रखता है।"
+    },
+    "network": {
+      "step": "चरण {n}"
+    }
   }
 }
