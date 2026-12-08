@@ -1783,14 +1783,23 @@
       "lead": "Find trusted suppliers, compare prices, analyze materials, and build better sourcing strategies with AI.",
       "emailPlaceholder": "Enter your email address",
       "emailLabel": "Email address",
-      "join": "Join free",
+      "join": "Join for free",
       "browse": "Browse suppliers",
       "haveAccount": "Already on Suplymate?",
       "login": "Log in",
       "dirTitle": "Supplier directory",
       "dirLive": "Same suppliers, filters and counts as the Suppliers page",
       "openFull": "Open the full page",
-      "dirError": "The directory could not load. Open the Suppliers page to browse."
+      "dirError": "The directory could not load. Open the Suppliers page to browse.",
+      "askIntro": "Or ask Mate, our AI sourcing assistant",
+      "askButton": "Ask Mate",
+      "askAria": "Ask Mate: {question}",
+      "askExamples": [
+        "Find verified HDPE pipe mills in the UAE",
+        "Compare offers for 200 t of rebar B500B",
+        "Is hot rolled coil cheaper this month?",
+        "Who makes 33 kV XLPE cable in India?"
+      ]
     },
     "marquee": "Mills and manufacturers listed on Suplymate",
     "inside": {
@@ -2130,5 +2139,23 @@
     "thinking": "Thinking",
     "error": "Something went wrong. Please try again.",
     "note": "Answers come from Suplymate's own pages. To source materials, ask Mate."
+  },
+  "socialAuth": {
+    "google": "Continue with Google",
+    "phone": "Continue with phone",
+    "or": "or",
+    "phoneLabel": "Mobile number",
+    "phonePlaceholder": "+971 50 123 4567",
+    "sendCode": "Text me a code",
+    "codeSent": "We texted a code to {phone}.",
+    "codeLabel": "Code from the text message",
+    "codePlaceholder": "6-digit code",
+    "verify": "Verify and continue",
+    "changeNumber": "Change number",
+    "resend": "Send a new code",
+    "errInvalidPhone": "Enter your number with the country code, like +971 50 123 4567.",
+    "errTooMany": "Too many codes requested. Please wait a few minutes and try again.",
+    "errSend": "We couldn't send the code. Check the number and try again.",
+    "errCode": "That code didn't work. Check it, or send a new one."
   }
 }

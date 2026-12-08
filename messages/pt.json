@@ -1661,7 +1661,8 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} fornecedores em {countries} países"
+      "badge": "{count} fornecedores em {countries} países",
+      "askAria": "Pergunte ao Mate: {question}"
     },
     "inside": {
       "suppliersBody": "Siderúrgicas e fabricantes em {countries} países. Os revisados pela nossa equipe estão marcados como Verificado."
@@ -1681,5 +1682,8 @@
     "network": {
       "step": "Etapa {n}"
     }
+  },
+  "socialAuth": {
+    "codeSent": "Enviamos um código por SMS para {phone}."
   }
 }

@@ -1661,7 +1661,8 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} Lieferanten in {countries} Ländern gelistet"
+      "badge": "{count} Lieferanten in {countries} Ländern gelistet",
+      "askAria": "Mate fragen: {question}"
     },
     "inside": {
       "suppliersBody": "Stahlwerke und Hersteller in {countries} Ländern. Von unserem Team geprüfte Anbieter sind als Verifiziert markiert."
@@ -1681,5 +1682,8 @@
     "network": {
       "step": "Schritt {n}"
     }
+  },
+  "socialAuth": {
+    "codeSent": "Wir haben einen Code per SMS an {phone} gesendet."
   }
 }

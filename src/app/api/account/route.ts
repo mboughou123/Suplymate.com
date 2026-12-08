@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { normalizePhone } from "@/lib/sms";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -55,6 +56,15 @@ export async function PATCH(request: Request) {
   const combinedName = [firstName, lastName].filter(Boolean).join(" ").trim();
 
   try {
+    // A new phone number is no longer SMS-verified, so it can't be used for
+    // phone sign-in until it is confirmed again.
+    let phoneVerification = {};
+    if (phone !== undefined) {
+      const current = await prisma.user.findUnique({ where: { id: session.user.id }, select: { phone: true } });
+      const next = phone ? (normalizePhone(phone) ?? phone) : null;
+      if (next !== (current?.phone ?? null)) phoneVerification = { phoneVerifiedAt: null };
+    }
+
     const updated = await prisma.user.update({
       where: { id: session.user.id },
       data: {
@@ -63,6 +73,7 @@ export async function PATCH(request: Request) {
         ...(company !== undefined ? { company: company || null } : {}),
         ...(jobTitle !== undefined ? { jobTitle: jobTitle || null } : {}),
         ...(phone !== undefined ? { phone: phone || null } : {}),
+        ...phoneVerification,
         ...(image !== undefined ? { image: image || null } : {}),
         ...(combinedName ? { name: combinedName } : {}),
         ...(username !== undefined ? { username: username || null } : {}),

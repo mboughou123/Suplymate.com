@@ -21,6 +21,8 @@ model User {
   lastName  String?
   jobTitle  String?
   phone     String?
+  // Set when the phone number was confirmed by an SMS code (phone sign-in).
+  phoneVerifiedAt DateTime?
   image     String?
   // JSON blob of notification / locale preferences (see lib/preferences).
   preferences String?

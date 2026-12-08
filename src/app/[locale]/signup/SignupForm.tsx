@@ -19,6 +19,7 @@ import {
   type SignupRole,
 } from "@/lib/validation/signup";
 import AuthFormLayout from "@/components/AuthFormLayout";
+import SocialSignIn from "@/components/auth/SocialSignIn";
 import RoleSelector from "@/components/auth/RoleSelector";
 import PasswordRequirements from "@/components/auth/PasswordRequirements";
 
@@ -77,7 +78,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   );
 }
 
-export default function SignupForm() {
+export default function SignupForm({ social }: { social: { google: boolean; phone: boolean } }) {
   const t = useTranslations("authentication");
   const tv = useTranslations("authentication.validation");
   const tForms = useTranslations("forms");
@@ -278,6 +279,7 @@ export default function SignupForm() {
         </div>
       )}
 
+      {role !== "supplier" && <SocialSignIn google={social.google} phone={social.phone} divider />}
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         <fieldset disabled={pending} className="space-y-5">
           <div>

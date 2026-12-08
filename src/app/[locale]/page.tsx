@@ -14,6 +14,7 @@ import HomeCloseV2 from "@/components/home-v2/HomeCloseV2";
 import SiteAssistantWidget from "@/components/SiteAssistantWidget";
 import { getHomePageContent } from "@/lib/home-page-data";
 import { getHomeV2Data } from "@/lib/home-v2-data";
+import { isGoogleAuthConfigured, isPhoneAuthConfigured } from "@/lib/social-auth";
 
 // Static + ISR. Supplier totals come from the same listing as the Suppliers
 // page; the hero directory fetches that listing after first paint.
@@ -32,7 +33,11 @@ export default async function HomePage({
   return (
     <HomeV2Root>
       <HomeTopNav light />
-      <HomeHeroV2 supplierCount={suppliers.supplierCount} countryCount={suppliers.countryCount} />
+      <HomeHeroV2
+        supplierCount={suppliers.supplierCount}
+        countryCount={suppliers.countryCount}
+        social={{ google: isGoogleAuthConfigured(), phone: isPhoneAuthConfigured() }}
+      />
       <HomeLogoMarquee logos={suppliers.logos} />
       <HomeInsidePillars showcase={suppliers.showcase} products={home.products} countryCount={suppliers.countryCount} />
       <HomeGlobe

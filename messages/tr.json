@@ -1661,7 +1661,8 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} tedarikçi, {countries} ülkede listeleniyor"
+      "badge": "{count} tedarikçi, {countries} ülkede listeleniyor",
+      "askAria": "Mate'e sor: {question}"
     },
     "inside": {
       "suppliersBody": "{countries} ülkede çelik fabrikaları ve üreticiler. Ekibimizin incelediği tedarikçiler Doğrulandı olarak işaretlenir."
@@ -1681,5 +1682,8 @@
     "network": {
       "step": "Adım {n}"
     }
+  },
+  "socialAuth": {
+    "codeSent": "{phone} numarasına SMS ile bir kod gönderdik."
   }
 }

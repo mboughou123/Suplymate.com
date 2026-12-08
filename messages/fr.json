@@ -1734,7 +1734,8 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} fournisseurs référencés dans {countries} pays"
+      "badge": "{count} fournisseurs référencés dans {countries} pays",
+      "askAria": "Demander à Mate : {question}"
     },
     "inside": {
       "suppliersBody": "Aciéries et fabricants dans {countries} pays. Ceux que notre équipe a examinés sont marqués Vérifié."
@@ -1754,5 +1755,8 @@
     "network": {
       "step": "Étape {n}"
     }
+  },
+  "socialAuth": {
+    "codeSent": "Nous avons envoyé un code par SMS au {phone}."
   }
 }
