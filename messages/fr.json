@@ -1734,8 +1734,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} fournisseurs référencés dans {countries} pays",
-      "askAria": "Demander à Mate : {question}"
+      "badge": "{count} fournisseurs référencés dans {countries} pays"
     },
     "inside": {
       "suppliersBody": "Aciéries et fabricants dans {countries} pays. Ceux que notre équipe a examinés sont marqués Vérifié."

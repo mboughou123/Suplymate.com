@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { ArrowLeft, Check } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import AiOrb from "@/components/fx/AiOrb";
+import MateSphere from "@/components/fx/MateSphere";
 
 type AuthFormLayoutProps = {
   title: string;
@@ -24,10 +24,13 @@ export default function AuthFormLayout({
   return (
     <div className="grid min-h-screen bg-[#F7F8FA] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       {/* Cinematic side panel */}
-      <aside className="relative hidden overflow-hidden bg-[#050B12] text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
+      <aside
+        className="relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:justify-between lg:p-12"
+        style={{ background: "radial-gradient(130% 75% at 50% 16%, #14366A 0%, #0B1E3D 48%, #060E1F 100%)" }}
+      >
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-cyan/20 blur-[120px] motion-safe:animate-aurora-drift" />
-          <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-[#0EA5E9]/10 blur-[110px]" />
+          <div className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-sky-400/20 blur-[120px] motion-safe:animate-aurora-drift" />
+          <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-[#38BDF8]/10 blur-[110px]" />
           <div
             className="absolute inset-0 opacity-[0.07]"
             style={{
@@ -45,9 +48,9 @@ export default function AuthFormLayout({
 
         <div className="relative z-10">
           <div className="mb-8 inline-flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/5 backdrop-blur">
-            <AiOrb state="breathing" size={64} theme="dark" />
+            <MateSphere size={56} />
           </div>
-          <p className="eyebrow text-cyan-glow">{t("sideEyebrow")}</p>
+          <p className="eyebrow text-sky-300">{t("sideEyebrow")}</p>
           <h2 className="mt-3 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white xl:text-5xl">
             {t("sideTitle")}
           </h2>
@@ -55,7 +58,7 @@ export default function AuthFormLayout({
           <ul className="mt-8 space-y-3">
             {[t("sidePoint1"), t("sidePoint2"), t("sidePoint3")].map((point) => (
               <li key={point} className="flex items-center gap-3 text-sm text-white/80">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-cyan-glow/40 bg-cyan/20 text-cyan-glow">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-sky-300/40 bg-sky-400/20 text-sky-300">
                   <Check className="h-3.5 w-3.5" aria-hidden />
                 </span>
                 {point}

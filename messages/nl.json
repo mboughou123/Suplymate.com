@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} leveranciers in {countries} landen",
-      "askAria": "Vraag het Mate: {question}"
+      "badge": "{count} leveranciers in {countries} landen"
     },
     "inside": {
       "suppliersBody": "Staalfabrieken en fabrikanten in {countries} landen. Leveranciers die ons team heeft beoordeeld, zijn gemarkeerd als Geverifieerd."

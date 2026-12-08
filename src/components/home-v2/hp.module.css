@@ -241,8 +241,8 @@
 .hp .nf-bar .s{flex:1;max-width:420px;border:1px solid var(--line);border-radius:9999px;padding:7px 14px;font-size:13.5px;color:var(--cap);white-space:nowrap;overflow:hidden}
 .hp .nf-bar .post{margin-left:auto;background:var(--navy);color:#fff;border-radius:9999px;font-size:13.5px;font-weight:500;padding:7px 18px}
 .hp .nf-filters{display:inline-flex;gap:6px;padding:6px;margin:0 10px 8px;border-radius:12px}
-.hp .nf-filters span{font-size:13px;border:1px solid var(--line);border-radius:9999px;padding:4px 12px;color:var(--body);white-space:nowrap;background:#fff}
-.hp .nf-filters span.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.hp .nf-filters button{font:inherit;cursor:pointer;font-size:13px;border:1px solid var(--line);border-radius:9999px;padding:4px 12px;color:var(--body);white-space:nowrap;background:#fff;transition:background .25s,border-color .25s,color .25s}
+.hp .nf-filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .hp .nf-view{position:relative;flex:1;overflow:hidden}
 .hp .nf-canvas{position:absolute;left:0;top:0;width:1158px;display:grid;grid-template-columns:250px 520px 284px;gap:28px;padding:20px 24px 40px;transform-origin:0 0;transition:transform .7s var(--ease);will-change:transform}
 .hp .nf-col{min-width:0;display:grid;gap:16px;align-content:start;transition:opacity .4s ease-out,filter .4s ease-out}
@@ -417,3 +417,13 @@
 .hp .close .p-acc:hover{background:#7DD3FC}
 .hp .close .p-line{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
 .hp .close .p-line:hover{border-color:#fff}
+/* Demo cursor: a small pointer that moves through the Network mock and
+   "clicks" as each part of the scroll story is described. */
+.hp .cursor{position:absolute;left:0;top:0;width:22px;height:22px;margin:-4px 0 0 -2px;pointer-events:none;z-index:5;transition:transform .9s cubic-bezier(.3,.9,.2,1);will-change:transform}
+.hp .cursor svg{display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+.hp .cursor::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:rgba(3,105,161,.4);transform:scale(0);opacity:0}
+.hp .cursor.click::after{animation:cursorClick .6s ease-out}
+.hp .cursor.click svg{animation:cursorPress .32s ease-out}
+@keyframes cursorClick{0%{transform:scale(.3);opacity:.85}100%{transform:scale(2.8);opacity:0}}
+@keyframes cursorPress{0%,100%{transform:scale(1)}45%{transform:scale(.76)}}
+@media (prefers-reduced-motion: reduce){.hp .cursor{display:none}}

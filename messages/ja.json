@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} 社のサプライヤー・{countries} か国",
-      "askAria": "Mate に質問：{question}"
+      "badge": "{count} 社のサプライヤー・{countries} か国"
     },
     "inside": {
       "suppliersBody": "{countries} か国の製鉄所とメーカー。当社チームが確認したサプライヤーには「認証済み」と表示されます。"

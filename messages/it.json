@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} fornitori in {countries} paesi",
-      "askAria": "Chiedi a Mate: {question}"
+      "badge": "{count} fornitori in {countries} paesi"
     },
     "inside": {
       "suppliersBody": "Acciaierie e produttori in {countries} paesi. Quelli esaminati dal nostro team sono contrassegnati come Verificato."

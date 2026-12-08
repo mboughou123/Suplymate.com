@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} tedarikçi, {countries} ülkede listeleniyor",
-      "askAria": "Mate'e sor: {question}"
+      "badge": "{count} tedarikçi, {countries} ülkede listeleniyor"
     },
     "inside": {
       "suppliersBody": "{countries} ülkede çelik fabrikaları ve üreticiler. Ekibimizin incelediği tedarikçiler Doğrulandı olarak işaretlenir."

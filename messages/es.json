@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} proveedores en {countries} países",
-      "askAria": "Pregunta a Mate: {question}"
+      "badge": "{count} proveedores en {countries} países"
     },
     "inside": {
       "suppliersBody": "Acerías y fabricantes en {countries} países. Los que nuestro equipo ha revisado están marcados como Verificado."

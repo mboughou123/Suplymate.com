@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "공급업체 {count}곳 · {countries}개국",
-      "askAria": "Mate에게 묻기: {question}"
+      "badge": "공급업체 {count}곳 · {countries}개국"
     },
     "inside": {
       "suppliersBody": "{countries}개국의 제철소와 제조업체. 저희 팀이 검토한 공급업체에는 인증됨 표시가 붙습니다."

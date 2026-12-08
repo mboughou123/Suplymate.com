@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} सप्लायर, {countries} देशों में सूचीबद्ध",
-      "askAria": "Mate से पूछें: {question}"
+      "badge": "{count} सप्लायर, {countries} देशों में सूचीबद्ध"
     },
     "inside": {
       "suppliersBody": "{countries} देशों में स्टील मिलें और निर्माता। जिनकी हमारी टीम ने समीक्षा की है, उन पर सत्यापित का निशान है।"

@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} Lieferanten in {countries} Ländern gelistet",
-      "askAria": "Mate fragen: {question}"
+      "badge": "{count} Lieferanten in {countries} Ländern gelistet"
     },
     "inside": {
       "suppliersBody": "Stahlwerke und Hersteller in {countries} Ländern. Von unserem Team geprüfte Anbieter sind als Verifiziert markiert."

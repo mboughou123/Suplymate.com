@@ -7,7 +7,6 @@ import { Link, useRouter } from "@/i18n/navigation";
 import SuppliersClient from "@/app/[locale]/suppliers/SuppliersClient";
 import type { ListingSupplier } from "@/lib/supplier-listing";
 import { c } from "./cx";
-import HomeAskMate from "./HomeAskMate";
 import SocialSignIn from "@/components/auth/SocialSignIn";
 
 type Listing = {
@@ -148,7 +147,6 @@ export default function HomeHeroV2({
         <p className={c("fine")}>
           {t("haveAccount")} <Link href="/login">{t("login")}</Link>
         </p>
-        <HomeAskMate />
 
         <div className={c("stagebox rv")} id="search">
           <SupplierDirectory />

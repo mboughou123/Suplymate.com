@@ -1790,16 +1790,7 @@
       "dirTitle": "Supplier directory",
       "dirLive": "Same suppliers, filters and counts as the Suppliers page",
       "openFull": "Open the full page",
-      "dirError": "The directory could not load. Open the Suppliers page to browse.",
-      "askIntro": "Or ask Mate, our AI sourcing assistant",
-      "askButton": "Ask Mate",
-      "askAria": "Ask Mate: {question}",
-      "askExamples": [
-        "Find verified HDPE pipe mills in the UAE",
-        "Compare offers for 200 t of rebar B500B",
-        "Is hot rolled coil cheaper this month?",
-        "Who makes 33 kV XLPE cable in India?"
-      ]
+      "dirError": "The directory could not load. Open the Suppliers page to browse."
     },
     "marquee": "Mills and manufacturers listed on Suplymate",
     "inside": {

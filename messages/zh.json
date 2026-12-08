@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "已收录 {count} 家供应商，覆盖 {countries} 个国家",
-      "askAria": "问问 Mate：{question}"
+      "badge": "已收录 {count} 家供应商，覆盖 {countries} 个国家"
     },
     "inside": {
       "suppliersBody": "覆盖 {countries} 个国家的钢厂和制造商。经我们团队审核的供应商标记为“已验证”。"

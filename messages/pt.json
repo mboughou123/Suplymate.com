@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} fornecedores em {countries} países",
-      "askAria": "Pergunte ao Mate: {question}"
+      "badge": "{count} fornecedores em {countries} países"
     },
     "inside": {
       "suppliersBody": "Siderúrgicas e fabricantes em {countries} países. Os revisados pela nossa equipe estão marcados como Verificado."

@@ -1661,8 +1661,7 @@
   },
   "homeV2": {
     "hero": {
-      "badge": "{count} مورّدًا مُدرجًا في {countries} دولة",
-      "askAria": "اسأل Mate: {question}"
+      "badge": "{count} مورّدًا مُدرجًا في {countries} دولة"
     },
     "inside": {
       "suppliersBody": "مصانع صلب ومصنّعون في {countries} دولة. يحمل المورّدون الذين راجعهم فريقنا علامة موثَّق."
