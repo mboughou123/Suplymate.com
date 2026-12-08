@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { MessageSquare, ThumbsUp } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { c, hp } from "./cx";
+import { ExampleLogo } from "./ExampleLogos";
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
@@ -166,7 +167,7 @@ export default function HomeNetworkTeaser() {
               <div className={c("nf-canvas")} ref={canvas}>
                 <div className={c("nf-col l")} data-col="l">
                   <div className={c("box prof")} data-t="5">
-                    <span className={c("av")}>YC</span>
+                    <img className={c("av brand")} src="/icon.png" alt="" width={52} height={52} />
                     <b>{t("you")}</b>
                     <small>{t("youSub")}</small>
                     <dl>
@@ -180,9 +181,9 @@ export default function HomeNetworkTeaser() {
                   </div>
                   <div className={c("box")}>
                     <h5>{t("toFollow")}</h5>
-                    {companies.map(([av, name, where], i) => (
+                    {companies.map(([logo, name, where]) => (
                       <div key={name} className={c("row")}>
-                        <span className={c(`av ${["", "t", "v"][i]}`)}>{av}</span>
+                        <ExampleLogo id={logo} />
                         <div>
                           <b>{name}</b>
                           <small>{where}</small>
@@ -206,7 +207,7 @@ export default function HomeNetworkTeaser() {
                 <div className={c("nf-col c")} data-col="c">
                   <article className={c("post-c")} data-t="1">
                     <div className={c("pc-h")}>
-                      <span className={c("av r o")}>BC</span>
+                      <ExampleLogo id="sandline" size="lg" />
                       <div>
                         <b>{t("p1.who")}</b>
                         <small>
@@ -238,7 +239,7 @@ export default function HomeNetworkTeaser() {
                   </article>
                   <article className={c("post-c")} data-t="2">
                     <div className={c("pc-h")}>
-                      <span className={c("av")}>SM</span>
+                      <ExampleLogo id="arcmill" size="lg" />
                       <div>
                         <b>{t("p2.who")}</b>{" "}
                         <span className={c("chip c-ok")} style={{ padding: "1px 7px", fontSize: 11 }}>
@@ -270,7 +271,7 @@ export default function HomeNetworkTeaser() {
                   </article>
                   <article className={c("post-c")} data-t="3">
                     <div className={c("pc-h")}>
-                      <span className={c("av r b")}>PL</span>
+                      <ExampleLogo id="brightfield" size="lg" />
                       <div>
                         <b>{t("p3.who")}</b>
                         <small>
@@ -295,7 +296,7 @@ export default function HomeNetworkTeaser() {
                   </article>
                   <article className={c("post-c")}>
                     <div className={c("pc-h")}>
-                      <span className={c("av t")}>CM</span>
+                      <ExampleLogo id="voltara" size="lg" />
                       <div>
                         <b>{t("p4.who")}</b>
                         <small>

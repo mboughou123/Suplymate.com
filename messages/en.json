@@ -284,7 +284,9 @@
       "scout": "Scout agent",
       "compare": "Compare agent",
       "watch": "Watch agent"
-    }
+    },
+    "phoneHello": "Hey there,",
+    "phoneAsk": "What can I help with?"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -1809,20 +1811,20 @@
       "networkLink": "See how it will work",
       "posts": [
         {
-          "av": "BC",
-          "who": "Building contractor",
+          "av": "sandline",
+          "who": "Sandline Contracting",
           "type": "request",
           "text": "Need 200 t rebar B500B, delivery Dubai."
         },
         {
-          "av": "SM",
-          "who": "Steel mill",
+          "av": "arcmill",
+          "who": "Arcmill Steel",
           "type": "offer",
           "text": "Hot rolled coil, 3–12 mm. $612 / t, 500 t available."
         },
         {
-          "av": "PL",
-          "who": "Procurement lead",
+          "av": "brightfield",
+          "who": "Brightfield Infra",
           "type": "discussion",
           "text": "How are you handling longer lead times on HDPE pipe?"
         }
@@ -1968,26 +1970,26 @@
         "Updates",
         "My industries"
       ],
-      "you": "Your company",
-      "youSub": "Pipe manufacturer, UAE",
+      "you": "Suplymate",
+      "youSub": "Industrial supplier network",
       "views": "Profile views",
       "quoteReqs": "Quote requests",
       "followers": "Followers",
       "toFollow": "Companies to follow",
       "companies": [
         [
-          "SM",
-          "Steel mill",
+          "arcmill",
+          "Arcmill Steel",
           "Abu Dhabi, UAE"
         ],
         [
-          "CM",
-          "Cable maker",
+          "voltara",
+          "Voltara Cables",
           "Delhi, India"
         ],
         [
-          "CP",
-          "Cement producer",
+          "stonebay",
+          "Stonebay Cement",
           "Wuhu, China"
         ]
       ],
@@ -2009,7 +2011,7 @@
       "follow": "Follow",
       "following": "Following",
       "p1": {
-        "who": "Building contractor",
+        "who": "Sandline Contracting",
         "meta": "Construction, Dubai, 2 h",
         "title": "Need 200 t rebar B500B, delivery Dubai",
         "body": "Mill test certificates needed. Delivery within four weeks.",
@@ -2022,7 +2024,7 @@
         "foot": "3 quotes"
       },
       "p2": {
-        "who": "Steel mill",
+        "who": "Arcmill Steel",
         "meta": "Steel and metals, Abu Dhabi, 3 h",
         "title": "Hot rolled coil, 3–12 mm",
         "body": "Mill test certificates included. Ready to load this month.",
@@ -2032,7 +2034,7 @@
         "foot": "4 replies"
       },
       "p3": {
-        "who": "Procurement lead",
+        "who": "Brightfield Infra",
         "meta": "Construction company, India, 5 h",
         "title": "How are you handling longer lead times on HDPE pipe this quarter?",
         "sumTitle": "Mate's summary of 12 replies",
@@ -2040,7 +2042,7 @@
         "foot": "12 replies"
       },
       "p4": {
-        "who": "Cable maker",
+        "who": "Voltara Cables",
         "meta": "Cables and electrical, Delhi, 7 h",
         "title": "Our new 33 kV XLPE line is running",
         "body": "Capacity for medium-voltage power cable is up from this month.",
@@ -2110,5 +2112,23 @@
       "join": "Join free",
       "plans": "See plans"
     }
+  },
+  "siteAssistant": {
+    "open": "Ask Suplymate",
+    "close": "Close",
+    "title": "Ask Suplymate",
+    "subtitle": "Questions about Suplymate, answered",
+    "hello": "Hi! Ask me anything about Suplymate: how it works, verified suppliers, plans and prices.",
+    "suggestions": [
+      "What is Suplymate?",
+      "Are suppliers verified?",
+      "How much does it cost?",
+      "Do I buy through Suplymate?"
+    ],
+    "placeholder": "Ask about Suplymate",
+    "send": "Send",
+    "thinking": "Thinking",
+    "error": "Something went wrong. Please try again.",
+    "note": "Answers come from Suplymate's own pages. To source materials, ask Mate."
   }
 }

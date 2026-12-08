@@ -11,6 +11,7 @@ import HomeHowItWorks from "@/components/home-v2/HomeHowItWorks";
 import HomeNetworkTeaser from "@/components/home-v2/HomeNetworkTeaser";
 import HomeDirectSection from "@/components/home-v2/HomeDirectSection";
 import HomeCloseV2 from "@/components/home-v2/HomeCloseV2";
+import SiteAssistantWidget from "@/components/SiteAssistantWidget";
 import { getHomePageContent } from "@/lib/home-page-data";
 import { getHomeV2Data } from "@/lib/home-v2-data";
 
@@ -46,6 +47,7 @@ export default async function HomePage({
       <HomeDirectSection />
       <HomeFaqSection />
       <HomeCloseV2 />
+      <SiteAssistantWidget />
     </HomeV2Root>
   );
 }
