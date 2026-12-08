@@ -2114,9 +2114,9 @@
     }
   },
   "siteAssistant": {
-    "open": "Ask Suplymate",
+    "open": "Ask Mate",
     "close": "Close",
-    "title": "Ask Suplymate",
+    "title": "Ask Mate",
     "subtitle": "Questions about Suplymate, answered",
     "hello": "Hi! Ask me anything about Suplymate: how it works, verified suppliers, plans and prices.",
     "suggestions": [

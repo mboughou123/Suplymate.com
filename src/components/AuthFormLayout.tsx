@@ -26,11 +26,15 @@ export default function AuthFormLayout({
       {/* Cinematic side panel */}
       <aside
         className="relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:justify-between lg:p-12"
-        style={{ background: "radial-gradient(130% 75% at 50% 16%, #14366A 0%, #0B1E3D 48%, #060E1F 100%)" }}
+        style={{
+          background:
+            "radial-gradient(120% 70% at 12% 0%, #3B2A7A 0%, transparent 55%), radial-gradient(110% 70% at 100% 20%, #0E5F8C 0%, transparent 52%), radial-gradient(130% 80% at 50% 100%, #0B1E3D 0%, #050713 70%), #050713",
+        }}
       >
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-sky-400/20 blur-[120px] motion-safe:animate-aurora-drift" />
-          <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-[#38BDF8]/10 blur-[110px]" />
+          <div className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-violet-500/25 blur-[120px] motion-safe:animate-aurora-drift" />
+          <div className="absolute top-1/3 -right-24 h-[24rem] w-[24rem] rounded-full bg-fuchsia-500/10 blur-[110px]" />
+          <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-cyan-400/15 blur-[110px]" />
           <div
             className="absolute inset-0 opacity-[0.07]"
             style={{
