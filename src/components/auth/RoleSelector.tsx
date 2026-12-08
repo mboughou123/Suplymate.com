@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Building2, Factory, Check } from "lucide-react";
+import { ScanSearch, Boxes, Check } from "lucide-react";
 import type { AccountRole } from "@/lib/roles";
 
 type SelectableRole = Exclude<AccountRole, "admin">;
@@ -19,10 +19,10 @@ export default function RoleSelector({ value, onChange, disabled }: Props) {
     id: SelectableRole;
     label: string;
     desc: string;
-    Icon: typeof Building2;
+    Icon: typeof ScanSearch;
   }[] = [
-    { id: "buyer", label: t("roleBuyer"), desc: t("roleBuyerDesc"), Icon: Building2 },
-    { id: "supplier", label: t("roleSupplier"), desc: t("roleSupplierDesc"), Icon: Factory },
+    { id: "buyer", label: t("roleBuyer"), desc: t("roleBuyerDesc"), Icon: ScanSearch },
+    { id: "supplier", label: t("roleSupplier"), desc: t("roleSupplierDesc"), Icon: Boxes },
   ];
 
   return (
@@ -50,7 +50,7 @@ export default function RoleSelector({ value, onChange, disabled }: Props) {
               <span className="flex w-full items-center justify-between gap-2">
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                    active ? "bg-cyan text-white" : "bg-slate-100 text-ink-muted group-hover:text-ink"
+                    active ? "logo-badge text-white" : "bg-slate-100 text-ink-muted group-hover:text-ink"
                   }`}
                 >
                   <Icon className="h-4.5 w-4.5" aria-hidden />

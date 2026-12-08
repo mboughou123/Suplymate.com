@@ -51,9 +51,9 @@ export default function HomeTopNav({ light = false }: { light?: boolean }) {
             className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider lg:hidden xl:inline-block ${
               scrolled ? "border-cyan/25 bg-cyan-soft text-cyan" : "border-cyan-glow/35 bg-cyan/15 text-cyan-glow"
             }`}
-            aria-label="Beta"
+            aria-label="V1"
           >
-            Beta
+            V1
           </span>
         </Link>
 

@@ -35,14 +35,6 @@ export default function AuthFormLayout({
           <div className="absolute -left-32 -top-32 h-[32rem] w-[32rem] rounded-full bg-violet-500/25 blur-[120px] motion-safe:animate-aurora-drift" />
           <div className="absolute top-1/3 -right-24 h-[24rem] w-[24rem] rounded-full bg-fuchsia-500/10 blur-[110px]" />
           <div className="absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-cyan-400/15 blur-[110px]" />
-          <div
-            className="absolute inset-0 opacity-[0.07]"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
-              backgroundSize: "56px 56px",
-            }}
-          />
         </div>
 
         <Link href="/" className="relative z-10 inline-flex items-center gap-2 text-sm text-white/60 transition hover:text-white">
@@ -60,7 +52,7 @@ export default function AuthFormLayout({
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-white/65">{t("sideBody")}</p>
           <ul className="mt-8 space-y-3">
-            {[t("sidePoint1"), t("sidePoint2"), t("sidePoint3")].map((point) => (
+            {[t("sidePoint1"), t("sidePoint2"), t("sidePoint3"), t("sidePoint4"), t("sidePoint5")].map((point) => (
               <li key={point} className="flex items-center gap-3 text-sm text-white/80">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-sky-300/40 bg-sky-400/20 text-sky-300">
                   <Check className="h-3.5 w-3.5" aria-hidden />
@@ -78,7 +70,7 @@ export default function AuthFormLayout({
       <div className="flex flex-col">
         <div className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10 sm:px-8">
           <Link href="/" className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-base font-bold text-white">
+            <span className="logo-badge flex h-9 w-9 items-center justify-center rounded-xl text-base font-bold text-white">
               S
             </span>
             <span className="font-display text-2xl font-bold text-ink">
