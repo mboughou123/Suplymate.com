@@ -90,7 +90,7 @@ function useGlobe(stageRef: React.RefObject<HTMLDivElement | null>, canvasRef: R
       const g = ctx!;
       g.clearRect(0, 0, W, H);
       g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fillStyle = "#F6FAFD"; g.fill(); g.strokeStyle = "#DDE9F2"; g.lineWidth = 1; g.stroke();
-      g.fillStyle = "#0369A1";
+      g.fillStyle = "#7C3AED";
       for (let i = 0; i < n; i++) {
         const x1 = cp[i] * (cl[i] * cL0 + sl[i] * sL0), d = x1 * cP0 + sp[i] * sP0;
         if (d <= 0.03) continue;
@@ -99,7 +99,7 @@ function useGlobe(stageRef: React.RefObject<HTMLDivElement | null>, canvasRef: R
         g.globalAlpha = 0.2 + 0.62 * d;
         g.beginPath(); g.arc(cx + R * cp[i] * (-cl[i] * sL0 + sl[i] * cL0), y, (W < 700 ? 0.8 : 1.05) + 1.4 * d, 0, 7); g.fill();
       }
-      g.globalAlpha = 1; g.strokeStyle = "#0369A1"; g.lineWidth = 2; g.lineCap = "round";
+      g.globalAlpha = 1; g.strokeStyle = "#7C3AED"; g.lineWidth = 2; g.lineCap = "round";
       routes.forEach((r, i) => {
         const prog = calm ? 1 : clamp((t - 0.3 - i * 0.3) / 1.3, 0, 1), N = 44, m = Math.round(N * prog);
         let pen = false;
@@ -115,7 +115,7 @@ function useGlobe(stageRef: React.RefObject<HTMLDivElement | null>, canvasRef: R
           const p = onArc(r, (t * 0.22 + i * 0.31) % 1);
           if (p[2] > 0.05) {
             g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.fillStyle = "#38BDF8"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.stroke();
-            g.strokeStyle = "#0369A1"; g.lineWidth = 2; g.fillStyle = "#0369A1";
+            g.strokeStyle = "#7C3AED"; g.lineWidth = 2; g.fillStyle = "#7C3AED";
           }
         }
       });

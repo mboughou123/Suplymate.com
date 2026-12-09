@@ -440,7 +440,7 @@ export default function HomeNetworkTeaser() {
             <div className={c("ring")} ref={ring} aria-hidden />
             <div className={c("cursor")} ref={cursor} aria-hidden>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-                <path d="M5 3l14 6.2-6.1 2.1L10 18z" fill="#fff" stroke="#0D3349" strokeWidth="1.4" strokeLinejoin="round" />
+                <path d="M5 3l14 6.2-6.1 2.1L10 18z" fill="#fff" stroke="#3B1F7A" strokeWidth="1.4" strokeLinejoin="round" />
               </svg>
             </div>
             <span className={c("ex")}>{t("example")}</span>

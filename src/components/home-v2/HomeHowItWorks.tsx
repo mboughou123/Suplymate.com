@@ -183,8 +183,8 @@ function PriceDemo() {
           <g stroke="#EBEBEB">
             <path d="M0 55h600M0 110h600M0 165h600" vectorEffect="non-scaling-stroke" />
           </g>
-          <path d={`${d}L600 220L0 220Z`} fill="#0369A1" fillOpacity=".07" />
-          <path d={d} fill="none" stroke="#0369A1" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d={`${d}L600 220L0 220Z`} fill="#7C3AED" fillOpacity=".07" />
+          <path d={d} fill="none" stroke="#7C3AED" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           {hover && (
             <path
               d={`M${((hover.i * 600) / (POINTS - 1)).toFixed(1)} 0V220`}

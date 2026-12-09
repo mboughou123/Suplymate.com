@@ -19,7 +19,7 @@ const MARKS: Record<string, { bg: string; path: React.ReactNode }> = {
   },
   // Arcmill Steel — coil
   arcmill: {
-    bg: "#0D3349",
+    bg: "#3B1F7A",
     path: (
       <>
         <circle cx="12" cy="12" r="7" stroke="#fff" strokeWidth="2.2" fill="none" />
