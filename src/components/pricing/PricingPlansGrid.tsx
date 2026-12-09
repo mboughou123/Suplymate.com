@@ -8,6 +8,7 @@ import PlanCta from "@/components/pricing/PlanCta";
 import PlanPrice from "@/components/pricing/PlanPrice";
 import BillingIntervalToggle from "@/components/pricing/BillingIntervalToggle";
 import Beam from "@/components/fx/Beam";
+import SpotlightCard from "@/components/fx/SpotlightCard";
 
 export default function PricingPlansGrid({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations("pricing");
@@ -35,13 +36,13 @@ export default function PricingPlansGrid({ signedIn }: { signedIn: boolean }) {
           const card = (
             <article
               className={`flex h-full flex-col rounded-2xl border bg-white p-6 shadow-card ${
-                plan.highlighted ? "border-navy/40" : "border-slate-200"
+                plan.highlighted ? "border-violet-300" : "border-slate-200"
               }`}
             >
               <div className="flex min-h-7 items-center justify-between gap-2">
                 <h2 className="text-heading-sm text-ink">{plan.name}</h2>
                 {plan.highlighted && (
-                  <span className="rounded-full bg-navy px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+                  <span className="logo-badge rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
                     {t("mostPopular")}
                   </span>
                 )}
@@ -50,7 +51,7 @@ export default function PricingPlansGrid({ signedIn }: { signedIn: boolean }) {
               <div className="mt-4">
                 <PlanPrice plan={plan} interval={interval} />
               </div>
-              <p className="mt-2 h-4 text-xs font-semibold text-cyan">
+              <p className="mt-2 h-4 text-xs font-semibold text-violet-600">
                 {plan.trialDays > 0 ? t("trialLine", { days: TRIAL_DAYS }) : ""}
               </p>
               <p className="mt-3 min-h-12 text-sm leading-relaxed text-ink-muted">{plan.description}</p>
@@ -80,12 +81,12 @@ export default function PricingPlansGrid({ signedIn }: { signedIn: boolean }) {
           );
           return plan.highlighted ? (
             <Beam key={plan.id} size="md" colorVariant="ocean" strength={0.55} theme="light" className="h-full">
-              {card}
+              <SpotlightCard className="h-full">{card}</SpotlightCard>
             </Beam>
           ) : (
-            <div key={plan.id} className="h-full">
+            <SpotlightCard key={plan.id} className="h-full">
               {card}
-            </div>
+            </SpotlightCard>
           );
         })}
       </div>

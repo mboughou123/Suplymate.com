@@ -11,21 +11,18 @@ export default async function HomeOrchestratorSection() {
       aria-labelledby="orchestrator-heading"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-x-0 top-0 h-[60%] bg-gradient-to-b from-cyan-soft via-white/60 to-transparent" />
         <div
-          className="absolute inset-0 opacity-[0.35]"
+          className="absolute inset-x-0 top-0 h-[65%]"
           style={{
-            backgroundImage:
-              "linear-gradient(rgba(3,105,161,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(3,105,161,0.08) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage: "radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%)",
+            background:
+              "radial-gradient(60% 100% at 18% 0%, rgba(124,58,237,0.12) 0%, transparent 60%), radial-gradient(60% 100% at 82% 10%, rgba(14,165,233,0.14) 0%, transparent 60%)",
           }}
         />
       </div>
 
       <div className="container-page relative">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-cyan">{t("eyebrow")}</p>
+          <p className="eyebrow gradient-text">{t("eyebrow")}</p>
           <h2
             id="orchestrator-heading"
             className="mt-3 font-display text-display text-ink text-balance"

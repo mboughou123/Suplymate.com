@@ -27,7 +27,7 @@ export default function HomeTopNav({ light = false }: { light?: boolean }) {
   const home = homeForRole(session?.user?.role);
 
   const solidButton = scrolled
-    ? "btn-primary whitespace-nowrap px-4 py-2 text-sm"
+    ? "btn-accent whitespace-nowrap px-4 py-2 text-sm"
     : "inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-white px-4 py-2 text-sm font-semibold text-navy-deep transition hover:bg-cyan-glow";
   const ghostButton = scrolled
     ? "inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-slate-200/90 bg-white/80 px-3.5 py-2 text-sm font-semibold text-ink-muted transition hover:border-cyan/30 hover:text-ink"
