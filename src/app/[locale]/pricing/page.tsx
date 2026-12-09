@@ -9,7 +9,6 @@ import {
   SITE_PLAN_PRICES_CENTS,
   TRIAL_DAYS,
   formatUsdCents,
-  isBillingProviderConfigured,
 } from "@/lib/billing";
 import PricingPlansGrid from "@/components/pricing/PricingPlansGrid";
 
@@ -46,22 +45,22 @@ export default async function PricingPage() {
   const t = await getTranslations("pricing");
   const session = await auth();
   const signedIn = Boolean(session?.user?.id);
-  const configured = isBillingProviderConfigured();
 
   return (
     <div className="bg-white">
       {/* Dark hero */}
-      <section className="relative overflow-hidden bg-[#050B12] pb-28 pt-20 text-white sm:pt-24">
+      <section className="relative overflow-hidden bg-[#0E0A1F] pb-28 pt-20 text-white sm:pt-24">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-[-30%] h-[50vh] w-[70vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
+          <div className="absolute left-1/4 top-[-30%] h-[50vh] w-[55vw] -translate-x-1/2 rounded-full bg-violet-500/25 blur-[140px]" />
+          <div className="absolute right-1/4 top-[-20%] h-[45vh] w-[50vw] translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
         </div>
         <div className="container-page relative text-center">
-          <p className="eyebrow text-cyan-glow">{t("pageEyebrow")}</p>
+          <p className="eyebrow gradient-text-light">{t("pageEyebrow")}</p>
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
             {t("pageTitle")}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-white/65 sm:text-lg">{t("pageSubtitle")}</p>
-          <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-cyan-glow/40 bg-cyan/15 px-4 py-1.5 text-sm font-semibold text-cyan-glow">
+          <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-violet-300/40 bg-violet-500/15 px-4 py-1.5 text-sm font-semibold text-violet-200">
             <Sparkles className="h-4 w-4" aria-hidden />
             {t("trialBadge")}
           </span>
@@ -70,11 +69,6 @@ export default async function PricingPage() {
 
       {/* Plans — z-10 keeps the cards above the hero they overlap. */}
       <section className="container-page relative z-10 -mt-16 pb-16">
-        {!configured && (
-          <p className="mx-auto mb-6 max-w-2xl rounded-xl border border-amber-200/70 bg-amber-50/90 px-4 py-3 text-center text-sm text-amber-950">
-            {t("billingUnavailable")}
-          </p>
-        )}
         <PricingPlansGrid signedIn={signedIn} />
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-ink-dim">
           {t("billingNoteV2", {
