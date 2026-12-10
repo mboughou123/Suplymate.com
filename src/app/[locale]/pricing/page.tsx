@@ -49,10 +49,10 @@ export default async function PricingPage() {
   return (
     <div className="bg-white">
       {/* Dark hero */}
-      <section className="relative overflow-hidden bg-[#0E0A1F] pb-28 pt-20 text-white sm:pt-24">
+      <section className="relative overflow-hidden bg-[#241a47] pb-28 pt-20 text-white sm:pt-24">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/4 top-[-30%] h-[50vh] w-[55vw] -translate-x-1/2 rounded-full bg-violet-500/25 blur-[140px]" />
-          <div className="absolute right-1/4 top-[-20%] h-[45vh] w-[50vw] translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
+          <div className="absolute left-1/4 top-[-30%] h-[50vh] w-[55vw] -translate-x-1/2 rounded-full bg-violet-400/40 blur-[140px]" />
+          <div className="absolute right-1/4 top-[-20%] h-[45vh] w-[50vw] translate-x-1/2 rounded-full bg-cyan/30 blur-[140px]" />
         </div>
         <div className="container-page relative text-center">
           <p className="eyebrow gradient-text-light">{t("pageEyebrow")}</p>

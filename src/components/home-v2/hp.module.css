@@ -120,7 +120,7 @@
 .hp .av.o{background:#B45309}
 .hp .av.logo{border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .hp .av.logo.lg{border-radius:11px}
-.hp .av.brand{background:#fff;object-fit:contain;padding:4px;border:1px solid #D6E6F2}
+.hp .av.brand{background:#fff;object-fit:contain;padding:4px;border:1px solid #DCCFF5}
 .hp .globe-sec{padding:112px 0 0;overflow:hidden}
 .hp .gstage{position:relative;max-width:1200px;margin:24px auto 0;touch-action:pan-y;cursor:grab;user-select:none}
 .hp .gstage.drag{cursor:grabbing}
