@@ -3,8 +3,8 @@
 import { useRef, type MouseEvent, type ReactNode } from "react";
 
 /**
- * Wraps a card so a soft violet/cyan glow follows the cursor across it —
- * used on the pricing cards to echo the AI sphere's palette on hover.
+ * Wraps a card so a soft cyan glow follows the cursor across it —
+ * used on the pricing cards for a subtle interactive highlight.
  */
 export default function SpotlightCard({
   children,
@@ -34,7 +34,7 @@ export default function SpotlightCard({
         className="pointer-events-none absolute inset-0 z-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100"
         style={{
           background:
-            "radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(124,58,237,0.14), rgba(14,165,233,0.08) 45%, transparent 70%)",
+            "radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(3,105,161,0.14), rgba(56,189,248,0.08) 45%, transparent 70%)",
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

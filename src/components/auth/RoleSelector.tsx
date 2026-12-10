@@ -50,7 +50,7 @@ export default function RoleSelector({ value, onChange, disabled }: Props) {
               <span className="flex w-full items-center justify-between gap-2">
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                    active ? "logo-badge text-white" : "bg-slate-100 text-ink-muted group-hover:text-ink"
+                    active ? "bg-cyan text-white" : "bg-slate-100 text-ink-muted group-hover:text-ink"
                   }`}
                 >
                   <Icon className="h-4.5 w-4.5" aria-hidden />

@@ -104,16 +104,16 @@ function triggerClass(tone: NavTone, open: boolean, current: boolean, padding = 
     const state = open
       ? "bg-white/10 text-white"
       : current
-        ? "bg-white/10 text-violet-300"
+        ? "bg-white/10 text-cyan-glow"
         : "text-white/75 hover:bg-white/5 hover:text-white";
-    return `${base} focus-visible:ring-violet-300/60 ${state}`;
+    return `${base} focus-visible:ring-cyan-glow/60 ${state}`;
   }
   const state = open
     ? "bg-slate-100 text-ink"
     : current
-      ? "bg-violet-50 text-violet-600"
+      ? "bg-cyan-soft text-cyan"
       : "text-ink-muted hover:bg-slate-50 hover:text-ink";
-  return `${base} focus-visible:ring-violet-400/40 ${state}`;
+  return `${base} focus-visible:ring-cyan/40 ${state}`;
 }
 
 const PANEL_SURFACE =
@@ -470,10 +470,10 @@ export function MegaMenuMobile({ tone, onNavigate, items = SITE_NAV }: MobilePro
   const rowClass = dark
     ? "text-white/85 hover:bg-white/5"
     : "text-ink hover:bg-slate-50";
-  const currentClass = dark ? "text-violet-300" : "text-violet-600";
+  const currentClass = dark ? "text-cyan-glow" : "text-cyan";
   const subClass = dark ? "text-white/75 hover:bg-white/5 hover:text-white" : "text-ink-muted hover:bg-slate-50 hover:text-ink";
   const headingClass = dark ? "text-white/45" : "text-ink-dim";
-  const iconClass = dark ? "text-violet-300" : "text-violet-600";
+  const iconClass = dark ? "text-cyan-glow" : "text-cyan";
 
   return (
     <div className="flex flex-col gap-0.5">

@@ -49,18 +49,17 @@ export default async function PricingPage() {
   return (
     <div className="bg-white">
       {/* Dark hero */}
-      <section className="relative overflow-hidden bg-[#241a47] pb-28 pt-20 text-white sm:pt-24">
+      <section className="relative overflow-hidden bg-[#050B12] pb-28 pt-20 text-white sm:pt-24">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/4 top-[-30%] h-[50vh] w-[55vw] -translate-x-1/2 rounded-full bg-violet-400/40 blur-[140px]" />
-          <div className="absolute right-1/4 top-[-20%] h-[45vh] w-[50vw] translate-x-1/2 rounded-full bg-cyan/30 blur-[140px]" />
+          <div className="absolute left-1/2 top-[-30%] h-[50vh] w-[70vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
         </div>
         <div className="container-page relative text-center">
-          <p className="eyebrow gradient-text-light">{t("pageEyebrow")}</p>
+          <p className="eyebrow text-cyan-glow">{t("pageEyebrow")}</p>
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
             {t("pageTitle")}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-white/65 sm:text-lg">{t("pageSubtitle")}</p>
-          <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-violet-300/40 bg-violet-500/15 px-4 py-1.5 text-sm font-semibold text-violet-200">
+          <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-cyan-glow/40 bg-cyan/15 px-4 py-1.5 text-sm font-semibold text-cyan-glow">
             <Sparkles className="h-4 w-4" aria-hidden />
             {t("trialBadge")}
           </span>

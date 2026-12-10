@@ -249,7 +249,7 @@ export default function OrchestratorStage() {
         <Link
           id="ai-demo-run"
           href="/ai-assistant"
-          className="btn-accent mt-4 inline-flex items-center gap-1.5 !rounded-full !px-4 !py-1.5 text-xs"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cyan px-4 py-1.5 text-xs font-semibold text-white shadow-glow transition hover:bg-[#075985]"
         >
           {t("learnMore")}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />

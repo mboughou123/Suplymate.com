@@ -167,11 +167,7 @@
     @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(8,30,45,0.32)] transition-all duration-200 ease-cinema hover:bg-navy-mid hover:shadow-cardHover active:translate-y-px cursor-pointer;
   }
   .btn-accent {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(3,105,161,0.35)] transition-all duration-200 ease-cinema hover:shadow-glow active:translate-y-px cursor-pointer;
-    background: linear-gradient(135deg, #7C3AED 0%, #0369A1 100%);
-  }
-  .btn-accent:hover {
-    background: linear-gradient(135deg, #6D28D9 0%, #075985 100%);
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-cyan px-5 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_1px_2px_rgba(3,105,161,0.35)] transition-all duration-200 ease-cinema hover:bg-[#075985] hover:shadow-glow active:translate-y-px cursor-pointer;
   }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-ink shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all duration-200 ease-cinema hover:border-slate-300 hover:bg-slate-50 active:translate-y-px cursor-pointer;
@@ -180,17 +176,13 @@
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-ink transition-all duration-200 ease-cinema hover:border-slate-300 hover:bg-slate-50 active:translate-y-px cursor-pointer;
   }
 
-  /* Accent gradient text — violet-to-cyan, matching the Mate sphere's own palette */
+  /* Accent gradient text — subtle two-tone, static (no rainbow animation) */
   .gradient-text {
-    @apply bg-gradient-to-r from-violet-600 to-cyan bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-cyan to-cyan-glow bg-clip-text text-transparent;
   }
   /* Light variant for dark navy surfaces */
   .gradient-text-light {
-    @apply bg-gradient-to-r from-violet-300 to-cyan-glow bg-clip-text text-transparent;
-  }
-  /* Logo mark square — same violet-to-cyan gradient as the wordmark */
-  .logo-badge {
-    background: linear-gradient(135deg, #7C3AED 0%, #0EA5E9 100%);
+    @apply bg-gradient-to-r from-cyan-glow to-cyan bg-clip-text text-transparent;
   }
 
   /* Skeleton shimmer */

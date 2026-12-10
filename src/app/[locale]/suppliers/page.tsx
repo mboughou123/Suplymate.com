@@ -30,13 +30,9 @@ export default async function SuppliersPage({
 
   return (
     <div className="bg-transparent min-h-screen">
-      <div className="relative overflow-hidden bg-[#241a47] py-14 text-white">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/4 top-[-60%] h-[50vh] w-[55vw] -translate-x-1/2 rounded-full bg-violet-400/40 blur-[140px]" />
-          <div className="absolute right-1/4 top-[-45%] h-[45vh] w-[50vw] translate-x-1/2 rounded-full bg-cyan/30 blur-[140px]" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-violet-200">
+      <div className="bg-gradient-to-br from-navy-dark to-navy py-14 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-cyan-glow">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             {t("badge")}
           </span>
