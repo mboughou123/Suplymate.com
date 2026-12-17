@@ -5,7 +5,7 @@ import ProductsClient from "./ProductsClient";
 
 // Same ISR window as /suppliers — the catalogue is read-mostly and the
 // previous force-dynamic setting made TTFB ~1.7s on phones.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function ProductsPage() {
   const t = await getTranslations("products");

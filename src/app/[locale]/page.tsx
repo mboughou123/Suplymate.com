@@ -18,7 +18,7 @@ import { isGoogleAuthConfigured, isPhoneAuthConfigured } from "@/lib/social-auth
 
 // Static + ISR. Supplier totals come from the same listing as the Suppliers
 // page; the hero directory fetches that listing after first paint.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function HomePage({
   params,
