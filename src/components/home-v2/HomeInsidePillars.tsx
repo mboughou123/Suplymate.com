@@ -8,16 +8,18 @@ import { Link } from "@/i18n/navigation";
 import type { HomeSupplierShowcase } from "@/lib/home-v2-data";
 import type { HomeProductItem } from "@/lib/home-products";
 import { c } from "./cx";
+import { ExampleLogo } from "./ExampleLogos";
 
 const SLIDE_MS = 3800;
 const GALLERY_ITEMS = 4;
 
+/** `av` is the example company logo id (see ExampleLogos). */
 type Post = { av: string; who: string; type: "request" | "offer" | "discussion"; text: string };
 
-const POST_STYLE: Record<Post["type"], { av: string; ty: string }> = {
-  request: { av: "av r o", ty: "ty req" },
-  offer: { av: "av", ty: "ty off" },
-  discussion: { av: "av r b", ty: "ty dis" },
+const POST_STYLE: Record<Post["type"], { ty: string }> = {
+  request: { ty: "ty req" },
+  offer: { ty: "ty off" },
+  discussion: { ty: "ty dis" },
 };
 
 function SupplierSlides({ slides }: { slides: HomeSupplierShowcase[] }) {
@@ -161,7 +163,7 @@ export default function HomeInsidePillars({
                 {posts.map((p) => (
                   <div key={p.text} className={c("mini")}>
                     <div className={c("mini-h")}>
-                      <span className={c(POST_STYLE[p.type].av)}>{p.av}</span>
+                      <ExampleLogo id={p.av} />
                       <b>{p.who}</b>
                       <span className={c(POST_STYLE[p.type].ty)}>{types(p.type)}</span>
                     </div>

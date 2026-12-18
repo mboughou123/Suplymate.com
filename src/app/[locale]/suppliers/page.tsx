@@ -7,7 +7,7 @@ import SuppliersClient from "./SuppliersClient";
 
 // Static + ISR: the directory is read-mostly (admin approvals land within the
 // revalidation window) and the slim listing is filtered client-side.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export default async function SuppliersPage({
   params,

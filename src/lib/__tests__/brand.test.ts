@@ -67,9 +67,9 @@ describe("site brand assets", () => {
     const navbar = readFileSync(resolve(ROOT, "src/components/Navbar.tsx"), "utf8");
     const homeNav = readFileSync(resolve(ROOT, "src/components/home/HomeTopNav.tsx"), "utf8");
     expect(navbar).toContain('brandSuply');
-    expect(navbar).toContain("Beta");
+    expect(navbar).toContain("V1");
     expect(homeNav).toContain('brandSuply');
-    expect(homeNav).toContain("Beta");
+    expect(homeNav).toContain("V1");
   });
 
   it("hides the language switcher from headers and shells (English-only UI)", () => {

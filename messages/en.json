@@ -284,7 +284,9 @@
       "scout": "Scout agent",
       "compare": "Compare agent",
       "watch": "Watch agent"
-    }
+    },
+    "phoneHello": "Hey there,",
+    "phoneAsk": "What can I help with?"
   },
   "homeTopNav": {
     "mainNav": "Main navigation",
@@ -454,7 +456,7 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "whoAreYou": "Who are you?",
-    "roleBuyer": "I'm a Business Owner",
+    "roleBuyer": "I'm a Buyer",
     "roleBuyerDesc": "Find, compare and contact suppliers with AI.",
     "roleSupplier": "I'm a Supplier",
     "roleSupplierDesc": "List your company, products and pricing. Receive RFQs.",
@@ -469,6 +471,8 @@
     "sidePoint1": "Supplier discovery and match scoring",
     "sidePoint2": "Material intelligence and price context",
     "sidePoint3": "Direct supplier messaging and RFQs",
+    "sidePoint4": "Suplymate Network — follow suppliers, offers and requests",
+    "sidePoint5": "A growing marketplace of verified industrial suppliers",
     "backHome": "Back to home",
     "confirmPassword": "Confirm password",
     "passwordsMatch": "Passwords match",
@@ -1781,7 +1785,7 @@
       "lead": "Find trusted suppliers, compare prices, analyze materials, and build better sourcing strategies with AI.",
       "emailPlaceholder": "Enter your email address",
       "emailLabel": "Email address",
-      "join": "Join free",
+      "join": "Join for free",
       "browse": "Browse suppliers",
       "haveAccount": "Already on Suplymate?",
       "login": "Log in",
@@ -1809,20 +1813,20 @@
       "networkLink": "See how it will work",
       "posts": [
         {
-          "av": "BC",
-          "who": "Building contractor",
+          "av": "sandline",
+          "who": "Sandline Contracting",
           "type": "request",
           "text": "Need 200 t rebar B500B, delivery Dubai."
         },
         {
-          "av": "SM",
-          "who": "Steel mill",
+          "av": "arcmill",
+          "who": "Arcmill Steel",
           "type": "offer",
           "text": "Hot rolled coil, 3–12 mm. $612 / t, 500 t available."
         },
         {
-          "av": "PL",
-          "who": "Procurement lead",
+          "av": "brightfield",
+          "who": "Brightfield Infra",
           "type": "discussion",
           "text": "How are you handling longer lead times on HDPE pipe?"
         }
@@ -1968,26 +1972,26 @@
         "Updates",
         "My industries"
       ],
-      "you": "Your company",
-      "youSub": "Pipe manufacturer, UAE",
+      "you": "Suplymate",
+      "youSub": "Industrial supplier network",
       "views": "Profile views",
       "quoteReqs": "Quote requests",
       "followers": "Followers",
       "toFollow": "Companies to follow",
       "companies": [
         [
-          "SM",
-          "Steel mill",
+          "arcmill",
+          "Arcmill Steel",
           "Abu Dhabi, UAE"
         ],
         [
-          "CM",
-          "Cable maker",
+          "voltara",
+          "Voltara Cables",
           "Delhi, India"
         ],
         [
-          "CP",
-          "Cement producer",
+          "stonebay",
+          "Stonebay Cement",
           "Wuhu, China"
         ]
       ],
@@ -2009,7 +2013,7 @@
       "follow": "Follow",
       "following": "Following",
       "p1": {
-        "who": "Building contractor",
+        "who": "Sandline Contracting",
         "meta": "Construction, Dubai, 2 h",
         "title": "Need 200 t rebar B500B, delivery Dubai",
         "body": "Mill test certificates needed. Delivery within four weeks.",
@@ -2022,7 +2026,7 @@
         "foot": "3 quotes"
       },
       "p2": {
-        "who": "Steel mill",
+        "who": "Arcmill Steel",
         "meta": "Steel and metals, Abu Dhabi, 3 h",
         "title": "Hot rolled coil, 3–12 mm",
         "body": "Mill test certificates included. Ready to load this month.",
@@ -2032,7 +2036,7 @@
         "foot": "4 replies"
       },
       "p3": {
-        "who": "Procurement lead",
+        "who": "Brightfield Infra",
         "meta": "Construction company, India, 5 h",
         "title": "How are you handling longer lead times on HDPE pipe this quarter?",
         "sumTitle": "Mate's summary of 12 replies",
@@ -2040,7 +2044,7 @@
         "foot": "12 replies"
       },
       "p4": {
-        "who": "Cable maker",
+        "who": "Voltara Cables",
         "meta": "Cables and electrical, Delhi, 7 h",
         "title": "Our new 33 kV XLPE line is running",
         "body": "Capacity for medium-voltage power cable is up from this month.",
@@ -2110,5 +2114,41 @@
       "join": "Join free",
       "plans": "See plans"
     }
+  },
+  "siteAssistant": {
+    "open": "Ask Mate",
+    "close": "Close",
+    "title": "Ask Mate",
+    "subtitle": "Questions about Suplymate, answered",
+    "hello": "Hi! Ask me anything about Suplymate: how it works, verified suppliers, plans and prices.",
+    "suggestions": [
+      "What is Suplymate?",
+      "Are suppliers verified?",
+      "How much does it cost?",
+      "Do I buy through Suplymate?"
+    ],
+    "placeholder": "Ask about Suplymate",
+    "send": "Send",
+    "thinking": "Thinking",
+    "error": "Something went wrong. Please try again.",
+    "note": "Answers come from Suplymate's own pages. To source materials, ask Mate."
+  },
+  "socialAuth": {
+    "google": "Continue with Google",
+    "phone": "Continue with phone",
+    "or": "or",
+    "phoneLabel": "Mobile number",
+    "phonePlaceholder": "+971 50 123 4567",
+    "sendCode": "Text me a code",
+    "codeSent": "We texted a code to {phone}.",
+    "codeLabel": "Code from the text message",
+    "codePlaceholder": "6-digit code",
+    "verify": "Verify and continue",
+    "changeNumber": "Change number",
+    "resend": "Send a new code",
+    "errInvalidPhone": "Enter your number with the country code, like +971 50 123 4567.",
+    "errTooMany": "Too many codes requested. Please wait a few minutes and try again.",
+    "errSend": "We couldn't send the code. Check the number and try again.",
+    "errCode": "That code didn't work. Check it, or send a new one."
   }
 }

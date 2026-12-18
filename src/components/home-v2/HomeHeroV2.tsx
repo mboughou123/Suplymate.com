@@ -7,6 +7,8 @@ import { Link, useRouter } from "@/i18n/navigation";
 import SuppliersClient from "@/app/[locale]/suppliers/SuppliersClient";
 import type { ListingSupplier } from "@/lib/supplier-listing";
 import { c } from "./cx";
+import SocialSignIn from "@/components/auth/SocialSignIn";
+import MagneticButton from "@/components/fx/MagneticButton";
 
 type Listing = {
   suppliers: ListingSupplier[];
@@ -100,9 +102,11 @@ function SupplierDirectory() {
 export default function HomeHeroV2({
   supplierCount,
   countryCount,
+  social,
 }: {
   supplierCount: number;
   countryCount: number;
+  social: { google: boolean; phone: boolean };
 }) {
   const t = useTranslations("homeV2.hero");
   const router = useRouter();
@@ -136,10 +140,13 @@ export default function HomeHeroV2({
             aria-label={t("emailLabel")}
             autoComplete="email"
           />
-          <button type="submit" className={c("pillbtn p-acc")}>
-            {t("join")}
-          </button>
+          <MagneticButton>
+            <button type="submit" className={c("pillbtn p-acc")}>
+              {t("join")}
+            </button>
+          </MagneticButton>
         </form>
+        <SocialSignIn google={social.google} phone={social.phone} layout="row" />
         <p className={c("fine")}>
           {t("haveAccount")} <Link href="/login">{t("login")}</Link>
         </p>

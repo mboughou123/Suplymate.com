@@ -32,6 +32,9 @@ const OPTIONAL = [
   "PRICING_API_KEY",
   "WPI_API_KEY",
   "RESEND_API_KEY",
+  "AUTH_GOOGLE_ID",
+  "AUTH_GOOGLE_SECRET",
+  "TWILIO_VERIFY_SERVICE_SID",
   "CAREERS_TO_EMAIL",
   // Daily import / Grok (see docs/daily-import.md)
   "CRON_SECRET",

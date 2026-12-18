@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Building2, Factory, Check } from "lucide-react";
+import { ScanSearch, Boxes, Check } from "lucide-react";
 import type { AccountRole } from "@/lib/roles";
 
 type SelectableRole = Exclude<AccountRole, "admin">;
@@ -19,10 +19,10 @@ export default function RoleSelector({ value, onChange, disabled }: Props) {
     id: SelectableRole;
     label: string;
     desc: string;
-    Icon: typeof Building2;
+    Icon: typeof ScanSearch;
   }[] = [
-    { id: "buyer", label: t("roleBuyer"), desc: t("roleBuyerDesc"), Icon: Building2 },
-    { id: "supplier", label: t("roleSupplier"), desc: t("roleSupplierDesc"), Icon: Factory },
+    { id: "buyer", label: t("roleBuyer"), desc: t("roleBuyerDesc"), Icon: ScanSearch },
+    { id: "supplier", label: t("roleSupplier"), desc: t("roleSupplierDesc"), Icon: Boxes },
   ];
 
   return (

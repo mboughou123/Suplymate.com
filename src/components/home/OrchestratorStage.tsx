@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowRight, ArrowUp, Binoculars, ChevronRight, Columns3, LineChart, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUp, BatteryFull, Binoculars, ChevronRight, Columns3, LineChart, RotateCcw, Signal, Wifi } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { HOME_PRODUCT_MODULE_LINKS, type HomeProductModuleKey } from "@/lib/home-product-module-links";
 import { ComparePreview, ScoutPreview, WatchPreview } from "./ModulePreviews";
 import MateParticles, { type MateAgent } from "./MateParticles";
+import MateSphere from "@/components/fx/MateSphere";
 
 const MODULES: {
   key: HomeProductModuleKey;
@@ -169,20 +170,20 @@ function ChatBubble({ bubble }: { bubble: Bubble }) {
     case "mate":
       return (
         <div className="motion-safe:animate-fade-up">
-          <p className="inline-block max-w-[88%] rounded-2xl rounded-bl-md bg-slate-100 px-3.5 py-2 font-medium text-ink">{bubble.text}</p>
+          <p className="inline-block max-w-[88%] rounded-2xl rounded-bl-md bg-white/10 px-3.5 py-2 font-medium text-white">{bubble.text}</p>
         </div>
       );
     case "user":
       return (
         <div className="flex justify-end motion-safe:animate-fade-up">
-          <p className="inline-block max-w-[88%] rounded-2xl rounded-br-md bg-cyan px-3.5 py-2 font-medium text-white">{bubble.text}</p>
+          <p className="inline-block max-w-[88%] rounded-2xl rounded-br-md bg-sky-500 px-3.5 py-2 font-medium text-white">{bubble.text}</p>
         </div>
       );
     case "route": {
       const Icon = AGENT_ICON[bubble.agent];
       return (
         <div className="motion-safe:animate-fade-up">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-cyan/25 bg-cyan-soft px-2.5 py-1 text-[11px] font-semibold text-cyan">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300/30 bg-sky-400/10 px-2.5 py-1 text-[11px] font-semibold text-sky-200">
             <Icon className="h-3 w-3" aria-hidden />
             {t("routedTo", { agent: bubble.text })}
             <ChevronRight className="h-3 w-3" aria-hidden />
@@ -194,8 +195,8 @@ function ChatBubble({ bubble }: { bubble: Bubble }) {
       const Icon = AGENT_ICON[bubble.agent];
       return (
         <div className="motion-safe:animate-fade-up">
-          <div className="inline-flex max-w-[92%] items-start gap-2 rounded-2xl rounded-bl-md border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-ink">
-            <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden />
+          <div className="inline-flex max-w-[92%] items-start gap-2 rounded-2xl rounded-bl-md border border-emerald-300/30 bg-emerald-400/10 px-3.5 py-2 text-emerald-50">
+            <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden />
             <span className="font-medium">{bubble.text}</span>
           </div>
         </div>
@@ -216,6 +217,8 @@ export default function OrchestratorStage() {
   const cardRef = useRef<HTMLDivElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const { bubbles, draft, thinking, agent, fading, replay } = useDemo(steps, t("askWhat"), agentLabel, cardRef);
+  // The phone shows Mate's greeting until the first message is sent.
+  const started = bubbles.length > 1;
 
   const railRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -239,72 +242,95 @@ export default function OrchestratorStage() {
       <GhostPanel label={t("ghostLeft")} className="left-0 top-4 w-56 -rotate-1" />
       <GhostPanel label={t("ghostRight")} className="right-0 top-16 w-56 rotate-1" />
 
-      <div ref={cardRef} className="relative mx-auto max-w-2xl">
-        <div className="rounded-[1.75rem] border border-cyan/15 bg-white/80 p-1.5 shadow-[0_24px_80px_-32px_rgba(3,105,161,0.35)] backdrop-blur-xl">
-          <div className="rounded-[1.4rem] bg-gradient-to-b from-cyan-soft to-white px-5 pb-6 pt-8 text-center sm:px-10">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-cyan/20 bg-white text-cyan shadow-sm">
-              <Sparkles className="h-5 w-5" aria-hidden />
-            </span>
-            <h3 className="mt-4 font-display text-heading-lg text-ink sm:text-[2rem] sm:leading-tight">
-              {t("cardTitlePrefix")} <span className="gradient-text">{t("cardTitleAccent")}</span> {t("cardTitleSuffix")}
-            </h3>
-            <Link
-              id="ai-demo-run"
-              href="/ai-assistant"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cyan px-4 py-1.5 text-xs font-semibold text-white shadow-glow transition hover:bg-[#075985]"
-            >
-              {t("learnMore")}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-            </Link>
+      <div ref={cardRef} className="relative mx-auto max-w-2xl text-center">
+        <h3 className="font-display text-heading-lg text-ink sm:text-[2rem] sm:leading-tight">
+          {t("cardTitlePrefix")} <span className="gradient-text">{t("cardTitleAccent")}</span> {t("cardTitleSuffix")}
+        </h3>
+        <Link
+          id="ai-demo-run"
+          href="/ai-assistant"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cyan px-4 py-1.5 text-xs font-semibold text-white shadow-glow transition hover:bg-[#075985]"
+        >
+          {t("learnMore")}
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+        </Link>
 
-            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/70 bg-white text-left shadow-card">
-              <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-2.5 text-xs">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan text-white">
-                  <Sparkles className="h-3 w-3" aria-hidden />
-                </span>
-                <b className="font-semibold text-ink">Mate</b>
-                <span className="inline-flex items-center gap-1 text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-                  {t("online")}
-                </span>
-                <span className="ml-auto whitespace-nowrap rounded-full border border-slate-200 px-2 py-0.5 text-[10px] font-medium text-ink-dim">
-                  {t("demoBadge")}
-                </span>
-                <button
-                  type="button"
-                  onClick={replay}
-                  aria-label={t("replay")}
-                  title={t("replay")}
-                  className="rounded-full p-1 text-ink-dim transition hover:bg-slate-100 hover:text-ink"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-                </button>
+        {/* Phone: Mate's greeting with the sphere, then the example conversation. */}
+        <div className="relative mx-auto mt-8 w-full max-w-[360px] rounded-[3.2rem] bg-[#0A0F1A] p-[11px] text-left shadow-[0_40px_90px_-30px_rgba(13,51,73,0.65),inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+          <div className="relative flex h-[600px] flex-col overflow-hidden rounded-[2.5rem] bg-[radial-gradient(130%_75%_at_50%_16%,#14366A_0%,#0B1E3D_48%,#060E1F_100%)] text-white">
+            <div aria-hidden className="absolute left-1/2 top-2.5 h-7 w-24 -translate-x-1/2 rounded-full bg-black" />
+            <div aria-hidden className="flex items-center justify-between px-7 pt-3.5 text-[13px] font-semibold">
+              <span>9:41</span>
+              <span className="flex items-center gap-1.5">
+                <Signal className="h-3.5 w-3.5" />
+                <Wifi className="h-3.5 w-3.5" />
+                <BatteryFull className="h-4 w-4" />
+              </span>
+            </div>
+
+            <div className="mt-3 flex items-center gap-2 px-5 text-xs">
+              <b className="font-semibold">Mate</b>
+              <span className="inline-flex items-center gap-1 text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+                {t("online")}
+              </span>
+              <span className="ml-auto whitespace-nowrap rounded-full border border-white/15 px-2 py-0.5 text-[10px] font-medium text-white/70">
+                {t("demoBadge")}
+              </span>
+              <button
+                type="button"
+                onClick={replay}
+                aria-label={t("replay")}
+                title={t("replay")}
+                className="rounded-full p-1 text-white/60 transition hover:bg-white/10 hover:text-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+              </button>
+            </div>
+
+            <div
+              className={`flex flex-col items-center transition-all duration-700 ease-out ${
+                started ? "h-[92px] pt-1" : "h-[330px] pt-6"
+              }`}
+            >
+              <div className={`transition-transform duration-700 ease-out ${started ? "scale-[0.4] -translate-y-[62px]" : "scale-100"}`}>
+                <MateSphere size={196} />
               </div>
-              <div ref={logRef} className={`h-[16rem] space-y-3 overflow-y-auto p-3 text-sm transition-opacity duration-500 sm:h-[17rem] sm:p-4 ${fading ? "opacity-0" : "opacity-100"}`}
-                aria-live="polite">
-                {bubbles.map((b, i) => (
-                  <ChatBubble key={i} bubble={b} />
-                ))}
-                {thinking && (
-                  <div className="motion-safe:animate-fade-up" aria-label={t("typing")}>
-                    <span className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-slate-100 px-3.5 py-3">
-                      {[0, 150, 300].map((d) => (
-                        <span key={d} className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan" style={{ animationDelay: `${d}ms` }} />
-                      ))}
-                    </span>
-                  </div>
-                )}
+              <div className={`text-center transition-opacity duration-300 ${started ? "pointer-events-none opacity-0" : "opacity-100"}`}>
+                <p className="mt-5 font-serif text-[1.65rem] font-light leading-tight text-white/85">{t("phoneHello")}</p>
+                <p className="text-[1.65rem] font-semibold leading-tight tracking-tight">{t("phoneAsk")}</p>
               </div>
             </div>
 
-            <div className="mt-3 flex items-center gap-3 rounded-full border border-slate-200 bg-white py-2 pl-4 pr-2 text-left shadow-card">
-              <p className={`flex-1 truncate text-sm ${draft ? "text-ink" : "text-ink-muted"}`}>
+            <div
+              ref={logRef}
+              className={`flex-1 space-y-3 overflow-y-auto px-4 pb-3 text-sm transition-opacity duration-500 [scrollbar-width:none] ${
+                fading || !started ? "opacity-0" : "opacity-100"
+              }`}
+              aria-live="polite"
+            >
+              {bubbles.map((b, i) => (
+                <ChatBubble key={i} bubble={b} />
+              ))}
+              {thinking && (
+                <div className="motion-safe:animate-fade-up" aria-label={t("typing")}>
+                  <span className="inline-flex gap-1 rounded-2xl rounded-bl-md bg-white/10 px-3.5 py-3">
+                    {[0, 150, 300].map((d) => (
+                      <span key={d} className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300" style={{ animationDelay: `${d}ms` }} />
+                    ))}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div className="mx-3 mb-4 flex items-center gap-3 rounded-full border border-white/10 bg-white/5 py-2 pl-4 pr-2 backdrop-blur">
+              <p className={`flex-1 truncate text-sm ${draft ? "text-white" : "text-white/55"}`}>
                 {draft || t("idleHint")}
-                {draft && <span className="ml-px inline-block h-4 w-px translate-y-0.5 animate-pulse bg-ink" aria-hidden />}
+                {draft && <span className="ml-px inline-block h-4 w-px translate-y-0.5 animate-pulse bg-white" aria-hidden />}
               </p>
               <span
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition ${
-                  draft ? "bg-cyan text-white shadow-glow" : "bg-white text-navy-deep ring-1 ring-slate-200"
+                  draft ? "bg-sky-400 text-[#06213F]" : "bg-white/10 text-white/70"
                 }`}
                 aria-hidden
               >

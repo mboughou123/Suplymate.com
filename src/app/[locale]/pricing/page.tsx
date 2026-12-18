@@ -9,7 +9,6 @@ import {
   SITE_PLAN_PRICES_CENTS,
   TRIAL_DAYS,
   formatUsdCents,
-  isBillingProviderConfigured,
 } from "@/lib/billing";
 import PricingPlansGrid from "@/components/pricing/PricingPlansGrid";
 
@@ -46,7 +45,6 @@ export default async function PricingPage() {
   const t = await getTranslations("pricing");
   const session = await auth();
   const signedIn = Boolean(session?.user?.id);
-  const configured = isBillingProviderConfigured();
 
   return (
     <div className="bg-white">
@@ -70,11 +68,6 @@ export default async function PricingPage() {
 
       {/* Plans — z-10 keeps the cards above the hero they overlap. */}
       <section className="container-page relative z-10 -mt-16 pb-16">
-        {!configured && (
-          <p className="mx-auto mb-6 max-w-2xl rounded-xl border border-amber-200/70 bg-amber-50/90 px-4 py-3 text-center text-sm text-amber-950">
-            {t("billingUnavailable")}
-          </p>
-        )}
         <PricingPlansGrid signedIn={signedIn} />
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-ink-dim">
           {t("billingNoteV2", {

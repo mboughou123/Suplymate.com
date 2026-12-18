@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
   images: {
+    // Vercel bills every optimized variant; local stills are pre-shrunk to
+    // ≤1600px instead, so serve files as-is.
+    unoptimized: true,
     // Only allow hosts we will actually send through next/image.
     // Google Maps / googleusercontent URLs 403 and 502 `/_next/image` on
     // prod — cards prefer local stills or branded fallbacks instead.

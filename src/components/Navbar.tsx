@@ -113,9 +113,9 @@ export default function Navbar() {
           </span>
           <span
             className="rounded-md border border-cyan-glow/35 bg-cyan/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-glow lg:hidden xl:inline-block"
-            aria-label="Beta"
+            aria-label="V1"
           >
-            Beta
+            V1
           </span>
         </Link>
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   detectPackFormat,
   parseImportPayload,
@@ -90,12 +90,16 @@ describe("pack-formats: detection", () => {
   });
 
   it("only resolves public image references", () => {
+    // With no base URL the resolver falls back to these; keep the machine's own values out.
+    vi.stubEnv("IMPORT_PUBLIC_BASE_URL", "");
+    vi.stubEnv("NEXTAUTH_URL", "");
     expect(resolvePackImageUrl("https://a.example/x.jpg")).toBe("https://a.example/x.jpg");
     expect(resolvePackImageUrl("/workspace/suppliers-phase1/images/x.jpg", "https://suplymate.com")).toBeNull();
     expect(resolvePackImageUrl("/images/suppliers/posco/1.jpg", "https://suplymate.com")).toBe(
       "https://suplymate.com/images/suppliers/posco/1.jpg"
     );
     expect(resolvePackImageUrl("/images/suppliers/posco/1.jpg", null)).toBeNull();
+    vi.unstubAllEnvs();
   });
 });
 

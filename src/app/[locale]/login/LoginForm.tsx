@@ -12,11 +12,12 @@ import {
 } from "@/lib/auth-post-login";
 import { homeForRole, normalizeRole, type AccountRole } from "@/lib/roles";
 import AuthFormLayout from "@/components/AuthFormLayout";
+import SocialSignIn from "@/components/auth/SocialSignIn";
 import RoleSelector from "@/components/auth/RoleSelector";
 
 type SelectableRole = Exclude<AccountRole, "admin">;
 
-export default function LoginForm() {
+export default function LoginForm({ social }: { social: { google: boolean; phone: boolean } }) {
   const t = useTranslations("authentication");
   const tForms = useTranslations("forms");
   const tErrors = useTranslations("errors");
@@ -110,6 +111,7 @@ export default function LoginForm() {
           {error}
         </p>
       )}
+      <SocialSignIn google={social.google} phone={social.phone} callbackPath={hasExplicitCallback ? callbackUrl : undefined} divider />
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         <RoleSelector value={role} onChange={setRole} disabled={loading} />
 

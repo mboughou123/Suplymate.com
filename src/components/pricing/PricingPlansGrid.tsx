@@ -8,6 +8,7 @@ import PlanCta from "@/components/pricing/PlanCta";
 import PlanPrice from "@/components/pricing/PlanPrice";
 import BillingIntervalToggle from "@/components/pricing/BillingIntervalToggle";
 import Beam from "@/components/fx/Beam";
+import SpotlightCard from "@/components/fx/SpotlightCard";
 
 export default function PricingPlansGrid({ signedIn }: { signedIn: boolean }) {
   const t = useTranslations("pricing");
@@ -80,12 +81,12 @@ export default function PricingPlansGrid({ signedIn }: { signedIn: boolean }) {
           );
           return plan.highlighted ? (
             <Beam key={plan.id} size="md" colorVariant="ocean" strength={0.55} theme="light" className="h-full">
-              {card}
+              <SpotlightCard className="h-full">{card}</SpotlightCard>
             </Beam>
           ) : (
-            <div key={plan.id} className="h-full">
+            <SpotlightCard key={plan.id} className="h-full">
               {card}
-            </div>
+            </SpotlightCard>
           );
         })}
       </div>
