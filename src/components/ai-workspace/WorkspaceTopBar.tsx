@@ -20,12 +20,12 @@ export default function WorkspaceTopBar({ engine }: { engine: EngineState | null
   const dot = engine?.source === "openai" ? "bg-emerald-400" : engine?.source === "fallback" ? "bg-red-400" : "bg-amber-300";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#050B12]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#0B1E3D]/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex items-center gap-4">
           <Link href="/" className="font-display text-lg font-bold tracking-tight text-white">
             {nav("brandSuply")}
-            <span className="gradient-text-light">{nav("brandMate")}</span>
+            <span className="text-sky-400">{nav("brandMate")}</span>
           </Link>
           <span
             className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/60 sm:inline-flex"
@@ -69,7 +69,7 @@ export default function WorkspaceTopBar({ engine }: { engine: EngineState | null
               <Link href="/login?callbackUrl=/ai-assistant" className="rounded-lg px-3 py-2 text-sm text-white/80 hover:text-white">
                 {nav("login")}
               </Link>
-              <Link href="/signup" className="rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-navy-deep transition hover:bg-cyan-glow">
+              <Link href="/signup" className="rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-navy-deep transition hover:bg-sky-200">
                 Get started
               </Link>
             </>
