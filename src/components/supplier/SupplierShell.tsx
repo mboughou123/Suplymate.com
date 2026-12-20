@@ -18,8 +18,7 @@ import {
   ExternalLink,
   BadgeCheck,
   Clock,
-  type LucideIcon,
-} from "lucide-react";
+  type LucideIcon, Share2 } from "lucide-react";
 
 type Props = {
   children: React.ReactNode;
@@ -42,6 +41,7 @@ export default function SupplierShell({ children, user, profile }: Props) {
     { href: "/supplier-dashboard/rfqs", label: t("rfqs"), icon: FileText },
     { href: "/messages", label: t("messages"), icon: MessageSquare },
     { href: "/supplier-dashboard/customers", label: t("customers"), icon: Users },
+    { href: "/network", label: nav("network"), icon: Share2 },
     { href: "/settings", label: t("settings"), icon: Settings },
   ];
 

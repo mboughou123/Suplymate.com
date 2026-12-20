@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useSession, signOut } from "next-auth/react";
 import { Link } from "@/i18n/navigation";
-import { LayoutDashboard, Factory, Atom, LogOut } from "lucide-react";
+import { LayoutDashboard, Factory, Atom, LogOut, Users } from "lucide-react";
 import { homeForRole } from "@/lib/roles";
 import type { EngineState } from "@/components/ai-workspace/types";
 
@@ -42,6 +42,9 @@ export default function WorkspaceTopBar({ engine }: { engine: EngineState | null
           </Link>
           <Link href="/suppliers" className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">
             <Factory className="h-4 w-4" aria-hidden /> {nav("suppliers")}
+          </Link>
+          <Link href="/network" className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">
+            <Users className="h-4 w-4" aria-hidden /> {nav("network")}
           </Link>
           <Link href="/materials" className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">
             <Atom className="h-4 w-4" aria-hidden /> Materials

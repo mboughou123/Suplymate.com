@@ -42,6 +42,7 @@ describe("site navigation model", () => {
       "products",
       "solutions",
       "suppliers",
+      "network",
       "materials",
       "pricing",
       "company",

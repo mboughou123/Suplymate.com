@@ -231,6 +231,7 @@ export const SITE_NAV: NavItem[] = [
   PRODUCTS_MENU,
   SOLUTIONS_MENU,
   SUPPLIERS_MENU,
+  { kind: "link", id: "network", labelKey: "top.network", href: "/network" },
   { kind: "link", id: "materials", labelKey: "top.materials", href: "/materials" },
   { kind: "link", id: "pricing", labelKey: "top.pricing", href: "/pricing" },
   COMPANY_MENU,

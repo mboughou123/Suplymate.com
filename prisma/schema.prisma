@@ -67,6 +67,13 @@ model User {
   reviews         Review[]         @relation("UserReviews")
   reports         Report[]         @relation("UserReports")
   watchlists      Watchlist[]      @relation("UserWatch")
+
+  // ----- Suplymate Network -----
+  networkPosts   NetworkPost[]   @relation("NetworkPostAuthor")
+  networkReplies NetworkReply[]  @relation("NetworkReplyAuthor")
+  networkLikes   NetworkLike[]   @relation("NetworkLikeUser")
+  following      NetworkFollow[] @relation("NetworkFollower")
+  followers      NetworkFollow[] @relation("NetworkFollowing")
 }
 
 // ----- AI procurement assistant chat history (per authenticated user) -----
@@ -855,4 +862,66 @@ model EarlyAccessSignup {
 
   @@index([createdAt])
   @@index([utmSource])
+}
+
+// ----- Suplymate Network: industry feed of offers, requests, discussions and updates -----
+
+model NetworkPost {
+  id        String   @id @default(cuid())
+  authorId  String
+  author    User     @relation("NetworkPostAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  // offer | request | discussion | update
+  kind      String
+  // IndustryId from src/data/industries.ts; null = general
+  industry  String?
+  title     String
+  body      String
+  // Free text as the author wrote it, e.g. "$612 / t", "200 t", "Dubai"
+  price     String?
+  quantity  String?
+  location  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  replies NetworkReply[]
+  likes   NetworkLike[]
+
+  @@index([createdAt])
+  @@index([kind, createdAt])
+  @@index([industry, createdAt])
+  @@index([authorId])
+}
+
+model NetworkReply {
+  id        String      @id @default(cuid())
+  postId    String
+  post      NetworkPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User        @relation("NetworkReplyAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime    @default(now())
+
+  @@index([postId, createdAt])
+}
+
+model NetworkLike {
+  postId    String
+  post      NetworkPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User        @relation("NetworkLikeUser", fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+
+  @@id([postId, userId])
+  @@index([userId])
+}
+
+model NetworkFollow {
+  followerId  String
+  follower    User     @relation("NetworkFollower", fields: [followerId], references: [id], onDelete: Cascade)
+  followingId String
+  following   User     @relation("NetworkFollowing", fields: [followingId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@id([followerId, followingId])
+  @@index([followingId])
 }

@@ -1686,5 +1686,8 @@
   },
   "socialAuth": {
     "codeSent": "我们已通过短信将验证码发送至 {phone}。"
+  },
+  "networkApp": {
+    "replies": "{count, plural, =0 {暂无回复} one {# 条回复} other {# 条回复}}"
   }
 }

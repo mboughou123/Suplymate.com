@@ -1686,5 +1686,8 @@
   },
   "socialAuth": {
     "codeSent": "{phone}(으)로 문자 인증 코드를 보냈습니다."
+  },
+  "networkApp": {
+    "replies": "{count, plural, =0 {답글 없음} one {답글 #개} other {답글 #개}}"
   }
 }

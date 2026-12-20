@@ -1686,5 +1686,8 @@
   },
   "socialAuth": {
     "codeSent": "Wir haben einen Code per SMS an {phone} gesendet."
+  },
+  "networkApp": {
+    "replies": "{count, plural, =0 {Keine Antworten} one {# Antwort} other {# Antworten}}"
   }
 }

@@ -14,8 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type LucideIcon, Users } from "lucide-react";
 
 type NavItem = {
   href: string;
@@ -45,6 +44,7 @@ export default function DashboardSidebar({
     { href: "/dashboard", label: nav("dashboard"), icon: LayoutDashboard },
     { href: "/suppliers", label: nav("suppliers"), icon: Factory },
     { href: "/products", label: nav("products"), icon: Package },
+    { href: "/network", label: nav("network"), icon: Users },
     { href: "/materials", label: nav("materials"), icon: TrendingUp },
     { href: "/ai-assistant", label: nav("aiAssistant"), icon: Sparkles },
     { href: "/messages", label: nav("messages"), icon: MessageSquare },

@@ -5,7 +5,7 @@ import { parsePreferences } from "@/lib/preferences";
 // Email delivery is gated separately (not yet wired — no email provider configured).
 export async function notify(opts: {
   userId: string;
-  type: "message" | "rfq" | "quote" | "system" | "review" | "claim";
+  type: "message" | "rfq" | "quote" | "system" | "review" | "claim" | "network";
   title: string;
   body?: string | null;
   link?: string | null;
