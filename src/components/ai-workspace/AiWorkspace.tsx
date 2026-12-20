@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, RotateCcw, Trash2, Sparkles, LogIn, Lock, ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import MateSphere from "@/components/fx/MateSphere";
+import { ParticleField } from "@/components/fx/ParticleField";
 import WorkspaceTopBar from "@/components/ai-workspace/WorkspaceTopBar";
 import WorkflowStrip from "@/components/ai-workspace/WorkflowStrip";
 import Composer from "@/components/ai-workspace/Composer";
@@ -230,6 +231,9 @@ export default function AiWorkspace() {
   return (
     <div className="relative min-h-screen bg-[#060E1F] text-white">
       <div aria-hidden className="pointer-events-none fixed inset-0" style={{ background: MATE_BACKGROUND }} />
+      <div aria-hidden className="pointer-events-none fixed inset-0">
+        <ParticleField />
+      </div>
 
       <WorkspaceTopBar engine={engine} />
 
