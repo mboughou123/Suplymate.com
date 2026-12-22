@@ -8,6 +8,9 @@ export type HomeSupplierShowcase = HomeSupplierLogo & { location: string; imageU
 export type HomeV2Data = {
   supplierCount: number;
   countryCount: number;
+  verifiedCount: number;
+  /** Countries with the most listed suppliers, most first. */
+  topCountries: { name: string; count: number }[];
   logos: HomeSupplierLogo[];
   showcase: HomeSupplierShowcase[];
 };
@@ -53,9 +56,21 @@ export async function getHomeV2Data(): Promise<HomeV2Data> {
       imageUrl: s.imageUrl!,
     }));
 
+  const perCountry = new Map<string, number>();
+  for (const s of suppliers) {
+    const name = countryOf(s);
+    if (name) perCountry.set(name, (perCountry.get(name) ?? 0) + 1);
+  }
+  const topCountries = [...perCountry.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([name, count]) => ({ name, count }));
+
   return {
     supplierCount: stats.supplierCount,
     countryCount: stats.countryCount,
+    verifiedCount: stats.verifiedCount,
+    topCountries,
     logos,
     showcase,
   };

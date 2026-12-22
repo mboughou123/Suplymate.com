@@ -1862,7 +1862,8 @@
       "suppliers": "Suppliers listed",
       "countries": "Countries",
       "materials": "Catalog materials",
-      "industries": "Industries"
+      "industries": "Industries",
+      "verified": "verified"
     },
     "how": {
       "eyebrow": "How it works",

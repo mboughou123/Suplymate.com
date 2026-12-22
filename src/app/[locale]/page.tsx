@@ -13,6 +13,8 @@ import HomeDirectSection from "@/components/home-v2/HomeDirectSection";
 import HomeCloseV2 from "@/components/home-v2/HomeCloseV2";
 import SiteAssistantWidget from "@/components/SiteAssistantWidget";
 import { getHomePageContent } from "@/lib/home-page-data";
+import { MATERIAL_CATALOG } from "@/data/material-catalog";
+import { INDUSTRIES } from "@/data/industries";
 import { getHomeV2Data } from "@/lib/home-v2-data";
 import { isGoogleAuthConfigured, isPhoneAuthConfigured } from "@/lib/social-auth";
 
@@ -38,17 +40,21 @@ export default async function HomePage({
         countryCount={suppliers.countryCount}
         social={{ google: isGoogleAuthConfigured(), phone: isPhoneAuthConfigured() }}
       />
+      <HomeNetworkTeaser />
+      <HomeOrchestratorSection />
       <HomeLogoMarquee logos={suppliers.logos} />
       <HomeInsidePillars showcase={suppliers.showcase} products={home.products} countryCount={suppliers.countryCount} />
       <HomeGlobe
         supplierCount={suppliers.supplierCount}
         countryCount={suppliers.countryCount}
+        verifiedCount={suppliers.verifiedCount}
+        topCountries={suppliers.topCountries}
+        logos={suppliers.logos.slice(0, 5)}
         materialCount={home.materialCount}
-        industryCount={home.industryCount}
+        materialNames={MATERIAL_CATALOG.map((m) => m.name)}
+        industries={INDUSTRIES.map((i) => ({ id: i.id, name: i.name }))}
       />
       <HomeHowItWorks />
-      <HomeNetworkTeaser />
-      <HomeOrchestratorSection />
       <HomeDirectSection />
       <HomeFaqSection />
       <HomeCloseV2 />
