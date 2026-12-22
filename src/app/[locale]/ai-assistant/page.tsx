@@ -18,7 +18,7 @@ export async function generateMetadata({
 
 export default function AiAssistantPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#050B12]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0B1E3D]" />}>
       <AiWorkspace />
     </Suspense>
   );

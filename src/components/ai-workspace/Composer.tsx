@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { ArrowUp, Square } from "lucide-react";
-import Beam from "@/components/fx/Beam";
 
 type Props = {
   value: string;
@@ -17,6 +16,7 @@ type Props = {
 
 export default function Composer({ value, onChange, onSend, onStop, busy, disabled, placeholder, large }: Props) {
   const ref = useRef<HTMLTextAreaElement>(null);
+  const ready = !busy && !disabled && Boolean(value.trim());
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -25,10 +25,10 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
     }
   }
 
-  const inner = (
+  return (
     <div
-      className={`flex items-end gap-2 rounded-2xl border border-white/12 bg-[#0A1622]/90 p-2 shadow-[0_20px_60px_-20px_rgba(3,105,161,0.45)] transition focus-within:border-cyan-glow/50 ${
-        large ? "sm:p-3" : ""
+      className={`flex items-end gap-3 border border-white/10 bg-white/5 py-2 pl-5 pr-2 shadow-[0_20px_60px_-24px_rgba(56,189,248,0.35)] backdrop-blur transition focus-within:border-sky-300/40 ${
+        large ? "rounded-[1.75rem]" : "rounded-full"
       }`}
     >
       <textarea
@@ -39,8 +39,8 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
         rows={large ? 2 : 1}
         disabled={disabled}
         placeholder={placeholder}
-        className={`max-h-48 flex-1 resize-none bg-transparent px-2 py-2 text-white placeholder:text-white/35 focus:outline-none disabled:opacity-50 ${
-          large ? "min-h-[56px] text-base" : "min-h-[40px] text-sm"
+        className={`max-h-48 flex-1 resize-none bg-transparent py-2 text-white placeholder:text-white/45 focus:outline-none disabled:opacity-50 ${
+          large ? "min-h-[56px] text-sm sm:text-base" : "min-h-[40px] text-sm"
         }`}
         aria-label="Ask Mate"
       />
@@ -48,7 +48,7 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
         <button
           type="button"
           onClick={onStop}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-white/70 transition hover:bg-white/10"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20"
           aria-label="Stop"
         >
           <Square className="h-4 w-4" aria-hidden />
@@ -57,8 +57,10 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
         <button
           type="button"
           onClick={onSend}
-          disabled={busy || disabled || !value.trim()}
-          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-navy-deep shadow-sm ring-1 ring-white/80 transition disabled:cursor-not-allowed disabled:opacity-40"
+          disabled={!ready}
+          className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition disabled:cursor-not-allowed ${
+            ready ? "bg-sky-400 text-[#06213F] hover:bg-sky-300" : "bg-white/10 text-white/70"
+          }`}
           aria-label="Ask AI"
           title="Ask AI"
         >
@@ -66,13 +68,5 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
         </button>
       )}
     </div>
-  );
-
-  return large ? (
-    <Beam size="md" colorVariant="ocean" strength={0.7} active={!busy}>
-      {inner}
-    </Beam>
-  ) : (
-    inner
   );
 }

@@ -1686,5 +1686,8 @@
   },
   "socialAuth": {
     "codeSent": "أرسلنا رمزًا برسالة نصية إلى {phone}."
+  },
+  "networkApp": {
+    "replies": "{count, plural, =0 {لا توجد ردود} one {رد واحد} other {# ردود}}"
   }
 }

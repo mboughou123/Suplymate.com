@@ -15,16 +15,16 @@ export default function WorkflowStrip({ stage }: { stage: WorkflowStageId | null
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition-colors ${
                 active
-                  ? "border-cyan-glow/60 bg-cyan/20 text-cyan-glow shadow-[0_0_18px_rgba(56,189,248,0.25)]"
+                  ? "border-sky-300/40 bg-sky-400/15 text-sky-200 shadow-[0_0_18px_rgba(56,189,248,0.25)]"
                   : done
                     ? "border-white/15 bg-white/5 text-white/70"
-                    : "border-white/10 text-white/40"
+                    : "border-white/10 text-white/50"
               }`}
             >
               {done ? (
                 <Check className="h-3 w-3" aria-hidden />
               ) : (
-                <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-cyan-glow" : "bg-white/25"}`} />
+                <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-sky-300" : "bg-white/25"}`} />
               )}
               {s.label}
             </span>

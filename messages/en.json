@@ -22,6 +22,7 @@
     "earlyAccessDescription": "Request early access to Suplymate. Verified mills, real plant photos, and a way to request quotes."
   },
   "navigation": {
+    "network": "Network",
     "brand": "Suplymate",
     "brandSuply": "Suply",
     "brandMate": "mate",
@@ -62,6 +63,7 @@
       "products": "Products",
       "solutions": "Solutions",
       "suppliers": "Suppliers",
+      "network": "Network",
       "materials": "Materials",
       "pricing": "Pricing",
       "company": "Company"
@@ -1860,7 +1862,8 @@
       "suppliers": "Suppliers listed",
       "countries": "Countries",
       "materials": "Catalog materials",
-      "industries": "Industries"
+      "industries": "Industries",
+      "verified": "verified"
     },
     "how": {
       "eyebrow": "How it works",
@@ -2150,5 +2153,80 @@
     "errTooMany": "Too many codes requested. Please wait a few minutes and try again.",
     "errSend": "We couldn't send the code. Check the number and try again.",
     "errCode": "That code didn't work. Check it, or send a new one."
+  },
+  "networkApp": {
+    "title": "Suplymate Network",
+    "subtitle": "Offers, requests and news from the industrial companies you follow.",
+    "metaTitle": "Network",
+    "filters": {
+      "all": "All",
+      "offers": "Offers",
+      "requests": "Requests",
+      "discussions": "Discussions",
+      "updates": "Updates",
+      "industries": "My industry"
+    },
+    "kinds": {
+      "offer": "Offer",
+      "request": "Request",
+      "discussion": "Discussion",
+      "update": "Update"
+    },
+    "searchPlaceholder": "Search posts, companies or people",
+    "search": "Search",
+    "composer": {
+      "open": "Share an offer, request or update…",
+      "kind": "Type",
+      "title": "Title",
+      "titlePlaceholder": "e.g. 200 t of S355 steel plate available in Q1",
+      "body": "Details",
+      "bodyPlaceholder": "Grades, specs, lead times, certifications…",
+      "industry": "Industry",
+      "anyIndustry": "Any industry",
+      "price": "Price",
+      "quantity": "Quantity",
+      "location": "Location",
+      "optional": "optional",
+      "post": "Post",
+      "posting": "Posting…",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "title_required": "Add a title of at least 3 characters.",
+      "title_too_long": "The title is too long.",
+      "body_required": "Add some details.",
+      "body_too_long": "The details are too long.",
+      "detail_too_long": "Price, quantity and location must be short.",
+      "invalid_kind": "Pick a post type.",
+      "invalid_industry": "Pick an industry from the list.",
+      "rate_limited": "You're posting too fast. Try again later.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "like": "Like",
+    "liked": "Liked",
+    "reply": "Reply",
+    "replies": "{count, plural, =0 {No replies} one {# reply} other {# replies}}",
+    "follow": "Follow",
+    "following": "Following",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this post?",
+    "you": "You",
+    "posts": "Posts",
+    "followers": "Followers",
+    "followingCount": "Following",
+    "toFollow": "Companies to follow",
+    "noSuggestions": "Follow companies as they start posting.",
+    "thisWeek": "In your industry this week",
+    "setIndustry": "Set your industry in settings to see what's happening in it.",
+    "settings": "Open settings",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Be the first to post an offer, a request or an update.",
+    "noResults": "No posts match your search.",
+    "loadMore": "Show more",
+    "back": "Back to the network",
+    "replyPlaceholder": "Write a reply…",
+    "send": "Reply",
+    "sending": "Sending…",
+    "notFound": "This post doesn't exist or was deleted."
   }
 }

@@ -1686,5 +1686,8 @@
   },
   "socialAuth": {
     "codeSent": "{phone} にSMSでコードを送信しました。"
+  },
+  "networkApp": {
+    "replies": "{count, plural, =0 {返信なし} one {# 件の返信} other {# 件の返信}}"
   }
 }
