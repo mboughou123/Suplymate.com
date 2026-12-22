@@ -5,7 +5,6 @@ import HomeFaqSection from "@/components/home/HomeFaqSection";
 import HomeV2Root from "@/components/home-v2/HomeV2Root";
 import HomeHeroV2 from "@/components/home-v2/HomeHeroV2";
 import HomeLogoMarquee from "@/components/home-v2/HomeLogoMarquee";
-import HomeInsidePillars from "@/components/home-v2/HomeInsidePillars";
 import HomeGlobe from "@/components/home-v2/HomeGlobe";
 import HomeHowItWorks from "@/components/home-v2/HomeHowItWorks";
 import HomeNetworkTeaser from "@/components/home-v2/HomeNetworkTeaser";
@@ -19,7 +18,7 @@ import { getHomeV2Data } from "@/lib/home-v2-data";
 import { isGoogleAuthConfigured, isPhoneAuthConfigured } from "@/lib/social-auth";
 
 // Static + ISR. Supplier totals come from the same listing as the Suppliers
-// page; the hero directory fetches that listing after first paint.
+// page.
 export const revalidate = 3600;
 
 export default async function HomePage({
@@ -43,7 +42,6 @@ export default async function HomePage({
       <HomeNetworkTeaser />
       <HomeOrchestratorSection />
       <HomeLogoMarquee logos={suppliers.logos} />
-      <HomeInsidePillars showcase={suppliers.showcase} products={home.products} countryCount={suppliers.countryCount} />
       <HomeGlobe
         supplierCount={suppliers.supplierCount}
         countryCount={suppliers.countryCount}

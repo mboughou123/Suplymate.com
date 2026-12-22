@@ -44,7 +44,7 @@
 .hp.js .rv.in{opacity:1;transform:none}
 .hp .rv.d1{transition-delay:.08s}
 .hp .rv.d2{transition-delay:.16s}
-.hp .hero{padding:148px 0 0;text-align:center}
+.hp .hero{padding:148px 0 104px;text-align:center}
 .hp .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9999px;padding:6px 14px 6px 10px;font-size:13.5px;color:var(--body);background:#fff}
 .hp .badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--okbg)}
 .hp .hero h1{font-size:68px;line-height:1.04;letter-spacing:-2.4px;margin:26px auto 0;max-width:900px}
@@ -223,9 +223,10 @@
 .hp .nw{position:relative;height:520vh;background:#fff}
 .hp .nw-sticky{position:sticky;top:84px;height:calc(100vh - 84px);height:calc(100dvh - 84px);display:grid;grid-template-columns:minmax(340px,.56fr) 1fr;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hp .nw-copy{padding:48px 48px 48px max(32px,calc((100vw - 1200px)/2 + 32px));display:flex;flex-direction:column;justify-content:center}
-.hp .nw-copy .eyebrow{display:flex;align-items:center;gap:10px}
-.hp .nw-lines{position:relative;min-height:230px;margin:20px 0 24px}
-.hp .nw-lines p{position:absolute;left:0;top:0;font-size:36px;line-height:1.14;letter-spacing:-1px;color:var(--ink);font-weight:500;opacity:0;transform:translateY(10px);transition:opacity .14s ease-out,transform .14s ease-out;text-wrap:balance}
+.hp .nw-copy .eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;white-space:nowrap}
+/* All lines share one grid cell: the box is as tall as the longest one, in any language. */
+.hp .nw-lines{display:grid;margin:20px 0 24px}
+.hp .nw-lines p{grid-area:1/1;min-width:0;font-size:clamp(26px,min(2.5vw,4.4vh),36px);line-height:1.14;letter-spacing:-1px;color:var(--ink);font-weight:500;opacity:0;transform:translateY(10px);transition:opacity .14s ease-out,transform .14s ease-out;text-wrap:balance}
 .hp .nw-lines p.on{opacity:1;transform:none;transition:opacity .3s ease-out .14s,transform .3s var(--ease) .14s}
 .hp .nw-dots{display:flex;gap:6px;margin-bottom:28px}
 .hp .nw-dots button{height:18px;width:30px;position:relative}
@@ -314,7 +315,7 @@
 .hp .wrap{padding:0 18px}
 .hp .sec{padding:72px 0}
 .hp .head{margin-bottom:32px}
-.hp .hero{padding-top:112px}
+.hp .hero{padding-top:112px;padding-bottom:64px}
 .hp .hero h1{font-size:40px;letter-spacing:-1.4px;line-height:1.07}
 .hp .hero .lead{font-size:16.5px}
 .hp .pform{padding-left:16px}
@@ -353,7 +354,7 @@
 .hp .nw{height:460vh}
 .hp .nw-sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr}
 .hp .nw-copy{padding:18px 18px 12px;justify-content:flex-start}
-.hp .nw-lines{min-height:118px;margin:10px 0 8px}
+.hp .nw-lines{margin:10px 0 8px}
 .hp .nw-lines p{font-size:22px;letter-spacing:-.5px;line-height:1.2}
 .hp .nw-dots{margin-bottom:0}
 .hp .nw-cta{display:none}

@@ -2,19 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowUpRight } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
-import SuppliersClient from "@/app/[locale]/suppliers/SuppliersClient";
-import type { ListingSupplier } from "@/lib/supplier-listing";
 import { c } from "./cx";
 import SocialSignIn from "@/components/auth/SocialSignIn";
 import MagneticButton from "@/components/fx/MagneticButton";
-
-type Listing = {
-  suppliers: ListingSupplier[];
-  providerLogos: Record<string, string>;
-  providerPhotos: Record<string, string[]>;
-};
 
 const ROTATE_MS = 2200;
 
@@ -42,61 +33,6 @@ function RotatingWord({ words }: { words: string[] }) {
   }, [words.length]);
 
   return <span className={c(`rot ${phase}`)}>{words[index]}</span>;
-}
-
-function SupplierDirectory() {
-  const t = useTranslations("homeV2.hero");
-  const [listing, setListing] = useState<Listing | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/suppliers/listing")
-      .then((r) => (r.ok ? (r.json() as Promise<Listing>) : Promise.reject(new Error(String(r.status)))))
-      .then((data) => {
-        if (!cancelled) setListing(data);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return (
-    <div className={c("frame")}>
-      <div className={c("sd-head")}>
-        <span className={c("sd-live")}>
-          <i aria-hidden />
-          <b>{t("dirTitle")}</b>
-          <span className={c("sd-note")}>{t("dirLive")}</span>
-        </span>
-        <Link href="/suppliers" className={c("tlink")}>
-          {t("openFull")}
-          <ArrowUpRight aria-hidden />
-        </Link>
-      </div>
-      <div className={c("sd-scroll")}>
-        {listing ? (
-          <SuppliersClient
-            embedded
-            initialSuppliers={listing.suppliers}
-            providerLogos={listing.providerLogos}
-            providerPhotos={listing.providerPhotos}
-          />
-        ) : failed ? (
-          <p className="py-16 text-center text-sm text-ink-muted">{t("dirError")}</p>
-        ) : (
-          <div className={c("sd-load")} aria-busy="true">
-            <i />
-            <i />
-            <i />
-          </div>
-        )}
-      </div>
-    </div>
-  );
 }
 
 export default function HomeHeroV2({
@@ -150,10 +86,6 @@ export default function HomeHeroV2({
         <p className={c("fine")}>
           {t("haveAccount")} <Link href="/login">{t("login")}</Link>
         </p>
-
-        <div className={c("stagebox rv")} id="search">
-          <SupplierDirectory />
-        </div>
       </div>
     </section>
   );
