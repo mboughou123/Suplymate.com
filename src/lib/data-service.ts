@@ -62,12 +62,20 @@ const directoryFallback = mergePackSuppliers(
 // Every supplier known to the deterministic (DB-less) fallback path. The union
 // powers profile lookups and static params so links resolve whether the slug
 // comes from the live directory, the generated verified set, or the legacy seed.
-function allFallbackSuppliers(): Supplier[] {
-  const byId = new Map<string, Supplier>();
-  for (const s of [...directoryFallback, ...verifiedSuppliers, ...legacySuppliers]) {
-    if (!byId.has(s.id)) byId.set(s.id, s);
+let fallbackById: Map<string, Supplier> | null = null;
+
+function fallbackCatalogue(): Map<string, Supplier> {
+  if (!fallbackById) {
+    fallbackById = new Map();
+    for (const s of [...directoryFallback, ...verifiedSuppliers, ...legacySuppliers]) {
+      if (!fallbackById.has(s.id)) fallbackById.set(s.id, s);
+    }
   }
-  return [...byId.values()];
+  return fallbackById;
+}
+
+function allFallbackSuppliers(): Supplier[] {
+  return [...fallbackCatalogue().values()];
 }
 
 export function getFallbackSupplierIds(): string[] {
@@ -96,6 +104,28 @@ export function getFallbackSupplierNames(): Map<string, string> {
 function isPubliclyVisible(s: Supplier): boolean {
   const status = s.verificationStatus;
   return !status || status === "verified";
+}
+
+/**
+ * "pending" is the import default, not a decision. A supplier that is already
+ * in the curated catalogue stays public with its curated content while its DB
+ * row waits for review; rejected / needs_info rows keep their state and stay
+ * hidden. The directory and the profile page both resolve rows through here,
+ * so a listed supplier always has a working profile.
+ */
+function publicRow(row: Supplier): Supplier {
+  if (row.verificationStatus !== "pending") return row;
+  return fallbackCatalogue().get(row.id) ?? row;
+}
+
+/** Built-in directory minus the suppliers an admin has taken down. */
+function fallbackDirectory(statuses: { id: string; verificationStatus: string | null }[]): Supplier[] {
+  const hidden = new Set(
+    statuses
+      .filter((r) => r.verificationStatus === "rejected" || r.verificationStatus === "needs_info")
+      .map((r) => r.id),
+  );
+  return directoryFallback.filter((s) => !hidden.has(s.id)).sort(compareForDirectory);
 }
 
 /**
@@ -140,16 +170,24 @@ async function loadSuppliers(): Promise<Supplier[]> {
     });
     // Fall back to the verified directory if the DB hasn't been imported yet
     // (or only has the legacy seed rows).
-    if (rows.length < 50) return [...directoryFallback].sort(compareForDirectory);
+    if (rows.length < 50) return fallbackDirectory(rows);
     // Never surface pending/rejected/needs_info imports on public surfaces.
     // Pack mills missing from the DB (not yet seeded) are appended; DB rows
     // that lack local media receive the pack photos. Rows an admin has
     // moderated away keep their DB state — the pack never re-adds them.
-    return mergePackSuppliers(rows.map(mapSupplier))
+    return mergePackSuppliers(rows.map((row) => publicRow(mapSupplier(row))))
       .filter(isPubliclyVisible)
       .sort(compareForDirectory);
   } catch {
-    return [...directoryFallback].sort(compareForDirectory);
+    // The full read can fail while small ones still work, so still honour
+    // takedowns; with no database at all, nothing is hidden.
+    const hidden = await prisma.supplier
+      .findMany({
+        where: { verificationStatus: { in: ["rejected", "needs_info"] } },
+        select: { id: true, verificationStatus: true },
+      })
+      .catch(() => []);
+    return fallbackDirectory(hidden);
   }
 }
 
@@ -172,8 +210,8 @@ export const getSupplierById = cache(
     try {
       const row = await prisma.supplier.findUnique({ where: { id: slug } });
       if (row) {
-        const mapped = mapSupplier(row);
-        // Pending/rejected/needs_info imports must not be reachable by slug.
+        const mapped = publicRow(mapSupplier(row));
+        // Unreviewed or rejected imports must not be reachable by slug.
         if (!isPubliclyVisible(mapped)) return null;
         const pack = getPackSupplier(mapped.id);
         if (!pack) return mapped;
@@ -184,7 +222,7 @@ export const getSupplierById = cache(
     } catch {
       // ignore — fall through to the deterministic dataset
     }
-    return allFallbackSuppliers().find((s) => s.id === slug) ?? null;
+    return fallbackCatalogue().get(slug) ?? null;
   },
 );
 
