@@ -4,8 +4,8 @@
  * /api/billing/webhook, the $20-off-once coupon for Basic's first month, and the
  * customer portal configuration (plan changes prorated now, cancel at period end).
  *
- * Basic's $29 prices use their own lookup keys, so the old $49.95 prices are not
- * touched at all; their ids are written to STRIPE_PRICE_BASIC*_LEGACY.
+ * Lookup keys include the amount, so replaced prices are not touched at all;
+ * their ids are written to the STRIPE_PRICE_*_LEGACY variables.
  *
  * Refuses to run with a live key unless `--live` is passed.
  *
@@ -61,20 +61,8 @@ const PRODUCTS: Record<
 
 const LOOKUP_SUFFIX: Record<BillingInterval, string> = { month: "monthly", year: "annual" };
 
-// Prices replaced without being edited: the new one has its own key.
-const LOOKUP_OVERRIDE: Partial<Record<PlanKey, Record<BillingInterval, string>>> = {
-  basic: { month: "suplymate_basic_monthly_2900", year: "suplymate_basic_annual_31320" },
-};
-
-const LEGACY_ENV: Record<BillingInterval, string> = {
-  month: "STRIPE_PRICE_BASIC_LEGACY",
-  year: "STRIPE_PRICE_BASIC_ANNUAL_LEGACY",
-};
-
 function lookupKeyFor(plan: PlanKey, interval: BillingInterval): string {
-  const override = LOOKUP_OVERRIDE[plan]?.[interval];
-  if (override) return override;
-  return `suplymate_${plan}_${LOOKUP_SUFFIX[interval]}`;
+  return `suplymate_${plan}_${LOOKUP_SUFFIX[interval]}_${planPriceCents(plan, interval)}`;
 }
 
 const ENV_PRICE: Record<PlanKey, Record<BillingInterval, string>> = {
@@ -252,8 +240,8 @@ async function ensureIntroCoupon(stripe: Stripe, basicProductId: string): Promis
   return created.id;
 }
 
-/** Every other active recurring Basic price, i.e. what existing subscribers may be on. */
-async function legacyBasicPrices(
+/** Every other recurring price of a plan, i.e. what existing subscribers may be on. */
+async function legacyPrices(
   stripe: Stripe,
   productId: string,
   interval: BillingInterval,
@@ -366,12 +354,11 @@ async function main() {
       const priceId = await ensurePrice(stripe, plan, interval, productId);
       priceEnv[ENV_PRICE[plan][interval]] = priceId;
       portalPrices.push(priceId);
-      if (plan === "basic") {
-        const legacy = await legacyBasicPrices(stripe, productId, interval, priceId);
-        if (legacy.length) {
-          priceEnv[LEGACY_ENV[interval]] = legacy.join(",");
-          console.info(`stripe:catalog ${LEGACY_ENV[interval]}=${legacy.join(",")}`);
-        }
+      const legacy = await legacyPrices(stripe, productId, interval, priceId);
+      if (legacy.length) {
+        const legacyEnv = `${ENV_PRICE[plan][interval]}_LEGACY`;
+        priceEnv[legacyEnv] = legacy.join(",");
+        console.info(`stripe:catalog ${legacyEnv}=${legacy.join(",")}`);
       }
       console.info(
         `stripe:catalog ${plan} ${interval} amount=${planPriceCents(plan, interval)} product=${productId} ${ENV_PRICE[plan][interval]}=${priceId}`,

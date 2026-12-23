@@ -25,8 +25,8 @@ export const ANNUAL_DISCOUNT_PERCENT = 10;
 /** Canonical monthly USD prices honoured by the site and by Stripe Price objects. */
 export const SITE_PLAN_PRICES_CENTS = {
   basic: 2900,
-  premium: 7495,
-  enterprise: 19995,
+  premium: 3495,
+  enterprise: 9495,
 } as const;
 
 export type PaidPlanId = keyof typeof SITE_PLAN_PRICES_CENTS;

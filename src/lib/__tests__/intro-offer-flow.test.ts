@@ -43,7 +43,7 @@ vi.mock("@/lib/stripe", () => {
         list: ({ customer }: Row) => (async function* () { yield* by(S.invoices, customer).filter((i) => i.status === "paid"); })(),
       },
       prices: {
-        retrieve: async (id: string) => ({ id, unit_amount: ({ price_29: 2900, price_31320: 31320, price_4995: 4995 } as Row)[id] }),
+        retrieve: async (id: string) => ({ id, unit_amount: ({ price_29: 2900, price_31320: 31320, price_4995: 4995, price_pro: 3495, price_ent: 9495, price_7495: 7495 } as Row)[id] }),
       },
       coupons: {
         retrieve: async (id: string) => {
@@ -110,7 +110,7 @@ beforeEach(() => {
   Object.assign(process.env, {
     STRIPE_SECRET_KEY: "x", STRIPE_WEBHOOK_SECRET: "x",
     STRIPE_PRICE_BASIC: "price_29", STRIPE_PRICE_BASIC_ANNUAL: "price_31320", STRIPE_PRICE_BASIC_LEGACY: "price_4995",
-    STRIPE_PRICE_PREMIUM: "price_pro", STRIPE_PRICE_PREMIUM_ANNUAL: "price_pro_y", STRIPE_PRICE_ENTERPRISE: "price_ent",
+    STRIPE_PRICE_PREMIUM: "price_pro", STRIPE_PRICE_PREMIUM_LEGACY: "price_7495", STRIPE_PRICE_PREMIUM_ANNUAL: "price_pro_y", STRIPE_PRICE_ENTERPRISE: "price_ent",
   });
 });
 
@@ -173,6 +173,11 @@ describe("checkout", () => {
     expect(s.sessions).toHaveLength(0);
   });
 
+  it("refuses to sell Pro while the site still points at the old $74.95 price", async () => {
+    process.env.STRIPE_PRICE_PREMIUM = "price_7495";
+    expect((await checkout({ plan: "premium", interval: "month" })).status).toBe(502);
+  });
+
   it("leaves only the newest checkout page payable", async () => {
     await checkout({ plan: "basic", interval: "month", intro: true });
     await checkout({ plan: "basic", interval: "month", intro: true });
@@ -221,6 +226,11 @@ describe("webhook", () => {
   it("keeps an existing $49.95 subscriber on Basic, with or without metadata", async () => {
     await event("customer.subscription.updated", subscribe({}, "price_4995", {}));
     expect(db.plan).toBe("basic");
+  });
+
+  it("keeps an existing $74.95 Pro subscriber on Pro", async () => {
+    await event("customer.subscription.updated", subscribe({}, "price_7495", {}));
+    expect(db.plan).toBe("premium");
   });
 
   it("moves to Pro after an upgrade although the subscription still says basic", async () => {

@@ -33,19 +33,19 @@ describe("site plan catalogue", () => {
     expect(basic.cta).toBe("trial");
   });
 
-  it("prices Pro (premium id) at $74.95", () => {
+  it("prices Pro (premium id) at $34.95", () => {
     const premium = getPlanById("premium");
-    expect(premium.monthlyPrice).toBe(74.95);
-    expect(premium.priceLabel).toBe("$74.95");
+    expect(premium.monthlyPrice).toBe(34.95);
+    expect(premium.priceLabel).toBe("$34.95");
     expect(premium.trialDays).toBe(3);
     expect(premium.highlighted).toBe(true);
     expect(premium.name).toBe("Pro");
   });
 
-  it("prices Enterprise at $199.95 as self-serve", () => {
+  it("prices Enterprise at $94.95 as self-serve", () => {
     const enterprise = getPlanById("enterprise");
-    expect(enterprise.monthlyPrice).toBe(199.95);
-    expect(enterprise.priceLabel).toBe("$199.95");
+    expect(enterprise.monthlyPrice).toBe(94.95);
+    expect(enterprise.priceLabel).toBe("$94.95");
     expect(enterprise.trialDays).toBe(0);
     expect(enterprise.cta).toBe("subscribe");
   });
@@ -53,16 +53,16 @@ describe("site plan catalogue", () => {
   it("uses matching Stripe unit amounts in cents", () => {
     expect(SITE_PLAN_PRICES_CENTS).toEqual({
       basic: 2900,
-      premium: 7495,
-      enterprise: 19995,
+      premium: 3495,
+      enterprise: 9495,
     });
   });
 
   it("prices annual plans at twelve months less 10%", () => {
     expect(ANNUAL_DISCOUNT_PERCENT).toBe(10);
     expect(annualPriceCents("basic")).toBe(31320);
-    expect(annualPriceCents("premium")).toBe(80946);
-    expect(annualPriceCents("enterprise")).toBe(215946);
+    expect(annualPriceCents("premium")).toBe(37746);
+    expect(annualPriceCents("enterprise")).toBe(102546);
     expect(planPriceCents("basic", "month")).toBe(2900);
     expect(planPriceCents("basic", "year")).toBe(31320);
   });

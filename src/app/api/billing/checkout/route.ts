@@ -18,6 +18,7 @@ import {
   formatUsdCents,
   introPriceCents,
   isIntroOfferPlan,
+  isPaidPlanId,
   isStripeConfigured,
   normalizeBillingInterval,
   planPriceCents,
@@ -88,13 +89,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Never sell Basic at a price other than the one on the page (e.g. the site
+    // Never sell a plan at a price other than the one on the page (e.g. the site
     // deployed before STRIPE_PRICE_BASIC points at the $29 price).
-    if (plan === "basic") {
-      const { unit_amount } = await stripe.prices.retrieve(priceId);
-      if (unit_amount !== planPriceCents(plan, interval)) {
-        throw new Error(`Stripe price ${priceId} is ${unit_amount}, the site shows ${planPriceCents(plan, interval)}`);
-      }
+    if (!isPaidPlanId(plan)) throw new Error(`Not a paid plan: ${plan}`);
+    const { unit_amount } = await stripe.prices.retrieve(priceId);
+    if (unit_amount !== planPriceCents(plan, interval)) {
+      throw new Error(`Stripe price ${priceId} is ${unit_amount}, the site shows ${planPriceCents(plan, interval)}`);
     }
 
     // An existing subscription is changed, never doubled. Stripe's confirmation
