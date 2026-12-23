@@ -32,8 +32,8 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
     <>
       <div className="flex flex-col items-center gap-4">
         <BillingIntervalToggle value={interval} onChange={setBillingInterval} />
-        <p className="inline-flex max-w-2xl items-start gap-2 rounded-xl border border-cyan/20 bg-cyan-soft px-4 py-2.5 text-left text-sm text-navy">
-          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden />
+        <p className="inline-flex max-w-2xl items-start gap-2 rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-2.5 text-left text-sm text-neutral-800">
+          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
           <span>
             <strong className="font-semibold">{t("earlyBirdTitle")}</strong>{" "}
             {t("earlyBirdBody", {
@@ -45,7 +45,7 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
         </p>
       </div>
 
-      <div className="mt-8 grid overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-card [gap:1px] md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid overflow-hidden border border-neutral-200 bg-neutral-200 [gap:1px] md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((plan) => {
           const basicMonthly = isIntroOfferPlan(plan.id, interval);
           const offer = basicMonthly && introEligible;
@@ -58,20 +58,20 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
             <article
               key={plan.id}
               data-testid={`plan-${plan.id}`}
-              className={`flex flex-col px-6 pb-8 ${featured ? "bg-white" : "bg-[#F6F7F8]"}`}
+              className={`flex flex-col px-6 pb-8 ${featured ? "bg-white" : "bg-neutral-100"}`}
             >
               <div className="flex h-9 justify-end">
                 {offer && (
-                  <span className="flex items-center bg-navy px-3 text-xs font-semibold text-white">
+                  <span className="flex items-center bg-neutral-900 px-3 text-xs font-medium text-white">
                     {t("introBadge", { intro })}
                   </span>
                 )}
                 {plan.highlighted && (
-                  <span className="flex items-center text-xs font-semibold text-cyan">{t("mostPopular")}</span>
+                  <span className="flex items-center text-xs font-medium text-neutral-500">{t("mostPopular")}</span>
                 )}
               </div>
-              <h2 className="mt-2 font-display text-xl font-semibold text-ink">{plan.name}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted md:min-h-[5.75rem]">
+              <h2 className="mt-2 text-xl font-medium text-neutral-900">{plan.name}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-500 md:min-h-[5.75rem]">
                 {plan.audience} {plan.description}
               </p>
               <div className="mt-6">
@@ -92,7 +92,7 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
                   }}
                 />
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-ink-muted md:min-h-[3.75rem]">
+              <p className="mt-3 text-xs leading-relaxed text-neutral-500 md:min-h-[3.75rem]">
                 {offer
                   ? t("introTerms", { intro, price })
                   : basicMonthly
@@ -101,14 +101,14 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
                       ? t("trialLine", { days: TRIAL_DAYS })
                       : ""}
               </p>
-              <div className="mt-4 border-t border-slate-200 pt-6">
+              <div className="mt-4 border-t border-neutral-200 pt-6">
                 {inherits && (
-                  <p className="mb-4 text-sm font-semibold text-ink">{t("everythingIn", { plan: inherits })}</p>
+                  <p className="mb-4 text-sm font-medium text-neutral-600">{t("everythingIn", { plan: inherits })}</p>
                 )}
                 <ul className="space-y-3.5">
                   {features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm text-ink-muted">
-                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-navy text-white">
+                    <li key={f} className="flex items-start gap-2.5 text-sm text-neutral-500">
+                      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white">
                         <Check className="h-2.5 w-2.5" strokeWidth={3.5} aria-hidden />
                       </span>
                       {f}

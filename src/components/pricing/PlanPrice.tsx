@@ -37,8 +37,9 @@ export default function PlanPrice({
   const t = useTranslations("pricing");
   const amountClass =
     size === "lg"
-      ? "font-display text-[2.75rem] font-medium leading-none tabular-nums tracking-tight text-ink"
+      ? "text-[2.75rem] font-medium leading-none tracking-tight text-neutral-900"
       : "font-display text-2xl font-bold tabular-nums text-ink";
+  const accentClass = size === "lg" ? "text-neutral-600" : "text-cyan";
   const noteClass = "mt-2 min-h-8 text-xs leading-snug";
 
   if (!isPaid(plan.id)) {
@@ -62,7 +63,7 @@ export default function PlanPrice({
           <span className={amountClass}>{formatUsdCents(Math.round(yearly / 12))}</span>
           <span className="text-sm text-ink-dim">{t("perMonth")}</span>
         </p>
-        <p className={`${noteClass} font-semibold text-emerald-700`}>
+        <p className={`${noteClass} font-semibold ${size === "lg" ? "text-neutral-600" : "text-emerald-700"}`}>
           <span className="mr-1.5 font-normal text-ink-dim line-through">{formatUsdCents(monthly)}</span>
           {t("billedYearly", { amount: formatUsdCents(yearly) })}
         </p>
@@ -93,7 +94,7 @@ export default function PlanPrice({
         <span className={amountClass}>{formatUsdCents(monthly)}</span>
         <span className="text-sm text-ink-dim"> {t("perMonth")}</span>
       </p>
-      <p className={`${noteClass} font-semibold text-cyan`}>
+      <p className={`${noteClass} font-semibold ${accentClass}`}>
         {showEarlyBird && isEarlyBirdPlan(plan.id, interval)
           ? t("earlyBirdPrice", {
               amount: formatUsdCents(Math.round((monthly * (100 - EARLY_BIRD.percentOff)) / 100)),

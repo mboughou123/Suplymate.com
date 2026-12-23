@@ -14,9 +14,9 @@ type Props = {
 };
 
 const BASE_CLASS =
-  "flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition active:translate-y-px";
-const SOLID_CLASS = `${BASE_CLASS} bg-navy text-white hover:bg-navy-mid`;
-const OUTLINE_CLASS = `${BASE_CLASS} border border-slate-300 text-ink hover:border-slate-400 hover:bg-white`;
+  "flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition active:translate-y-px";
+const SOLID_CLASS = `${BASE_CLASS} bg-neutral-900 text-white hover:bg-neutral-700`;
+const OUTLINE_CLASS = `${BASE_CLASS} border border-neutral-300 text-neutral-900 hover:border-neutral-400 hover:bg-white`;
 
 /**
  * Public pricing CTA. Signed-out users go to signup (plan remembered in the
