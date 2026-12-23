@@ -9,7 +9,10 @@ import {
   SITE_PLAN_PRICES_CENTS,
   TRIAL_DAYS,
   formatUsdCents,
+  introPriceCents,
+  planPriceCents,
 } from "@/lib/billing";
+import { introOfferForDisplay } from "@/lib/intro-offer";
 import PricingPlansGrid from "@/components/pricing/PricingPlansGrid";
 
 export async function generateMetadata({
@@ -28,7 +31,17 @@ export async function generateMetadata({
 const FREE = PLAN_LIMITS.free;
 const BASIC = PLAN_LIMITS.basic;
 
+const BASIC_MONTHLY = formatUsdCents(SITE_PLAN_PRICES_CENTS.basic);
+const INTRO = formatUsdCents(introPriceCents());
+
 const COMPARE_ROWS: { label: string; free: string; basic: string; premium: string; enterprise: string }[] = [
+  {
+    label: "Monthly price",
+    free: "$0",
+    basic: BASIC_MONTHLY,
+    premium: formatUsdCents(SITE_PLAN_PRICES_CENTS.premium),
+    enterprise: formatUsdCents(SITE_PLAN_PRICES_CENTS.enterprise),
+  },
   { label: "Supplier & product browsing", free: `${FREE.suppliersPerCategory} per category`, basic: "Unlimited", premium: "Unlimited", enterprise: "Unlimited" },
   { label: "Supplier phone, email & website", free: "Locked", basic: "Unlocked", premium: "Unlocked", enterprise: "Unlocked" },
   { label: "AI questions (Mate)", free: `${FREE.aiQuestionsPerMonth} / month`, basic: `${BASIC.aiQuestionsPerMonth} / month`, premium: "Unlimited", enterprise: "Unlimited + custom knowledge" },
@@ -45,6 +58,13 @@ export default async function PricingPage() {
   const t = await getTranslations("pricing");
   const session = await auth();
   const signedIn = Boolean(session?.user?.id);
+  const introEligible = await introOfferForDisplay(session?.user?.id);
+  const faqValues = {
+    days: TRIAL_DAYS,
+    intro: INTRO,
+    price: BASIC_MONTHLY,
+    yearly: formatUsdCents(planPriceCents("basic", "year")),
+  };
 
   return (
     <div className="bg-white">
@@ -58,7 +78,7 @@ export default async function PricingPage() {
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
             {t("pageTitle")}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-white/65 sm:text-lg">{t("pageSubtitle")}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-base text-white/65 sm:text-lg">{t("pageSubtitle", { intro: INTRO })}</p>
           <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-cyan-glow/40 bg-cyan/15 px-4 py-1.5 text-sm font-semibold text-cyan-glow">
             <Sparkles className="h-4 w-4" aria-hidden />
             {t("trialBadge")}
@@ -68,7 +88,7 @@ export default async function PricingPage() {
 
       {/* Plans — z-10 keeps the cards above the hero they overlap. */}
       <section className="container-page relative z-10 -mt-16 pb-16">
-        <PricingPlansGrid signedIn={signedIn} />
+        <PricingPlansGrid signedIn={signedIn} introEligible={introEligible} />
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-ink-dim">
           {t("billingNoteV2", {
             days: TRIAL_DAYS,
@@ -98,7 +118,11 @@ export default async function PricingPage() {
                 <tr key={row.label}>
                   <td className="px-4 py-3 font-medium text-ink">{row.label}</td>
                   <td className="px-4 py-3 text-ink-muted">{row.free}</td>
-                  <td className="px-4 py-3 text-ink-muted">{row.basic}</td>
+                  <td className="px-4 py-3 text-ink-muted">
+                    {row.basic === BASIC_MONTHLY && introEligible
+                      ? `${INTRO} ${t("introFirstMonth")}, ${t("introThen", { price: BASIC_MONTHLY })}`
+                      : row.basic}
+                  </td>
                   <td className="px-4 py-3 font-medium text-ink">{row.premium}</td>
                   <td className="px-4 py-3 text-ink-muted">{row.enterprise}</td>
                 </tr>
@@ -112,10 +136,10 @@ export default async function PricingPage() {
       <section className="container-page pb-24">
         <h2 className="text-heading-lg text-ink">{t("faqTitle")}</h2>
         <dl className="mt-6 grid gap-4 md:grid-cols-2">
-          {(["faq1", "faq2", "faq3", "faq4"] as const).map((k) => (
+          {(["faq5", "faq1", "faq2", "faq3", "faq4"] as const).map((k) => (
             <div key={k} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
-              <dt className="text-sm font-semibold text-ink">{t(`${k}q`)}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-ink-muted">{t(`${k}a`)}</dd>
+              <dt className="text-sm font-semibold text-ink">{t(`${k}q`, faqValues)}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-ink-muted">{t(`${k}a`, faqValues)}</dd>
             </div>
           ))}
         </dl>

@@ -7,6 +7,9 @@ import { getBillingState, isPaidPlanId, normalizeBillingInterval } from "@/lib/b
 import { hasFullAccessEmail } from "@/lib/full-access";
 import { ManageBillingButton } from "@/components/settings/BillingActions";
 import SubscriptionPlansPicker from "@/components/settings/SubscriptionPlansPicker";
+import { introOfferForDisplay } from "@/lib/intro-offer";
+import { getStripe } from "@/lib/stripe";
+import { subscriptionRenewal, type Renewal } from "@/lib/stripe-renewal";
 import { formatInvoiceAmount, listCustomerInvoices } from "@/lib/stripe-invoices";
 
 export default async function SubscriptionPage({
@@ -30,17 +33,38 @@ export default async function SubscriptionPage({
   const statusLabel = billing.status.charAt(0).toUpperCase() + billing.status.slice(1);
 
   let invoices: Awaited<ReturnType<typeof listCustomerInvoices>> = [];
+  let renewal: Renewal | null = null;
+  let subscribed = false;
   try {
     const billingIds = await prisma.user.findUnique({
       where: { id: user.id },
-      select: { stripeCustomerId: true },
+      select: { stripeCustomerId: true, stripeSubscriptionId: true },
     });
     if (billingIds?.stripeCustomerId) {
       invoices = await listCustomerInvoices(billingIds.stripeCustomerId);
     }
-  } catch {
-    invoices = [];
+    const stripe = getStripe();
+    if (stripe && billingIds?.stripeSubscriptionId) {
+      renewal = await subscriptionRenewal(stripe, billingIds.stripeSubscriptionId);
+      subscribed = renewal !== null;
+    }
+  } catch (err) {
+    console.error("[settings/subscription] Stripe lookup failed:", err instanceof Error ? err.message : err);
+    subscribed = subscribed || billing.plan.id !== "free";
   }
+  const introEligible = !subscribed && (await introOfferForDisplay(user.id));
+  const renewalText = !renewal
+    ? billing.renewalDate && billing.plan.id !== "free"
+      ? t("renews", { date: billing.renewalDate })
+      : t("noRenewal")
+    : renewal.kind === "ends"
+      ? t("endsOn", { date: renewal.date })
+      : renewal.amountCents === null
+        ? t("renews", { date: renewal.date })
+        : t("renewsFor", {
+            date: renewal.date,
+            amount: formatInvoiceAmount(renewal.amountCents, renewal.currency),
+          });
 
   const ownerAccess = hasFullAccessEmail(user.email);
 
@@ -80,8 +104,8 @@ export default async function SubscriptionPage({
                 <span className="h-1.5 w-1.5 rounded-full bg-current" />
                 {billing.trialing ? t("trialActive") : statusLabel}
               </span>
-              <span className="text-white/60">
-                {billing.renewalDate ? t("renews", { date: billing.renewalDate }) : t("noRenewal")}
+              <span className="text-white/80" data-testid="renewal">
+                {renewalText}
               </span>
             </div>
           </div>
@@ -100,6 +124,8 @@ export default async function SubscriptionPage({
         requestedPlan={requestedPlan}
         initialInterval={requestedInterval}
         autoStart={Boolean(requestedPlan) && !query.checkout}
+        introEligible={introEligible}
+        subscribed={subscribed}
       />
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">

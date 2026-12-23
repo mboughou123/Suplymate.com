@@ -24,7 +24,7 @@ export const ANNUAL_DISCOUNT_PERCENT = 10;
 
 /** Canonical monthly USD prices honoured by the site and by Stripe Price objects. */
 export const SITE_PLAN_PRICES_CENTS = {
-  basic: 4995,
+  basic: 2900,
   premium: 7495,
   enterprise: 19995,
 } as const;
@@ -55,8 +55,35 @@ export function formatUsdCents(cents: number): string {
 }
 
 /**
- * Early-bird launch offer, applied automatically at Checkout to monthly plans
- * while the Stripe coupon still has redemptions left (Stripe enforces the cap).
+ * First-month offer: $20 off the first invoice of Basic monthly, for customers
+ * who have never paid for a Suplymate subscription. Eligibility is decided on
+ * the server (see `@/lib/intro-offer`); the coupon is limited to Basic in Stripe.
+ */
+export const INTRO_OFFER = {
+  plan: "basic",
+  interval: "month",
+  couponId: "suplymate-basic-first-month-9",
+  amountOffCents: 2000,
+} as const;
+
+export function introCouponId(): string {
+  return process.env.STRIPE_INTRO_COUPON?.trim() || INTRO_OFFER.couponId;
+}
+
+/** What an eligible customer pays today. */
+export function introPriceCents(): number {
+  return SITE_PLAN_PRICES_CENTS[INTRO_OFFER.plan] - INTRO_OFFER.amountOffCents;
+}
+
+/** True for the one plan and billing period the first-month offer covers. */
+export function isIntroOfferPlan(plan: PlanId, interval: BillingInterval): boolean {
+  return plan === INTRO_OFFER.plan && interval === INTRO_OFFER.interval;
+}
+
+/**
+ * Early-bird launch offer, applied automatically at Checkout to Pro and
+ * Enterprise monthly while the Stripe coupon still has redemptions left (Stripe
+ * enforces the cap). Never on Basic, so it can't combine with the intro offer.
  */
 export const EARLY_BIRD = {
   couponId: "suplymate-early-bird",
@@ -64,6 +91,10 @@ export const EARLY_BIRD = {
   durationMonths: 3,
   maxRedemptions: 100,
 } as const;
+
+export function isEarlyBirdPlan(plan: PlanId, interval: BillingInterval): boolean {
+  return interval === "month" && (plan === "premium" || plan === "enterprise");
+}
 
 export function earlyBirdCouponId(): string {
   return process.env.STRIPE_EARLY_BIRD_COUPON?.trim() || EARLY_BIRD.couponId;
@@ -81,7 +112,7 @@ export type Plan = {
   audience: string;
   description: string;
   features: string[];
-  /** Paid plans include a free trial (days). */
+  /** Free trial in days. Basic only has it on annual billing: use `trialDaysFor`. */
   trialDays: number;
   cta: PlanCta;
   highlighted?: boolean;
@@ -221,6 +252,12 @@ export const PLANS: Plan[] = [
   },
 ];
 
+/** Free trial for a plan and billing period. Basic monthly has none: it is paid today. */
+export function trialDaysFor(plan: PlanId, interval: BillingInterval): number {
+  if (plan === "basic" && interval === "month") return 0;
+  return PLANS.find((p) => p.id === plan)?.trialDays ?? 0;
+}
+
 export function isStripeConfigured(): boolean {
   return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET);
 }
@@ -251,6 +288,20 @@ export function stripePriceIdFor(plan: PlanId, interval: BillingInterval = "mont
   return null;
 }
 
+// Replaced prices (comma-separated) that existing subscribers are still billed on.
+const LEGACY_PRICE_ENV: Record<PaidPlanId, Record<BillingInterval, string>> = {
+  basic: { month: "STRIPE_PRICE_BASIC_LEGACY", year: "STRIPE_PRICE_BASIC_ANNUAL_LEGACY" },
+  premium: { month: "STRIPE_PRICE_PREMIUM_LEGACY", year: "STRIPE_PRICE_PREMIUM_ANNUAL_LEGACY" },
+  enterprise: { month: "STRIPE_PRICE_ENTERPRISE_LEGACY", year: "STRIPE_PRICE_ENTERPRISE_ANNUAL_LEGACY" },
+};
+
+function legacyPriceIds(plan: PaidPlanId, interval: BillingInterval): string[] {
+  return (envValue(LEGACY_PRICE_ENV[plan][interval]) ?? "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean);
+}
+
 export type StripePriceMatch = { plan: PlanId; interval: BillingInterval | null };
 
 export function stripePriceMatch(priceId: string | null | undefined): StripePriceMatch {
@@ -258,7 +309,9 @@ export function stripePriceMatch(priceId: string | null | undefined): StripePric
   const paid: PaidPlanId[] = ["premium", "basic", "enterprise"];
   for (const plan of paid) {
     for (const interval of BILLING_INTERVALS) {
-      if (priceId === stripePriceIdFor(plan, interval)) return { plan, interval };
+      if (priceId === stripePriceIdFor(plan, interval) || legacyPriceIds(plan, interval).includes(priceId)) {
+        return { plan, interval };
+      }
     }
   }
   return { plan: "free", interval: null };
