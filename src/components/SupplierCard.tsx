@@ -36,7 +36,7 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
   const s = toDisplaySupplier(supplier);
 
   return (
-    <article className="glass-card glass-hover flex flex-col overflow-hidden p-0">
+    <article className="glass-card glass-hover flex h-full flex-col overflow-hidden p-0">
       {/* Banner + logo + company image */}
       <div
         className="relative h-24 overflow-hidden"
@@ -74,13 +74,13 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
           initials={s.logoText}
           gradient={s.logoGradient}
           name={s.name}
-          className="absolute -bottom-7 left-5 h-16 w-16 rounded-2xl text-xl font-extrabold shadow-cardHover ring-4 ring-white"
+          className="absolute -bottom-7 left-5 h-16 w-16 rounded-2xl shadow-cardHover ring-4 ring-white"
         />
       </div>
 
       <div className="flex flex-1 flex-col gap-4 px-5 pb-5 pt-9">
-        {/* Identity */}
-        <div>
+        {/* Identity — takes the spare height so products and buttons line up across a row */}
+        <div className="flex-1">
           <h3 className="text-base font-bold leading-tight text-ink">{s.name}</h3>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span className="inline-flex items-center gap-1 text-ink-muted">
@@ -134,6 +134,7 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
         </div>
 
         {/* Featured products */}
+        {s.products.length > 0 && (
         <div>
           <p className="mb-1.5 text-xs font-semibold text-ink-dim">
             Featured products
@@ -179,12 +180,13 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
             })}
           </div>
         </div>
+        )}
 
         {/* Actions */}
-        <div className="mt-auto flex gap-2 pt-1">
+        <div className="flex gap-2 pt-1">
           <Link
             href={`/supplier/${s.id}`}
-            className="btn-secondary flex-1 justify-center"
+            className="btn-secondary flex-1 justify-center whitespace-nowrap px-2"
           >
             {t("viewProfile")}
           </Link>
@@ -192,7 +194,7 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
             supplierId={s.id}
             supplierName={s.name}
             label={t("contactSupplier")}
-            className="btn-primary inline-flex flex-1 items-center justify-center gap-1.5"
+            className="btn-primary inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap px-2"
           />
         </div>
         <SupplierCardContact supplierId={s.id} supplierName={s.name} />

@@ -142,8 +142,7 @@ export const PRODUCTS_MENU: ProductsMenu = {
       descriptionKey: "products.watchDescription",
     },
     {
-      // Homepage "Products" band (photo grid of listed catalogue SKUs).
-      href: "/#products",
+      href: "/products",
       icon: "boxes",
       labelKey: "products.catalogue",
       descriptionKey: "products.catalogueDescription",
