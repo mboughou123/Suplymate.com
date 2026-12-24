@@ -227,10 +227,12 @@ const wordsOf = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 export function fillGaps(request: ClientRequest, source: string): ClientRequest {
   const table = parseListText(source);
   if (!table.isTable) return request;
-  const same = (a: RequestItem, b: RequestItem) => {
-    const said = new Set(wordsOf(`${a.item} ${a.grade ?? ""} ${a.dimensions ?? ""}`));
-    return wordsOf(b.item).every((w) => said.has(w));
+  const covers = (words: string, name: string) => {
+    const said = new Set(wordsOf(words));
+    return wordsOf(name).every((w) => said.has(w));
   };
+  // The model may have shortened the name: "Ball bearing" for "Ball bearing 6204".
+  const same = (a: RequestItem, b: RequestItem) => covers(`${a.item} ${a.grade ?? ""} ${a.dimensions ?? ""}`, b.item) || covers(b.item, a.item);
   const aligned = request.items.length === table.items.length;
   const items = request.items.map((item, i) => {
     const rows = table.items.filter((row) => same(item, row));
@@ -238,10 +240,28 @@ export function fillGaps(request: ClientRequest, source: string): ClientRequest 
     const row = aligned && same(item, table.items[i]) ? table.items[i] : rows.length === 1 ? rows[0] : null;
     const twins = request.items.filter((other) => row && same(other, row)).length;
     if (!row || (!aligned && twins > 1)) return item;
-    return { ...item, grade: item.grade ?? row.grade, dimensions: item.dimensions ?? row.dimensions, quantity: item.quantity ?? row.quantity };
+    // The client's own wording wins: it holds the part number.
+    const name = covers(row.item, item.item) ? row.item : item.item;
+    // A part number the model filed under "grade" is back in the name.
+    const grade = item.grade && covers(name, item.grade) ? null : item.grade;
+    return { ...item, item: name, grade: grade ?? row.grade, dimensions: item.dimensions ?? row.dimensions, quantity: item.quantity ?? row.quantity };
   });
   // Fewer items than table rows: the buyer must know something may be missing.
   return { ...request, items, incomplete: request.incomplete || table.incomplete || items.length < table.items.length };
+}
+
+/**
+ * Models like to add an obvious material ("steel" for a bolt). Keep it only
+ * when the client wrote it on that line; matching treats it as a requirement.
+ */
+function withStatedMaterial(i: RequestItem, source: string | null): RequestItem {
+  if (!i.material) return i;
+  const has = (line: string, words: string) => {
+    const said = new Set(wordsOf(line));
+    return wordsOf(words).every((w) => said.has(w));
+  };
+  const lines = source ? source.split("\n").filter((l) => has(l, i.item)) : [i.item];
+  return lines.some((l) => has(l, i.material!)) ? i : { ...i, material: null };
 }
 
 /** "Hex bolt M10 x 40" + "M10 x 40": say the size once. */
@@ -287,7 +307,7 @@ export async function readRequest(file: Attachment, note: string): Promise<Clien
   const wanted = note ? parseRequirement(note) : null;
   return {
     ...request,
-    items: request.items.map(withoutRepeatedSize),
+    items: request.items.map((i) => withoutRepeatedSize(withStatedMaterial(i, file.kind === "text" ? file.text : null))),
     incomplete: request.incomplete || cut,
     // What the buyer typed next to the file wins over what the file says.
     sourceCountry: (wanted && !wanted.isDestination ? wanted.country : null) ?? (request.sourceCountry ? detectCountry(request.sourceCountry) : null),
