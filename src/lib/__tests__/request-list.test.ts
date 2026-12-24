@@ -90,7 +90,7 @@ describe("with a model", () => {
     model.chat.mockResolvedValue(JSON.stringify({ items: seen }));
     const file = await readAttachment(fixture("parts-list.xlsx"));
     const r = await readRequest(file, "");
-    expect(r.items.map((i) => i.grade)).toEqual(["DX51D", "8.8", "6204", "6063", "PE100", "EN388"]);
+    expect(r.items.map((i) => i.grade)).toEqual(["DX51D", "8.8", null, "6063", "PE100", "EN388"]);
     expect(r.items[5].quantity).toBe("100 pairs");
     expect(r.incomplete).toBe(false);
 
@@ -98,7 +98,27 @@ describe("with a model", () => {
     model.chat.mockResolvedValue(JSON.stringify({ items: seen.slice(1) }));
     const short = await readRequest(file, "");
     expect(short.incomplete).toBe(true);
-    expect(short.items.map((i) => i.grade)).toEqual(["8.8", "6204", "6063", "PE100", "EN388"]);
+    expect(short.items.map((i) => i.grade)).toEqual(["8.8", null, "6063", "PE100", "EN388"]);
+  });
+
+  // Copied from the live site, 24 December 2026.
+  it("checks the live model's answer against the file", async () => {
+    model.on = true;
+    model.chat.mockResolvedValue(JSON.stringify({ items: [
+      { item: "Galvanized steel sheet", material: "steel", grade: "DX51D", dimensions: "1200 x 2400 x 2 mm", quantity: "500 pcs", search: "galvanized steel sheet" },
+      { item: "Hex bolt", material: "steel", grade: "8.8", dimensions: "M10 x 40", quantity: "2000 pcs", search: "steel hex bolt" },
+      { item: "Ball bearing", material: null, grade: null, dimensions: null, quantity: "300 pcs", search: "ball bearing" },
+      { item: "Aluminium profile", material: "aluminium", grade: "6063", dimensions: "40 x 40", quantity: "1200 m", search: "aluminium profile" },
+      { item: "HDPE pipe", material: "HDPE", grade: "PE100", dimensions: "DN110", quantity: "800 m", search: "HDPE pipe" },
+      { item: "Safety gloves", material: null, grade: "EN388", dimensions: null, quantity: "100 pairs", search: "safety gloves" },
+    ] }));
+    const r = await readRequest(await readAttachment(fixture("parts-list.xlsx")), "");
+    expect(r.items.map((i) => i.item)).toEqual(["Galvanized steel sheet", "Hex bolt", "Ball bearing 6204", "Aluminium profile", "HDPE pipe", "Safety gloves"]);
+    expect(r.items.map((i) => i.material)).toEqual(["steel", null, null, "aluminium", "HDPE", null]);
+    const block = matchRequest(await getSuppliersFromDb(), r, null);
+    expect(block.items.map((i) => i.matches.length)).toEqual([3, 3, 3, 2, 2, 0]);
+    expect(block.items[1].matches.map((m) => m.supplier.name)).toContain("Bulten AB");
+    expect(block.combined[0].items).toEqual([1, 2]);
   });
 
   it("never gives an item the grade of a similar line", async () => {
