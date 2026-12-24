@@ -240,7 +240,7 @@ export const MATERIAL_CATALOG: MaterialCatalogEntry[] = [
     grades: ["Float 4–12 mm", "Tempered (toughened)", "Laminated (safety)", "Low-E coated"],
     alternatives: ["Polycarbonate", "Acrylic (PMMA)"],
     priceDrivers: ["Natural gas (furnaces)", "Soda ash", "Regional float capacity"],
-    manufacturingNotes: ["Processing (cutting, tempering) must happen before tempering", "Packaging and crating matter for export"],
+    manufacturingNotes: ["Cutting and other processing must happen before tempering", "Packaging and crating matter for export"],
     aliases: ["float glass", "tempered glass", "glazing"],
     unit: "USD/m²",
   },

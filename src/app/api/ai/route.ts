@@ -5,6 +5,7 @@ import { aiQuotaExceededMessage, aiQuotaFor, quotaFrom, type AiQuota } from "@/l
 import { getViewer } from "@/lib/viewer-entitlements";
 import { runAssistant, engineStatus, MAX_MESSAGE_LENGTH, MAX_HISTORY_MESSAGES } from "@/lib/ai/aiService";
 import { ATTACHMENT_MAX_BYTES, AttachmentError, readAttachment, type Attachment } from "@/lib/ai/attachment";
+import { loadMateCopy, sayKnown } from "@/lib/ai/mate-copy";
 import { ensureConversation, loadLatestConversation, persistTurn } from "@/lib/ai/conversation-store";
 import { pricingStatus } from "@/lib/pricing/pricingService";
 
@@ -60,15 +61,19 @@ export async function POST(request: Request) {
   const session = await auth();
   const userId = session?.user?.id ?? null;
 
+  const locale = new URL(request.url).searchParams.get("locale") ?? undefined;
+  const copy = await loadMateCopy(locale);
+  const say = (text: string) => sayKnown(text, copy);
+
   // Read the request first: a file Mate cannot open must not use up a question.
-  let body: { message?: unknown; history?: unknown; conversationId?: unknown };
+  let body: { message?: unknown; history?: unknown; conversationId?: unknown; parseAs?: unknown };
   let attachment: Attachment | null = null;
   try {
     if (request.headers.get("content-type")?.startsWith("multipart/form-data")) {
       const limit = rateLimit(`ai-file:${userId ?? clientIp(request)}`, 10, 60_000);
       if (!limit.ok) {
         return NextResponse.json(
-          { error: `You're sending files too quickly. Please wait ${limit.resetInSeconds}s and try again.` },
+          { error: say(`You're sending files too quickly. Please wait ${limit.resetInSeconds}s and try again.`) },
           { status: 429 },
         );
       }
@@ -84,17 +89,19 @@ export async function POST(request: Request) {
     }
   } catch (err) {
     const error = err instanceof AttachmentError ? err.message : "Invalid request.";
-    return NextResponse.json({ error, ...(err instanceof AttachmentError ? { code: "attachment" } : {}) }, { status: 400 });
+    return NextResponse.json({ error: say(error), ...(err instanceof AttachmentError ? { code: "attachment" } : {}) }, { status: 400 });
   }
 
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  if (!message && !attachment) return NextResponse.json({ error: "Message is required." }, { status: 400 });
+  if (!message && !attachment) return NextResponse.json({ error: say("Message is required.") }, { status: 400 });
   if (message.length > MAX_MESSAGE_LENGTH) {
     return NextResponse.json(
-      { error: `Message is too long (max ${MAX_MESSAGE_LENGTH} characters).` },
+      { error: say(`Message is too long (max ${MAX_MESSAGE_LENGTH} characters).`) },
       { status: 400 },
     );
   }
+
+  const parseAs = typeof body.parseAs === "string" ? body.parseAs.slice(0, 300) : undefined;
 
   let guestRemaining: number | null = null;
   let aiQuota: AiQuota | null = null;
@@ -103,7 +110,7 @@ export async function POST(request: Request) {
     const limit = rateLimit(`ai:${userId}`, 20, 60_000);
     if (!limit.ok) {
       return NextResponse.json(
-        { error: `You're sending messages too quickly. Please wait ${limit.resetInSeconds}s and try again.` },
+        { error: say(`You're sending messages too quickly. Please wait ${limit.resetInSeconds}s and try again.`) },
         { status: 429 },
       );
     }
@@ -138,7 +145,7 @@ export async function POST(request: Request) {
   const threadId = userId ? await ensureConversation(userId, conversationId, said) : null;
 
   try {
-    const result = await runAssistant({ message, history, attachment });
+    const result = await runAssistant({ message, history, attachment, locale: copy.locale, parseAs });
     if (userId) {
       await persistTurn(threadId, said, result.reply);
       const used = aiQuota ? aiQuota.used + 1 : 0;
@@ -151,10 +158,10 @@ export async function POST(request: Request) {
     }
     return NextResponse.json({ ...result, conversationId: null, guest: true, guestRemaining });
   } catch (err) {
-    if (err instanceof AttachmentError) return NextResponse.json({ error: err.message, code: "attachment" }, { status: 400 });
+    if (err instanceof AttachmentError) return NextResponse.json({ error: say(err.message), code: "attachment" }, { status: 400 });
     console.error("[api/ai] assistant turn failed:", err instanceof Error ? err.message : err);
     return NextResponse.json(
-      { error: "The assistant is temporarily unavailable. Please try again in a moment." },
+      { error: say("The assistant is temporarily unavailable. Please try again in a moment.") },
       { status: 503 },
     );
   }

@@ -885,13 +885,13 @@
     "saveChanges": "Wijzigingen opslaan",
     "currentPlan": "Huidig abonnement",
     "trialActive": "Gratis proefperiode actief",
-    "trialNote": "3-day free trial on all paid plans",
-    "renews": "Renews {date}",
+    "trialNote": "3 dagen gratis proberen bij Basic en Pro",
+    "renews": "Wordt verlengd op {date}",
     "noRenewal": "Geen verlenging – gratis abonnement",
     "billingUnavailable": "Online betalen is nog niet beschikbaar. Tot die tijd verandert uw abonnement niet.",
     "availablePlans": "Beschikbare abonnementen",
     "yourPlan": "Uw abonnement",
-    "startTrial": "Start 3-day free trial",
+    "startTrial": "Start 3 dagen gratis",
     "upgrade": "Abonneren",
     "talkToSales": "Contact met sales",
     "manageBilling": "Abonnement beheren",
@@ -959,27 +959,27 @@
   },
   "pricing": {
     "pageEyebrow": "Prijzen",
-    "pageTitle": "Simple plans. 3-day free trial.",
-    "pageSubtitle": "Start free, upgrade when AI-powered sourcing starts saving you time. Every paid plan begins with a 3-day free trial — cancel any time.",
-    "trialBadge": "3-day free trial on all paid plans",
-    "perMonth": "/month",
-    "forever": "forever",
+    "pageTitle": "Eenvoudige abonnementen. 3 dagen gratis proberen.",
+    "pageSubtitle": "Begin gratis en stap over op een hoger abonnement zodra inkopen met AI u tijd bespaart. Basic en Pro beginnen met een gratis proefperiode van 3 dagen; u kunt op elk moment opzeggen.",
+    "trialBadge": "3 dagen gratis proberen bij Basic en Pro",
+    "perMonth": "/maand",
+    "forever": "voor altijd",
     "custom": "Op maat",
-    "ctaFree": "Get started free",
-    "ctaTrial": "Start 3-day free trial",
+    "ctaFree": "Gratis beginnen",
+    "ctaTrial": "Start 3 dagen gratis",
     "ctaSales": "Contact met sales",
-    "ctaCurrent": "Your current plan",
+    "ctaCurrent": "Uw huidige abonnement",
     "billingNote": "Prices in USD. Billing is handled securely by Stripe; your trial converts to a paid subscription only after 3 days unless you cancel.",
     "billingUnavailable": "Online checkout is being connected. Plans and trials will be available shortly — browse everything on the Free plan meanwhile.",
     "compareTitle": "Wat is inbegrepen",
     "faqTitle": "Vragen",
-    "faq1q": "What happens after the 3-day trial?",
-    "faq1a": "Your card is charged for the plan you chose unless you cancel before the trial ends. You keep everything you saved either way.",
-    "faq2q": "Is the Free plan really free?",
+    "faq1q": "Wat gebeurt er na de proefperiode van 3 dagen?",
+    "faq1a": "Het gekozen abonnement wordt van uw kaart afgeschreven, tenzij u vóór het einde van de proefperiode opzegt. Alles wat u hebt bewaard, houdt u in beide gevallen.",
+    "faq2q": "Is het Free-abonnement echt gratis?",
     "faq2a": "Ja. Blader door leveranciers (5 per categorie), lees basisintroducties, bekijk 3 maanden prijsgrafieken, bewaar tot 5 leveranciers en stel Mate 5 vragen per maand, zonder creditcard.",
-    "faq3q": "Can I switch plans?",
-    "faq3a": "Any time from Settings → Subscription. Upgrades apply immediately; downgrades apply at the end of the billing period.",
-    "faq4q": "Do you offer team or enterprise pricing?",
+    "faq3q": "Kan ik van abonnement wisselen?",
+    "faq3a": "Op elk moment via Instellingen → Abonnement. Upgrades gaan direct in; downgrades gaan in aan het einde van de factuurperiode.",
+    "faq4q": "Hebt u prijzen voor teams of grote ondernemingen?",
     "faq4a": "Enterprise kost $199.95/maand (of 10% minder bij jaarlijkse facturering) voor meerdere gebruikers, inkoopworkflows, API-toegang en aangepaste AI-kennis. Abonneer je via deze pagina of via Instellingen → Abonnement.",
     "billingPeriod": "Factuurperiode",
     "billingMonthly": "Maandelijks",
@@ -991,7 +991,9 @@
     "earlyBirdTitle": "Early-bird-toegang:",
     "earlyBirdBody": "{percent}% korting op je eerste {months} maanden van elk maandabonnement, voor de eerste {spots} abonnees. Wordt automatisch toegepast bij het afrekenen.",
     "trialLine": "{days} dagen gratis proberen",
-    "billingNoteV2": "Prijzen in USD. Facturering verloopt veilig via Stripe. Basic en Pro starten met een gratis proefperiode van {days} dagen en gaan daarna over in een betaald abonnement, tenzij je opzegt. Jaarabonnementen besparen {percent}%. Enterprise kost {enterprise}/maand."
+    "billingNoteV2": "Prijzen in USD. Facturering verloopt veilig via Stripe. Basic en Pro starten met een gratis proefperiode van {days} dagen en gaan daarna over in een betaald abonnement, tenzij je opzegt. Jaarabonnementen besparen {percent}%. Enterprise kost {enterprise}/maand.",
+    "mostPopular": "Meest gekozen",
+    "ctaSubscribe": "Abonneren"
   },
   "about": {
     "eyebrow": "Over Suplymate",
@@ -2146,5 +2148,354 @@
     "send": "Reageren",
     "sending": "Versturen…",
     "notFound": "Dit bericht bestaat niet of is verwijderd."
+  },
+  "plans": {
+    "free": {
+      "audience": "Voor gebruikers die Suplymate verkennen.",
+      "description": "Ontdek de waarde van inkopen met AI voordat u betaalt.",
+      "features": {
+        "browse": "Leveranciers bekijken",
+        "results": "{results} leveranciers- en productresultaten per categorie",
+        "intro": "Basisintroductie van leveranciers",
+        "questions": "{questions} AI-vragen per maand",
+        "saved": "Tot {saved} leveranciers bewaren",
+        "charts": "{months} maanden prijsgrafieken",
+        "message": "Berichten sturen aan leveranciers op Suplymate"
+      }
+    },
+    "basic": {
+      "audience": "Voor individuele inkopers die regelmatig inkopen.",
+      "description": "Onbeperkt bladeren en volledige contactgegevens van leveranciers.",
+      "features": {
+        "browse": "Onbeperkt leveranciers en producten bekijken",
+        "contacts": "Leveranciersgegevens ontgrendelen: telefoon, e-mail en website",
+        "questions": "{questions} AI-vragen per maand",
+        "charts": "{months} maanden prijsgrafiekgegevens",
+        "saved": "Onbeperkt leveranciers bewaren",
+        "alerts": "Prijsmeldingen",
+        "message": "Berichten aan leveranciers en offerteaanvragen",
+        "comparisons": "Leveranciers vergelijken"
+      }
+    },
+    "premium": {
+      "audience": "Voor teams die in meerdere categorieën inkopen.",
+      "description": "Alles ontgrendeld: onbeperkte AI, volledige prijsgeschiedenis en analyses.",
+      "features": {
+        "inherits": "Alles van Basic",
+        "questions": "Onbeperkt AI-vragen",
+        "history": "Volledige prijsgeschiedenis en analyses",
+        "matching": "Geavanceerde leveranciersmatching",
+        "quotes": "Offertes vergelijken",
+        "reports": "Inkooprapporten exporteren",
+        "team": "Teamwerkruimtes",
+        "support": "Ondersteuning met voorrang"
+      }
+    },
+    "enterprise": {
+      "audience": "Voor inkooporganisaties.",
+      "description": "Inkoopworkflows voor meerdere gebruikers, API-toegang en aangepaste AI-kennis.",
+      "features": {
+        "inherits": "Alles van Pro",
+        "users": "Meerdere gebruikers en teambeheer",
+        "workflows": "Inkoopworkflows",
+        "api": "API-toegang",
+        "knowledge": "Aangepaste AI-kennis",
+        "integrations": "Leveranciersintegraties op maat",
+        "security": "Beveiliging op enterpriseniveau",
+        "support": "Persoonlijke ondersteuning"
+      }
+    },
+    "compare": {
+      "rows": {
+        "browsing": "Leveranciers & producten bekijken",
+        "contacts": "Telefoon, e-mail & website van leveranciers",
+        "questions": "AI-vragen (Mate)",
+        "saved": "Bewaarde leveranciers",
+        "history": "Geschiedenis in prijsgrafieken",
+        "alerts": "Prijsmeldingen",
+        "messaging": "Berichten & offerteaanvragen",
+        "quotes": "Offertes vergelijken & rapporten",
+        "users": "Gebruikers",
+        "support": "Ondersteuning"
+      },
+      "perCategory": "{count} per categorie",
+      "perMonth": "{count} / maand",
+      "upTo": "Tot {count}",
+      "months": "{count} maanden",
+      "unlimited": "Onbeperkt",
+      "unlimitedKnowledge": "Onbeperkt + aangepaste kennis",
+      "locked": "Vergrendeld",
+      "unlocked": "Ontgrendeld",
+      "fullHistory": "Volledige geschiedenis",
+      "included": "Inbegrepen",
+      "includedApi": "Inbegrepen + API",
+      "workflows": "Workflows",
+      "teamWorkspaces": "Teamwerkruimtes",
+      "multipleUsers": "Meerdere + teambeheer",
+      "community": "Community",
+      "email": "E-mail",
+      "priority": "Met voorrang",
+      "dedicated": "Persoonlijk"
+    }
+  },
+  "mateWorkspace": {
+    "online": "Online",
+    "eyebrow": "Maak kennis met Mate, uw AI-inkoopexpert",
+    "titleStart": "Slimmer inkopen",
+    "titleAccent": "met AI.",
+    "subtitle": "Vind leveranciers, vergelijk prijzen, begrijp materialen en neem betere inkoopbeslissingen met een AI die is getraind voor industriële inkoop.",
+    "placeholder": "Beschrijf wat u nodig hebt of voeg een onderdelenlijst toe…",
+    "followUp": "Stel een vervolgvraag…",
+    "attachHint": "Hebt u een onderdelenlijst? Voeg deze toe als Excel, CSV, PDF, Word of foto. Suplymate bewaart het bestand niet.",
+    "examples": {
+      "aluminum": "Zoek aluminiumleveranciers in Californië.",
+      "steel": "Ik heb 10 ton staal nodig, geleverd in San Diego.",
+      "grades": "Wat is het verschil tussen aluminium 6061 en 7075?",
+      "house": "Ik wil een huis bouwen. Welke materialen heb ik nodig?",
+      "prices": "Vergelijk de prijzen van staal, aluminium en roestvrij staal.",
+      "startup": "Ik start een productiebedrijf. Naar welke leveranciers moet ik zoeken?"
+    },
+    "capabilities": {
+      "matches": "Echte vermelde leveranciers, beoordeeld op prijs, levering, kwaliteit, locatie en vertrouwen, met de redenen erbij.",
+      "prices": "Materiaalprijzen uit de catalogus naast elkaar, met bij elke regel de bron.",
+      "materials": "Eigenschappen, kwaliteiten, alternatieven, prijsbepalende factoren en aandachtspunten bij productie.",
+      "strategy": "Een plan in 8 stappen van behoefte tot gekozen leverancier, ook geschikt voor beginners."
+    },
+    "tabs": {
+      "matches": "Passende leveranciers",
+      "prices": "Prijsvergelijking",
+      "materials": "Materiaalkennis",
+      "strategy": "Inkoopstrategie"
+    },
+    "empty": {
+      "matches": "Vraag naar leveranciers, bijvoorbeeld ‘Zoek aluminiumleveranciers in Californië’. De matches verschijnen dan hier, met de redenen die Suplymate op basis van elke vermelding kan onderbouwen.",
+      "prices": "Vraag naar prijzen, bijvoorbeeld ‘Vergelijk de prijzen van staal en aluminium’, en u ziet een vergelijkingstabel met bronnen.",
+      "materials": "Vraag naar een materiaal, bijvoorbeeld ‘Aluminium 6061 of 7075’, en u krijgt eigenschappen, kwaliteiten en alternatieven.",
+      "strategy": "Vraag om een plan, bijvoorbeeld ‘Ik start een productiebedrijf’, en u krijgt een inkoopstrategie in 8 stappen."
+    },
+    "view": {
+      "supplier_matches": "Passende leveranciers bekijken",
+      "request_matches": "Leveranciers per artikel bekijken",
+      "material_intel": "Materiaalkennis bekijken",
+      "price_comparison": "Prijsvergelijking bekijken",
+      "sourcing_plan": "Inkoopplan bekijken"
+    },
+    "workflowLabel": "Inkoopproces",
+    "workflow": {
+      "requirement": "Behoefte",
+      "material": "Materiaal bepalen",
+      "discovery": "Leveranciers vinden",
+      "price": "Prijzen vergelijken",
+      "delivery": "Levering vergelijken",
+      "matching": "Leveranciersmatching",
+      "contact": "Contact met leverancier"
+    },
+    "newConversation": "Nieuw gesprek",
+    "searching": "Vermelde leveranciers doorzoeken…",
+    "comparing": "Opties vergelijken…",
+    "working": "Bezig…",
+    "questionsLeft": "Nog {remaining} van {limit} AI-vragen deze maand",
+    "upgrade": "Upgraden",
+    "guestLeft": "{count, plural, one {Gastmodus · nog # gratis vraag} other {Gastmodus · nog # gratis vragen}}",
+    "guestSignIn": "Log in om uw gesprek te bewaren",
+    "verifyNote": "Mate gebruikt gegevens van Suplymate voor leveranciers en prijzen. Controleer belangrijke beslissingen.",
+    "signIn": "Inloggen",
+    "signInTitle": "Log in om Mate iets te vragen",
+    "signInBody": "Gratis accounts bevatten AI-vragen, leveranciersmatching en materiaalkennis.",
+    "guestLimitTitle": "U hebt uw 3 gratis vragen gebruikt. Log in om Mate vragen te blijven stellen",
+    "guestLimitBody": "Gratis accounts bevatten {count} AI-vragen per maand, bewaarde gesprekken, leveranciersmatching en materiaalkennis.",
+    "quotaTitle": "U hebt uw {count} AI-vragen van deze maand gebruikt",
+    "quotaTitleUnknown": "U hebt uw limiet voor AI-vragen bereikt",
+    "quotaBody": "Basic bevat {count} vragen per maand; Pro en Enterprise zijn onbeperkt.",
+    "retry": "Opnieuw proberen",
+    "somethingWrong": "Er is iets misgegaan.",
+    "removeFile": "{name} verwijderen",
+    "attach": "Onderdelenlijst toevoegen",
+    "ask": "Vraag het Mate",
+    "stop": "Stoppen",
+    "engine": {
+      "openai": "Live AI + Suplymate-gegevens",
+      "demo": "Demotekst · echte gegevens",
+      "fallback": "AI offline · echte gegevens",
+      "connecting": "Verbinding maken…"
+    },
+    "workspace": "Werkruimte",
+    "materialsLink": "Materialen",
+    "getStarted": "Aan de slag",
+    "shortlisted": "{count} van {total} vermelde leveranciers op de shortlist",
+    "verified": "Geverifieerd",
+    "listed": "Vermeld",
+    "why": "Waarom",
+    "moq": "MOQ {value}",
+    "quoteOnRequest": "Offerte op aanvraag",
+    "profile": "Profiel",
+    "contact": "Contact",
+    "listingCompleteness": "Volledigheid van vermelding",
+    "notAvailable": "n.b.",
+    "table": {
+      "material": "Materiaal",
+      "price": "Prijs",
+      "day": "24 u",
+      "month": "30 d",
+      "signal": "Signaal",
+      "source": "Bron",
+      "reference": "referentie",
+      "monthlyOnly": "Maandelijkse benchmark, geen dagkoers",
+      "referenceNote": "Regels met ‘referentie’ zijn indicatieve basisreeksen, geen live koersen."
+    },
+    "request": {
+      "checked": "{count, plural, one {# artikel} other {# artikelen}} vergeleken met {total} vermelde leveranciers",
+      "deliverTo": "Leveren in {place}",
+      "deadline": "Deadline: {date}",
+      "combined": "Kan meerdere artikelen offreren",
+      "items": "Artikelen {list}",
+      "none": "Nog geen vermelde leverancier voor dit artikel."
+    },
+    "planTitle": "AI-inkoopplan",
+    "plan": {
+      "requirements": {
+        "title": "Eisen vastleggen",
+        "detail": "Leg het volgende vast: wat het onderdeel of materiaal moet kunnen, {quantity}, de gewenste leverdatum{where} en alle certificeringen die u nodig hebt (bijv. ISO 9001, CE, voedselcontact). Vage eisen leveren vage offertes op."
+      },
+      "yourQuantity": "uw hoeveelheid en hoe vaak u nabestelt",
+      "whereTo": " (bestemming: {place})",
+      "anyMaterial": "het materiaal of onderdeel dat u nodig hebt",
+      "materials": {
+        "title": "Materialen bepalen",
+        "detail": "U noemde {materials}. Gangbare kwaliteiten: {grades}. Alternatieven waarvoor een prijsaanvraag loont: {alternatives}.",
+        "detailUnknown": "Kies eerst de materiaalgroep (metalen, bouw, verpakking, componenten…) en daarna de exacte kwaliteit of specificatie. Gebruik Materiaalkennis om eigenschappen en typische toepassingen te vergelijken.",
+        "askGrade": "vraag de leverancier naar de standaardkwaliteit",
+        "action": "Materialen openen"
+      },
+      "suppliers": {
+        "title": "Leveranciers vinden",
+        "detail": "{count, plural, one {Suplymate vond # vermelde leverancier voor {materials}.} other {Suplymate vond # vermelde leveranciers voor {materials}.}} Zet er 3–5 op uw shortlist en lees hun profielen, certificeringen en reviews.",
+        "detailNone": "Zoek in het overzicht naar leveranciers voor {materials}{where} en zet er 3–5 op uw shortlist. Geef de voorkeur aan geverifieerde profielen en aan profielen met echte foto’s en certificeringen.",
+        "action": "Leveranciers bekijken"
+      },
+      "prices": {
+        "title": "Prijzen vergelijken",
+        "detail": "Vraag elke leverancier op uw shortlist om dezelfde specificatie en Incoterm (bijv. FOB of CIF), zodat de offertes vergelijkbaar zijn. Volg de prijsgrafiek van het materiaal om te zien of de markt stijgt of daalt.",
+        "action": "Prijsgrafieken"
+      },
+      "delivery": {
+        "title": "Levering vergelijken",
+        "detail": "Vergelijk de opgegeven levertijden, de transportroute{where} en de MOQ. Een lagere stukprijs met een levertijd van 12 weken is vaak duurder zodra u voorraadtekorten meerekent."
+      },
+      "contact": {
+        "title": "Contact met leveranciers",
+        "detail": "Start een gesprek vanuit het leveranciersprofiel. Vraag naar flexibiliteit in de MOQ, monsters, betalingsvoorwaarden en wie verantwoordelijk is voor de kwaliteitsinspectie."
+      },
+      "quotes": {
+        "title": "Offertes aanvragen",
+        "detail": "Stuur één gestructureerde offerteaanvraag naar uw shortlist met hoeveelheid, specificatie, bestemming en deadline. Suplymate bewaart alle offertes op één plek, zodat u ze kunt vergelijken.",
+        "action": "Mijn offerteaanvragen"
+      },
+      "select": {
+        "title": "Leverancier kiezen",
+        "detail": "Weeg prijs, levertijd, kwaliteitsbewijs en vertrouwen af, niet alleen de prijs. Bestel een betaald monster vóór de eerste bulkorder en leg de voorwaarden schriftelijk vast."
+      }
+    },
+    "reply": {
+      "foundInFile": "{count, plural, one {Ik heb # artikel gevonden in {file}.} other {Ik heb # artikelen gevonden in {file}.}}",
+      "foundInRequest": "{count, plural, one {Ik heb # artikel gevonden in uw aanvraag.} other {Ik heb # artikelen gevonden in uw aanvraag.}}",
+      "allMatched": "Voor al deze artikelen is er een passende leverancier op Suplymate.",
+      "oneMatched": "Hiervoor is er een passende leverancier op Suplymate.",
+      "someMatched": "{count, plural, one {Voor # daarvan is er een passende leverancier op Suplymate.} other {Voor # daarvan is er een passende leverancier op Suplymate.}}",
+      "noSupplier": "nog geen vermelde leverancier",
+      "best": "{supplier} lijkt {count} van de artikelen te kunnen offreren ({list}). Dat kan u aparte bestellingen besparen.",
+      "noted": "Ook genoteerd: {terms}.",
+      "deliveryTo": "levering in {place}",
+      "deadline": "deadline {date}",
+      "incomplete": "De lijst is langer dan ik in één keer kan verwerken, of sommige regels waren onduidelijk. Controleer dus of er artikelen ontbreken en stuur die apart.",
+      "check": "Vergelijk de lijst met uw origineel. Leveranciers publiceren hier geen exacte maten, voorraad of prijzen, dus vraag die na wanneer u contact opneemt.",
+      "noItems": "Ik heb uw bestand gelezen, maar er geen producten in gevonden om in te kopen. Mate werkt het best met één product per regel, met materiaal, maat en hoeveelheid. U kunt de lijst ook hier typen.",
+      "itemCount": "{count, plural, one {# artikel} other {# artikelen}}",
+      "offline": "Ik kan nu geen volledig antwoord schrijven. De kaarten tonen wat ik in de gegevens van Suplymate heb gevonden. Probeer het zo meteen opnieuw."
+    },
+    "known": {
+      "ratedReviews": "Beoordeeld met {rating}/5 op basis van {count} openbare reviews",
+      "rated": "Beoordeeld met {rating}/5",
+      "noRating": "Nog geen openbare beoordeling",
+      "completeness": "Volledigheid van vermelding: {score}/100",
+      "basedIn": "Gevestigd in {place}",
+      "shipsTo": "Levert aan {place}",
+      "sameRegion": "Zelfde regio ({region})",
+      "notLocated": "Volgens de vermelding niet gevestigd in en geen levering aan {place}",
+      "noLeadTime": "Levertijd niet gepubliceerd; vraag ernaar in een offerteaanvraag",
+      "noPricing": "Geen openbare prijzen; vraag een offerte aan",
+      "notMentioned": "{materials} niet genoemd in deze vermelding; vraag het eerst na",
+      "descriptionOnly": "{materials} alleen genoemd in de beschrijving; vraag na of ze dit leveren",
+      "lists": "Biedt {product} aan",
+      "matches": "Komt overeen met: {terms}",
+      "tooFastFiles": "U verstuurt bestanden te snel. Wacht {seconds} s en probeer het opnieuw.",
+      "tooFast": "U verstuurt berichten te snel. Wacht {seconds} s en probeer het opnieuw.",
+      "fileTooLarge": "Dit bestand is te groot. De limiet is 4 MB.",
+      "fileTooLong": "Dit bestand is te lang om te lezen. Stuur een kortere lijst.",
+      "fileEmpty": "Dit bestand is leeg.",
+      "pdfScan": "Deze PDF is een scan zonder leesbare tekst. Stuur het document als foto (JPG of PNG) of als Excel-bestand.",
+      "unsupported": "Mate kan Excel (.xlsx), CSV, PDF, Word (.docx), tekstbestanden en foto’s (JPG, PNG, WebP) lezen.",
+      "oldOffice": "Dit is een oud Office-bestand. Sla het op als .xlsx of .docx en probeer het opnieuw.",
+      "fileDamaged": "Mate kon dit bestand niet openen. Het is mogelijk beschadigd of met een wachtwoord beveiligd.",
+      "fileNoText": "Mate kon geen tekst vinden in dit bestand.",
+      "photoUnreadable": "Mate kon deze foto niet lezen. Probeer een scherpere foto of stuur de lijst als Excel, PDF of tekst.",
+      "invalid": "Ongeldige aanvraag.",
+      "messageRequired": "Een bericht is verplicht.",
+      "messageTooLong": "Het bericht is te lang (max. {max} tekens).",
+      "unavailable": "De assistent is tijdelijk niet beschikbaar. Probeer het zo meteen opnieuw."
+    }
+  },
+  "materialsPage": {
+    "signals": {
+      "buy": {
+        "label": "Nu kopen",
+        "reason": "De recente trend en momentumindicatoren wijzen erop dat de prijzen dicht bij een lokaal dieptepunt kunnen liggen ten opzichte van de afgelopen 12 maanden. Dit is geen handelsadvies."
+      },
+      "wait": {
+        "label": "Wachten",
+        "reason": "Volatiliteit of opwaarts momentum wijst erop dat wachten het inkooprisico op korte termijn kan verlagen. Toets dit aan uw eigen inkoopstrategie."
+      },
+      "monitor": {
+        "label": "Volgen",
+        "reason": "Gemengde signalen: volg de prijs wekelijks voordat u zich vastlegt op grote orders."
+      }
+    },
+    "sourceSeed": "Referentiereeks (geen live prijzen)",
+    "sourceProvider": "Prijsaanbieder: {provider}",
+    "liveFrom": "Live van {provider}",
+    "providerError": "Fout bij aanbieder: {error}",
+    "chartLabel": "Prijsgrafiek van {name}: {change}% over {count} maanden",
+    "askQuestion": "Vertel me over {name}: eigenschappen, kwaliteiten, alternatieven en prijsoverwegingen.",
+    "alert": {
+      "title": "Prijsmelding",
+      "savedNote": "Wordt bij het aanmaken in uw account opgeslagen.",
+      "signInNote": "Log in om meldingen in uw account op te slaan.",
+      "material": "Materiaal",
+      "target": "Streefprijs",
+      "targetExample": "bijv. 600",
+      "notification": "Melding",
+      "email": "E-mail",
+      "sms": "Sms",
+      "mobile": "Mobiel nummer",
+      "countryCode": "Vermeld ook de landcode.",
+      "create": "Melding aanmaken",
+      "saving": "Opslaan…",
+      "signIn": "Inloggen",
+      "signInFirst": "Log in om prijsmeldingen in uw account op te slaan.",
+      "failed": "De melding kon niet worden aangemaakt. Probeer het opnieuw.",
+      "saved": "Melding opgeslagen",
+      "reachedEmail": "{material} staat al op uw streefprijs. We hebben zojuist een e-mail gestuurd naar {contact}.",
+      "reachedSms": "{material} staat al op uw streefprijs. We hebben zojuist een sms gestuurd naar {contact}.",
+      "confirmEmail": "We hebben ter bevestiging een e-mail gestuurd naar {contact}. U krijgt er nog een wanneer {material} uw streefprijs bereikt.",
+      "confirmSms": "We hebben ter bevestiging een sms gestuurd naar {contact}. U krijgt er nog een wanneer {material} uw streefprijs bereikt.",
+      "dashboard": "Dashboard bekijken",
+      "another": "Nog een melding aanmaken",
+      "needsPlan": "Voor prijsmeldingen is een Basic-, Pro- of Enterprise-abonnement nodig.",
+      "badPhone": "Vul een mobiel nummer met landcode in, bijv. +212 6 12 34 56 78.",
+      "badEmail": "Vul een geldig e-mailadres in.",
+      "unreachable": "Dit telefoonnummer kon geen berichten ontvangen. Controleer de landcode.",
+      "smsUnavailable": "Sms-meldingen zijn nog niet beschikbaar. Gebruik in plaats daarvan e-mail.",
+      "emailUnavailable": "E-mailmeldingen zijn nog niet beschikbaar. Gebruik in plaats daarvan sms."
+    }
   }
 }

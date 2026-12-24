@@ -1,0 +1,809 @@
+{
+  "materials": {
+    "steel": {
+      "name": "Stahl",
+      "summary": "Kohlenstoffstahl – das Standardmetall für Tragwerke und Metallbau.",
+      "properties": [
+        "Hohe Festigkeit und Steifigkeit",
+        "Schweißbar und zerspanbar",
+        "Rostet ohne Beschichtung",
+        "Magnetisch"
+      ],
+      "applications": [
+        "Stahlträger und Bewehrungsstahl",
+        "Geschweißte Rahmen",
+        "Rohre",
+        "Maschinengestelle"
+      ],
+      "grades": [
+        "S235 / S355 (EN)",
+        "A36 / A572 (ASTM)",
+        "Q235 / Q345 (GB)",
+        "HRC- / CRC-Coils (warm- / kaltgewalzt)"
+      ],
+      "priceDrivers": [
+        "Preise für Eisenerz und Schrott",
+        "Kokskohle / Energie",
+        "Werkskapazitäten und Zölle",
+        "Fracht"
+      ],
+      "manufacturingNotes": [
+        "Güte + Norm angeben, nicht nur „Stahl“",
+        "Werkszeugnisse (MTC) anfordern",
+        "Beschichtung (verzinkt / lackiert) als Korrosionsschutz klären"
+      ]
+    },
+    "stainless-steel": {
+      "name": "Edelstahl",
+      "summary": "Chromlegierter Stahl mit hoher Korrosionsbeständigkeit.",
+      "properties": [
+        "Korrosionsbeständig",
+        "Hygienisch, leicht zu reinigen",
+        "Teurer als Kohlenstoffstahl",
+        "304 ist im geglühten Zustand nicht magnetisch"
+      ],
+      "applications": [
+        "Anlagen für Lebensmittel und Pharma",
+        "Fassadenverkleidungen",
+        "Tanks und Prozessrohrleitungen",
+        "Medizinprodukte"
+      ],
+      "grades": [
+        "304 / 1.4301",
+        "316L / 1.4404 (maritim, Chemie)",
+        "430 (ferritisch, günstiger)",
+        "2205 Duplex"
+      ],
+      "priceDrivers": [
+        "Nickel- und Chrompreise",
+        "Legierungszuschläge",
+        "Energie",
+        "Lieferzeiten der Werke"
+      ],
+      "manufacturingNotes": [
+        "316L bei Chloriden / im maritimen Einsatz",
+        "Oberflächenausführung angeben (2B, No.4, BA)",
+        "Verunreinigung durch Kohlenstoffstahl bei der Verarbeitung vermeiden"
+      ]
+    },
+    "wear-resistant-steel": {
+      "name": "Verschleißfester Stahl",
+      "summary": "Gehärtetes Stahlblech, beständig gegen Abrieb, Schlag und Gleitverschleiß.",
+      "properties": [
+        "Hohe Oberflächenhärte (typisch 400–600 HBW)",
+        "Lange Standzeit bei abrasiver Beanspruchung",
+        "Schweißbar bei kontrollierter Wärmeeinbringung",
+        "Schwerer umformbar als Baustahl"
+      ],
+      "applications": [
+        "Kippmulden und Baggerschaufeln",
+        "Rutschen, Trichter und Brecher",
+        "Ausrüstung für Bergbau und Steinbruch",
+        "Recyclingmaschinen"
+      ],
+      "grades": [
+        "Klasse 400 HBW (AR400)",
+        "Klasse 450 HBW",
+        "Klasse 500 HBW (AR500)"
+      ],
+      "priceDrivers": [
+        "Legierung und Wärmebehandlung",
+        "Blechdicke und Härteklasse",
+        "Werkskapazitäten",
+        "Fracht"
+      ],
+      "manufacturingNotes": [
+        "Härteklasse und Dicke angeben, nicht nur „Verschleißblech“",
+        "Vorgaben des Werks zu Vorwärmung und Biegeradien beachten",
+        "Härtenachweise und Werkszeugnisse anfordern"
+      ]
+    },
+    "aluminum": {
+      "name": "Aluminium",
+      "summary": "Leichtes, korrosionsbeständiges Nichteisenmetall.",
+      "properties": [
+        "Etwa ein Drittel der Dichte von Stahl",
+        "Von Natur aus korrosionsbeständig",
+        "Hervorragende Leitfähigkeit",
+        "Geringere Steifigkeit als Stahl"
+      ],
+      "applications": [
+        "Strangpressteile und Profile",
+        "Gehäuse und Kühlkörper",
+        "Teile für Transport und Luft- und Raumfahrt",
+        "Verpackungsfolie und Dosen"
+      ],
+      "grades": [
+        "6061-T6 (allgemeine Konstruktion, schweißbar)",
+        "7075-T6 (hochfest, Luft- und Raumfahrt, nicht schweißbar)",
+        "5052 (Blech, maritim)",
+        "6063 (Architekturprofile)"
+      ],
+      "priceDrivers": [
+        "LME-Aluminiumpreis",
+        "Kosten für Tonerde und Strom",
+        "Regionale Prämien",
+        "Strangpress- / Verarbeitungskosten"
+      ],
+      "manufacturingNotes": [
+        "6061 oder 7075: 7075 ist ~1,5-mal fester, aber nicht schweißbar und teurer",
+        "Für die Oberfläche eloxieren oder pulverbeschichten",
+        "Werkstoffzustand prüfen (T6, T651)"
+      ]
+    },
+    "copper": {
+      "name": "Kupfer",
+      "summary": "Hochleitfähiges Metall für elektrische und thermische Anwendungen.",
+      "properties": [
+        "Beste Leitfähigkeit nach Silber",
+        "Duktil und gut umformbar",
+        "Antimikrobielle Oberfläche",
+        "Volatiler Preis"
+      ],
+      "applications": [
+        "Drähte und Kabel",
+        "Stromschienen",
+        "Wärmetauscher",
+        "Installationsrohre"
+      ],
+      "grades": [
+        "C11000 ETP (elektrisch)",
+        "C12200 DHP (Rohre)",
+        "OFHC (sauerstofffrei)"
+      ],
+      "priceDrivers": [
+        "Kupferpreis an LME / COMEX",
+        "Minenangebot und Nachfrage aus China",
+        "Nachfrage durch die Energiewende",
+        "Schrottverfügbarkeit"
+      ],
+      "manufacturingNotes": [
+        "Aluminiumleiter benötigen bei gleichem Strom den ~1,6-fachen Querschnitt",
+        "Reinheit für elektrische Anwendungen angeben",
+        "Kupferkaschiertes Aluminium als günstigere Option erwägen"
+      ]
+    },
+    "brass": {
+      "name": "Messing",
+      "summary": "Kupfer-Zink-Legierung, die sich hervorragend zerspanen lässt.",
+      "properties": [
+        "Hervorragende Zerspanbarkeit",
+        "Korrosionsbeständig",
+        "Dekorative Oberfläche",
+        "Bleifreie Güten erhältlich"
+      ],
+      "applications": [
+        "Fittings und Ventile",
+        "Verbindungselemente",
+        "Zierbeschläge",
+        "Musikinstrumente"
+      ],
+      "grades": [
+        "C36000 Automatenmessing",
+        "C27000 Gelbmessing",
+        "CW617N (EU)",
+        "Bleifreies C69300"
+      ],
+      "priceDrivers": [
+        "Kupfer- und Zinkpreise",
+        "Vorschriften zur Bleifreiheit",
+        "Kapazität der Stangenwerke"
+      ],
+      "manufacturingNotes": [
+        "Bleigehalt für Trinkwasser prüfen (NSF/61, EU)",
+        "Entzinkungsbeständige Güten für Warmwasser"
+      ]
+    },
+    "titanium": {
+      "name": "Titan",
+      "summary": "Hohe Festigkeit bei geringem Gewicht, biokompatibel, korrosionsfest – und teuer.",
+      "properties": [
+        "Festigkeit von Stahl bei ~56 % des Gewichts",
+        "Herausragende Korrosionsbeständigkeit",
+        "Biokompatibel",
+        "Schwer zerspanbar"
+      ],
+      "applications": [
+        "Luft- und Raumfahrtstrukturen",
+        "Medizinische Implantate",
+        "Chemische Prozessanlagen",
+        "Hochwertige Konsumgüter"
+      ],
+      "grades": [
+        "Grade 2 (CP, umformbar)",
+        "Grade 5 / Ti-6Al-4V (hochfest)",
+        "Grade 23 (ELI, medizinisch)"
+      ],
+      "priceDrivers": [
+        "Angebot an Titanschwamm (wenige Hersteller)",
+        "Nachfragezyklen der Luft- und Raumfahrt",
+        "Energieintensive Verarbeitung"
+      ],
+      "manufacturingNotes": [
+        "Für das Rohmaterial das 5- bis 10-Fache von Edelstahl einplanen",
+        "Spezialisierte Zerspanung und Schweißung (Schutzgas)",
+        "Zertifikate nach ASTM B348 / AMS anfordern"
+      ]
+    },
+    "iron-ore": {
+      "name": "Eisenerz",
+      "summary": "Ausgangsstoff der Stahlerzeugung; ein Frühindikator für Stahlpreise.",
+      "properties": [
+        "Gehandelt als Feinerz, Stückerz und Pellets",
+        "Qualität wird in % Fe angegeben"
+      ],
+      "applications": [
+        "Stahlerzeugung über den Hochofen",
+        "DRI- / Pelletanlagen"
+      ],
+      "grades": [
+        "Benchmark Feinerz 62 % Fe",
+        "Pellets 65 % Fe"
+      ],
+      "priceDrivers": [
+        "Chinesische Stahlproduktion",
+        "Angebot aus Australien / Brasilien",
+        "Frachtraten"
+      ],
+      "manufacturingNotes": [
+        "Für Einkäufer als Signal für den Stahlpreis relevant, von KMU selten direkt gekauft"
+      ]
+    },
+    "zinc": {
+      "name": "Zink",
+      "summary": "Metall zum Verzinken, das Stahl vor Korrosion schützt.",
+      "properties": [
+        "Kathodischer Korrosionsschutz (Opferanode)",
+        "Niedriger Schmelzpunkt",
+        "Druckgussgeeignet"
+      ],
+      "applications": [
+        "Verzinkter Stahl",
+        "Beschläge aus Druckguss",
+        "Legieren von Messing"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME-Zinkpreis",
+        "Hüttenkapazität",
+        "Nachfrage nach verzinktem Stahl"
+      ],
+      "manufacturingNotes": [
+        "Die Zinkauflage (g/m²) bestimmt Kosten und Lebensdauer",
+        "Feuerverzinkt oder galvanisch verzinkt"
+      ]
+    },
+    "nickel": {
+      "name": "Nickel",
+      "summary": "Wichtiges Legierungsmetall für Edelstahl und Batterien.",
+      "properties": [
+        "Korrosionsbeständigkeit",
+        "Hochtemperaturfestigkeit",
+        "Volatiler Preis"
+      ],
+      "applications": [
+        "Legieren von Edelstahl",
+        "Superlegierungen",
+        "Batteriekathoden",
+        "Galvanische Beschichtung"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME-Nickelpreis",
+        "Angebot aus Indonesien",
+        "Nachfrage nach E-Auto-Batterien"
+      ],
+      "manufacturingNotes": [
+        "Nickel bewegt die Legierungszuschläge für Edelstahl – beim Kauf von 304/316 beobachten"
+      ]
+    },
+    "cement": {
+      "name": "Zement",
+      "summary": "Bindemittel für Beton und Mörtel; wird regional eingekauft.",
+      "properties": [
+        "Regionaler Markt (schwer, geringer Wert)",
+        "Standardklassen nach Festigkeit",
+        "Begrenzt lagerfähig"
+      ],
+      "applications": [
+        "Beton",
+        "Mörtel und Putz",
+        "Betonfertigteile"
+      ],
+      "grades": [
+        "CEM I 42.5 / 52.5 (EN 197)",
+        "Type I / II (ASTM C150)",
+        "OPC 43 / 53 (IS)"
+      ],
+      "priceDrivers": [
+        "Energie (Ofenbrennstoff)",
+        "CO₂-Kosten",
+        "Kapazität der Werke vor Ort",
+        "Transportentfernung"
+      ],
+      "manufacturingNotes": [
+        "Lokal kaufen – ab ~300 km macht die Fracht den Kauf unwirtschaftlich",
+        "Festigkeitsklasse und Erstarrungszeit für die Anwendung prüfen"
+      ]
+    },
+    "lumber": {
+      "name": "Schnittholz",
+      "summary": "Gesägtes Nadelholz für Holzrahmenbau, Schalungen und Paletten.",
+      "properties": [
+        "Nachwachsend",
+        "Nach Festigkeit sortiert und gestempelt",
+        "Feuchteempfindlich",
+        "Saisonale Preise"
+      ],
+      "applications": [
+        "Holzrahmenbau",
+        "Schalungen",
+        "Paletten und Kisten",
+        "Möbel"
+      ],
+      "grades": [
+        "C24 / C16 (EN 338)",
+        "#2 & Better SPF",
+        "Kammergetrocknet (KD) oder frisch"
+      ],
+      "priceDrivers": [
+        "Baubeginne im Wohnungsbau",
+        "Sägewerkskapazität",
+        "Zölle und Abgaben",
+        "Angebotsschocks durch Waldbrände / Käferbefall"
+      ],
+      "manufacturingNotes": [
+        "Holzfeuchte und Behandlung (kesseldruckimprägniert) angeben",
+        "Bei Bedarf Zertifizierung prüfen (FSC / PEFC)"
+      ]
+    },
+    "plastics-index": {
+      "name": "Kunststoffe (Harzindex)",
+      "summary": "Standardpolymere für Verpackungen und Formteile.",
+      "properties": [
+        "Große Familie: PE, PP, PET, PVC, ABS",
+        "Preis folgt Öl und Gas",
+        "Rezyklate erhältlich"
+      ],
+      "applications": [
+        "Flaschen und Folien",
+        "Spritzgussteile",
+        "Rohre (PVC, HDPE)",
+        "Industrieverpackungen"
+      ],
+      "grades": [
+        "HDPE / LDPE",
+        "PP-Homopolymer / -Copolymer",
+        "PET in Flaschenqualität",
+        "ABS"
+      ],
+      "priceDrivers": [
+        "Rohöl und Naphtha",
+        "Ausfälle von Crackern",
+        "Regionales Angebot / regionale Nachfrage",
+        "Fracht"
+      ],
+      "manufacturingNotes": [
+        "Polymer UND Typ angeben (MFI, Additive)",
+        "Bei Bedarf Konformität für Lebensmittelkontakt anfordern",
+        "Bei Kleinserien von Formteilen überwiegen die Werkzeugkosten"
+      ]
+    },
+    "glass": {
+      "name": "Glas",
+      "summary": "Floatglas und veredeltes Glas für Gebäude und Produkte.",
+      "properties": [
+        "Transparent, steif",
+        "Schwer und zerbrechlich beim Transport",
+        "Kann vorgespannt, laminiert und beschichtet werden"
+      ],
+      "applications": [
+        "Fenster und Fassaden",
+        "Vitrinen",
+        "Gerätefronten"
+      ],
+      "grades": [
+        "Float 4–12 mm",
+        "Vorgespannt (ESG)",
+        "Verbundglas (Sicherheitsglas)",
+        "Mit Low-E-Beschichtung"
+      ],
+      "priceDrivers": [
+        "Erdgas (Schmelzöfen)",
+        "Soda",
+        "Regionale Floatglas-Kapazität"
+      ],
+      "manufacturingNotes": [
+        "Zuschnitt und Bearbeitung müssen vor dem Vorspannen erfolgen",
+        "Verpackung und Verschlag sind beim Export wichtig"
+      ]
+    },
+    "insulation": {
+      "name": "Dämmstoffe",
+      "summary": "Wärme- und Schalldämmung für Gebäude und Industrie.",
+      "properties": [
+        "Einstufung nach R-Wert / λ",
+        "Mineralfaser, Schaum oder Naturfaser",
+        "Brandklasse ist wichtig"
+      ],
+      "applications": [
+        "Wände und Dächer",
+        "Lüftungs- und Klimakanäle",
+        "Industrielle Rohrdämmung"
+      ],
+      "grades": [
+        "Mineralwolle (Glas / Stein)",
+        "EPS / XPS",
+        "PIR- / PUR-Platten"
+      ],
+      "priceDrivers": [
+        "Energie",
+        "Chemische Rohstoffe (Schaum)",
+        "Zyklen der Bauvorschriften"
+      ],
+      "manufacturingNotes": [
+        "Dicke UND λ angeben, dazu die Brandklasse (Euroklasse / ASTM E84)"
+      ]
+    },
+    "tin": {
+      "name": "Zinn",
+      "summary": "Weiches, korrosionsbeständiges Metall für Lötzinn und Weißblech.",
+      "properties": [
+        "Niedriger Schmelzpunkt",
+        "Korrosionsbeständig und ungiftig",
+        "Kleiner, konzentrierter Markt – volatil"
+      ],
+      "applications": [
+        "Lot für Elektronik",
+        "Weißblechdosen und Verschlüsse",
+        "Bronze- und Hartzinnlegierungen",
+        "Chemische Stabilisatoren (PVC)"
+      ],
+      "grades": [
+        "Sn 99,85 % (LME)",
+        "Bleifreies Lot Sn99.3Cu0.7 / SAC305"
+      ],
+      "priceDrivers": [
+        "LME-Zinnpreis",
+        "Minenangebot aus Myanmar / Indonesien",
+        "Nachfrage aus Halbleiter- und Elektronikindustrie"
+      ],
+      "manufacturingNotes": [
+        "Die Zinnauflage des Weißblechs (E2.8/2.8) bestimmt die Dosenkosten",
+        "RoHS-konforme, bleifreie Lotlegierungen angeben"
+      ]
+    },
+    "lead": {
+      "name": "Blei (Metall)",
+      "summary": "Dichtes Metall für Batterien, Kabelmäntel und Strahlenschutz.",
+      "properties": [
+        "Sehr hohe Dichte",
+        "Korrosionsbeständig",
+        "Giftig – streng reguliert",
+        "Hohe Recyclingquote"
+      ],
+      "applications": [
+        "Blei-Säure-Batterien",
+        "Mäntel für Stromkabel",
+        "Strahlenschutz",
+        "Ballast und Gewichte"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME-Bleipreis",
+        "Recyclingquoten bei Batterien",
+        "Nachfrage aus Automobilindustrie und Notstromversorgung"
+      ],
+      "manufacturingNotes": [
+        "Vor der Spezifikation REACH- / RoHS-Beschränkungen prüfen",
+        "Sekundärblei (recycelt) dominiert das Angebot"
+      ]
+    },
+    "chromium": {
+      "name": "Chrom",
+      "summary": "Legierungselement, das Edelstahl rostfrei macht.",
+      "properties": [
+        "Bildet eine passive Oxidschicht",
+        "Hart, hoher Schmelzpunkt",
+        "Wird meist als Ferrochrom gekauft"
+      ],
+      "applications": [
+        "Edelstahl (≥10,5 % Cr)",
+        "Verchromung",
+        "Superlegierungen",
+        "Feuerfestmaterialien"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Ferrochrom-Angebot (Südafrika, Kasachstan)",
+        "Edelstahlproduktion",
+        "Stromkosten"
+      ],
+      "manufacturingNotes": [
+        "Bewegt zusammen mit Nickel die Legierungszuschläge für Edelstahl",
+        "Verchromung mit sechswertigem Chrom ist beschränkt (REACH)"
+      ]
+    },
+    "molybdenum": {
+      "name": "Molybdän",
+      "summary": "Legierungsmetall für Edelstahl 316, Rohre aus legiertem Stahl und Werkzeuge.",
+      "properties": [
+        "Erhöht die Warmfestigkeit",
+        "Verbessert die Beständigkeit gegen Lochkorrosion",
+        "Nebenprodukt des Kupferbergbaus"
+      ],
+      "applications": [
+        "Edelstahl 316 / Duplex",
+        "Leitungsrohre aus legiertem Stahl (OCTG)",
+        "Werkzeugstähle",
+        "Katalysatoren"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Nebenproduktion der Kupferminen",
+        "Nachfrage nach Rohren für Öl & Gas",
+        "Angebot aus China"
+      ],
+      "manufacturingNotes": [
+        "Bei 316 kommt zum Preis von 304 ein Molybdänzuschlag hinzu",
+        "Werke nach der Aufschlüsselung der Legierungszuschläge fragen"
+      ]
+    },
+    "cobalt": {
+      "name": "Kobalt",
+      "summary": "Hochleistungs-Legierungsmetall für Implantate, Superlegierungen und Batterien.",
+      "properties": [
+        "Verschleiß- und korrosionsbeständige Legierungen",
+        "Als CoCr biokompatibel",
+        "Angebot konzentriert sich auf die DR Kongo"
+      ],
+      "applications": [
+        "Medizinische Implantate aus Kobalt-Chrom",
+        "Superlegierungen (Turbinen)",
+        "Batteriekathoden",
+        "Hartauftragung und Hartmetallwerkzeuge"
+      ],
+      "grades": [
+        "CoCrMo (ASTM F75 / F1537)",
+        "Kathode Co 99,8 %"
+      ],
+      "priceDrivers": [
+        "Exportpolitik der DR Kongo",
+        "Zellchemie von E-Auto-Batterien",
+        "Nachfrage aus der Luft- und Raumfahrt"
+      ],
+      "manufacturingNotes": [
+        "Medizinisches CoCr erfordert Rückverfolgbarkeit nach ISO 13485",
+        "Sorgfaltsprüfung zur verantwortungsvollen Beschaffung (OECD)"
+      ]
+    },
+    "silver": {
+      "name": "Silber",
+      "summary": "Leitfähigstes Metall; für Kontakte, Elektroden und antimikrobielle Beschichtungen.",
+      "properties": [
+        "Höchste elektrische Leitfähigkeit",
+        "Antimikrobiell",
+        "Preisvolatilität eines Edelmetalls"
+      ],
+      "applications": [
+        "Elektrische Kontakte und Hartlöten",
+        "EKG- / Messelektroden (Ag/AgCl)",
+        "Antimikrobielle Wundauflagen und Beschichtungen",
+        "Solarpaste"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Investitionsströme bei Edelmetallen",
+        "Nachfrage aus der Photovoltaik",
+        "Angebot als Nebenprodukt des Bergbaus"
+      ],
+      "manufacturingNotes": [
+        "Kontaktwerkstoffe nach Legierung kaufen (AgNi, AgSnO2)",
+        "Die Schichtdicke bestimmt die Kosten"
+      ]
+    },
+    "platinum": {
+      "name": "Platin",
+      "summary": "Inertes, biokompatibles Edelmetall für Medizinprodukte und Katalysatoren.",
+      "properties": [
+        "Biokompatibel und röntgendicht",
+        "Extrem korrosionsbeständig",
+        "Stabile elektrische Eigenschaften"
+      ],
+      "applications": [
+        "Elektroden für Herzschrittmacher und Neurostimulation",
+        "Markerbänder für Katheter und Führungsdrähte",
+        "Sensoren und Thermoelemente",
+        "Katalysatoren"
+      ],
+      "grades": [
+        "Pt 99,95 %",
+        "Pt-Ir 90/10 (medizinisch)"
+      ],
+      "priceDrivers": [
+        "Minenangebot aus Südafrika",
+        "Nachfrage nach Autokatalysatoren",
+        "Investitionsströme"
+      ],
+      "manufacturingNotes": [
+        "Medizinischer Pt-Ir-Draht erfordert Chargenrückverfolgbarkeit",
+        "Schrott / Verschnitt ist wertvoll – Rückkaufbedingungen vereinbaren"
+      ]
+    },
+    "silicon": {
+      "name": "Siliziummetall",
+      "summary": "Metallurgisches Silizium für Aluminiumlegierungen, Silikone und Elektronik.",
+      "properties": [
+        "Ausgangsstoff für Halbleiter",
+        "Legierungselement für Aluminiumguss",
+        "Energieintensive Verhüttung"
+      ],
+      "applications": [
+        "Polysilizium für Solarzellen und Chips",
+        "Aluminiumgusslegierungen",
+        "Silikonkautschuk und Dichtstoffe",
+        "Elektroband"
+      ],
+      "grades": [
+        "553 / 441 / 3303 (Verunreinigungen Fe-Al-Ca)"
+      ],
+      "priceDrivers": [
+        "Produktion chinesischer Hütten",
+        "Stromkosten",
+        "Nachfrage aus der Solarbranche"
+      ],
+      "manufacturingNotes": [
+        "Die Gütenummern geben die maximalen Fe/Al/Ca-Verunreinigungen an – passend zum Verwendungszweck angeben"
+      ]
+    },
+    "energy-transition-metals": {
+      "name": "Index der Energiewende-Metalle",
+      "summary": "IWF-Index der Metalle für Kabel, Motoren, Netz- und Batterietechnik.",
+      "properties": [
+        "Korb u. a. mit Kupfer, Aluminium, Nickel, Kobalt, Lithium",
+        "Index, 2016 = 100"
+      ],
+      "applications": [
+        "Benchmark für Kostentrends bei Kabeln, Transformatoren und Batterien"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Ausbau von Netzen und E-Mobilität",
+        "Kupfer- und Aluminiumpreise",
+        "Angebot an Batteriemetallen"
+      ],
+      "manufacturingNotes": [
+        "Als Trendsignal nutzen; Angebote werden auf Basis der einzelnen Metalle kalkuliert"
+      ]
+    },
+    "base-metals-index": {
+      "name": "Index der Basismetalle",
+      "summary": "IWF-Index der Basismetalle – ein breites Signal für Materialkosten im Anlagen- und Gerätebau.",
+      "properties": [
+        "Korb u. a. mit Aluminium, Kupfer, Eisenerz, Blei, Nickel, Zinn, Zink",
+        "Index, 2016 = 100"
+      ],
+      "applications": [
+        "Benchmark für Kostentrends bei Maschinen, Gehäusen und Komponenten"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Weltweite Industrieproduktion",
+        "Nachfrage aus China",
+        "Energiekosten"
+      ],
+      "manufacturingNotes": [
+        "Als Trendsignal für Preisanpassungsklauseln nutzen"
+      ]
+    },
+    "rubber": {
+      "name": "Naturkautschuk",
+      "summary": "Elastomer für Dichtungen, Riemen, Schläuche, Schwingungsdämpfer und Handschuhe.",
+      "properties": [
+        "Hohe Elastizität und Rückprallelastizität",
+        "Geringe Ölbeständigkeit (im Vergleich zu NBR)",
+        "Tropische Kulturpflanze – wetterabhängiges Angebot"
+      ],
+      "applications": [
+        "Dichtungen, Flachdichtungen und O-Ringe",
+        "Förderbänder und Schläuche",
+        "Schwingungsdämpfer",
+        "Medizinische Handschuhe und Schläuche"
+      ],
+      "grades": [
+        "RSS3 (Ribbed Smoked Sheet, geräucherte Felle)",
+        "TSR20 / SVR"
+      ],
+      "priceDrivers": [
+        "Ernte in Thailand / Indonesien",
+        "Reifennachfrage",
+        "Rohöl (synthetische Ersatzstoffe)"
+      ],
+      "manufacturingNotes": [
+        "Mischung und Shore-Härte angeben, nicht nur „Gummi“",
+        "Vorschriften zu Latexallergien bei Medizinprodukten beachten"
+      ]
+    },
+    "hardwood": {
+      "name": "Hartholz (gesägt)",
+      "summary": "Tropisches Schnittholz (Hartholz) für Tischlerarbeiten, Böden und Schwerlastkisten.",
+      "properties": [
+        "Dicht und langlebig",
+        "Benchmark: Dark Red Meranti",
+        "Zertifizierung besonders relevant"
+      ],
+      "applications": [
+        "Türen, Fenster und Tischlerarbeiten",
+        "Böden und Terrassendielen",
+        "Schwerlastkisten und -paletten"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Rundholzangebot aus Malaysia / Indonesien",
+        "Exportbeschränkungen",
+        "Fracht"
+      ],
+      "manufacturingNotes": [
+        "FSC- / PEFC-Nachweise und EUDR-Sorgfaltsunterlagen anfordern",
+        "Holzfeuchte und Sortierung angeben"
+      ]
+    },
+    "coal": {
+      "name": "Kraftwerkskohle",
+      "summary": "Brennstoff für Dreh- und Schmelzöfen – ein Kostentreiber für Zement, Stahl und Glas.",
+      "properties": [
+        "Benchmark: australische Kraftwerkskohle (Newcastle)",
+        "Signal für Energiekosten"
+      ],
+      "applications": [
+        "Brennstoff für Zementöfen",
+        "Strom für energieintensive Werke"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Strombedarf in Asien",
+        "Angebot im Seehandel",
+        "CO₂-Politik"
+      ],
+      "manufacturingNotes": [
+        "Zusammen mit Zement- und Stahlangeboten beobachten – Energie macht einen großen Teil der Kosten aus"
+      ]
+    }
+  },
+  "other": {
+    "Blended cements (CEM II/III)": "Kompositzemente (CEM II/III)",
+    "Geopolymer binders": "Geopolymer-Bindemittel",
+    "Light-gauge steel framing": "Stahlleichtbau-Rahmen",
+    "Engineered timber (LVL, CLT)": "Ingenieurholz (LVL, CLT)",
+    "Recycled resin (rPET, rHDPE)": "Kunststoffrezyklat (rPET, rHDPE)",
+    "Paper-based packaging": "Papierbasierte Verpackungen",
+    "Bioplastics (PLA)": "Biokunststoffe (PLA)",
+    "Polycarbonate": "Polycarbonat",
+    "Acrylic (PMMA)": "Acrylglas (PMMA)",
+    "Cellulose": "Zellulose",
+    "Wood fibre": "Holzfaser",
+    "Aerogel (premium)": "Aerogel (Premium)",
+    "Lacquered steel (tin-free steel)": "Lackierter Stahl (zinnfreier Stahl, TFS)",
+    "Lithium-ion (batteries)": "Lithium-Ionen (Batterien)",
+    "Tungsten (shielding)": "Wolfram (Abschirmung)",
+    "Palladium": "Palladium",
+    "Gold": "Gold",
+    "Ferrosilicon": "Ferrosilizium",
+    "Synthetic rubber (SBR, NBR, EPDM)": "Synthesekautschuk (SBR, NBR, EPDM)",
+    "Silicone": "Silikon",
+    "Nitrile (gloves)": "Nitril (Handschuhe)",
+    "Natural gas": "Erdgas",
+    "Alternative fuels (RDF)": "Ersatzbrennstoffe (RDF)"
+  },
+  "categories": {
+    "steel-and-metals": "Stahl & Metalle",
+    "cables-and-electrical": "Kabel & Elektrotechnik",
+    "tubes-and-pipes": "Rohre & Leitungen",
+    "packaging": "Verpackung",
+    "construction": "Bau",
+    "industrial-parts": "Industrieteile",
+    "machinery": "Maschinen",
+    "hardware-components": "Hardware-Komponenten",
+    "biomedical": "Biomedizin & Medizintechnik"
+  }
+}

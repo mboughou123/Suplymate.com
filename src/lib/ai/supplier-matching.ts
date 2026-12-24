@@ -45,6 +45,8 @@ export type SupplierMatch = {
   overall: number;
   breakdown: MatchBreakdown;
   reasons: string[];
+  /** The "Lists <product>" reason in the visitor's language, when there is one. */
+  listed?: string;
   gaps: string[];
 };
 

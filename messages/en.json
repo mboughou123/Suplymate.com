@@ -2232,5 +2232,354 @@
     "send": "Reply",
     "sending": "Sending…",
     "notFound": "This post doesn't exist or was deleted."
+  },
+  "plans": {
+    "free": {
+      "audience": "For users exploring Suplymate.",
+      "description": "Understand the value of AI-powered sourcing before you pay.",
+      "features": {
+        "browse": "Browse suppliers",
+        "results": "{results} supplier and product results per category",
+        "intro": "Basic supplier intro",
+        "questions": "{questions} AI questions per month",
+        "saved": "Save up to {saved} suppliers",
+        "charts": "{months} months of price charts",
+        "message": "Message suppliers on Suplymate"
+      }
+    },
+    "basic": {
+      "audience": "For individual buyers sourcing regularly.",
+      "description": "Unlimited browsing and full supplier contact details.",
+      "features": {
+        "browse": "Unlimited supplier and product browsing",
+        "contacts": "Unlock supplier info: phone, email and website",
+        "questions": "{questions} AI questions per month",
+        "charts": "{months} months of price chart data",
+        "saved": "Unlimited saved suppliers",
+        "alerts": "Price alerts",
+        "message": "Supplier messaging and RFQs",
+        "comparisons": "Supplier comparisons"
+      }
+    },
+    "premium": {
+      "audience": "For teams that source across categories.",
+      "description": "Everything unlocked: unlimited AI, full price history and analytics.",
+      "features": {
+        "inherits": "Everything in Basic",
+        "questions": "Unlimited AI questions",
+        "history": "Full price history and analytics",
+        "matching": "Advanced supplier matching",
+        "quotes": "Quote comparison",
+        "reports": "Export sourcing reports",
+        "team": "Team workspaces",
+        "support": "Priority support"
+      }
+    },
+    "enterprise": {
+      "audience": "For procurement organisations.",
+      "description": "Multi-user procurement workflows, API access and custom AI knowledge.",
+      "features": {
+        "inherits": "Everything in Pro",
+        "users": "Multiple users and team management",
+        "workflows": "Procurement workflows",
+        "api": "API access",
+        "knowledge": "Custom AI knowledge",
+        "integrations": "Custom supplier integrations",
+        "security": "Enterprise security",
+        "support": "Dedicated support"
+      }
+    },
+    "compare": {
+      "rows": {
+        "browsing": "Supplier & product browsing",
+        "contacts": "Supplier phone, email & website",
+        "questions": "AI questions (Mate)",
+        "saved": "Saved suppliers",
+        "history": "Price chart history",
+        "alerts": "Price alerts",
+        "messaging": "Supplier messaging & RFQs",
+        "quotes": "Quote comparison & reports",
+        "users": "Users",
+        "support": "Support"
+      },
+      "perCategory": "{count} per category",
+      "perMonth": "{count} / month",
+      "upTo": "Up to {count}",
+      "months": "{count} months",
+      "unlimited": "Unlimited",
+      "unlimitedKnowledge": "Unlimited + custom knowledge",
+      "locked": "Locked",
+      "unlocked": "Unlocked",
+      "fullHistory": "Full history",
+      "included": "Included",
+      "includedApi": "Included + API",
+      "workflows": "Workflows",
+      "teamWorkspaces": "Team workspaces",
+      "multipleUsers": "Multiple + team management",
+      "community": "Community",
+      "email": "Email",
+      "priority": "Priority",
+      "dedicated": "Dedicated"
+    }
+  },
+  "mateWorkspace": {
+    "online": "Online",
+    "eyebrow": "Meet Mate — your AI sourcing expert",
+    "titleStart": "Source smarter",
+    "titleAccent": "with AI.",
+    "subtitle": "Find suppliers, compare prices, understand materials, and make better procurement decisions with an AI trained for industrial sourcing.",
+    "placeholder": "Describe what you need, or attach a parts list…",
+    "followUp": "Ask a follow-up…",
+    "attachHint": "Have a parts list? Attach it as Excel, CSV, PDF, Word or a photo. Suplymate doesn't keep the file.",
+    "examples": {
+      "aluminum": "Find aluminum suppliers in California.",
+      "steel": "I need 10 tons of steel delivered to San Diego.",
+      "grades": "What's the difference between 6061 and 7075 aluminum?",
+      "house": "I want to build a house. What materials do I need?",
+      "prices": "Compare steel, aluminum and stainless prices.",
+      "startup": "I'm starting a manufacturing company. What suppliers should I look for?"
+    },
+    "capabilities": {
+      "matches": "Real listed suppliers scored on price, delivery, quality, location and trust — with the reasons.",
+      "prices": "Catalog material prices side by side, every row labelled with its source.",
+      "materials": "Properties, grades, alternatives, price drivers and manufacturing notes.",
+      "strategy": "An 8-step plan from requirement to selected supplier, built for beginners too."
+    },
+    "tabs": {
+      "matches": "Supplier matches",
+      "prices": "Price comparison",
+      "materials": "Material intelligence",
+      "strategy": "Sourcing strategy"
+    },
+    "empty": {
+      "matches": "Ask for suppliers — e.g. “Find aluminum suppliers in California” — and matches appear here with the reasons Suplymate can support from each listing.",
+      "prices": "Ask about prices — e.g. “Compare steel and aluminum prices” — to see a comparison table with sources.",
+      "materials": "Ask about a material — e.g. “6061 vs 7075 aluminum” — for properties, grades and alternatives.",
+      "strategy": "Ask for a plan — e.g. “I'm starting a manufacturing company” — to get an 8-step sourcing strategy."
+    },
+    "view": {
+      "supplier_matches": "View supplier matches",
+      "request_matches": "View suppliers by item",
+      "material_intel": "View material intelligence",
+      "price_comparison": "View price comparison",
+      "sourcing_plan": "View sourcing plan"
+    },
+    "workflowLabel": "Sourcing workflow",
+    "workflow": {
+      "requirement": "Requirement",
+      "material": "Material identification",
+      "discovery": "Supplier discovery",
+      "price": "Price comparison",
+      "delivery": "Delivery comparison",
+      "matching": "Supplier matching",
+      "contact": "Contact supplier"
+    },
+    "newConversation": "New conversation",
+    "searching": "Searching listed suppliers…",
+    "comparing": "Comparing options…",
+    "working": "Working on it…",
+    "questionsLeft": "{remaining} of {limit} AI questions left this month",
+    "upgrade": "Upgrade",
+    "guestLeft": "{count, plural, one {Guest mode · # free question left} other {Guest mode · # free questions left}}",
+    "guestSignIn": "Sign in to save your conversation",
+    "verifyNote": "Mate uses Suplymate data for suppliers and prices. Verify important decisions.",
+    "signIn": "Sign in",
+    "signInTitle": "Sign in to ask Mate",
+    "signInBody": "Free accounts include AI questions, supplier matching and material intelligence.",
+    "guestLimitTitle": "You've used your 3 free questions — sign in to keep asking Mate",
+    "guestLimitBody": "Free accounts include {count} AI questions a month, saved conversations, supplier matching and material intelligence.",
+    "quotaTitle": "You've used your {count} AI questions this month",
+    "quotaTitleUnknown": "You've reached your AI question limit",
+    "quotaBody": "Basic includes {count} questions a month; Pro and Enterprise are unlimited.",
+    "retry": "Retry",
+    "somethingWrong": "Something went wrong.",
+    "removeFile": "Remove {name}",
+    "attach": "Attach a parts list",
+    "ask": "Ask Mate",
+    "stop": "Stop",
+    "engine": {
+      "openai": "Live AI + Suplymate data",
+      "demo": "Demo narrative · real data",
+      "fallback": "AI offline · real data",
+      "connecting": "Connecting…"
+    },
+    "workspace": "Workspace",
+    "materialsLink": "Materials",
+    "getStarted": "Get started",
+    "shortlisted": "{count} shortlisted from {total} listed suppliers",
+    "verified": "Verified",
+    "listed": "Listed",
+    "why": "Why",
+    "moq": "MOQ {value}",
+    "quoteOnRequest": "Quote on request",
+    "profile": "Profile",
+    "contact": "Contact",
+    "listingCompleteness": "Listing completeness",
+    "notAvailable": "n/a",
+    "table": {
+      "material": "Material",
+      "price": "Price",
+      "day": "24h",
+      "month": "30d",
+      "signal": "Signal",
+      "source": "Source",
+      "reference": "reference",
+      "monthlyOnly": "Monthly benchmark — no daily quote",
+      "referenceNote": "“Reference” rows are indicative seed series, not live quotes."
+    },
+    "request": {
+      "checked": "{count, plural, one {# item} other {# items}} checked against {total} listed suppliers",
+      "deliverTo": "Deliver to {place}",
+      "deadline": "Deadline: {date}",
+      "combined": "Can quote several items",
+      "items": "Items {list}",
+      "none": "No listed supplier for this item yet."
+    },
+    "planTitle": "AI sourcing plan",
+    "plan": {
+      "requirements": {
+        "title": "Define requirements",
+        "detail": "Write down what the part or material must do, {quantity}, target delivery date{where}, and any certifications you must have (e.g. ISO 9001, CE, food-contact). Vague requirements produce vague quotes."
+      },
+      "yourQuantity": "your quantity and how often you reorder",
+      "whereTo": " to {place}",
+      "anyMaterial": "the material or component you need",
+      "materials": {
+        "title": "Identify materials",
+        "detail": "You mentioned {materials}. Common grades: {grades}. Alternatives worth pricing: {alternatives}.",
+        "detailUnknown": "Pick the material family first (metals, construction, packaging, components…) and then the exact grade or spec. Use Material intelligence to compare properties and typical uses.",
+        "askGrade": "ask the supplier for the standard grade",
+        "action": "Open materials"
+      },
+      "suppliers": {
+        "title": "Find suppliers",
+        "detail": "{count, plural, one {Suplymate found # listed supplier relevant to {materials}.} other {Suplymate found # listed suppliers relevant to {materials}.}} Shortlist 3–5 and read their profiles, certifications and reviews.",
+        "detailNone": "Search the directory for {materials}{where} and shortlist 3–5 suppliers. Prefer verified profiles and those with real photos and certifications.",
+        "action": "Browse suppliers"
+      },
+      "prices": {
+        "title": "Compare prices",
+        "detail": "Ask every shortlisted supplier for the same specification and Incoterm (e.g. FOB vs CIF) so quotes are comparable. Watch the material price chart to understand whether the market is rising or falling.",
+        "action": "Price charts"
+      },
+      "delivery": {
+        "title": "Compare delivery",
+        "detail": "Compare stated lead times, shipping route{where} and MOQ. A cheaper unit price with a 12-week lead time is often more expensive once you count stock-outs."
+      },
+      "contact": {
+        "title": "Contact suppliers",
+        "detail": "Open a conversation from the supplier profile. Ask about MOQ flexibility, samples, payment terms and who owns quality inspection."
+      },
+      "quotes": {
+        "title": "Request quotes",
+        "detail": "Send one structured RFQ to your shortlist with quantity, spec, destination and deadline. Suplymate keeps every quote in one place for comparison.",
+        "action": "My RFQs"
+      },
+      "select": {
+        "title": "Select supplier",
+        "detail": "Weigh price, lead time, quality evidence and trust — not price alone. Order a paid sample before the first bulk order and agree written terms."
+      }
+    },
+    "reply": {
+      "foundInFile": "{count, plural, one {I found # item in {file}.} other {I found # items in {file}.}}",
+      "foundInRequest": "{count, plural, one {I found # item in your request.} other {I found # items in your request.}}",
+      "allMatched": "All of them have a matching supplier on Suplymate.",
+      "oneMatched": "It has a matching supplier on Suplymate.",
+      "someMatched": "{count, plural, one {# of them has a matching supplier on Suplymate.} other {# of them have a matching supplier on Suplymate.}}",
+      "noSupplier": "no listed supplier yet",
+      "best": "{supplier} looks able to quote {count} of the items ({list}), which could save you separate orders.",
+      "noted": "I also noted: {terms}.",
+      "deliveryTo": "delivery to {place}",
+      "deadline": "deadline {date}",
+      "incomplete": "The list is longer than I can handle in one go, or some lines were unclear, so check for missing items and send them separately.",
+      "check": "Please check the list against your original. Suppliers don't publish exact sizes, stock or prices here, so confirm those when you contact them.",
+      "noItems": "I read your file but couldn't find any products to source in it. Mate works best with one product per line, with its material, size and quantity. You can also type the list here.",
+      "itemCount": "{count, plural, one {# item} other {# items}}",
+      "offline": "I can't write a full answer right now. The cards show what I found in Suplymate's data. Please try again in a moment."
+    },
+    "known": {
+      "ratedReviews": "Rated {rating}/5 from {count} public reviews",
+      "rated": "Rated {rating}/5",
+      "noRating": "No public rating yet",
+      "completeness": "Listing completeness {score}/100",
+      "basedIn": "Based in {place}",
+      "shipsTo": "Ships to {place}",
+      "sameRegion": "Same region ({region})",
+      "notLocated": "Not located in or listed as shipping to {place}",
+      "noLeadTime": "Lead time not published — ask in an RFQ",
+      "noPricing": "No public pricing — request a quote",
+      "notMentioned": "{materials} not mentioned on this listing — ask first",
+      "descriptionOnly": "{materials} is only mentioned in the description — confirm they supply it",
+      "lists": "Lists {product}",
+      "matches": "Matches: {terms}",
+      "tooFastFiles": "You're sending files too quickly. Please wait {seconds}s and try again.",
+      "tooFast": "You're sending messages too quickly. Please wait {seconds}s and try again.",
+      "fileTooLarge": "This file is too large. The limit is 4 MB.",
+      "fileTooLong": "This file is too large to read. Please send a shorter list.",
+      "fileEmpty": "This file is empty.",
+      "pdfScan": "This PDF is a scan without readable text. Please send it as a photo (JPG or PNG) or as Excel.",
+      "unsupported": "Mate can read Excel (.xlsx), CSV, PDF, Word (.docx), text files and photos (JPG, PNG, WebP).",
+      "oldOffice": "This is an old Office file. Please save it as .xlsx or .docx and try again.",
+      "fileDamaged": "Mate couldn't open this file. It may be damaged or password protected.",
+      "fileNoText": "Mate couldn't find any text in this file.",
+      "photoUnreadable": "Mate couldn't read this photo. Try a sharper picture, or send the list as Excel, PDF or text.",
+      "invalid": "Invalid request.",
+      "messageRequired": "Message is required.",
+      "messageTooLong": "Message is too long (max {max} characters).",
+      "unavailable": "The assistant is temporarily unavailable. Please try again in a moment."
+    }
+  },
+  "materialsPage": {
+    "signals": {
+      "buy": {
+        "label": "Buy now",
+        "reason": "Recent trend and momentum indicators suggest prices may be near a local low relative to the past 12 months. This is not trading advice."
+      },
+      "wait": {
+        "label": "Wait",
+        "reason": "Volatility or upward momentum suggests waiting may reduce near-term purchase risk. Confirm with your own sourcing strategy."
+      },
+      "monitor": {
+        "label": "Monitor",
+        "reason": "Mixed signals — track weekly before committing to large orders."
+      }
+    },
+    "sourceSeed": "Reference series (not live prices)",
+    "sourceProvider": "Pricing provider: {provider}",
+    "liveFrom": "Live from {provider}",
+    "providerError": "Provider error: {error}",
+    "chartLabel": "{name} price chart: {change}% over {count} months",
+    "askQuestion": "Tell me about {name}: properties, grades, alternatives and price considerations.",
+    "alert": {
+      "title": "Price alert",
+      "savedNote": "Saved to your account when created.",
+      "signInNote": "Sign in to save alerts to your account.",
+      "material": "Material",
+      "target": "Target price",
+      "targetExample": "e.g. 600",
+      "notification": "Notification",
+      "email": "Email",
+      "sms": "SMS",
+      "mobile": "Mobile number",
+      "countryCode": "Include the country code.",
+      "create": "Create alert",
+      "saving": "Saving…",
+      "signIn": "Sign in",
+      "signInFirst": "Sign in to save price alerts to your account.",
+      "failed": "Could not create alert. Try again.",
+      "saved": "Alert saved",
+      "reachedEmail": "{material} is already at your target — we just sent an email to {contact}.",
+      "reachedSms": "{material} is already at your target — we just sent a text message to {contact}.",
+      "confirmEmail": "We sent an email to {contact} to confirm. You'll get another when {material} reaches your target.",
+      "confirmSms": "We sent a text message to {contact} to confirm. You'll get another when {material} reaches your target.",
+      "dashboard": "View dashboard",
+      "another": "Create another alert",
+      "needsPlan": "Price alerts require a Basic, Pro or Enterprise plan.",
+      "badPhone": "Enter a mobile number with country code, e.g. +212 6 12 34 56 78.",
+      "badEmail": "Enter a valid email address.",
+      "unreachable": "That phone number could not receive messages. Check the country code.",
+      "smsUnavailable": "SMS alerts are not available yet. Try email instead.",
+      "emailUnavailable": "Email alerts are not available yet. Try SMS instead."
+    }
   }
 }

@@ -1,8 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { TrendingDown, TrendingUp, Minus, Info } from "lucide-react";
 import type { PriceRow } from "@/lib/ai/aiService";
+import { signalKey } from "@/lib/market-intelligence";
 import { glass } from "@/components/ai-workspace/types";
 
 function Change({ value }: { value: number }) {
@@ -18,19 +20,21 @@ function Change({ value }: { value: number }) {
 }
 
 export default function PriceComparisonTable({ rows }: { rows: PriceRow[] }) {
+  const t = useTranslations("mateWorkspace.table");
+  const signals = useTranslations("materialsPage.signals");
   const anyReference = rows.some((r) => !r.isLive);
   return (
     <div className={`${glass} overflow-hidden`}>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[520px] text-left text-sm">
+        <table className="w-full min-w-[520px] text-start text-sm">
           <thead className="text-[10px] uppercase tracking-wider text-white/45">
             <tr className="border-b border-white/10">
-              <th className="px-4 py-3 font-semibold">Material</th>
-              <th className="px-4 py-3 font-semibold">Price</th>
-              <th className="px-4 py-3 font-semibold">24h</th>
-              <th className="px-4 py-3 font-semibold">30d</th>
-              <th className="px-4 py-3 font-semibold">Signal</th>
-              <th className="px-4 py-3 font-semibold">Source</th>
+              <th className="px-4 py-3 font-semibold">{t("material")}</th>
+              <th className="px-4 py-3 font-semibold">{t("price")}</th>
+              <th className="px-4 py-3 font-semibold">{t("day")}</th>
+              <th className="px-4 py-3 font-semibold">{t("month")}</th>
+              <th className="px-4 py-3 font-semibold">{t("signal")}</th>
+              <th className="px-4 py-3 font-semibold">{t("source")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.06]">
@@ -48,7 +52,7 @@ export default function PriceComparisonTable({ rows }: { rows: PriceRow[] }) {
                 </td>
                 <td className="px-4 py-3">
                   {r.cadence === "monthly" ? (
-                    <span className="text-white/35" title="Monthly benchmark — no daily quote">—</span>
+                    <span className="text-white/35" title={t("monthlyOnly")}>—</span>
                   ) : (
                     <Change value={r.dailyChange} />
                   )}
@@ -66,12 +70,12 @@ export default function PriceComparisonTable({ rows }: { rows: PriceRow[] }) {
                           : "bg-white/10 text-white/70"
                     }`}
                   >
-                    {r.signal}
+                    {signals(`${signalKey(r.signal)}.label`)}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-xs">
                   <span className={r.isLive ? "text-cyan-glow" : "text-white/45"} title={r.sourceLabel}>
-                    {r.isLive ? r.source : "reference"}
+                    {r.isLive ? r.source : t("reference")}
                   </span>
                 </td>
               </tr>
@@ -82,7 +86,7 @@ export default function PriceComparisonTable({ rows }: { rows: PriceRow[] }) {
       {anyReference && (
         <p className="flex items-start gap-2 border-t border-white/10 px-4 py-2.5 text-[11px] text-white/50">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-          “Reference” rows are indicative seed series, not live quotes. Connect a pricing provider to replace them.
+          {t("referenceNote")}
         </p>
       )}
     </div>

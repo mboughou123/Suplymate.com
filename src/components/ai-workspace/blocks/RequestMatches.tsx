@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertCircle, ArrowUpRight, BadgeCheck, Layers, MapPin } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import LogoTile from "@/components/LogoTile";
 import { glass, type AiBlock } from "@/components/ai-workspace/types";
@@ -9,6 +10,7 @@ import type { SupplierMatch } from "@/lib/ai/supplier-matching";
 type Block = Extract<AiBlock, { type: "request_matches" }>;
 
 function SupplierRow({ match, note }: { match: SupplierMatch; note?: string }) {
+  const t = useTranslations("mateWorkspace");
   const s = match.supplier;
   return (
     <li>
@@ -25,11 +27,11 @@ function SupplierRow({ match, note }: { match: SupplierMatch; note?: string }) {
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5">
             <span className="truncate text-sm font-semibold text-white">{s.name}</span>
-            {s.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-label="Verified" />}
+            {s.verified && <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-emerald-300" aria-label={t("verified")} />}
           </span>
           <span className="flex items-center gap-1 text-xs text-white/60">
             <MapPin className="h-3 w-3 shrink-0" aria-hidden />
-            <span className="truncate">{[s.country ?? s.location, note ?? match.reasons.find((r) => r.startsWith("Lists "))].filter(Boolean).join(" · ")}</span>
+            <span className="truncate">{[s.country ?? s.location, note ?? match.listed].filter(Boolean).join(" · ")}</span>
           </span>
         </span>
         <ArrowUpRight className="h-4 w-4 shrink-0 text-white/50" aria-hidden />
@@ -40,25 +42,29 @@ function SupplierRow({ match, note }: { match: SupplierMatch; note?: string }) {
 
 /** Suppliers for each line of an attached or typed list. */
 export default function RequestMatches({ block }: { block: Block }) {
-  const terms = [block.destination && `Deliver to ${block.destination}`, block.deadline && `Deadline: ${block.deadline}`].filter(Boolean);
+  const t = useTranslations("mateWorkspace.request");
+  const terms = [
+    block.destination && t("deliverTo", { place: block.destination }),
+    block.deadline && t("deadline", { date: block.deadline }),
+  ].filter(Boolean);
   return (
     <>
       <p className="px-1 text-xs text-white/60">
-        {block.items.length} {block.items.length === 1 ? "item" : "items"} checked against {block.totalConsidered} listed suppliers
+        {t("checked", { count: block.items.length, total: block.totalConsidered })}
         {terms.length > 0 && ` · ${terms.join(" · ")}`}
       </p>
 
       {block.combined.length > 0 && (
         <section className={`${glass} p-3`}>
           <h4 className="flex items-center gap-2 px-2 pt-1 text-sm font-semibold text-white">
-            <Layers className="h-4 w-4 text-sky-300" aria-hidden /> Can quote several items
+            <Layers className="h-4 w-4 text-sky-300" aria-hidden /> {t("combined")}
           </h4>
           <ul className="mt-1.5">
             {block.combined.map((c) => (
               <SupplierRow
                 key={c.match.supplier.id}
                 match={c.match}
-                note={`Items ${c.items.map((i) => i + 1).join(", ")}`}
+                note={t("items", { list: c.items.map((i) => i + 1).join(", ") })}
               />
             ))}
           </ul>
@@ -84,7 +90,7 @@ export default function RequestMatches({ block }: { block: Block }) {
             ) : (
               <p className="flex items-start gap-2 px-2 pb-1 pt-2 text-xs text-amber-200/90">
                 <AlertCircle className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden />
-                No listed supplier for this item yet.
+                {t("none")}
               </p>
             )}
           </section>

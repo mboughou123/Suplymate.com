@@ -879,13 +879,13 @@
     "saveChanges": "Değişiklikleri kaydet",
     "currentPlan": "Mevcut plan",
     "trialActive": "Ücretsiz deneme etkin",
-    "trialNote": "3-day free trial on all paid plans",
-    "renews": "Renews {date}",
+    "trialNote": "Basic ve Pro planlarında 3 günlük ücretsiz deneme",
+    "renews": "Yenilenme: {date}",
     "noRenewal": "Yenileme yok: ücretsiz plan",
     "billingUnavailable": "Çevrimiçi faturalandırma henüz kullanılamıyor. Kullanıma açılana kadar planınız değişmez.",
     "availablePlans": "Mevcut planlar",
     "yourPlan": "Planınız",
-    "startTrial": "Start 3-day free trial",
+    "startTrial": "3 günlük ücretsiz denemeyi başlat",
     "upgrade": "Abone ol",
     "talkToSales": "Satışla görüşün",
     "manageBilling": "Aboneliği yönet",
@@ -952,26 +952,26 @@
   },
   "pricing": {
     "pageEyebrow": "Fiyatlandırma",
-    "pageTitle": "Simple plans. 3-day free trial.",
-    "pageSubtitle": "Start free, upgrade when AI-powered sourcing starts saving you time. Every paid plan begins with a 3-day free trial — cancel any time.",
-    "trialBadge": "3-day free trial on all paid plans",
-    "perMonth": "/month",
-    "forever": "forever",
+    "pageTitle": "Basit planlar. 3 günlük ücretsiz deneme.",
+    "pageSubtitle": "Ücretsiz başlayın, yapay zekâ destekli tedarik size zaman kazandırmaya başladığında planınızı yükseltin. Basic ve Pro 3 günlük ücretsiz denemeyle başlar; istediğiniz zaman iptal edebilirsiniz.",
+    "trialBadge": "Basic ve Pro planlarında 3 günlük ücretsiz deneme",
+    "perMonth": "/ay",
+    "forever": "süresiz",
     "custom": "Özel",
-    "ctaFree": "Get started free",
-    "ctaTrial": "Start 3-day free trial",
+    "ctaFree": "Ücretsiz başla",
+    "ctaTrial": "3 günlük ücretsiz denemeyi başlat",
     "ctaSales": "Satışla görüşün",
-    "ctaCurrent": "Your current plan",
+    "ctaCurrent": "Mevcut planınız",
     "billingNote": "Prices in USD. Billing is handled securely by Stripe; your trial converts to a paid subscription only after 3 days unless you cancel.",
     "billingUnavailable": "Online checkout is being connected. Plans and trials will be available shortly — browse everything on the Free plan meanwhile.",
     "compareTitle": "Neler dahil",
     "faqTitle": "Sorular",
-    "faq1q": "What happens after the 3-day trial?",
-    "faq1a": "Your card is charged for the plan you chose unless you cancel before the trial ends. You keep everything you saved either way.",
-    "faq2q": "Is the Free plan really free?",
-    "faq3q": "Can I switch plans?",
-    "faq3a": "Any time from Settings → Subscription. Upgrades apply immediately; downgrades apply at the end of the billing period.",
-    "faq4q": "Do you offer team or enterprise pricing?",
+    "faq1q": "3 günlük denemeden sonra ne olur?",
+    "faq1a": "Deneme süresi bitmeden iptal etmezseniz seçtiğiniz planın ücreti kartınızdan tahsil edilir. Her iki durumda da kaydettiğiniz her şey sizde kalır.",
+    "faq2q": "Free planı gerçekten ücretsiz mi?",
+    "faq3q": "Plan değiştirebilir miyim?",
+    "faq3a": "Ayarlar → Abonelik bölümünden istediğiniz zaman. Yükseltmeler hemen, düşürmeler ise fatura döneminin sonunda geçerli olur.",
+    "faq4q": "Ekip veya kurumsal fiyatlandırma sunuyor musunuz?",
     "faq4a": "Enterprise aylık $199.95'tır (yıllık faturalandırmada %10 daha az); birden fazla kullanıcı, satın alma iş akışları, API erişimi ve özel yapay zekâ bilgisi içerir. Bu sayfadan veya Ayarlar → Abonelik bölümünden abone olun.",
     "billingPeriod": "Faturalandırma dönemi",
     "billingMonthly": "Aylık",
@@ -983,7 +983,10 @@
     "earlyBirdTitle": "Erken kayıt erişimi:",
     "earlyBirdBody": "Tüm aylık planlarda %{percent} indirim, ilk {months} ay için geçerli, ilk {spots} aboneye özel. Ödeme sırasında otomatik uygulanır.",
     "trialLine": "{days} günlük ücretsiz deneme",
-    "billingNoteV2": "Fiyatlar USD cinsindendir. Faturalandırma Stripe tarafından güvenli şekilde yapılır. Basic ve Pro, {days} günlük ücretsiz denemeyle başlar ve iptal etmezseniz ücretli aboneliğe dönüşür. Yıllık planlarda %{percent} tasarruf edersiniz. Enterprise aylık {enterprise}."
+    "billingNoteV2": "Fiyatlar USD cinsindendir. Faturalandırma Stripe tarafından güvenli şekilde yapılır. Basic ve Pro, {days} günlük ücretsiz denemeyle başlar ve iptal etmezseniz ücretli aboneliğe dönüşür. Yıllık planlarda %{percent} tasarruf edersiniz. Enterprise aylık {enterprise}.",
+    "mostPopular": "En popüler",
+    "ctaSubscribe": "Abone ol",
+    "faq2a": "Evet. Kart gerekmeden tedarikçilere göz atın (kategori başına 5), temel tedarikçi tanıtımlarını okuyun, 3 aylık fiyat grafiklerini görün, en fazla 5 tedarikçi kaydedin ve Mate'e ayda 5 soru sorun."
   },
   "about": {
     "eyebrow": "Suplymate hakkında",
@@ -2137,5 +2140,354 @@
     "send": "Yanıtla",
     "sending": "Gönderiliyor…",
     "notFound": "Bu gönderi mevcut değil veya silinmiş."
+  },
+  "plans": {
+    "free": {
+      "audience": "Suplymate’i keşfeden kullanıcılar için.",
+      "description": "Ödeme yapmadan önce yapay zekâ destekli tedarikin değerini görün.",
+      "features": {
+        "browse": "Tedarikçilere göz atma",
+        "results": "Kategori başına {results} tedarikçi ve ürün sonucu",
+        "intro": "Temel tedarikçi tanıtımı",
+        "questions": "Ayda {questions} yapay zekâ sorusu",
+        "saved": "En fazla {saved} tedarikçi kaydetme",
+        "charts": "{months} aylık fiyat grafikleri",
+        "message": "Suplymate üzerinden tedarikçilere mesaj gönderme"
+      }
+    },
+    "basic": {
+      "audience": "Düzenli tedarik yapan bireysel alıcılar için.",
+      "description": "Sınırsız gezinme ve tedarikçilerin tüm iletişim bilgileri.",
+      "features": {
+        "browse": "Tedarikçi ve ürünlere sınırsız göz atma",
+        "contacts": "Tedarikçi bilgilerine erişim: telefon, e-posta ve web sitesi",
+        "questions": "Ayda {questions} yapay zekâ sorusu",
+        "charts": "{months} aylık fiyat grafiği verisi",
+        "saved": "Sınırsız tedarikçi kaydetme",
+        "alerts": "Fiyat uyarıları",
+        "message": "Tedarikçilerle mesajlaşma ve teklif talepleri",
+        "comparisons": "Tedarikçi karşılaştırmaları"
+      }
+    },
+    "premium": {
+      "audience": "Farklı kategorilerde tedarik yapan ekipler için.",
+      "description": "Her şey açık: sınırsız yapay zekâ, tam fiyat geçmişi ve analizler.",
+      "features": {
+        "inherits": "Basic planındaki her şey",
+        "questions": "Sınırsız yapay zekâ sorusu",
+        "history": "Tam fiyat geçmişi ve analizler",
+        "matching": "Gelişmiş tedarikçi eşleştirme",
+        "quotes": "Teklif karşılaştırma",
+        "reports": "Tedarik raporlarını dışa aktarma",
+        "team": "Ekip çalışma alanları",
+        "support": "Öncelikli destek"
+      }
+    },
+    "enterprise": {
+      "audience": "Satın alma organizasyonları için.",
+      "description": "Çok kullanıcılı satın alma iş akışları, API erişimi ve özel yapay zekâ bilgi tabanı.",
+      "features": {
+        "inherits": "Pro planındaki her şey",
+        "users": "Birden fazla kullanıcı ve ekip yönetimi",
+        "workflows": "Satın alma iş akışları",
+        "api": "API erişimi",
+        "knowledge": "Özel yapay zekâ bilgi tabanı",
+        "integrations": "Özel tedarikçi entegrasyonları",
+        "security": "Kurumsal güvenlik",
+        "support": "Size özel destek"
+      }
+    },
+    "compare": {
+      "rows": {
+        "browsing": "Tedarikçi ve ürünlere göz atma",
+        "contacts": "Tedarikçi telefonu, e-postası ve web sitesi",
+        "questions": "Yapay zekâ soruları (Mate)",
+        "saved": "Kayıtlı tedarikçiler",
+        "history": "Fiyat grafiği geçmişi",
+        "alerts": "Fiyat uyarıları",
+        "messaging": "Tedarikçiyle mesajlaşma ve teklif talepleri",
+        "quotes": "Teklif karşılaştırma ve raporlar",
+        "users": "Kullanıcılar",
+        "support": "Destek"
+      },
+      "perCategory": "Kategori başına {count}",
+      "perMonth": "{count} / ay",
+      "upTo": "En fazla {count}",
+      "months": "{count} ay",
+      "unlimited": "Sınırsız",
+      "unlimitedKnowledge": "Sınırsız + özel bilgi tabanı",
+      "locked": "Kilitli",
+      "unlocked": "Açık",
+      "fullHistory": "Tüm geçmiş",
+      "included": "Dahil",
+      "includedApi": "Dahil + API",
+      "workflows": "İş akışları",
+      "teamWorkspaces": "Ekip çalışma alanları",
+      "multipleUsers": "Çoklu + ekip yönetimi",
+      "community": "Topluluk",
+      "email": "E-posta",
+      "priority": "Öncelikli",
+      "dedicated": "Size özel"
+    }
+  },
+  "mateWorkspace": {
+    "online": "Çevrimiçi",
+    "eyebrow": "Mate ile tanışın: yapay zekâ tedarik uzmanınız",
+    "titleStart": "Daha akıllı tedarik,",
+    "titleAccent": "yapay zekâ ile.",
+    "subtitle": "Endüstriyel tedarik için eğitilmiş bir yapay zekâ ile tedarikçi bulun, fiyatları karşılaştırın, malzemeleri tanıyın ve daha iyi satın alma kararları verin.",
+    "placeholder": "İhtiyacınızı yazın veya bir parça listesi ekleyin…",
+    "followUp": "Devam sorusu sorun…",
+    "attachHint": "Parça listeniz mi var? Excel, CSV, PDF, Word veya fotoğraf olarak ekleyin. Suplymate dosyayı saklamaz.",
+    "examples": {
+      "aluminum": "Kaliforniya’da alüminyum tedarikçisi bul.",
+      "steel": "San Diego’ya teslim 10 ton çeliğe ihtiyacım var.",
+      "grades": "6061 ile 7075 alüminyum arasındaki fark nedir?",
+      "house": "Ev yaptırmak istiyorum. Hangi malzemelere ihtiyacım var?",
+      "prices": "Çelik, alüminyum ve paslanmaz çelik fiyatlarını karşılaştır.",
+      "startup": "Bir üretim şirketi kuruyorum. Hangi tedarikçileri aramalıyım?"
+    },
+    "capabilities": {
+      "matches": "Fiyat, teslimat, kalite, konum ve güvene göre puanlanan, gerçekten listelenmiş tedarikçiler; gerekçeleriyle birlikte.",
+      "prices": "Katalog malzemelerinin fiyatları yan yana; her satırda kaynağı belirtilir.",
+      "materials": "Özellikler, kaliteler, alternatifler, fiyatı etkileyen faktörler ve üretim notları.",
+      "strategy": "İhtiyaçtan seçilen tedarikçiye 8 adımlık plan; yeni başlayanlara da uygun."
+    },
+    "tabs": {
+      "matches": "Tedarikçi eşleşmeleri",
+      "prices": "Fiyat karşılaştırması",
+      "materials": "Malzeme bilgisi",
+      "strategy": "Tedarik stratejisi"
+    },
+    "empty": {
+      "matches": "Tedarikçi sorun, örneğin “Kaliforniya’da alüminyum tedarikçisi bul”. Eşleşmeler, Suplymate’in her kayda dayandırabildiği gerekçelerle burada görünür.",
+      "prices": "Fiyat sorun, örneğin “Çelik ve alüminyum fiyatlarını karşılaştır”. Kaynaklarıyla birlikte bir karşılaştırma tablosu görürsünüz.",
+      "materials": "Bir malzeme sorun, örneğin “6061 mi, 7075 alüminyum mu?”. Özellikleri, kaliteleri ve alternatifleri görürsünüz.",
+      "strategy": "Bir plan isteyin, örneğin “Bir üretim şirketi kuruyorum”. 8 adımlık bir tedarik stratejisi alırsınız."
+    },
+    "view": {
+      "supplier_matches": "Tedarikçi eşleşmelerini gör",
+      "request_matches": "Kaleme göre tedarikçileri gör",
+      "material_intel": "Malzeme bilgisini gör",
+      "price_comparison": "Fiyat karşılaştırmasını gör",
+      "sourcing_plan": "Tedarik planını gör"
+    },
+    "workflowLabel": "Tedarik iş akışı",
+    "workflow": {
+      "requirement": "İhtiyaç",
+      "material": "Malzeme belirleme",
+      "discovery": "Tedarikçi keşfi",
+      "price": "Fiyat karşılaştırması",
+      "delivery": "Teslimat karşılaştırması",
+      "matching": "Tedarikçi eşleştirme",
+      "contact": "Tedarikçiyle iletişim"
+    },
+    "newConversation": "Yeni sohbet",
+    "searching": "Listelenen tedarikçiler aranıyor…",
+    "comparing": "Seçenekler karşılaştırılıyor…",
+    "working": "Üzerinde çalışılıyor…",
+    "questionsLeft": "Bu ay {limit} yapay zekâ sorusundan {remaining} tanesi kaldı",
+    "upgrade": "Yükselt",
+    "guestLeft": "{count, plural, one {Misafir modu · # ücretsiz soru kaldı} other {Misafir modu · # ücretsiz soru kaldı}}",
+    "guestSignIn": "Sohbetinizi kaydetmek için giriş yapın",
+    "verifyNote": "Mate, tedarikçiler ve fiyatlar için Suplymate verilerini kullanır. Önemli kararları doğrulayın.",
+    "signIn": "Giriş yap",
+    "signInTitle": "Mate’e sormak için giriş yapın",
+    "signInBody": "Ücretsiz hesaplara yapay zekâ soruları, tedarikçi eşleştirme ve malzeme bilgisi dahildir.",
+    "guestLimitTitle": "3 ücretsiz sorunuzu kullandınız. Mate’e sormaya devam etmek için giriş yapın",
+    "guestLimitBody": "Ücretsiz hesaplara ayda {count} yapay zekâ sorusu, kayıtlı sohbetler, tedarikçi eşleştirme ve malzeme bilgisi dahildir.",
+    "quotaTitle": "Bu ayki {count} yapay zekâ sorunuzu kullandınız",
+    "quotaTitleUnknown": "Yapay zekâ sorusu sınırınıza ulaştınız",
+    "quotaBody": "Basic planına ayda {count} soru dahildir; Pro ve Enterprise sınırsızdır.",
+    "retry": "Tekrar dene",
+    "somethingWrong": "Bir sorun oluştu.",
+    "removeFile": "Kaldır: {name}",
+    "attach": "Parça listesi ekle",
+    "ask": "Mate’e sor",
+    "stop": "Durdur",
+    "engine": {
+      "openai": "Canlı yapay zekâ + Suplymate verileri",
+      "demo": "Demo anlatım · gerçek veriler",
+      "fallback": "Yapay zekâ çevrimdışı · gerçek veriler",
+      "connecting": "Bağlanıyor…"
+    },
+    "workspace": "Çalışma alanı",
+    "materialsLink": "Malzemeler",
+    "getStarted": "Başlayın",
+    "shortlisted": "Listelenen {total} tedarikçiden {count} tanesi kısa listede",
+    "verified": "Doğrulanmış",
+    "listed": "Listelenen",
+    "why": "Neden",
+    "moq": "Min. sipariş {value}",
+    "quoteOnRequest": "Fiyat teklifle belirlenir",
+    "profile": "Profil",
+    "contact": "İletişim",
+    "listingCompleteness": "Kayıt doluluk oranı",
+    "notAvailable": "yok",
+    "table": {
+      "material": "Malzeme",
+      "price": "Fiyat",
+      "day": "24 sa",
+      "month": "30 g",
+      "signal": "Sinyal",
+      "source": "Kaynak",
+      "reference": "referans",
+      "monthlyOnly": "Aylık gösterge fiyat; günlük fiyat yok",
+      "referenceNote": "“Referans” satırları gösterge niteliğinde başlangıç serileridir, canlı fiyat değildir."
+    },
+    "request": {
+      "checked": "{count, plural, one {# kalem, listelenen {total} tedarikçiyle karşılaştırıldı} other {# kalem, listelenen {total} tedarikçiyle karşılaştırıldı}}",
+      "deliverTo": "Teslimat yeri: {place}",
+      "deadline": "Son tarih: {date}",
+      "combined": "Birden fazla kaleme teklif verebilir",
+      "items": "Kalemler: {list}",
+      "none": "Bu kalem için henüz listelenen tedarikçi yok."
+    },
+    "planTitle": "Yapay zekâ tedarik planı",
+    "plan": {
+      "requirements": {
+        "title": "Gereksinimleri tanımlayın",
+        "detail": "Şunları yazın: parçanın veya malzemenin ne yapması gerektiği, {quantity}, hedef teslim tarihi{where} ve şart olan sertifikalar (ör. ISO 9001, CE, gıdayla temas). Belirsiz gereksinimler belirsiz teklifler getirir."
+      },
+      "yourQuantity": "miktarınız ve ne sıklıkta yeniden sipariş verdiğiniz",
+      "whereTo": " (varış yeri: {place})",
+      "anyMaterial": "ihtiyacınız olan malzeme veya bileşen",
+      "materials": {
+        "title": "Malzemeleri belirleyin",
+        "detail": "Bahsettiğiniz malzeme: {materials}. Yaygın kaliteler: {grades}. Fiyat almaya değer alternatifler: {alternatives}.",
+        "detailUnknown": "Önce malzeme grubunu (metaller, inşaat, ambalaj, bileşenler…), ardından tam kaliteyi veya teknik özelliği seçin. Özellikleri ve tipik kullanımları karşılaştırmak için Malzeme bilgisi bölümünü kullanın.",
+        "askGrade": "tedarikçiye standart kaliteyi sorun",
+        "action": "Malzemeleri aç"
+      },
+      "suppliers": {
+        "title": "Tedarikçi bulun",
+        "detail": "{count, plural, one {Suplymate, {materials} ile ilgili # listelenen tedarikçi buldu.} other {Suplymate, {materials} ile ilgili # listelenen tedarikçi buldu.}} 3–5 tanesini kısa listeye alın; profillerini, sertifikalarını ve değerlendirmelerini okuyun.",
+        "detailNone": "Dizinde şunu arayın: {materials}{where}. 3–5 tedarikçiyi kısa listeye alın. Doğrulanmış profilleri, gerçek fotoğrafı ve sertifikası olanları tercih edin.",
+        "action": "Tedarikçilere göz at"
+      },
+      "prices": {
+        "title": "Fiyatları karşılaştırın",
+        "detail": "Tekliflerin karşılaştırılabilir olması için kısa listedeki her tedarikçiden aynı teknik özellik ve Incoterm (ör. FOB veya CIF) ile fiyat isteyin. Piyasanın yükselip yükselmediğini anlamak için malzeme fiyat grafiğini izleyin.",
+        "action": "Fiyat grafikleri"
+      },
+      "delivery": {
+        "title": "Teslimatı karşılaştırın",
+        "detail": "Belirtilen teslim sürelerini, sevkiyat rotasını{where} ve minimum sipariş miktarını karşılaştırın. Daha ucuz bir birim fiyat, 12 haftalık teslim süresiyle birlikte stok tükenmeleri hesaba katıldığında çoğu zaman daha pahalıya gelir."
+      },
+      "contact": {
+        "title": "Tedarikçilerle iletişime geçin",
+        "detail": "Tedarikçi profilinden bir görüşme başlatın. Minimum sipariş esnekliğini, numuneleri, ödeme koşullarını ve kalite kontrolünden kimin sorumlu olduğunu sorun."
+      },
+      "quotes": {
+        "title": "Teklif isteyin",
+        "detail": "Kısa listenize miktar, teknik özellik, varış yeri ve son tarih içeren tek bir düzenli teklif talebi gönderin. Suplymate, karşılaştırma için tüm teklifleri tek yerde tutar.",
+        "action": "Teklif taleplerim"
+      },
+      "select": {
+        "title": "Tedarikçiyi seçin",
+        "detail": "Yalnızca fiyatı değil; fiyatı, teslim süresini, kalite kanıtlarını ve güveni birlikte değerlendirin. İlk toplu siparişten önce ücretli bir numune sipariş edin ve koşullarda yazılı olarak anlaşın."
+      }
+    },
+    "reply": {
+      "foundInFile": "{count, plural, one {{file} dosyasında # kalem buldum.} other {{file} dosyasında # kalem buldum.}}",
+      "foundInRequest": "{count, plural, one {Talebinizde # kalem buldum.} other {Talebinizde # kalem buldum.}}",
+      "allMatched": "Hepsi için Suplymate’te eşleşen bir tedarikçi var.",
+      "oneMatched": "Bunun için Suplymate’te eşleşen bir tedarikçi var.",
+      "someMatched": "{count, plural, one {Bunlardan # tanesi için Suplymate’te eşleşen bir tedarikçi var.} other {Bunlardan # tanesi için Suplymate’te eşleşen bir tedarikçi var.}}",
+      "noSupplier": "henüz listelenen tedarikçi yok",
+      "best": "{supplier}, kalemlerden {count} tanesine ({list}) teklif verebilecek gibi görünüyor; bu sizi ayrı ayrı sipariş vermekten kurtarabilir.",
+      "noted": "Şunları da not ettim: {terms}.",
+      "deliveryTo": "teslimat yeri {place}",
+      "deadline": "son tarih {date}",
+      "incomplete": "Liste tek seferde işleyebileceğimden uzun ya da bazı satırlar net değildi. Eksik kalem olup olmadığını kontrol edin ve eksikleri ayrıca gönderin.",
+      "check": "Lütfen listeyi aslıyla karşılaştırın. Tedarikçiler burada kesin ölçü, stok veya fiyat yayımlamaz; iletişime geçtiğinizde bunları teyit edin.",
+      "noItems": "Dosyanızı okudum ancak içinde tedarik edilecek bir ürün bulamadım. Mate en iyi, her satırda malzemesi, ölçüsü ve miktarıyla tek bir ürün olduğunda çalışır. Listeyi buraya da yazabilirsiniz.",
+      "itemCount": "{count, plural, one {# kalem} other {# kalem}}",
+      "offline": "Şu anda tam bir yanıt yazamıyorum. Kartlar, Suplymate verilerinde bulduklarımı gösteriyor. Lütfen birazdan tekrar deneyin."
+    },
+    "known": {
+      "ratedReviews": "{count} herkese açık değerlendirmeye göre puanı {rating}/5",
+      "rated": "Puanı {rating}/5",
+      "noRating": "Henüz herkese açık puan yok",
+      "completeness": "Kayıt doluluk oranı {score}/100",
+      "basedIn": "Merkezi: {place}",
+      "shipsTo": "Sevkiyat yaptığı yer: {place}",
+      "sameRegion": "Aynı bölge ({region})",
+      "notLocated": "Kayıtta bu yerde bulunduğu veya buraya sevkiyat yaptığı belirtilmiyor: {place}",
+      "noLeadTime": "Teslim süresi yayımlanmamış; teklif talebinde sorun",
+      "noPricing": "Herkese açık fiyat yok; teklif isteyin",
+      "notMentioned": "Bu kayıtta {materials} geçmiyor; önce sorun",
+      "descriptionOnly": "{materials} yalnızca açıklamada geçiyor; tedarik ettiklerini teyit edin",
+      "lists": "Listelediği ürün: {product}",
+      "matches": "Eşleşenler: {terms}",
+      "tooFastFiles": "Dosyaları çok hızlı gönderiyorsunuz. Lütfen {seconds} sn bekleyip tekrar deneyin.",
+      "tooFast": "Mesajları çok hızlı gönderiyorsunuz. Lütfen {seconds} sn bekleyip tekrar deneyin.",
+      "fileTooLarge": "Bu dosya çok büyük. Sınır 4 MB.",
+      "fileTooLong": "Bu dosya okunamayacak kadar büyük. Lütfen daha kısa bir liste gönderin.",
+      "fileEmpty": "Bu dosya boş.",
+      "pdfScan": "Bu PDF, okunabilir metin içermeyen bir tarama. Lütfen fotoğraf (JPG veya PNG) ya da Excel olarak gönderin.",
+      "unsupported": "Mate; Excel (.xlsx), CSV, PDF, Word (.docx), metin dosyaları ve fotoğrafları (JPG, PNG, WebP) okuyabilir.",
+      "oldOffice": "Bu eski bir Office dosyası. Lütfen .xlsx veya .docx olarak kaydedip tekrar deneyin.",
+      "fileDamaged": "Mate bu dosyayı açamadı. Dosya hasarlı veya parola korumalı olabilir.",
+      "fileNoText": "Mate bu dosyada metin bulamadı.",
+      "photoUnreadable": "Mate bu fotoğrafı okuyamadı. Daha net bir fotoğraf deneyin veya listeyi Excel, PDF ya da metin olarak gönderin.",
+      "invalid": "Geçersiz istek.",
+      "messageRequired": "Mesaj gerekli.",
+      "messageTooLong": "Mesaj çok uzun (en fazla {max} karakter).",
+      "unavailable": "Asistan geçici olarak kullanılamıyor. Lütfen birazdan tekrar deneyin."
+    }
+  },
+  "materialsPage": {
+    "signals": {
+      "buy": {
+        "label": "Hemen al",
+        "reason": "Son eğilim ve momentum göstergeleri, fiyatların son 12 aya göre yerel bir dip seviyeye yakın olabileceğine işaret ediyor. Bu bir alım satım tavsiyesi değildir."
+      },
+      "wait": {
+        "label": "Bekle",
+        "reason": "Oynaklık veya yukarı yönlü momentum, beklemenin yakın vadeli satın alma riskini azaltabileceğine işaret ediyor. Kendi tedarik stratejinizle teyit edin."
+      },
+      "monitor": {
+        "label": "İzle",
+        "reason": "Sinyaller karışık; büyük siparişlere bağlanmadan önce haftalık olarak takip edin."
+      }
+    },
+    "sourceSeed": "Referans seri (canlı fiyat değil)",
+    "sourceProvider": "Fiyat sağlayıcısı: {provider}",
+    "liveFrom": "Canlı kaynak: {provider}",
+    "providerError": "Sağlayıcı hatası: {error}",
+    "chartLabel": "{name} fiyat grafiği: {count} ayda %{change}",
+    "askQuestion": "Bana şu malzemeyi anlat: {name}. Özellikleri, kaliteleri, alternatifleri ve fiyatla ilgili dikkat edilecek noktalar neler?",
+    "alert": {
+      "title": "Fiyat uyarısı",
+      "savedNote": "Oluşturulduğunda hesabınıza kaydedilir.",
+      "signInNote": "Uyarıları hesabınıza kaydetmek için giriş yapın.",
+      "material": "Malzeme",
+      "target": "Hedef fiyat",
+      "targetExample": "ör. 600",
+      "notification": "Bildirim",
+      "email": "E-posta",
+      "sms": "SMS",
+      "mobile": "Cep telefonu numarası",
+      "countryCode": "Ülke kodunu ekleyin.",
+      "create": "Uyarı oluştur",
+      "saving": "Kaydediliyor…",
+      "signIn": "Giriş yap",
+      "signInFirst": "Fiyat uyarılarını hesabınıza kaydetmek için giriş yapın.",
+      "failed": "Uyarı oluşturulamadı. Tekrar deneyin.",
+      "saved": "Uyarı kaydedildi",
+      "reachedEmail": "{material} zaten hedef fiyatınızda. Az önce şu adrese e-posta gönderdik: {contact}.",
+      "reachedSms": "{material} zaten hedef fiyatınızda. Az önce şu numaraya SMS gönderdik: {contact}.",
+      "confirmEmail": "Onay için şu adrese e-posta gönderdik: {contact}. {material} hedef fiyatınıza ulaştığında bir e-posta daha alacaksınız.",
+      "confirmSms": "Onay için şu numaraya SMS gönderdik: {contact}. {material} hedef fiyatınıza ulaştığında bir SMS daha alacaksınız.",
+      "dashboard": "Kontrol panelini görüntüle",
+      "another": "Başka bir uyarı oluştur",
+      "needsPlan": "Fiyat uyarıları için Basic, Pro veya Enterprise planı gerekir.",
+      "badPhone": "Ülke koduyla birlikte bir cep telefonu numarası girin, ör. +212 6 12 34 56 78.",
+      "badEmail": "Geçerli bir e-posta adresi girin.",
+      "unreachable": "Bu telefon numarası mesaj alamadı. Ülke kodunu kontrol edin.",
+      "smsUnavailable": "SMS uyarıları henüz kullanılamıyor. Bunun yerine e-postayı deneyin.",
+      "emailUnavailable": "E-posta uyarıları henüz kullanılamıyor. Bunun yerine SMS’i deneyin."
+    }
   }
 }
