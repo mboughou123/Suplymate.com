@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const authState: { userId: string | null } = { userId: null };
@@ -77,6 +78,24 @@ describe("POST /api/ai guest allowance", () => {
     // A different visitor is unaffected.
     const other = await post("hello", "198.51.100.7");
     expect(other.status).toBe(200);
+  });
+
+  it("does not use up a question on a file it cannot read", async () => {
+    const send = (file: File | null) => {
+      const headers: Record<string, string> = { "x-forwarded-for": "192.0.2.44" };
+      if (!file) return post("hello", "192.0.2.44");
+      const form = new FormData();
+      form.set("payload", JSON.stringify({ message: "" }));
+      form.set("file", file);
+      return POST(new Request("http://localhost/api/ai", { method: "POST", headers, body: form }));
+    };
+    const bad = await send(new File(["MZ\0\0"], "a.exe"));
+    expect(bad.status).toBe(400);
+    expect((await bad.json()).code).toBe("attachment");
+    expect((await (await send(null)).json()).guestRemaining).toBe(2);
+    const list = await send(new File(["10 pcs steel bar"], "list.txt"));
+    expect(list.status).toBe(200);
+    expect((await list.json()).guestRemaining).toBe(1);
   });
 
   it("persists turns and skips the guest limit for signed-in users", async () => {

@@ -142,6 +142,34 @@ export async function chatCompletion(
   return content;
 }
 
+/** Ask about one picture. Needs a model that accepts images. */
+export async function chatVision(options: {
+  system: string;
+  text: string;
+  /** `data:` URL, so nothing has to be hosted. */
+  imageUrl: string;
+  max_tokens?: number;
+}): Promise<string> {
+  const res = await getOpenAiClient().chat.completions.create({
+    model: openAiModel(),
+    messages: [
+      { role: "system", content: options.system },
+      {
+        role: "user",
+        content: [
+          { type: "text", text: options.text },
+          { type: "image_url", image_url: { url: options.imageUrl } },
+        ],
+      },
+    ],
+    temperature: 0,
+    max_tokens: options.max_tokens ?? 1000,
+  });
+  const content = res.choices?.[0]?.message?.content?.trim();
+  if (!content) throw new Error("Empty response");
+  return content;
+}
+
 /**
  * Streaming chat completion. Yields text deltas as they arrive so the UI can
  * render a live, token-by-token response.

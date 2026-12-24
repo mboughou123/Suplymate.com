@@ -9,7 +9,7 @@ import type { Supplier } from "@/data/suppliers";
 import { industryForLegacyCategory, textInIndustry } from "@/data/industries";
 import type { MaterialCatalogEntry } from "@/data/material-catalog";
 import type { ParsedRequirement } from "@/lib/ai/requirement-parser";
-import { fold, hasTerm } from "@/lib/ai/text-match";
+import { fold, hasTerm, termSpans } from "@/lib/ai/text-match";
 import {
   isCatalogueVerified,
   publicMoq,
@@ -376,4 +376,67 @@ export function matchSuppliers(
     }
   }
   return [...picked.values()];
+}
+
+/** Product shapes. A tube mill does not answer a request for sheet. */
+const FORMS: string[][] = [
+  ["sheet", "plate", "coil", "strip", "flat steel", "flat rolled", "tole", "chapa", "blech"],
+  ["pipe", "tube", "tubing", "tubular", "hollow section", "tuyau", "tubo", "rohr"],
+  ["profile", "extrusion", "extruded", "section", "profil", "perfil"],
+  ["bar", "rod", "rebar", "billet", "barre", "barra"],
+  ["wire", "cable", "conductor", "fil", "alambre", "kabel"],
+  ["bolt", "screw", "nut", "washer", "fastener", "stud", "boulon", "vis", "ecrou", "tornillo", "perno", "schraube"],
+  ["bearing", "roulement", "rodamiento", "lager"],
+  ["valve", "vanne", "valvula", "ventil"],
+  ["flange", "fitting", "elbow", "bride", "raccord"],
+  ["pump", "pompe", "bomba", "pumpe"],
+  ["motor", "gearbox", "moteur"],
+];
+
+function formOf(text: string): string[] | null {
+  const folded = fold(text);
+  // The last shape named is the product: "bearing steel bar" is a bar.
+  let best: { at: number; form: string[] } | null = null;
+  for (const form of FORMS) {
+    for (const word of form) {
+      for (const [at] of termSpans(folded, word)) if (!best || at > best.at) best = { at, form };
+    }
+  }
+  return best?.form ?? null;
+}
+
+/** The English name of the product shape in `text`: "roulement" -> "bearing". */
+export function shapeOf(text: string): string | null {
+  return formOf(text)?.[0] ?? null;
+}
+
+/** Below this a listing only shares a stray word with the item. */
+const MIN_ITEM_RELEVANCE = 25;
+
+/**
+ * Suppliers for one line of a parts list, best first. Stricter than a chat
+ * question: it returns nothing rather than a supplier of something else.
+ */
+export function matchItem(suppliers: Supplier[], requirement: ParsedRequirement): SupplierMatch[] {
+  // "Galvanized steel sheet" is steel with a coating, not steel plus zinc.
+  const metals = requirement.materials.filter((m) => m.id !== "zinc");
+  const materials = metals.length ? metals : requirement.materials;
+  const req = withCity(suppliers, { ...requirement, materials });
+  const form = formOf(req.text);
+  const makes = (s: Supplier) => form !== null && form.some((w) => hasTerm(textsOf(s).makes, w));
+  const mentions = (s: Supplier) => form !== null && form.some((w) => hasTerm(textsOf(s).description, w));
+  const candidates = materials.length ? suppliers.filter((s) => materials.some((m) => materialEvidence(s, m) >= 35)) : suppliers;
+
+  if (form) {
+    for (const fits of [makes, mentions]) {
+      const found = rank(candidates.filter(fits), req, materials).filter((m) => m.relevance >= MIN_ITEM_RELEVANCE);
+      if (found.length) return found;
+    }
+    // A shape on its own ("ball valves") with no maker listed: nothing to offer.
+    if (!materials.length) return [];
+    return rank(candidates, req, materials)
+      .filter((m) => m.relevance >= MIN_ITEM_RELEVANCE)
+      .map((m) => ({ ...m, gaps: [`${form[0][0].toUpperCase()}${form[0].slice(1)} not shown on this listing. Ask first`, ...m.gaps].slice(0, 3) }));
+  }
+  return rank(candidates, req, materials).filter((m) => m.relevance >= MIN_ITEM_RELEVANCE);
 }
