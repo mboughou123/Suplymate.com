@@ -1696,34 +1696,20 @@
     },
     "finder": {
       "eyebrow": "Encontre um fornecedor",
-      "lines": [
-        "Escolha uma categoria e veja quem fornece.",
-        "Escolha um fornecedor. Veja onde fica e o que produz.",
-        "Obtenha telefone, e-mail e site e fale diretamente com ele.",
-        "Confira as certificações apresentadas antes de comprar."
-      ],
-      "step": "Passo {n}",
-      "title": "Fornecedores",
-      "search": "Pesquisar {count} fornecedores",
-      "steps": [
-        "Categoria",
-        "Fornecedor",
-        "Contato",
-        "Certificações"
-      ],
+      "title": "Encontre seu fornecedor e ligue para ele",
+      "sub": "Escolha uma categoria e abra um fornecedor para ver contatos e certificações.",
+      "open": "Abrir {name}",
       "categories": "Escolha uma categoria",
       "count": "{count, plural, one {# fornecedor} other {# fornecedores}}",
-      "certified": "Fornecedores: {category}",
-      "select": "Escolher",
-      "selected": "Escolhido",
+      "seeAll": "Ver todos os {count}",
       "listed": "Ficha verificada",
       "profile": "Ver perfil completo",
+      "freeExample": "Exemplo grátis",
       "certs": "Certificações",
       "certsNote": "Conforme apresentado pelo fornecedor.",
       "viewCert": "Ver certificado",
       "cta": "Ver todos os fornecedores",
-      "ctaNote": "{count} fornecedores em {countries} países",
-      "seeAll": "Ver todos os {count}"
+      "ctaNote": "{count} fornecedores em {countries} países"
     }
   },
   "socialAuth": {

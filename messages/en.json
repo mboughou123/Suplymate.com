@@ -2129,34 +2129,20 @@
     },
     "finder": {
       "eyebrow": "Find a supplier",
-      "lines": [
-        "Pick a category and see who supplies it.",
-        "Choose a supplier. See where they are and what they make.",
-        "Get their phone, email and website, and contact them directly.",
-        "Check the certifications they list before you order."
-      ],
-      "step": "Step {n}",
-      "title": "Suppliers",
-      "search": "Search {count} suppliers",
-      "steps": [
-        "Category",
-        "Supplier",
-        "Contact",
-        "Certifications"
-      ],
+      "title": "Find your supplier, then call them",
+      "sub": "Pick a category and open a supplier to see their contact details and certifications.",
+      "open": "Open {name}",
       "categories": "Choose a category",
       "count": "{count, plural, one {# supplier} other {# suppliers}}",
-      "certified": "{category} suppliers",
-      "select": "Select",
-      "selected": "Selected",
+      "seeAll": "See all {count}",
       "listed": "Verified listing",
       "profile": "View full profile",
+      "freeExample": "Free example",
       "certs": "Certifications",
       "certsNote": "As displayed by the supplier.",
       "viewCert": "View certificate",
       "cta": "Browse all suppliers",
-      "ctaNote": "{count} suppliers in {countries} countries",
-      "seeAll": "See all {count}"
+      "ctaNote": "{count} suppliers in {countries} countries"
     }
   },
   "siteAssistant": {

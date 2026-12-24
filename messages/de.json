@@ -1696,34 +1696,20 @@
     },
     "finder": {
       "eyebrow": "Lieferanten finden",
-      "lines": [
-        "Kategorie wählen und sehen, wer liefert.",
-        "Lieferanten wählen. Sehen Sie Standort und Produkte.",
-        "Telefon, E-Mail und Website erhalten und direkt Kontakt aufnehmen.",
-        "Prüfen Sie die angegebenen Zertifikate vor der Bestellung."
-      ],
-      "step": "Schritt {n}",
-      "title": "Lieferanten",
-      "search": "{count} Lieferanten durchsuchen",
-      "steps": [
-        "Kategorie",
-        "Lieferant",
-        "Kontakt",
-        "Zertifikate"
-      ],
+      "title": "Lieferanten finden und direkt anrufen",
+      "sub": "Wählen Sie eine Kategorie und öffnen Sie einen Lieferanten, um Kontaktdaten und Zertifikate zu sehen.",
+      "open": "{name} öffnen",
       "categories": "Kategorie wählen",
       "count": "{count, plural, one {# Lieferant} other {# Lieferanten}}",
-      "certified": "Lieferanten: {category}",
-      "select": "Wählen",
-      "selected": "Gewählt",
+      "seeAll": "Alle {count} ansehen",
       "listed": "Geprüfter Eintrag",
       "profile": "Vollständiges Profil",
+      "freeExample": "Gratis-Beispiel",
       "certs": "Zertifikate",
       "certsNote": "Wie vom Lieferanten angegeben.",
       "viewCert": "Zertifikat ansehen",
       "cta": "Alle Lieferanten ansehen",
-      "ctaNote": "{count} Lieferanten in {countries} Ländern",
-      "seeAll": "Alle {count} ansehen"
+      "ctaNote": "{count} Lieferanten in {countries} Ländern"
     }
   },
   "socialAuth": {

@@ -7,7 +7,7 @@ import { Globe, Lock, Mail, MessageCircle, Phone } from "lucide-react";
 import { formatUsdCents, introPriceCents } from "@/lib/billing";
 import { useSupplierContact } from "@/lib/supplier-contact-client";
 import { telHref } from "@/lib/scraper/contactExtractor";
-import type { ContactSource } from "@/lib/supplier-contact";
+import type { ContactSource, SupplierContact } from "@/lib/supplier-contact";
 import ProfileActionButton from "@/components/supplier-profile/ProfileActionButton";
 
 type Props = {
@@ -18,6 +18,8 @@ type Props = {
   fallback?: ReactNode;
   /** Where sign-in returns to; defaults to the supplier profile. */
   profilePath?: string;
+  /** Details the server chose to publish (the free homepage example); skips the lookup. */
+  published?: SupplierContact;
 };
 
 export default function SupplierContactDetails({
@@ -26,9 +28,11 @@ export default function SupplierContactDetails({
   className = "",
   fallback: customFallback,
   profilePath = `/supplier/${supplierId}`,
+  published,
 }: Props) {
   const t = useTranslations("supplierContact");
-  const contact = useSupplierContact(supplierId);
+  const looked = useSupplierContact(published ? null : supplierId);
+  const contact = published ? { access: "full" as const, ...published } : looked;
 
   const fallback = customFallback ?? (
     <>

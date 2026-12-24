@@ -1696,34 +1696,20 @@
     },
     "finder": {
       "eyebrow": "サプライヤーを探す",
-      "lines": [
-        "カテゴリを選んで、取扱企業を確認。",
-        "サプライヤーを選び、所在地と製品を確認。",
-        "電話、メール、サイトを確認して直接連絡。",
-        "注文前に掲載されている認証を確認。"
-      ],
-      "step": "ステップ {n}",
-      "title": "サプライヤー",
-      "search": "{count} 社から検索",
-      "steps": [
-        "カテゴリ",
-        "サプライヤー",
-        "連絡先",
-        "認証"
-      ],
+      "title": "サプライヤーを見つけて、直接連絡",
+      "sub": "カテゴリを選んでサプライヤーを開くと、連絡先と認証を確認できます。",
+      "open": "{name} を開く",
       "categories": "カテゴリを選択",
       "count": "{count, plural, one {# 社} other {# 社}}",
-      "certified": "サプライヤー: {category}",
-      "select": "選択",
-      "selected": "選択中",
+      "seeAll": "{count} 社すべて見る",
       "listed": "確認済み掲載",
       "profile": "プロフィールを見る",
+      "freeExample": "無料サンプル",
       "certs": "認証",
       "certsNote": "サプライヤーの表示に基づきます。",
       "viewCert": "証明書を見る",
       "cta": "すべてのサプライヤーを見る",
-      "ctaNote": "{count} 社、{countries} か国",
-      "seeAll": "{count} 社すべて見る"
+      "ctaNote": "{count} 社、{countries} か国"
     }
   },
   "socialAuth": {

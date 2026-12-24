@@ -1,16 +1,22 @@
 import { describe, expect, it } from "vitest";
 import type { Supplier } from "@/data/suppliers";
-import { buildFinderData, finderCerts } from "@/lib/supplier-finder-data";
+import { buildFinderData, finderCerts, FREE_EXAMPLE_ID } from "@/lib/supplier-finder-data";
 
 const make = (over: Partial<Supplier>): Supplier =>
   ({
     id: "acme-steel-in", name: "Acme Steel", industry: "Steel", category: "Steel & Metals", location: "Pune, India",
-    products: ["Coil"], moq: "1 t", reliabilityScore: 0, logoUrl: "/images/a.png", website: "https://acme.example",
+    products: ["Coil"], moq: "1 t", reliabilityScore: 0, logoUrl: "/images/a.png", imageUrl: "/images/b.jpg", website: "https://acme.example",
     phone: "+91 98735 92580", email: "sales@acme.example", certificationsDetailed: [{ name: "ISO 9001" }], ...over,
   }) as unknown as Supplier;
 
 describe("homepage supplier finder", () => {
-  it("never puts contact values in the page data", () => {
+  it("publishes contact details for the free example only", () => {
+    const free = make({ id: FREE_EXAMPLE_ID, name: "Neway Valve" });
+    const [category] = buildFinderData([make({}), free]);
+    expect(category.suppliers.filter((s) => s.contact).map((s) => s.id)).toEqual([FREE_EXAMPLE_ID]);
+  });
+
+  it("never puts other contact values in the page data", () => {
     const json = JSON.stringify(buildFinderData([make({})]));
     expect(json).toContain("Acme Steel");
     expect(json).not.toMatch(/98735|acme\.example/);

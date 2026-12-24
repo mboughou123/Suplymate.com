@@ -1,6 +1,6 @@
 import type { Supplier } from "@/data/suppliers";
 import { getSuppliersFromDb } from "@/lib/data-service";
-import { resolveSupplierContact } from "@/lib/supplier-contact";
+import { resolveSupplierContact, type SupplierContact } from "@/lib/supplier-contact";
 import { toListingSupplier } from "@/lib/supplier-listing";
 
 export type FinderCert = { name: string; imageUrl?: string };
@@ -9,11 +9,17 @@ export type FinderSupplier = {
   name: string;
   location: string;
   logoUrl: string;
+  imageUrl: string;
   verified: boolean;
   products: string[];
   certs: FinderCert[];
+  /** Only on the free example. */
+  contact?: SupplierContact;
 };
 export type FinderCategory = { name: string; count: number; suppliers: FinderSupplier[] };
+
+/** The one supplier whose contact details every visitor may see, as a sample of the paid feature. */
+export const FREE_EXAMPLE_ID = "neway-valve-suzhou-co-ltd-cn";
 
 const PER_CATEGORY = 3;
 const MAX_CERTS = 5;
@@ -50,7 +56,7 @@ export function finderCerts(s: Supplier): FinderCert[] {
 
 /**
  * Real suppliers for the homepage finder. Contact values are a paid feature, so
- * they are only used here to rank; the page never receives them.
+ * they only rank here; the page receives them for FREE_EXAMPLE_ID alone.
  */
 export function buildFinderData(all: Supplier[]): FinderCategory[] {
   const groups = new Map<string, Supplier[]>();
@@ -62,7 +68,7 @@ export function buildFinderData(all: Supplier[]): FinderCategory[] {
       name,
       count: group.length,
       suppliers: group
-        .filter((s) => s.logoUrl?.startsWith("/") && idMatchesName(s))
+        .filter((s) => s.logoUrl?.startsWith("/") && s.imageUrl?.startsWith("/") && idMatchesName(s))
         .map((s) => {
           const contact = resolveSupplierContact(s);
           const certs = finderCerts(s);
@@ -79,11 +85,13 @@ export function buildFinderData(all: Supplier[]): FinderCategory[] {
             name: s.name,
             location: shortLocation(s.location),
             logoUrl: s.logoUrl!,
+            imageUrl: s.imageUrl!,
             verified: Boolean(listing.verified),
             products: [...(listing.featuredProducts ?? []).map((p) => p.name), ...listing.products]
               .map(withoutBrackets)
               .slice(0, 2),
             certs,
+            ...(s.id === FREE_EXAMPLE_ID ? { contact: resolveSupplierContact(s) } : {}),
           };
         }),
     }))

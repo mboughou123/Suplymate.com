@@ -1696,34 +1696,20 @@
     },
     "finder": {
       "eyebrow": "Vind een leverancier",
-      "lines": [
-        "Kies een categorie en zie wie levert.",
-        "Kies een leverancier. Zie waar die zit en wat die maakt.",
-        "Krijg telefoon, e-mail en website en neem direct contact op.",
-        "Bekijk de vermelde certificaten voordat je bestelt."
-      ],
-      "step": "Stap {n}",
-      "title": "Leveranciers",
-      "search": "Zoek in {count} leveranciers",
-      "steps": [
-        "Categorie",
-        "Leverancier",
-        "Contact",
-        "Certificaten"
-      ],
+      "title": "Vind je leverancier en bel direct",
+      "sub": "Kies een categorie en open een leverancier voor contactgegevens en certificaten.",
+      "open": "{name} openen",
       "categories": "Kies een categorie",
       "count": "{count, plural, one {# leverancier} other {# leveranciers}}",
-      "certified": "Leveranciers: {category}",
-      "select": "Kiezen",
-      "selected": "Gekozen",
+      "seeAll": "Bekijk alle {count}",
       "listed": "Geverifieerde vermelding",
       "profile": "Volledig profiel",
+      "freeExample": "Gratis voorbeeld",
       "certs": "Certificaten",
       "certsNote": "Zoals getoond door de leverancier.",
       "viewCert": "Certificaat bekijken",
       "cta": "Alle leveranciers bekijken",
-      "ctaNote": "{count} leveranciers in {countries} landen",
-      "seeAll": "Bekijk alle {count}"
+      "ctaNote": "{count} leveranciers in {countries} landen"
     }
   },
   "socialAuth": {

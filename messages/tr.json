@@ -1696,34 +1696,20 @@
     },
     "finder": {
       "eyebrow": "Tedarikçi bul",
-      "lines": [
-        "Bir kategori seçin, kimlerin tedarik ettiğini görün.",
-        "Bir tedarikçi seçin. Nerede olduğunu ve ne ürettiğini görün.",
-        "Telefon, e-posta ve web sitesini alın, doğrudan iletişime geçin.",
-        "Sipariş vermeden önce sertifikalarını inceleyin."
-      ],
-      "step": "Adım {n}",
-      "title": "Tedarikçiler",
-      "search": "{count} tedarikçi içinde ara",
-      "steps": [
-        "Kategori",
-        "Tedarikçi",
-        "İletişim",
-        "Sertifikalar"
-      ],
+      "title": "Tedarikçinizi bulun, hemen arayın",
+      "sub": "Bir kategori seçin ve iletişim bilgileri ile sertifikaları görmek için bir tedarikçi açın.",
+      "open": "{name} aç",
       "categories": "Kategori seçin",
       "count": "{count, plural, one {# tedarikçi} other {# tedarikçi}}",
-      "certified": "Tedarikçiler: {category}",
-      "select": "Seç",
-      "selected": "Seçildi",
+      "seeAll": "Tümünü gör ({count})",
       "listed": "Doğrulanmış kayıt",
       "profile": "Tam profili gör",
+      "freeExample": "Ücretsiz örnek",
       "certs": "Sertifikalar",
       "certsNote": "Tedarikçinin gösterdiği şekilde.",
       "viewCert": "Sertifikayı gör",
       "cta": "Tüm tedarikçilere göz at",
-      "ctaNote": "{count} tedarikçi, {countries} ülke",
-      "seeAll": "Tümünü gör ({count})"
+      "ctaNote": "{count} tedarikçi, {countries} ülke"
     }
   },
   "socialAuth": {
