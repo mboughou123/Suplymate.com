@@ -236,14 +236,14 @@
 .hp .nw-dots button::after{content:"";position:absolute;left:0;right:0;top:8px;height:3px;border-radius:3px;background:var(--line);transition:background .25s}
 .hp .nw-dots button.on::after{background:var(--acc)}
 .hp .nw-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--cap)}
-.hp .nw-stage{background:var(--tint);border-left:1px solid var(--line);padding:32px 0 0 32px;display:flex;min-width:0}
-.hp .nf{position:relative;flex:1;min-width:0;background:#E4EEF6;border:1px solid var(--line);border-right:0;border-bottom:0;border-radius:16px 0 0 0;overflow:hidden;display:flex;flex-direction:column}
+.hp .nw-stage{background:var(--tint);border-inline-start:1px solid var(--line);padding-block:32px 0;padding-inline:32px 0;display:flex;min-width:0}
+.hp .nf{position:relative;flex:1;min-width:0;background:#E4EEF6;border:1px solid var(--line);border-inline-end:0;border-bottom:0;border-start-start-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .hp .nf-top{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:2}
 .hp .nf-bar{display:flex;align-items:center;gap:14px;padding:11px 16px}
 .hp .nf-bar>b{font-size:15.5px;font-weight:600;color:var(--ink);white-space:nowrap}
 .hp .nf-bar>b span{color:var(--acc)}
 .hp .nf-bar .s{flex:1;max-width:420px;border:1px solid var(--line);border-radius:9999px;padding:7px 14px;font-size:13.5px;color:var(--cap);white-space:nowrap;overflow:hidden}
-.hp .nf-bar .post{margin-left:auto;background:var(--navy);color:#fff;border-radius:9999px;font-size:13.5px;font-weight:500;padding:7px 18px}
+.hp .nf-bar .post{margin-inline-start:auto;background:var(--navy);color:#fff;border-radius:9999px;font-size:13.5px;font-weight:500;padding:7px 18px}
 .hp .nf-filters{display:inline-flex;gap:6px;padding:6px;margin:0 10px 8px;border-radius:12px}
 .hp .nf-filters button{font:inherit;cursor:pointer;font-size:13px;border:1px solid var(--line);border-radius:9999px;padding:4px 12px;color:var(--body);white-space:nowrap;background:#fff;transition:background .25s,border-color .25s,color .25s}
 .hp .nf-filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -257,7 +257,7 @@
 .hp .prof .av{width:52px;height:52px;border-radius:12px;font-size:16px;margin:0 auto 8px}
 .hp .prof b{display:block;font-size:15px;font-weight:500;color:var(--ink)}
 .hp .prof small{font-size:12.5px;color:var(--cap)}
-.hp .prof dl{display:grid;grid-template-columns:1fr auto;gap:6px;text-align:left;font-size:13px;margin-top:12px;border-top:1px solid var(--line2);padding-top:10px}
+.hp .prof dl{display:grid;grid-template-columns:1fr auto;gap:6px;text-align:start;font-size:13px;margin-top:12px;border-top:1px solid var(--line2);padding-top:10px}
 .hp .prof dd{color:var(--acc);font-weight:500}
 .hp .row{display:flex;align-items:center;gap:9px;padding:6px 0}
 .hp .row div{flex:1;min-width:0}
@@ -295,7 +295,7 @@
 .hp .trend b{display:block;font-size:14px;font-weight:500;color:var(--ink)}
 .hp .trend small{font-size:12.5px;color:var(--cap)}
 .hp .ring{position:absolute;left:0;top:0;border:2px solid var(--acc);border-radius:16px;pointer-events:none;z-index:3;box-shadow:0 0 0 4px rgba(3,105,161,.12);transition:transform .7s var(--ease),width .7s var(--ease),height .7s var(--ease);will-change:transform}
-.hp .nf .ex{position:absolute;right:12px;bottom:12px;z-index:4}
+.hp .nf .ex{position:absolute;inset-inline-end:12px;bottom:12px;z-index:4}
 .hp .edit h2{font-size:64px;letter-spacing:-2.2px;line-height:1.04;max-width:15ch}
 .hp .edit h2 i{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-1.5px}
 .hp .edit .lead{margin-top:20px}
@@ -361,7 +361,7 @@
 .hp .nw-lines p{font-size:22px;letter-spacing:-.5px;line-height:1.2}
 .hp .nw-dots{margin-bottom:0}
 .hp .nw-cta{display:none}
-.hp .nw-stage{padding:12px 0 0 12px;border-left:0;border-top:1px solid var(--line)}
+.hp .nw-stage{padding-block:12px 0;padding-inline:12px 0;border-inline-start:0;border-top:1px solid var(--line)}
 .hp .nf-bar .s{display:none}
 .hp .nf-filters{overflow:hidden;max-width:calc(100% - 20px)}
 .hp .nf-canvas{width:900px;grid-template-columns:230px 322px 260px;gap:20px;padding:14px 14px 30px}

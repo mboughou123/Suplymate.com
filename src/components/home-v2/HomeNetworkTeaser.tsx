@@ -111,7 +111,9 @@ function useFeedFocus(
         const col = target.closest<HTMLElement>("[data-col]")?.dataset.col ?? "c";
         canvas!.classList.add(hp[`f-${col}`]);
       } else {
-        canvas!.style.transform = "translate(0,0)";
+        // At rest the first column shows: the left one, or the right one in Arabic.
+        const rtl = getComputedStyle(nf!).direction === "rtl";
+        canvas!.style.transform = `translate(${rtl ? Math.min(0, view!.clientWidth - canvas!.offsetWidth) : 0}px,0)`;
         x = tr.left - nr.left;
         y = tr.top - nr.top;
         w = Math.min(w, nf!.clientWidth - x - 8);
