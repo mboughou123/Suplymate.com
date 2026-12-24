@@ -53,7 +53,12 @@ export default async function HomePage({
         categories={finder.map((c) => ({
           ...c,
           label: names.category(c.name),
-          suppliers: c.suppliers.map((s) => ({ ...s, location: names.location(s.location) })),
+          suppliers: c.suppliers.map((s) => ({
+            ...s,
+            location: names.location(s.location),
+            products: s.products.map(names.listed),
+            certs: s.certs.map((cert) => ({ ...cert, name: names.listed(cert.name) })),
+          })),
         }))}
         supplierCount={suppliers.supplierCount}
         countryCount={suppliers.countryCount}

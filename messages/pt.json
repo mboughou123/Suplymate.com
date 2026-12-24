@@ -55,15 +55,16 @@
     "network": "Rede"
   },
   "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
+    "menuLabel": "Menu principal",
+    "mobileMenuLabel": "Menu móvel",
     "top": {
-      "products": "Productos",
+      "products": "Produtos",
       "solutions": "Solutions",
-      "suppliers": "Proveedores",
-      "materials": "Matières",
-      "pricing": "Precios",
-      "company": "Empresa"
+      "suppliers": "Fornecedores",
+      "materials": "Materiais",
+      "pricing": "Preços",
+      "company": "Empresa",
+      "network": "Rede"
     },
     "products": {
       "heading": "Suplymate sourcing platform",
@@ -81,7 +82,7 @@
       "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
       "watch": "Watch",
       "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
+      "catalogue": "Catálogo de produtos",
       "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
     },
     "solutions": {
@@ -94,7 +95,7 @@
         "timePurchase": "Time your purchase",
         "sourceInternationally": "Source internationally",
         "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
+        "askMate": "Perguntar ao Mate"
       },
       "byLogistics": "Logística e seguros",
       "logistics": {

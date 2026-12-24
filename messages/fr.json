@@ -56,15 +56,16 @@
     "network": "Réseau"
   },
   "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
+    "menuLabel": "Menu principal",
+    "mobileMenuLabel": "Menu mobile",
     "top": {
-      "products": "Products",
+      "products": "Produits",
       "solutions": "Solutions",
-      "suppliers": "Suppliers",
-      "materials": "Materials",
-      "pricing": "Pricing",
-      "company": "Company"
+      "suppliers": "Fournisseurs",
+      "materials": "Matériaux",
+      "pricing": "Tarifs",
+      "company": "Company",
+      "network": "Réseau"
     },
     "products": {
       "heading": "Suplymate sourcing platform",
@@ -82,7 +83,7 @@
       "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
       "watch": "Watch",
       "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
+      "catalogue": "Catalogue de produits",
       "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
     },
     "solutions": {
@@ -95,7 +96,7 @@
         "timePurchase": "Time your purchase",
         "sourceInternationally": "Source internationally",
         "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
+        "askMate": "Demander à Mate"
       },
       "byLogistics": "Logistique et assurance",
       "logistics": {

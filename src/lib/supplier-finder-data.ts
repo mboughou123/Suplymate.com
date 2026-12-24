@@ -21,6 +21,12 @@ export type FinderCategory = { name: string; count: number; suppliers: FinderSup
 /** The one supplier whose contact details every visitor may see, as a sample of the paid feature. */
 export const FREE_EXAMPLE_ID = "neway-valve-suzhou-co-ltd-cn";
 
+/** Used where the main photo is a banner with an English slogan printed on it. */
+const PLAIN_PHOTO: Record<string, string> = {
+  "neway-valve-suzhou-co-ltd-cn": "/images/products/industrial/neway-valve/gate-valves.jpg",
+  "zhejiang-zhiju-pipeline-industry-co-ltd-cn": "/images/products/industrial/zhejiang-zhiju-pipeline/slip-on-flange.jpg",
+};
+
 const PER_CATEGORY = 3;
 const MAX_CERTS = 5;
 const MAX_CERT_NAME = 48;
@@ -85,7 +91,7 @@ export function buildFinderData(all: Supplier[]): FinderCategory[] {
             name: s.name,
             location: shortLocation(s.location),
             logoUrl: s.logoUrl!,
-            imageUrl: s.imageUrl!,
+            imageUrl: PLAIN_PHOTO[s.id] ?? s.imageUrl!,
             verified: Boolean(listing.verified),
             products: [...(listing.featuredProducts ?? []).map((p) => p.name), ...listing.products]
               .map(withoutBrackets)

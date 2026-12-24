@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, Check } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { c } from "./cx";
@@ -109,6 +109,7 @@ function CompareDemo() {
 }
 
 function PriceDemo() {
+  const locale = useLocale();
   const t = useTranslations("homeV2.how");
   const materials = t.raw("materials") as string[];
   const all = useMemo(() => PRICE_BASES.map(([base, seed]) => series(base, seed)), []);
@@ -155,7 +156,7 @@ function PriceDemo() {
   }
 
   const hoverDate = hover
-    ? new Date(Date.now() - (POINTS - 1 - hover.i) * (range / (POINTS - 1)) * 864e5).toLocaleDateString("en", { day: "numeric", month: "short" })
+    ? new Date(Date.now() - (POINTS - 1 - hover.i) * (range / (POINTS - 1)) * 864e5).toLocaleDateString(locale, { day: "numeric", month: "short" })
     : "";
 
   return (

@@ -55,15 +55,16 @@
     "network": "Ağ"
   },
   "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
+    "menuLabel": "Ana menü",
+    "mobileMenuLabel": "Mobil menü",
     "top": {
       "products": "Ürünler",
       "solutions": "Solutions",
       "suppliers": "Tedarikçiler",
-      "materials": "Matières",
+      "materials": "Malzemeler",
       "pricing": "Fiyatlandırma",
-      "company": "Şirket"
+      "company": "Şirket",
+      "network": "Ağ"
     },
     "products": {
       "heading": "Suplymate sourcing platform",
@@ -81,7 +82,7 @@
       "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
       "watch": "Watch",
       "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
+      "catalogue": "Ürün kataloğu",
       "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
     },
     "solutions": {
@@ -94,7 +95,7 @@
         "timePurchase": "Time your purchase",
         "sourceInternationally": "Source internationally",
         "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
+        "askMate": "Mate’e sor"
       },
       "byLogistics": "Lojistik ve sigorta",
       "logistics": {

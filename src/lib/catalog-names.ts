@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { FINDER_NAMES } from "@/data/finder-names";
 import { MATERIAL_CATALOG } from "@/data/material-catalog";
 import { countryCode } from "@/lib/ai/places";
 
@@ -28,12 +29,14 @@ export async function getCatalogNames(forLocale?: string) {
     const code = countryCode(stored);
     return (code && regions.of(code)) || stored;
   };
+  const listed = (stored: string) => (locale === "zh" || locale === "ar" ? FINDER_NAMES[stored]?.[locale] : undefined) ?? stored;
   return {
     country,
-    /** "Suzhou, China": the city stays as written, the country is translated. */
+    /** A city, product or certificate of a supplier in the homepage finder. */
+    listed,
     location: (stored: string) => {
       const parts = stored.split(", ");
-      return [...parts.slice(0, -1), country(parts[parts.length - 1])].join(locale === "ar" ? "، " : ", ");
+      return [...parts.slice(0, -1).map(listed), country(parts[parts.length - 1])].join({ ar: "، ", zh: "，" }[locale] ?? ", ");
     },
     category: (stored: string) => name(`category.${CATEGORY_KEYS[stored]}`, stored),
     industry: (id: string, stored: string) => name(`industry.${id}`, stored),

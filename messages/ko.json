@@ -55,15 +55,16 @@
     "network": "네트워크"
   },
   "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
+    "menuLabel": "주 메뉴",
+    "mobileMenuLabel": "모바일 메뉴",
     "top": {
       "products": "제품",
       "solutions": "Solutions",
       "suppliers": "공급업체",
-      "materials": "Matières",
+      "materials": "자재",
       "pricing": "요금",
-      "company": "회사"
+      "company": "회사",
+      "network": "네트워크"
     },
     "products": {
       "heading": "Suplymate sourcing platform",
@@ -81,7 +82,7 @@
       "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
       "watch": "Watch",
       "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
+      "catalogue": "제품 카탈로그",
       "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
     },
     "solutions": {
@@ -94,7 +95,7 @@
         "timePurchase": "Time your purchase",
         "sourceInternationally": "Source internationally",
         "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
+        "askMate": "Mate에게 질문"
       },
       "byLogistics": "물류 및 보험",
       "logistics": {
