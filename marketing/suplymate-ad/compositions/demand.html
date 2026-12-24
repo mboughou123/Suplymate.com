@@ -1,0 +1,122 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Inter V",sans-serif;color:#0F172A}
+.hd{position:absolute;left:-900px;top:-100px;width:2900px;height:2900px}
+.ph{position:absolute;left:-36px;top:-36px;width:1152px;height:2322px;border-radius:170px;background:#0B1220;box-shadow:0 60px 120px -20px rgba(8,30,45,.45),inset 0 0 0 8px #475569}
+.sc{position:absolute;left:0;top:0;width:1080px;height:2250px;border-radius:136px;overflow:hidden;background:#fff}
+.isl{position:absolute;left:390px;top:32px;width:300px;height:76px;border-radius:40px;background:#000}
+.nt{position:absolute;left:36px;top:140px;width:1008px;height:236px;border-radius:56px;background:#fff;box-shadow:0 30px 70px -16px rgba(8,30,45,.5);display:flex;align-items:center;gap:32px;padding:0 40px;color:#0F172A}
+.nt .ap{width:140px;height:140px;flex:none;border-radius:34px;background:#0369A1;display:grid;place-items:center;color:#fff}.nt .ap svg{width:84px;height:84px}.nt .ap img{width:140px;height:140px;border-radius:34px;background:#fff}
+.nt b{display:block;font-size:52px;font-weight:680;letter-spacing:-.02em;white-space:nowrap}.nt span{display:block;font-size:48px;color:#334155;margin-top:8px;white-space:nowrap}
+.m-top{position:absolute;left:60px;right:60px;top:52px;display:flex;justify-content:space-between;align-items:center;font-size:30px;color:#fff}
+.m-top .wm{font:700 48px "Outfit V";letter-spacing:-.02em}.m-top .wm em{font-style:normal;color:#38BDF8}
+.m-top .st{display:flex;align-items:center;gap:14px;font-weight:600}.m-top .st i{width:16px;height:16px;border-radius:50%;background:#34D399}.m-top .st em{font-style:normal;color:#6EE7B7;font-weight:500}
+.m-ex{border:2px solid rgba(255,255,255,.25);border-radius:30px;padding:6px 20px;color:rgba(255,255,255,.75);font-size:28px;font-weight:500}
+
+.world{position:absolute;inset:0;background:#DCEAF5}
+#d-cam{position:absolute;left:0;top:0;width:1080px;height:2250px;transform-origin:0 0}
+#d-head{position:absolute;left:0;right:0;top:56px;text-align:center;font:700 108px/1.02 "Outfit V";letter-spacing:-.03em}#d-head em{font-style:normal;color:#0369A1}
+.pg{position:absolute;left:0;top:0;width:1080px;height:2250px}.wh{background:#fff}
+#d-lock{background:linear-gradient(170deg,#0D3349,#0369A1 70%,#38BDF8);color:#fff;text-align:center}.lt{margin-top:430px;font:600 250px/1 "Outfit V"}.ld{font-size:60px;font-weight:550}
+#d-lock{z-index:1}#d-nt{z-index:3}#d-mini{z-index:4}#d-home{opacity:0}
+#d-track{opacity:0;z-index:2;position:absolute;left:0;top:0;width:4320px;height:2250px}
+.sb{height:126px;padding:36px 80px;font-size:46px;font-weight:650}
+.mh{padding:18px 64px;font-size:46px;color:#0369A1;font-weight:600}.ms{padding:6px 64px 26px;font:700 84px/1.1 "Outfit V";letter-spacing:-.025em}
+.mf{display:flex;align-items:center;gap:28px;padding:0 64px 30px}.d-av{width:110px;height:110px;border-radius:50%;background:#0D3349;color:#fff;display:grid;place-items:center;font-size:44px;font-weight:600}
+.mf b{display:block;font-size:50px;font-weight:660}.mf i{font-style:normal;font-size:42px;color:#475569}
+.mb{position:relative;padding:0 64px 26px;font-size:50px;line-height:1.4}.mb span{position:relative}.mb u{position:absolute;left:54px;top:72px;width:270px;height:64px;border-radius:14px;background:#FDE68A;transform-origin:0 50%}
+#d-list{margin:0 40px;border:3px solid #DCE6EE;border-radius:44px;padding:16px;background:#fff}
+.d-row{position:relative;display:flex;align-items:center;height:186px;gap:34px;padding:0 26px}
+.d-row img{position:relative;width:144px;height:144px}.d-row b{position:relative;flex:1;font-weight:640;font-size:52px;letter-spacing:-.02em;white-space:nowrap}.d-row span{position:relative;font-size:44px;color:#475569;font-weight:520;white-space:nowrap}
+.d-hl{position:absolute;inset:8px 0;border-radius:28px;background:#E0F2FE;transform-origin:0 50%}
+#d-copy{position:absolute;left:365px;top:570px;width:350px;height:130px;border-radius:40px;background:#0F172A;color:#fff;display:grid;place-items:center;font-size:54px;font-weight:650;box-shadow:0 20px 50px rgba(8,30,45,.4);opacity:0}
+.qb{margin:30px 56px 40px;border:4px solid #CBD5E1;border-radius:60px;padding:30px 48px;font-size:54px}
+.rs{padding:22px 64px 36px}.rs p{height:34px;border-radius:17px;background:#E2E8F0;margin:0 0 26px}
+.bw{position:absolute;left:0;right:0;top:985px;text-align:center;font:700 250px/1 "Outfit V";letter-spacing:-.04em;color:#0369A1}
+.nr{display:flex;justify-content:space-between;margin:0 64px;padding:48px 0;border-bottom:3px solid #E2E8F0;font-size:58px;font-weight:550}.nr span{color:#B91C1C;font-weight:650}
+#d-home{background:linear-gradient(170deg,#EAF3FA,#9CC3DD)}.gr{position:absolute;left:90px;top:330px;width:900px;display:grid;grid-template-columns:repeat(3,220px);gap:150px 120px}
+.ai{width:220px;height:220px;border-radius:54px}#d-app{background:#fff;text-align:center}#d-app img{width:200px;height:200px;margin:10px}#d-app em{display:block;font-style:normal;font-size:48px;font-weight:650;margin:16px -40px 0}
+#d-mini{background:#0B1E3D;opacity:0}.mw{position:absolute;left:0;top:126px;width:1080px;height:1350px;background:radial-gradient(130% 75% at 50% 16%,#14366A 0%,#0B1E3D 48%,#060E1F 100%)}
+#d-mini{background:linear-gradient(#14305F 0,#14305F 126px,#060E1F 1476px)}
+.mi-s{position:absolute;left:370px;top:150px;width:340px;height:340px;border-radius:50%;-webkit-mask-image:radial-gradient(circle closest-side,#000 78%,transparent 96%);mask-image:radial-gradient(circle closest-side,#000 78%,transparent 96%)}
+.mi-a{position:absolute;left:0;right:0;top:510px;text-align:center;font:700 82px "Outfit V";letter-spacing:-.025em;color:#fff}
+.mi-c{position:absolute;left:60px;top:660px;width:960px;height:500px;border-radius:52px;border:2px solid rgba(125,211,252,.45);background:#16294A;box-shadow:0 30px 90px -30px rgba(56,189,248,.5)}.mi-c u{position:absolute;right:30px;bottom:30px;width:112px;height:112px;border-radius:50%;background:#33476A}
+.cur{position:absolute;left:-300px;top:-60px;width:900px;height:1500px;z-index:9;transform-origin:300px 60px;filter:drop-shadow(-14px 24px 22px rgba(8,20,35,.35))}
+
+</style>
+<div id="root" data-composition-id="demand" data-width="1080" data-height="1350">
+<div id="demand-world" class="world">
+
+<div id="d-head">Your client<br><em>just sent a list.</em></div>
+<div id="d-cam" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><svg class="hd" viewBox="-900 -100 2900 2900" data-layout-ignore><defs><linearGradient id="skA" x1="0" x2="1"><stop stop-color="#E3A982"/><stop offset=".45" stop-color="#D3946B"/><stop offset="1" stop-color="#B97A53"/></linearGradient><linearGradient id="skB" x1="0" x2="1"><stop stop-color="#C98A62"/><stop offset="1" stop-color="#AB6C47"/></linearGradient></defs><path d="M-60 1180C-300 1240 -420 1500 -400 1800L-440 2800H900V1300Z" fill="url(#skB)"/></svg>
+<div class="ph"></div><div class="sc"><div class="pg" id="d-home"><div class="gr"><div class="ai" style="background:#BFD3E2"></div><div class="ai" style="background:#D9E4EC"></div><div class="ai" style="background:#B3CADB"></div><div class="ai" style="background:#C9D8E3"></div><div class="ai" id="d-app"><img src="assets/img/mascot.png" alt=""><em>Suplymate</em></div><div class="ai" style="background:#BFD3E2"></div><div class="ai" style="background:#D9E4EC"></div><div class="ai" style="background:#B3CADB"></div><div class="ai" style="background:#C9D8E3"></div></div></div>
+<div id="d-track"><div class="pg wh" id="d-mail"><div class="sb"><span>9:41</span></div><div class="mh">Inbox</div><div class="ms">Parts for our site</div>
+<div class="mf"><div class="d-av">KB</div><div><b>Karim, your client</b><i>to you</i></div></div>
+<div class="mb">Hi, can you get me quotes<br><u id="d-fri"></u><span>by Friday?</span> Deliver to Casablanca.</div><div id="d-list"><div class="d-row" id="d-r0"><div class="d-hl" id="d-h0"></div><img id="d-p0" src="assets/img/sheets.svg" alt=""><b>Metal sheets, 2 mm</b><span>120 pcs</span></div><div class="d-row" id="d-r1"><div class="d-hl" id="d-h1"></div><img id="d-p1" src="assets/img/bolt.svg" alt=""><b>Hex bolts, M10</b><span>2,000 pcs</span></div><div class="d-row" id="d-r2"><div class="d-hl" id="d-h2"></div><img id="d-p2" src="assets/img/bearing.svg" alt=""><b>Ball bearings, 6205</b><span>80 pcs</span></div><div class="d-row" id="d-r3"><div class="d-hl" id="d-h3"></div><img id="d-p3" src="assets/img/profile.svg" alt=""><b>Aluminium profile</b><span>300 m</span></div></div><div id="d-copy">Copy list</div></div>
+<div class="pg wh" style="left:1080px"><div class="sb"><span>9:41</span></div><div class="qb">sheet metal supplier</div><div class="rs"><p style="width:70%"></p><p></p><p style="width:84%"></p></div><div class="rs"><p style="width:70%"></p><p></p><p style="width:84%"></p></div><div class="rs"><p style="width:70%"></p><p></p><p style="width:84%"></p></div><div class="bw">Search.</div></div>
+<div class="pg wh" style="left:2160px"><div class="sb"><span>9:41</span></div><div class="mh">New message</div><div class="ms">Quote request, third try</div><div class="rs"><p style="width:40%"></p><p></p><p style="width:90%"></p><p style="width:76%"></p><p></p><p style="width:50%"></p></div><div class="bw">Email.</div></div>
+<div class="pg wh" style="left:3240px"><div class="sb"><span>9:41</span></div><div class="mh">Sent</div><div class="nr">Metal sheets<span>No reply</span></div><div class="nr">Hex bolts<span>No reply</span></div><div class="nr">Ball bearings<span>No reply</span></div><div class="nr">Profile<span>No reply</span></div><div class="bw">Wait.</div></div></div>
+<div class="pg" id="d-lock"><div class="lt">9:41</div><div class="ld">Thursday</div></div>
+<div class="nt" id="d-nt"><div class="ap"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6.5L21 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><div><b>Karim, your client</b><span>Can you get me quotes?</span></div></div>
+<div class="pg" id="d-mini"><div class="mw"><div class="m-top"><div class="wm">Suply<em>mate</em></div><div class="m-ex">Example conversation</div><div class="st">Mate <i></i><em>Online</em></div></div><img class="mi-s" src="assets/img/sphere0.png" alt=""><div class="mi-a">What can I help with?</div><div class="mi-c"><u><svg viewBox="0 0 24 24" width="56" height="56" style="margin:28px"><path d="M12 20V5M5 11.5L12 4.5L19 11.5" fill="none" stroke="#06213F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></u></div></div></div></div><div class="isl" data-layout-ignore></div>
+<svg class="hd" id="d-fr" viewBox="-900 -100 2900 2900" data-layout-ignore><defs><linearGradient id="skA" x1="0" x2="1"><stop stop-color="#E3A982"/><stop offset=".45" stop-color="#D3946B"/><stop offset="1" stop-color="#B97A53"/></linearGradient><linearGradient id="skB" x1="0" x2="1"><stop stop-color="#C98A62"/><stop offset="1" stop-color="#AB6C47"/></linearGradient></defs><rect x="1046" y="760" width="190" height="158" rx="79" fill="url(#skA)"/><rect x="1058" y="804" width="52" height="70" rx="26" fill="#F6D9C6"/><rect x="1046" y="930" width="214" height="158" rx="79" fill="url(#skA)"/><rect x="1058" y="974" width="52" height="70" rx="26" fill="#F6D9C6"/><rect x="1046" y="1100" width="208" height="158" rx="79" fill="url(#skA)"/><rect x="1058" y="1144" width="52" height="70" rx="26" fill="#F6D9C6"/><rect x="1046" y="1270" width="184" height="158" rx="79" fill="url(#skA)"/><rect x="1058" y="1314" width="52" height="70" rx="26" fill="#F6D9C6"/><path d="M-400 1800C-420 1480 -250 1300 -170 1080C-130 960 -80 880 -30 820C40 750 120 820 84 910C40 1010 10 1110 -20 1240C-60 1420 -100 1640 -120 2800H-440Z" fill="url(#skA)"/><path d="M-14 850C16 812 72 842 54 890L30 944C10 980 -52 950 -38 910Z" fill="#F6D9C6"/></svg></div>
+<svg id="d-cur" class="cur" viewBox="-300 -60 900 1500" data-layout-ignore><defs><linearGradient id="skA" x1="0" x2="1"><stop stop-color="#E3A982"/><stop offset=".45" stop-color="#D3946B"/><stop offset="1" stop-color="#B97A53"/></linearGradient><linearGradient id="skB" x1="0" x2="1"><stop stop-color="#C98A62"/><stop offset="1" stop-color="#AB6C47"/></linearGradient></defs><g transform="rotate(-24)">
+<path d="M-40 560C-120 520 -150 430 -178 360C-192 322 -150 296 -122 326L-44 420Z" fill="url(#skB)"/>
+<path d="M-60 520V360C-60 330 -52 300 -46 270V50C-46 -18 46 -18 46 50V250C58 214 128 214 134 262C146 232 210 236 214 284C228 260 280 270 282 316V560C282 640 262 700 250 740H-20C-30 680 -60 620 -60 520Z" fill="url(#skA)"/>
+<path d="M46 250V372M134 262V386M214 284V392" stroke="#A3653F" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M-27 44C-27 4 27 4 27 44V66C27 84 -27 84 -27 66Z" fill="#F6D9C6"/>
+<path d="M-26 150Q0 160 26 150M-24 164Q0 172 24 164" stroke="#B97A53" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M-46 716H276L300 1500H-70Z" fill="#0D3349"/><rect x="-58" y="700" width="346" height="66" rx="22" fill="#fff"/></g></svg>
+
+</div>
+</div>
+<script>
+(()=>{
+const tl=gsap.timeline({paused:true});
+const click=(sel,t)=>tl.to(sel,{scale:.93,duration:.1,ease:"power2.in"},t-.1).to(sel,{scale:1,duration:.22,ease:"power2.out"},t+.02);
+
+gsap.set("#d-h0,#d-h1,#d-h2,#d-h3,#d-fri",{scaleX:0});
+const K=.5556;
+gsap.set("#d-cam",{x:240,y:330,scale:K});gsap.set("#d-nt",{y:-420});gsap.set("#d-cur",{x:1300,y:1500});
+// notification lands, the phone buzzes
+tl.to("#d-nt",{y:0,duration:.45,ease:"back.out(1.3)"},.2);
+[.32,.38,.44,.5,.56].forEach((t,i)=>tl.to("#d-cam",{x:240+(i%2?-7:7),duration:.05,ease:"none"},t));tl.to("#d-cam",{x:240,duration:.05},.62);
+tl.to("#d-cur",{x:610,y:480,duration:.65,ease:"power3.out"},.95);
+click("#d-cur",1.75);
+tl.to("#d-nt",{scale:.95,duration:.08},1.67).to("#d-nt",{scale:1.06,opacity:0,duration:.2},1.76);
+tl.fromTo("#d-track",{clipPath:"inset(140px 3276px 1874px 36px round 56px)"},{clipPath:"inset(0px 0px 0px 0px round 0px)",duration:.4,ease:"power3.inOut"},1.76);
+tl.set("#d-track",{opacity:1},1.76);tl.set("#d-lock",{opacity:0},2.2);tl.set("#d-home",{opacity:1},10.6);
+tl.to("#d-head",{opacity:0,y:-60,duration:.25,ease:"power2.in"},1.8);
+tl.to("#d-cam",{x:119,y:24,scale:.78,duration:.6,ease:"power2.inOut"},1.8);
+tl.to("#d-cur",{x:1130,y:1330,duration:.5,ease:"power3.inOut"},1.95);
+// the list
+[2.5,3.35,3.9,4.5].forEach((t,i)=>{tl.to("#d-h"+i,{scaleX:1,duration:.35,ease:"expo.out"},t);
+ tl.to("#d-p"+i,{scale:1.2,rotation:i%2?6:-6,duration:.16,ease:"power2.out"},t).to("#d-p"+i,{scale:1,rotation:0,duration:.45,ease:"back.out(2)"},t+.16);});
+tl.to("#d-fri",{scaleX:1,duration:.3,ease:"expo.out"},6.55);
+// swipes
+[[7.72,-1080],[8.42,-2160],[9.08,-3240]].forEach(([t,x])=>{
+ tl.to("#d-cur",{x:820,y:1120,duration:.2,ease:"power2.out"},t-.2);
+ tl.to("#d-cur",{x:420,y:1150,duration:.24,ease:"power2.in"},t);
+ tl.to("#d-track",{x:x,duration:.4,ease:"power3.out"},t+.06);});
+tl.to("#d-cur",{x:900,y:900,duration:.28,ease:"power2.inOut"},9.58);
+tl.to("#d-track",{x:0,duration:.42,ease:"power3.inOut"},9.6);
+// copy, home, open the app
+tl.fromTo("#d-copy",{scale:.7},{scale:1,opacity:1,duration:.18,ease:"back.out(1.6)"},9.98);
+tl.to("#d-cur",{x:560,y:535,duration:.24,ease:"power2.inOut"},9.98);
+click("#d-cur",10.33);tl.to("#d-copy",{backgroundColor:"#0369A1",duration:.06},10.31).to("#d-copy",{opacity:0,duration:.1},10.5);
+tl.to("#d-cur",{x:560,y:1150,duration:.16,ease:"power2.in"},10.44);
+tl.to("#d-cur",{x:560,y:700,duration:.26,ease:"power2.out"},10.62);
+tl.to("#d-track",{y:-2300,duration:.36,ease:"power2.in"},10.62);
+tl.fromTo("#d-home",{scale:.88},{scale:1,duration:.4,ease:"power3.out"},10.68);
+tl.to("#d-cur",{x:560,y:680,duration:.12},10.9);
+click("#d-cur",11.12);tl.to("#d-app",{scale:.88,duration:.08},11.04);
+tl.set("#d-mini",{opacity:1},11.14);
+tl.fromTo("#d-mini",{clipPath:"inset(700px 430px 1330px 430px round 54px)"},{clipPath:"inset(0px 0px 0px 0px round 0px)",duration:.36,ease:"power3.inOut"},11.14);
+tl.to("#d-cam",{x:0,y:-126,scale:1,duration:.42,ease:"power2.inOut"},11.16);
+gsap.set("#d-fr",{transformOrigin:"1440px 1200px"});tl.to("#d-fr",{scaleX:1.3,duration:.42,ease:"power2.inOut"},11.16);
+tl.to("#d-cur",{x:560,y:1130,duration:.4,ease:"power2.inOut"},11.24);
+
+window.__timelines["demand"]=tl;
+})();
+</script>
+</template>

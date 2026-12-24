@@ -1,0 +1,91 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Inter V",sans-serif;color:#0F172A}
+.hd{position:absolute;left:-900px;top:-100px;width:2900px;height:2900px}
+.ph{position:absolute;left:-36px;top:-36px;width:1152px;height:2322px;border-radius:170px;background:#0B1220;box-shadow:0 60px 120px -20px rgba(8,30,45,.45),inset 0 0 0 8px #475569}
+.sc{position:absolute;left:0;top:0;width:1080px;height:2250px;border-radius:136px;overflow:hidden;background:#fff}
+.isl{position:absolute;left:390px;top:32px;width:300px;height:76px;border-radius:40px;background:#000}
+.nt{position:absolute;left:36px;top:140px;width:1008px;height:236px;border-radius:56px;background:#fff;box-shadow:0 30px 70px -16px rgba(8,30,45,.5);display:flex;align-items:center;gap:32px;padding:0 40px;color:#0F172A}
+.nt .ap{width:140px;height:140px;flex:none;border-radius:34px;background:#0369A1;display:grid;place-items:center;color:#fff}.nt .ap svg{width:84px;height:84px}.nt .ap img{width:140px;height:140px;border-radius:34px;background:#fff}
+.nt b{display:block;font-size:52px;font-weight:680;letter-spacing:-.02em;white-space:nowrap}.nt span{display:block;font-size:48px;color:#334155;margin-top:8px;white-space:nowrap}
+
+#order-world{position:absolute;inset:0}
+#o-gd{position:absolute;inset:0;background:#DCEAF5;opacity:0}#o-cam{position:absolute;left:0;top:0;width:1080px;height:2250px;transform-origin:0 0}#o-ph{opacity:0}#o-ph .sc{background:#F3F8FC}#o-app{position:absolute;left:0;top:126px;width:1080px;height:1350px;background:#F3F8FC}
+.o-h{position:absolute;left:60px;top:70px;font:700 80px/1 "Outfit V";letter-spacing:-.03em;color:#0F172A;white-space:nowrap}
+.o-h span{display:inline-block;margin-right:20px}
+.o-it{position:absolute;left:60px;top:204px;width:960px;display:flex;align-items:center;gap:22px;font-size:38px;font-weight:600}
+.o-it img{width:96px;height:96px}.o-it i{font-style:normal;margin-left:auto;font-size:28px;font-weight:500;color:#475569;border:2px solid #CBD5E1;border-radius:30px;padding:6px 20px}
+.o-row{position:absolute;left:60px;width:960px;height:196px;background:#fff;border:3px solid #DCE6EE;border-radius:32px;display:flex;align-items:center;gap:26px;padding:0 30px}
+.o-row img{width:124px;height:93px;border-radius:12px;object-fit:cover}
+.o-row b{display:block;font-size:42px;font-weight:660;letter-spacing:-.02em;white-space:nowrap}.o-row i{display:flex;align-items:center;gap:14px;font-style:normal;font-size:32px;color:#475569;margin-top:8px;white-space:nowrap}
+.o-row small{font-size:30px;font-weight:500;color:#475569}.o-n{width:218px}.o-p{flex:1}
+.o-row em{font-style:normal;font-size:28px;font-weight:650;color:#047857;background:#D1FAE5;border-radius:20px;padding:4px 14px}
+.o-bt{width:196px;height:84px;border-radius:42px;background:#0D3349;color:#fff;display:grid;place-items:center;font-size:32px;font-weight:620}
+.o-bt span{grid-area:1/1}#o-c2{opacity:0}
+#o-r0{top:328px}#o-r1{top:544px}#o-r2{top:760px}
+.o-bar{position:absolute;left:60px;top:1000px;width:960px;height:276px;border-radius:40px;padding:40px 44px;color:#fff;display:flex;align-items:center;justify-content:space-between}
+#o-nt{opacity:0}.sbx{padding:36px 80px;font-size:46px;font-weight:650}#o-w2,#o-w3{opacity:.22}#o-bar,#o-done{opacity:0}
+#o-bar{background:#0D3349}#o-done{background:#047857;justify-content:flex-start;gap:36px}
+.o-bar b{display:block;font:700 60px/1.1 "Outfit V";letter-spacing:-.02em}.o-bar i{display:block;font-style:normal;font-size:34px;margin-top:12px;color:#E2EEF6}
+#o-go{width:300px;height:124px;border-radius:62px;background:#38BDF8;color:#06213F;display:grid;place-items:center;font-size:42px;font-weight:700}
+#o-ck{width:140px;height:140px;flex:none;border-radius:50%;background:#fff;color:#047857;display:grid;place-items:center}#o-ck .ic{width:84px;height:84px}
+.cur{position:absolute;left:-300px;top:-60px;width:900px;height:1500px;z-index:9;transform-origin:300px 60px;filter:drop-shadow(-14px 24px 22px rgba(8,20,35,.35))}
+
+</style>
+<div id="root" data-composition-id="order" data-width="1080" data-height="1350">
+<div id="order-world" class="world">
+
+<div id="o-gd"></div><div id="o-cam" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion><div id="o-ph"><svg class="hd" viewBox="-900 -100 2900 2900" data-layout-ignore><defs><linearGradient id="skA" x1="0" x2="1"><stop stop-color="#E3A982"/><stop offset=".45" stop-color="#D3946B"/><stop offset="1" stop-color="#B97A53"/></linearGradient><linearGradient id="skB" x1="0" x2="1"><stop stop-color="#C98A62"/><stop offset="1" stop-color="#AB6C47"/></linearGradient></defs><path d="M-60 1180C-300 1240 -420 1500 -400 1800L-440 2800H900V1300Z" fill="url(#skB)"/></svg>
+<div class="ph"></div><div class="sc"><div class="sbx">9:41</div></div><div class="isl" data-layout-ignore></div>
+<svg class="hd" id="o-fr" viewBox="-900 -100 2900 2900" data-layout-ignore><defs><linearGradient id="skA" x1="0" x2="1"><stop stop-color="#E3A982"/><stop offset=".45" stop-color="#D3946B"/><stop offset="1" stop-color="#B97A53"/></linearGradient><linearGradient id="skB" x1="0" x2="1"><stop stop-color="#C98A62"/><stop offset="1" stop-color="#AB6C47"/></linearGradient></defs><rect x="1046" y="760" width="190" height="158" rx="79" fill="url(#skA)"/><rect x="1058" y="804" width="52" height="70" rx="26" fill="#F6D9C6"/><rect x="1046" y="930" width="214" height="158" rx="79" fill="url(#skA)"/><rect x="1058" y="974" width="52" height="70" rx="26" fill="#F6D9C6"/><rect x="1046" y="1100" width="208" height="158" rx="79" fill="url(#skA)"/><rect x="1058" y="1144" width="52" height="70" rx="26" fill="#F6D9C6"/><rect x="1046" y="1270" width="184" height="158" rx="79" fill="url(#skA)"/><rect x="1058" y="1314" width="52" height="70" rx="26" fill="#F6D9C6"/><path d="M-400 1800C-420 1480 -250 1300 -170 1080C-130 960 -80 880 -30 820C40 750 120 820 84 910C40 1010 10 1110 -20 1240C-60 1420 -100 1640 -120 2800H-440Z" fill="url(#skA)"/><path d="M-14 850C16 812 72 842 54 890L30 944C10 980 -52 950 -38 910Z" fill="#F6D9C6"/></svg></div><div id="o-app">
+<div class="o-h"><span id="o-w1">Compare.</span><span id="o-w2">Contact.</span><span id="o-w3">Order.</span></div>
+<div class="o-it"><img src="assets/img/sheets.svg" alt="">120 metal sheets, 2 mm<i>Example offers</i></div>
+<div class="o-row" id="o-r0"><img src="assets/img/flag-tr.svg" alt=""><div class="o-n"><b>Supplier A</b><i>Türkiye</i></div><div class="o-p"><b>$46<small> / sheet</small></b><i>18 days<em>Fastest</em></i></div><div class="o-bt" id="o-b0"><span id=o-c1>Contact</span><span id=o-c2>Contacted</span></div></div><div class="o-row" id="o-r1"><img src="assets/img/flag-cn.svg" alt=""><div class="o-n"><b>Supplier B</b><i>China</i></div><div class="o-p"><b>$41<small> / sheet</small></b><i>26 days<em>Lowest</em></i></div><div class="o-bt" id="o-b1">Contact</div></div><div class="o-row" id="o-r2"><img src="assets/img/flag-in.svg" alt=""><div class="o-n"><b>Supplier C</b><i>India</i></div><div class="o-p"><b>$44<small> / sheet</small></b><i>22 days</i></div><div class="o-bt" id="o-b2">Contact</div></div>
+<div class="o-bar" id="o-bar"><div><b>Supplier A</b><i>120 sheets to Casablanca<br>$5,520</i></div><div id="o-go">Send order</div></div>
+<div class="o-bar" id="o-done"><div id="o-ck"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5L9.5 18L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Order sent</b><i>You pay the supplier directly.</i></div></div></div>
+<div class="nt" id="o-nt"><div class="ap"><img src="assets/img/mascot.png" alt=""></div><div><b>Supplier A</b><span>Order received, thank you!</span></div></div></div>
+<svg id="o-cur" class="cur" viewBox="-300 -60 900 1500" data-layout-ignore><defs><linearGradient id="skA" x1="0" x2="1"><stop stop-color="#E3A982"/><stop offset=".45" stop-color="#D3946B"/><stop offset="1" stop-color="#B97A53"/></linearGradient><linearGradient id="skB" x1="0" x2="1"><stop stop-color="#C98A62"/><stop offset="1" stop-color="#AB6C47"/></linearGradient></defs><g transform="rotate(-24)">
+<path d="M-40 560C-120 520 -150 430 -178 360C-192 322 -150 296 -122 326L-44 420Z" fill="url(#skB)"/>
+<path d="M-60 520V360C-60 330 -52 300 -46 270V50C-46 -18 46 -18 46 50V250C58 214 128 214 134 262C146 232 210 236 214 284C228 260 280 270 282 316V560C282 640 262 700 250 740H-20C-30 680 -60 620 -60 520Z" fill="url(#skA)"/>
+<path d="M46 250V372M134 262V386M214 284V392" stroke="#A3653F" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M-27 44C-27 4 27 4 27 44V66C27 84 -27 84 -27 66Z" fill="#F6D9C6"/>
+<path d="M-26 150Q0 160 26 150M-24 164Q0 172 24 164" stroke="#B97A53" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M-46 716H276L300 1500H-70Z" fill="#0D3349"/><rect x="-58" y="700" width="346" height="66" rx="22" fill="#fff"/></g></svg>
+
+</div>
+</div>
+<script>
+(()=>{
+const tl=gsap.timeline({paused:true});
+const click=(sel,t)=>tl.to(sel,{scale:.93,duration:.1,ease:"power2.in"},t-.1).to(sel,{scale:1,duration:.22,ease:"power2.out"},t+.02);
+
+gsap.set("#o-cam",{x:0,y:-126,scale:1});
+tl.fromTo("#o-app",{clipPath:"inset(660px 60px 536px 60px round 30px)"},{clipPath:"inset(0px 0px 0px 0px round 0px)",duration:.45,ease:"power3.inOut"},0);
+for(let i=0;i<3;i++) tl.fromTo("#o-r"+i,{y:70,opacity:0},{y:0,opacity:1,duration:.4,ease:"expo.out"},.12+i*.11);
+tl.fromTo("#o-cur",{x:930,y:752},{x:925,y:440,duration:.6,ease:"power3.inOut"},.85);
+click("#o-cur",1.65);
+tl.to("#o-w2",{opacity:1,duration:.12},1.4);
+tl.to("#o-b0",{backgroundColor:"#D1FAE5",color:"#047857",duration:.12},1.67);
+tl.to("#o-c1",{opacity:0,duration:.05},1.65).to("#o-c2",{opacity:1,duration:.08},1.7);
+tl.to("#o-r0",{borderColor:"#0369A1",duration:.15},1.67);
+tl.to("#o-r1,#o-r2",{opacity:.35,duration:.25},1.67);
+tl.fromTo("#o-bar",{y:330},{y:0,duration:.45,ease:"expo.out"},1.85).to("#o-bar",{opacity:1,duration:.05},1.85);
+tl.to("#o-cur",{x:850,y:1150,duration:.6,ease:"power3.inOut"},2.25);
+click("#o-cur",3.25);
+tl.to("#o-w3",{opacity:1,duration:.12},2.8);
+tl.to("#o-go",{scale:.92,duration:.08},3.17).to("#o-go",{scale:1,duration:.12},3.25);
+tl.fromTo("#o-done",{clipPath:"circle(0px at 790px 138px)"},{clipPath:"circle(1000px at 790px 138px)",duration:.4,ease:"power2.out"},3.28).set("#o-done",{opacity:1},3.28);
+tl.to("#o-bar",{opacity:0,duration:.05},3.62);
+tl.fromTo("#o-ck",{scale:0},{scale:1,duration:.45,ease:"back.out(1.8)"},3.45);
+tl.to("#o-cur",{x:1400,y:1500,duration:.4,ease:"power3.in"},3.45);
+tl.set("#o-gd,#o-ph",{opacity:1},4.15);
+gsap.set("#o-fr",{transformOrigin:"1440px 1200px"});tl.fromTo("#o-fr",{scaleX:1.3},{scaleX:1,duration:.6,ease:"power2.inOut"},4.15);
+tl.to("#o-cam",{x:216,y:120,scale:.6,duration:.6,ease:"power2.inOut"},4.15);
+tl.fromTo("#o-nt",{y:-420},{y:0,opacity:1,duration:.42,ease:"back.out(1.3)"},4.65);
+tl.to("#o-cur",{x:600,y:300,duration:.5,ease:"power3.out"},5.0);
+click("#o-cur",5.7);
+
+window.__timelines["order"]=tl;
+})();
+</script>
+</template>
