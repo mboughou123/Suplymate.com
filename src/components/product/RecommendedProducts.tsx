@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import type { RecommendedProduct } from "@/lib/product-detail";
 import { PRODUCT_ICONS } from "@/components/product/productIcons";

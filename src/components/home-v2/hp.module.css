@@ -542,3 +542,7 @@
 .hp .find-cats b{font-size:13px}
 .hp .fold-info{padding:22px 18px}
 }
+
+/* Arabic letters are joined, so any letter spacing pulls words apart; none of these scripts have true italics. */
+.hp:lang(ar) *{letter-spacing:0!important}
+.hp .edit h2 i:is(:lang(ar),:lang(zh),:lang(ja),:lang(ko),:lang(hi)){font-family:inherit;font-style:normal;color:var(--acc)}

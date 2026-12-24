@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, BadgeCheck, Clock, Package, PackageCheck, ShieldCheck, Truck } from "lucide-react";
 import type { ProductDetail } from "@/lib/product-detail";
 import { formatPrice } from "@/config/commerce";
@@ -41,7 +41,9 @@ export default function ProductPurchasePanel({
             </span>
           </div>
         ) : (
-          <p className="mt-2 text-sm text-ink-muted">No public price listed — the supplier quotes on request.</p>
+          <p className="mt-2 text-sm text-ink-muted">
+            {supplier.known ? "No public price listed — the supplier quotes on request." : "No public price listed."}
+          </p>
         )}
 
         {(moq || shipping.leadTime) && (
@@ -68,6 +70,8 @@ export default function ProductPurchasePanel({
         )}
 
         <div className="mt-4 space-y-2">
+          {supplier.known && (
+          <>
           <ContactSupplierButton
             supplierId={supplier.id}
             supplierName={supplier.name}
@@ -84,11 +88,13 @@ export default function ProductPurchasePanel({
             label="Contact supplier"
             className="btn-secondary inline-flex w-full items-center justify-center gap-1.5"
           />
+          </>
+          )}
           <Link
-            href={supplier.href}
+            href={supplier.href || "/suppliers"}
             className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-cyan transition hover:bg-cyan-soft"
           >
-            View supplier
+            {supplier.href ? "View supplier" : "Browse suppliers"}
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
@@ -107,7 +113,9 @@ export default function ProductPurchasePanel({
         <ul className="mt-3 space-y-2 text-xs text-ink-muted">
           <li className="flex items-start gap-2">
             <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden />
-            {supplier.verified
+            {!supplier.known
+              ? "No supplier is confirmed for this listing yet."
+              : supplier.verified
               ? "Verified supplier — company details checked manually by our team."
               : "Listed supplier — not yet verified. Confirm company details before ordering."}
           </li>

@@ -265,6 +265,11 @@
 
 /* RTL layout support (Arabic) — logical properties used elsewhere; these handle
    common Tailwind physical utilities that don't auto-flip. */
+/* "Onward" arrows point left when the page reads right to left. */
+[dir="rtl"] .lucide-arrow-right {
+  scale: -1 1;
+}
+
 [dir="rtl"] .animate-marquee {
   animation-direction: reverse;
 }

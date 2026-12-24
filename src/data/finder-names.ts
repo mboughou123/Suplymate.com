@@ -80,4 +80,5 @@ export const FINDER_NAMES: Record<string, { zh: string; ar: string }> = {
   "ResponsibleSteel (Jamshedpur)": { zh: "ResponsibleSteel（贾姆谢德布尔）", ar: "ResponsibleSteel (جمشيدبور)" },
   "ISO 14001 Jamshedpur Crm Bara": { zh: "ISO 14001 贾姆谢德布尔 CRM Bara", ar: "ISO 14001 جمشيدبور CRM Bara" },
   "ISO 14001 Meramandali": { zh: "ISO 14001 梅拉曼达利", ar: "ISO 14001 ميراماندالي" },
+  "API Spec Q1 (Q1-3826)": { zh: "API Q1 规范（Q1-3826）", ar: "مواصفة API Q1 (Q1-3826)" },
 };

@@ -19,7 +19,11 @@
     "careersTitle": "Careers | Suplymate",
     "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond.",
     "earlyAccessTitle": "Early access | Suplymate",
-    "earlyAccessDescription": "Request early access to Suplymate. Verified mills, real plant photos, and a way to request quotes."
+    "earlyAccessDescription": "Request early access to Suplymate. Verified mills, real plant photos, and a way to request quotes.",
+    "suppliersTitle": "Industrial Supplier Directory | Suplymate",
+    "suppliersDescription": "Browse industrial suppliers by category and country, see which listings are verified, and request quotes directly.",
+    "productsTitle": "Industrial Products and Materials | Suplymate",
+    "productsDescription": "Browse industrial products by category: metals, pipes, cables, packaging, construction and parts. Request a quote from the supplier."
   },
   "navigation": {
     "network": "Network",
@@ -2289,6 +2293,9 @@
       "exampleLayout": "Example layout",
       "hdpeIndex": "HDPE Index",
       "waitWindow": "Wait window"
+    },
+    "unit": {
+      "tonne": "t"
     }
   }
 }

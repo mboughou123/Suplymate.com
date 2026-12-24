@@ -44,6 +44,7 @@ function linePath(v: number[]): string {
 }
 
 function CompareDemo() {
+  const tonne = useTranslations("catalog.unit")("tonne");
   const t = useTranslations("homeV2.how");
   const countries = t.raw("countries") as string[];
   const [sort, setSort] = useState<SortKey>("price");
@@ -91,9 +92,9 @@ function CompareDemo() {
                   <small>{t("millIn", { country: countries[o.country] })}</small>
                 </span>
               </span>
-              <span className={c("v num")}>${o.price} / t{tag("price")}</span>
+              <span className={c("v num")}>${o.price} / {tonne}{tag("price")}</span>
               <span className={c("v num")}>{t("days", { n: o.lead })}{tag("lead")}</span>
-              <span className={c("v num")}>{o.moq} t{tag("moq")}</span>
+              <span className={c("v num")}>{o.moq} {tonne}{tag("moq")}</span>
             </button>
           );
         })}
@@ -208,7 +209,7 @@ function PriceDemo() {
         <div className={c("seg")}>
           {RANGES.map((r) => (
             <button key={r} type="button" className={c(r === range ? "on" : "")} aria-pressed={r === range} onClick={() => setRange(r)}>
-              {r === 30 ? "1M" : r === 180 ? "6M" : "1Y"}
+              {["zh", "ar", "ja", "ko", "hi"].includes(locale) ? t(r === 30 ? "range1m" : r === 180 ? "range6m" : "range1y") : r === 30 ? "1M" : r === 180 ? "6M" : "1Y"}
             </button>
           ))}
         </div>
@@ -224,6 +225,7 @@ function PriceDemo() {
 type RfqStage = { step: 0 } | { step: 1; answered: number } | { step: 2; who: string };
 
 function RfqDemo() {
+  const tonne = useTranslations("catalog.unit")("tonne");
   const t = useTranslations("homeV2.how");
   const materials = t.raw("rfqMaterials") as string[];
   const countries = t.raw("countries") as string[];
@@ -283,7 +285,7 @@ function RfqDemo() {
               <button type="button" aria-label={t("less")} onClick={() => setQty((q) => Math.max(50, q - 50))}>
                 −
               </button>
-              <b className={c("num")}>{qty} t</b>
+              <b className={c("num")}>{qty} {tonne}</b>
               <button type="button" aria-label={t("more")} onClick={() => setQty((q) => Math.min(2000, q + 50))}>
                 +
               </button>
@@ -324,7 +326,7 @@ function RfqDemo() {
                     {t("millIn", { country: q.country })}, {t("days", { n: q.lead })}
                   </small>
                 </div>
-                <strong className={c("num")}>${base + q.delta} / t</strong>
+                <strong className={c("num")}>${base + q.delta} / {tonne}</strong>
                 <button type="button" className={c("pillbtn p-line")} onClick={() => setStage({ step: 2, who: name(q.letter) })}>
                   {t("choose")}
                 </button>

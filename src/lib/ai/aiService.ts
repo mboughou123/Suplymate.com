@@ -17,6 +17,8 @@ import { getMaterialsWithPricing, type MaterialWithProvenance } from "@/lib/pric
 import { getCatalogMaterial, type MaterialCatalogEntry } from "@/data/material-catalog";
 import { parseRequirement, type ParsedRequirement } from "@/lib/ai/requirement-parser";
 import { matchSuppliers, type SupplierMatch } from "@/lib/ai/supplier-matching";
+import type { Attachment } from "@/lib/ai/attachment";
+import { listInMessage, matchRequest, readRequest, requestReply, type ClientRequest, type RequestBlock } from "@/lib/ai/request-list";
 import { buildSourcingPlan, stageForIntent, type PlanStep, type WorkflowStageId } from "@/lib/ai/sourcing-plan";
 
 export const MAX_MESSAGE_LENGTH = 2000;
@@ -69,7 +71,8 @@ export type AiBlock =
   | { type: "supplier_matches"; requirement: string; matches: SupplierMatch[]; totalConsidered: number }
   | { type: "price_comparison"; rows: PriceRow[] }
   | { type: "material_intel"; materials: MaterialIntel[] }
-  | { type: "sourcing_plan"; steps: PlanStep[] };
+  | { type: "sourcing_plan"; steps: PlanStep[] }
+  | RequestBlock;
 
 export type RequirementSummary = {
   intent: ParsedRequirement["intent"];
@@ -160,6 +163,7 @@ function stateFor(req: ParsedRequirement): OrbState {
 export type AssistantInput = {
   message: string;
   history: { role: "user" | "assistant"; content: string }[];
+  attachment?: Attachment | null;
 };
 
 /** Gather grounded blocks for a requirement. Never throws. */
@@ -359,7 +363,41 @@ export function engineStatus(): EngineStatus {
   };
 }
 
+/** A list of items: suppliers per item instead of one shortlist for everything. */
+async function answerRequest(request: ClientRequest, fileName: string | null): Promise<AiResponse> {
+  const suppliers = await getSuppliersFromDb().catch(() => []);
+  const block = matchRequest(suppliers, request, fileName);
+  const { engine, engineNote } = engineStatus();
+  return {
+    reply: requestReply(block),
+    source: engine,
+    engineNote,
+    state: "searching",
+    stage: "matching",
+    requirement: {
+      intent: "find_suppliers",
+      materials: [],
+      industries: [],
+      quantity: `${request.items.length} items`,
+      location: request.destination ?? request.sourceCountry,
+      beginner: false,
+    },
+    blocks: [block],
+  };
+}
+
+const NO_ITEMS_REPLY =
+  "I read your file but couldn't find any products to source in it. Mate works best with one product per line, with its material, size and quantity. You can also type the list here.";
+
 export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
+  if (input.attachment) {
+    const request = await readRequest(input.attachment, input.message);
+    const answer = await answerRequest(request, input.attachment.name);
+    return request.items.length ? answer : { ...answer, reply: NO_ITEMS_REPLY, blocks: [], stage: "requirement", state: "listening" };
+  }
+  const list = listInMessage(input.message);
+  if (list) return answerRequest(list, null);
+
   const req = parseRequirement(input.message);
   const { blocks, matches } = await gatherBlocks(req);
   const stage = stageForIntent(req, matches.length > 0);

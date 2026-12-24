@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buildEnglishOnlyAlternates } from "@/lib/locale-metadata";
 import { sortedPosts, BLOG_CATEGORIES } from "@/data/blog";
 import BlogCard from "@/components/blog/BlogCard";
 
@@ -14,6 +15,7 @@ export async function generateMetadata({
     title: meta("titleTemplate", { title: "Blog" }),
     description:
       "Essays on industrial sourcing, supplier selection and AI-assisted procurement from the Suplymate team.",
+    alternates: buildEnglishOnlyAlternates("/blog"),
   };
 }
 

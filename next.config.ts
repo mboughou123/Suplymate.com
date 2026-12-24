@@ -5,6 +5,12 @@ import { IMAGE_DEVICE_SIZES, IMAGE_INLINE_SIZES } from "./src/lib/image-sizes";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // The sitemap used to be served per locale; it now lives at the root.
+  async redirects() {
+    return [
+      { source: "/:locale([a-z]{2})/sitemap.xml", destination: "/sitemap.xml", permanent: true },
+    ];
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },

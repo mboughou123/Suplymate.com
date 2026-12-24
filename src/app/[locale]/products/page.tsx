@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { buildPageAlternates } from "@/lib/locale-metadata";
 import { getTranslations } from "next-intl/server";
 import { getPublicProductsPage } from "@/lib/public-products";
 import { PRODUCT_LIST_PAGE_SIZE } from "@/lib/products-query";
@@ -6,6 +9,20 @@ import ProductsClient from "./ProductsClient";
 // Same ISR window as /suppliers — the catalogue is read-mostly and the
 // previous force-dynamic setting made TTFB ~1.7s on phones.
 export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata" });
+  return {
+    title: t("productsTitle"),
+    description: t("productsDescription"),
+    alternates: buildPageAlternates(locale as Locale, "/products"),
+  };
+}
 
 export default async function ProductsPage() {
   const t = await getTranslations("products");

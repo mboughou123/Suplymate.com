@@ -157,6 +157,7 @@ export default function HomeNetworkTeaser() {
   const companies = t.raw("companies") as [string, string, string][];
   const requests = t.raw("requests") as [string, string][];
   const trends = t.raw("trends") as [string, string][];
+  const [beforeName, afterName] = t("eyebrow").split("Suplymate");
   const people = t.raw("peopleList") as [string, string, string][];
   const p1Tags = t.raw("p1.tags") as string[];
 
@@ -236,7 +237,7 @@ export default function HomeNetworkTeaser() {
             <div className={c("nf-top")}>
               <div className={c("nf-bar")}>
                 <b>
-                  Suply<span>mate</span> Network
+                  {beforeName}Suply<span>mate</span>{afterName}
                 </b>
                 <span className={c("s")}>{t("search")}</span>
                 <span className={c("post")}>{t("post")}</span>
