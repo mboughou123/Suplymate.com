@@ -141,6 +141,36 @@ describe("matching each item", () => {
   });
 });
 
+describe("when the model words the search itself", () => {
+  const suppliersOf = async (item: string, search: string, material: string | null = null) => {
+    const request = { items: [{ item, material, grade: null, dimensions: null, quantity: null, search }], incomplete: false, destination: null, sourceCountry: null, deadline: null };
+    return matchRequest(await getSuppliersFromDb(), request, null).items[0].matches.map((m) => m.supplier.name).sort();
+  };
+
+  it("gives the same bolt suppliers whether or not it adds steel", async () => {
+    const plain = await suppliersOf("Hex bolt M10 x 40", "hex bolt");
+    expect(plain).toHaveLength(3);
+    for (const search of ["steel hex bolt", "steel bolt", "hexagon bolt"]) expect(await suppliersOf("Hex bolt M10 x 40", search)).toEqual(plain);
+  });
+
+  it("keeps to the material when the buyer names it", async () => {
+    const stated = await suppliersOf("Steel hex bolt", "steel hex bolt");
+    expect(stated).not.toContain("Bulten AB");
+    expect(await suppliersOf("Hex bolt", "steel hex bolt", "Steel")).toEqual(stated);
+  });
+
+  it("does not repeat a size that is already in the name", async () => {
+    model.on = true;
+    model.chat.mockResolvedValue(JSON.stringify({ items: [
+      { item: "Hex bolt M10 x 40", grade: "8.8", dimensions: "M10 x 40" },
+      { item: "Steel sheet 1200 x 2400", dimensions: "1200 x 2400 x 2 mm" },
+      { item: "Pipe DN110", dimensions: "6 m" },
+    ] }));
+    const r = await readRequest(await readAttachment(new File(["any text at all"], "a.txt")), "");
+    expect(r.items.map((i) => i.item)).toEqual(["Hex bolt", "Steel sheet", "Pipe DN110"]);
+  });
+});
+
 describe("a list typed in the chat", () => {
   it("is split into items", () => {
     const r = listInMessage("I need galvanized steel sheet, M10 bolts and ball bearings delivered to Casablanca");

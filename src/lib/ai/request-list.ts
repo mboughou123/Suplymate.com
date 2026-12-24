@@ -8,7 +8,7 @@ import { chatCompletion, chatVision, isOpenAiConfigured, logOpenAiError } from "
 import { AttachmentError, type Attachment } from "@/lib/ai/attachment";
 import { detectCountry } from "@/lib/ai/places";
 import { parseRequirement } from "@/lib/ai/requirement-parser";
-import { matchItem, shapeOf, type SupplierMatch } from "@/lib/ai/supplier-matching";
+import { matchGuessedMaterial, matchItem, shapeOf, type SupplierMatch } from "@/lib/ai/supplier-matching";
 import { fold } from "@/lib/ai/text-match";
 
 export const MAX_ITEMS = 25;
@@ -244,6 +244,15 @@ export function fillGaps(request: ClientRequest, source: string): ClientRequest 
   return { ...request, items, incomplete: request.incomplete || table.incomplete || items.length < table.items.length };
 }
 
+/** "Hex bolt M10 x 40" + "M10 x 40": say the size once. */
+function withoutRepeatedSize(i: RequestItem): RequestItem {
+  const compact = (s: string) => fold(s).replace(/×/g, "x").replace(/\s+/g, "");
+  const size = i.item.match(SIZE)?.[0]?.trim();
+  if (!size || !i.dimensions || !compact(i.dimensions).includes(compact(size))) return i;
+  const item = i.item.replace(size, " ").replace(/\(\s*\)/g, " ").replace(/\s+/g, " ").replace(/^[\s,;:.–-]+|[\s,;:.–-]+$/g, "");
+  return /\p{L}{3}/u.test(item) ? { ...i, item } : i;
+}
+
 /** Read the request out of an attached file, with the buyer's note as context. */
 export async function readRequest(file: Attachment, note: string): Promise<ClientRequest> {
   const cut = file.kind === "text" && file.truncated;
@@ -278,6 +287,7 @@ export async function readRequest(file: Attachment, note: string): Promise<Clien
   const wanted = note ? parseRequirement(note) : null;
   return {
     ...request,
+    items: request.items.map(withoutRepeatedSize),
     incomplete: request.incomplete || cut,
     // What the buyer typed next to the file wins over what the file says.
     sourceCountry: (wanted && !wanted.isDestination ? wanted.country : null) ?? (request.sourceCountry ? detectCountry(request.sourceCountry) : null),
@@ -295,7 +305,8 @@ export function matchRequest(suppliers: Supplier[], request: ClientRequest, file
     const wanted = [shape, words, i.grade].filter(Boolean).join(" ");
     let req = parseRequirement(wanted);
     if (!req.materials.length && !req.industries.length) req = parseRequirement(`${wanted} ${shapeOf(words) ?? ""}`);
-    return matchItem(suppliers, { ...req, location: place, country, isDestination: !request.sourceCountry });
+    const stated = parseRequirement([i.material, i.item, i.grade].filter(Boolean).join(" ")).materials.length > 0;
+    return (stated ? matchItem : matchGuessedMaterial)(suppliers, { ...req, location: place, country, isDestination: !request.sourceCountry });
   });
 
   const coverage = new Map<string, { match: SupplierMatch; items: number[] }>();
