@@ -11,7 +11,7 @@ function flatten(node: Json, prefix = ""): [string, string][] {
 }
 
 // The first translations were word swaps on French text ("Trouvez des 供应商").
-const FRENCH = /(^|[^\p{L}])(dans|votre|avec|aux|sont|vous|fournisseurs?|commencer|les)(?=$|[^\p{L}])/iu;
+const FRENCH = /(^|[^\p{L}])(dans|votre|avec|aux|sont|vous|fournisseurs?|commencer|les|réseau|matières|voir|toutes|recherchez|parcourir)(?=$|[^\p{L}])/iu;
 // Admin is internal; the dashboard and main menu text is maintained separately.
 const SKIP = /^(admin|dashboard|megaMenu)\./;
 

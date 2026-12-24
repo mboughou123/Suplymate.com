@@ -49,7 +49,6 @@
     "settings": "सेटिंग्स",
     "supplierWorkspace": "आपूर्तिकर्ता कार्यक्षेत्र",
     "myProducts": "मेरे उत्पाद",
-    "rfqs": "RFQ",
     "account": "खाता",
     "careers": "Careers",
     "network": "नेटवर्क"
@@ -147,8 +146,7 @@
   },
   "languageSelector": {
     "label": "भाषा",
-    "selectLanguage": "Choisir la langue",
-    "currentLanguage": "भाषा actuelle : {language}"
+    "currentLanguage": "Current language: {language}"
   },
   "common": {
     "search": "खोजें",
@@ -194,24 +192,9 @@
     "fiveStars": "5 में से 5 स्टार"
   },
   "home": {
-    "askAiAssistant": "Demander à l'सहायक IA",
-    "verifiedNetwork": "Réseau vérifié",
-    "sourcingCatalogue": "Catalogue de sourcing",
-    "industriesTitle": "Secteurs कवरs",
-    "industryMetalSteel": "Métal औरacier",
     "industryConstruction": "Construction औरBTP",
-    "industryIndustrialEquipment": "Équipement industriel",
-    "industryElectrotechnical": "Électrotechnique",
-    "industryPlasticsPackaging": "Plastiques औरemballage",
-    "industryAgriculture": "Agriculture औरagroalimentaire",
-    "industryChemicals": "Chimie",
-    "industryEnergy": "Énergie औरservices publics",
-    "howItWorksTitle": "Comment ça marche",
     "stepSearch": "खोजें",
     "stepCompare": "तुलना करें",
-    "stepCompareText": "Examinez आपूर्तिकर्ता, कीमतें, MOQ औरoptions de डिलीवरी en un seul endroit.",
-    "stepDecide": "Décider",
-    "ctaTitle": "Prêt à prendre de meilleures décisions d'achat ?",
     "ctaSubtitle": "Run the Scout → Compare → Watch walkthrough, then see plans for your procurement team.",
     "tryWalkthrough": "Try the walkthrough",
     "seePlans": "See plans"
@@ -283,7 +266,6 @@
     "readMore": "और पढ़ें"
   },
   "homeSuppliers": {
-    "eyebrow": "Réseau vérifié",
     "title": "Suppliers around the world",
     "subtitle": "Real mills and manufacturers on Suplymate — factory-verified profiles across the UAE, India, and beyond.",
     "viewProfile": "View profile",
@@ -414,7 +396,6 @@
   },
   "authentication": {
     "signIn": "साइन इन करें",
-    "signInSubtitle": "Accédez à आपका tableau de bord d'approvisionnement Suplymate.",
     "signUp": "साइन अप करें",
     "createAccount": "खाता बनाएँ",
     "noAccount": "खाता नहीं है?",
@@ -424,7 +405,6 @@
     "creatingAccount": "खाता बनाया जा रहा है…",
     "fullName": "पूरा नाम",
     "companyOptional": "कंपनी (वैकल्पिक)",
-    "passwordRequirements": "पासवर्ड (min. 8 car., majuscule, minuscule औरchiffre)",
     "emailPlaceholder": "you@company.com",
     "showPassword": "पासवर्ड दिखाएँ",
     "hidePassword": "पासवर्ड छिपाएँ",
@@ -647,13 +627,8 @@
     "noMatchTitle": "आपके फ़िल्टर से कोई आपूर्तिकर्ता मेल नहीं खाता",
     "noMatchSubtitle": "अपनी खोज का दायरा बढ़ाएँ या फ़िल्टर हटाएँ।",
     "pageInfo": "{total} में से पेज {current} · {totalResults} में से {shown} दिखाए जा रहे हैं",
-    "statVerifiedSuppliers": "आपूर्तिकर्ता vérifiés",
-    "statSourcingVolume": "Voपढ़ाme de sourcing suivi",
-    "statCountriesCovered": "देश कवरs",
     "testimonial1Name": "Karim Alaoui",
-    "testimonial1Role": "Responsable खरीद, CasaSteel",
     "testimonial2Name": "Élodie Martin",
-    "testimonial2Role": "Responsable supply chain, BuildPro",
     "testimonial3Name": "David Okonkwo"
   },
   "products": {
@@ -670,7 +645,6 @@
     "suppliersPlus": "{count}+ suppliers",
     "reliabilityScoreTitle": "Suplymate reliability score",
     "requestQuote": "कोटेशन का अनुरोध करें",
-    "startingPrice": "Prix de départ",
     "shippingTime": "शिपिंग समय",
     "supplierCount": "{count, plural, one {# आपूर्तिकर्ता} other {# आपूर्तिकर्ता}}",
     "filters": "फ़िल्टर",
@@ -896,7 +870,6 @@
     "saveChanges": "बदलाव सहेजें",
     "currentPlan": "मौजूदा प्लान",
     "trialActive": "मुफ़्त ट्रायल सक्रिय",
-    "trialNote": "3-day free trial on all paid plans",
     "renews": "Renews {date}",
     "noRenewal": "कोई नवीनीकरण नहीं — मुफ़्त प्लान",
     "billingUnavailable": "ऑनलाइन बिलिंग अभी उपलब्ध नहीं है। जब तक यह उपलब्ध नहीं होती, आपका प्लान नहीं बदलेगा।",
@@ -964,16 +937,12 @@
   },
   "notifications": {
     "title": "सूचनाएँ",
-    "markAllRead": "Tout चिह्नित करें comme पढ़ा",
     "noNotifications": "अभी तक कोई सूचना नहीं",
-    "unreadCount": "{count, plural, =0 {कोई नहींe सूचनाication non पढ़ाe} one {# सूचनाication non पढ़ाe} other {# सूचनाications non पढ़ाes}}"
+    "unreadCount": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}"
   },
   "pricing": {
     "pageEyebrow": "मूल्य निर्धारण",
     "pageTitle": "Simple plans. 3-day free trial.",
-    "pageSubtitle": "Start free, upgrade when AI-powered sourcing starts saving you time. Every paid plan begins with a 3-day free trial — cancel any time.",
-    "trialBadge": "3-day free trial on all paid plans",
-    "mostPopular": "Le pपढ़ाs लोकप्रिय",
     "perMonth": "/month",
     "forever": "forever",
     "custom": "कस्टम",
@@ -981,7 +950,6 @@
     "ctaTrial": "Start 3-day free trial",
     "ctaSales": "सेल्स टीम से बात करें",
     "ctaCurrent": "Your current plan",
-    "billingNote": "Prices in USD. Billing is handled securely by Stripe; your trial converts to a paid subscription only after 3 days unless you cancel.",
     "billingUnavailable": "Online checkout is being connected. Plans and trials will be available shortly — browse everything on the Free plan meanwhile.",
     "compareTitle": "क्या शामिल है",
     "faqTitle": "प्रश्न",
@@ -1201,27 +1169,12 @@
     "contactSupport": "सहायता टीम से संपर्क करें"
   },
   "aiAssistant": {
-    "title": "Assistant d'approvisionnement IA",
-    "badge": "Expertise IA + humaine",
-    "description": "Suplymate combine outils IA औरविशेषज्ञ humains के लिएtrouver le bon आपूर्तिकर्ता au bon कीमतें.",
-    "capabilityAiMatching": "Matching आपूर्तिकर्ता IA",
-    "capabilityHumanExperts": "Experts approvisionnement humains",
-    "capabilityVerifiedNetwork": "Réseau de आपूर्तिकर्ता vérifiés",
-    "capabilityVerifiedNetworkText": "Chaque आपूर्तिकर्ता est évaपढ़ाé के लिएses références, avis औरhistorique de डिलीवरी.",
-    "capabilitySourcingIntelligence": "Intelligence sourcing",
-    "capabilityPriceAlerts": "Alertes baisse de कीमतें",
-    "statVerifiedSuppliers": "आपूर्तिकर्ता vérifiés",
-    "statIndustries": "Secteurs कवरs",
-    "statAiMatching": "Matching propulsé",
-    "statSupport": "Support approvisionnement"
+    "capabilitySourcingIntelligence": "Intelligence sourcing"
   },
   "onboarding": {
     "welcome": "Suplymate में आपका स्वागत है",
     "welcomeSubtitle": "आइए, आपका प्रोक्योरमेंट वर्कस्पेस सेट अप करें।",
     "stepProfile": "आपकी प्रोफ़ाइल",
-    "stepPreferences": "Préférences",
-    "stepComplete": "C'est prêt",
-    "completeProfile": "Compléter आपका profil",
     "getStarted": "शुरू करें",
     "skipForNow": "अभी के लिए छोड़ें"
   },
@@ -1554,7 +1507,6 @@
   },
   "emptyStates": {
     "noResults": "कोई परिणाम नहीं मिला",
-    "noSuppliers": "कोई नहीं आपूर्तिकर्ता disponible",
     "noProducts": "कोई उत्पाद उपलब्ध नहीं",
     "noNotifications": "अभी तक कोई सूचना नहीं",
     "noMessages": "अभी तक कोई संदेश नहीं",

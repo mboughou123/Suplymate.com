@@ -21,7 +21,7 @@
     "earlyAccessTitle": "先行アクセス | Suplymate",
     "earlyAccessDescription": "Suplymate の先行アクセスをお申し込みください。検証済みのメーカー、実際の工場写真、見積もりを依頼できる仕組みをご用意しています。",
     "suppliersTitle": "産業サプライヤー一覧 | Suplymate",
-    "suppliersDescription": "産業サプライヤーをカテゴリーや国から探し、認証済みの掲載情報を確認して、直接見積もりを依頼できます。",
+    "suppliersDescription": "産業サプライヤーをカテゴリーや国から探し、検証済みの掲載情報を確認して、直接見積もりを依頼できます。",
     "productsTitle": "産業用製品・材料 | Suplymate",
     "productsDescription": "金属、パイプ、ケーブル、包装、建設資材、部品などの産業用製品をカテゴリー別に探し、サプライヤーに見積もりを依頼できます。"
   },
@@ -147,8 +147,7 @@
   },
   "languageSelector": {
     "label": "言語",
-    "selectLanguage": "Choisir la langue",
-    "currentLanguage": "言語 actuelle : {language}"
+    "currentLanguage": "Current language: {language}"
   },
   "common": {
     "search": "検索",
@@ -194,24 +193,9 @@
     "fiveStars": "5つ星中5つ星"
   },
   "home": {
-    "askAiAssistant": "Demander à l'助手 IA",
-    "verifiedNetwork": "Réseau 認証済み",
-    "sourcingCatalogue": "Catalogue de sourcing",
-    "industriesTitle": "Secteurs 覆盖s",
-    "industryMetalSteel": "Métalとacier",
     "industryConstruction": "ConstructionとBTP",
-    "industryIndustrialEquipment": "Équipement industriel",
-    "industryElectrotechnical": "Électrotechnique",
-    "industryPlasticsPackaging": "Plastiquesとemballage",
-    "industryAgriculture": "Agricultureとagroalimentaire",
-    "industryChemicals": "Chimie",
-    "industryEnergy": "Énergieとservices publics",
-    "howItWorksTitle": "Comment ça marche",
     "stepSearch": "検索",
     "stepCompare": "比較",
-    "stepCompareText": "Examinez サプライヤー, 価格, MOQとoptions de 交付 en un seul endroit.",
-    "stepDecide": "Décider",
-    "ctaTitle": "Prêt à p使 de meilleures 决策 d'achat ?",
     "ctaSubtitle": "Run the Scout → Compare → Watch walkthrough, then see plans for your procurement team.",
     "tryWalkthrough": "Try the walkthrough",
     "seePlans": "See plans"
@@ -283,7 +267,6 @@
     "readMore": "続きを読む"
   },
   "homeSuppliers": {
-    "eyebrow": "Réseau 認証済み",
     "title": "Suppliers around the world",
     "subtitle": "Real mills and manufacturers on Suplymate — factory-verified profiles across the UAE, India, and beyond.",
     "viewProfile": "View profile",
@@ -414,7 +397,6 @@
   },
   "authentication": {
     "signIn": "ログイン",
-    "signInSubtitle": "Accédez à あなた的tableau de bord d'approvisionnement Suplymate.",
     "signUp": "新規登録",
     "createAccount": "アカウントを作成",
     "noAccount": "アカウントをお持ちでないですか？",
@@ -424,7 +406,6 @@
     "creatingAccount": "アカウントを作成中…",
     "fullName": "氏名",
     "companyOptional": "会社（任意）",
-    "passwordRequirements": "パスワード (min. 8 car., majuscule, minusculeとchiffre)",
     "emailPlaceholder": "you@company.com",
     "showPassword": "パスワードを表示",
     "hidePassword": "パスワードを非表示",
@@ -647,13 +628,8 @@
     "noMatchTitle": "条件に一致するサプライヤーがありません",
     "noMatchSubtitle": "検索範囲を広げるか、フィルターをクリアしてください。",
     "pageInfo": "{current} / {total} ページ · {totalResults} 件中 {shown} 件を表示",
-    "statVerifiedSuppliers": "サプライヤー 認証済みs",
-    "statSourcingVolume": "Vo已读me de sourcing suivi",
-    "statCountriesCovered": "国 覆盖s",
     "testimonial1Name": "Karim Alaoui",
-    "testimonial1Role": "Responsable 調達, CasaSteel",
     "testimonial2Name": "Élodie Martin",
-    "testimonial2Role": "Responsable supply chain, BuildPro",
     "testimonial3Name": "David Okonkwo"
   },
   "products": {
@@ -670,7 +646,6 @@
     "suppliersPlus": "{count}+ suppliers",
     "reliabilityScoreTitle": "Suplymate reliability score",
     "requestQuote": "見積もりを依頼",
-    "startingPrice": "Prix de départ",
     "shippingTime": "配送期間",
     "supplierCount": "{count, plural, other {サプライヤー # 社}}",
     "filters": "フィルター",
@@ -896,7 +871,6 @@
     "saveChanges": "変更を保存",
     "currentPlan": "現在のプラン",
     "trialActive": "無料トライアル中",
-    "trialNote": "3-day free trial on all paid plans",
     "renews": "Renews {date}",
     "noRenewal": "更新なし — 無料プラン",
     "billingUnavailable": "オンライン決済はまだご利用いただけません。利用可能になるまでプランは変更されません。",
@@ -964,16 +938,12 @@
   },
   "notifications": {
     "title": "通知",
-    "markAllRead": "Tout 标记 comme 已读",
     "noNotifications": "通知はまだありません",
-    "unreadCount": "{count, plural, =0 {なしe 通知ication non 已读e} one {# 通知ication non 已读e} other {# 通知ications non 已读es}}"
+    "unreadCount": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}"
   },
   "pricing": {
     "pageEyebrow": "料金",
     "pageTitle": "Simple plans. 3-day free trial.",
-    "pageSubtitle": "Start free, upgrade when AI-powered sourcing starts saving you time. Every paid plan begins with a 3-day free trial — cancel any time.",
-    "trialBadge": "3-day free trial on all paid plans",
-    "mostPopular": "Le p已读s 热门",
     "perMonth": "/month",
     "forever": "forever",
     "custom": "カスタム",
@@ -981,7 +951,6 @@
     "ctaTrial": "Start 3-day free trial",
     "ctaSales": "営業に相談",
     "ctaCurrent": "Your current plan",
-    "billingNote": "Prices in USD. Billing is handled securely by Stripe; your trial converts to a paid subscription only after 3 days unless you cancel.",
     "billingUnavailable": "Online checkout is being connected. Plans and trials will be available shortly — browse everything on the Free plan meanwhile.",
     "compareTitle": "プランに含まれる内容",
     "faqTitle": "ご質問",
@@ -1201,27 +1170,13 @@
     "contactSupport": "サポートに問い合わせる"
   },
   "aiAssistant": {
-    "title": "Assistant d'approvisionnement IA",
-    "badge": "Expertise IA + humaine",
-    "description": "Suplymate 结合 工具s IAと专家 humains向け找到 le bon サプライヤー au bon 価格.",
-    "capabilityAiMatching": "Matching サプライヤー IA",
-    "capabilityHumanExperts": "Experts approvisionnement humains",
-    "capabilityVerifiedNetwork": "Réseau de サプライヤー 認証済みs",
-    "capabilityVerifiedNetworkText": "Chaque サプライヤー est éva已读é向けses références, avisと历史 de 交付.",
-    "capabilitySourcingIntelligence": "Intelligence sourcing",
-    "capabilityPriceAlerts": "Alertes baisse de 価格",
-    "statVerifiedSuppliers": "サプライヤー 認証済みs",
-    "statIndustries": "Secteurs 覆盖s",
-    "statAiMatching": "Matching propulsé",
-    "statSupport": "Support approvisionnement"
+    "capabilitySourcingIntelligence": "Intelligence sourcing"
   },
   "onboarding": {
     "welcome": "Suplymate へようこそ",
     "welcomeSubtitle": "調達ワークスペースを設定しましょう。",
     "stepProfile": "プロフィール",
     "stepPreferences": "偏好設定",
-    "stepComplete": "C'est prêt",
-    "completeProfile": "Compléter あなた的profil",
     "getStarted": "始める",
     "skipForNow": "今はスキップ"
   },
@@ -1746,7 +1701,7 @@
       "title": "調達に必要なすべてを一か所に",
       "lead": "サプライヤー、製品、そしてそれを支える人々。",
       "suppliersTitle": "サプライヤーを探す",
-      "suppliersBody": "{countries} か国の製鉄所とメーカー。当社チームが確認したサプライヤーには「認証済み」と表示されます。",
+      "suppliersBody": "{countries} か国の製鉄所とメーカー。当社チームが確認したサプライヤーには「検証済み」と表示されます。",
       "prev": "前のサプライヤー",
       "next": "次のサプライヤー",
       "productsTitle": "製品を探す",
