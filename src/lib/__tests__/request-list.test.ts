@@ -11,7 +11,8 @@ vi.mock("@/lib/openai", async (original) => ({
   chatVision: model.vision,
   logOpenAiError: () => {},
 }));
-vi.mock("@/lib/prisma", () => ({ prisma: {} }));
+// No database: the directory falls back to the built-in catalogue.
+vi.mock("@/lib/prisma", () => ({ prisma: { supplier: { findMany: async () => Promise.reject(new Error("offline")) } } }));
 
 import { ATTACHMENT_MAX_BYTES, readAttachment } from "@/lib/ai/attachment";
 import { listInMessage, matchRequest, readRequest, requestReply } from "@/lib/ai/request-list";
