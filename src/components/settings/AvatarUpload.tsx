@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { UserPhoto } from "@/components/UserPhoto";
+import { announceMyPhoto } from "@/lib/my-photo";
 import { AlertCircle, Check, Loader2, Trash2, Upload } from "lucide-react";
 import {
   AVATAR_ACCEPT,
@@ -75,6 +77,7 @@ export default function AvatarUpload({
       return;
     }
     onChange(result.url);
+    announceMyPhoto(result.url);
     setNotice({ kind: "success", key: "avatarUpdated" });
     router.refresh();
   }
@@ -89,6 +92,7 @@ export default function AvatarUpload({
         return;
       }
       onChange("");
+      announceMyPhoto("");
       setNotice({ kind: "success", key: "avatarRemoved" });
       router.refresh();
     } catch {
@@ -120,12 +124,7 @@ export default function AvatarUpload({
       }}
     >
       <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-navy text-lg font-bold text-white">
-        {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={image} alt={t("avatarLabel")} className="h-full w-full object-cover" />
-        ) : (
-          initials
-        )}
+        <UserPhoto src={image} alt={t("avatarLabel")}>{initials}</UserPhoto>
         {busy && (
           <span className="absolute inset-0 flex items-center justify-center bg-navy/60">
             <Loader2 className="h-5 w-5 animate-spin" aria-hidden />

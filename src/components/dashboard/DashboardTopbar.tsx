@@ -14,6 +14,8 @@ import {
   Settings,
   User as UserIcon,
 } from "lucide-react";
+import { UserPhoto } from "@/components/UserPhoto";
+import { useMyPhoto } from "@/lib/my-photo";
 import type { DashboardUser } from "./types";
 
 type Props = {
@@ -33,6 +35,7 @@ export default function DashboardTopbar({
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const photo = useMyPhoto(true);
   const menuRef = useRef<HTMLDivElement>(null);
 
   const initials =
@@ -114,8 +117,8 @@ export default function DashboardTopbar({
             onClick={() => setMenuOpen((o) => !o)}
             className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 transition hover:bg-slate-50"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-soft text-xs font-bold text-cyan">
-              {initials}
+            <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-cyan-soft text-xs font-bold text-cyan">
+              <UserPhoto src={photo}>{initials}</UserPhoto>
             </span>
             <div className="hidden text-left sm:block">
               <p className="text-xs font-semibold leading-tight text-ink">

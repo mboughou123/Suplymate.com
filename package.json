@@ -32,6 +32,7 @@
     "db:seed:packs": "tsx scripts/seed-pack-media.ts",
     "db:seed:packs:dry": "tsx scripts/seed-pack-media.ts --dry",
     "stripe:catalog": "tsx scripts/stripe-ensure-catalog.ts",
+    "network:examples": "tsx scripts/network-examples.ts",
     "supplier:login": "tsx scripts/create-supplier-login.ts"
   },
   "prisma": {

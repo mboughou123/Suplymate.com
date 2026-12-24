@@ -15,14 +15,16 @@ export async function GET() {
 
   let role = normalizeRole(session.user.role);
   let company: string | null = null;
+  let image: string | null = null;
   try {
     const user = await prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { role: true, company: true },
+      select: { role: true, company: true, image: true },
     });
     if (user) {
       role = normalizeRole(user.role);
       company = user.company;
+      image = user.image;
     }
   } catch {
     /* session-only fallback */
@@ -34,6 +36,7 @@ export async function GET() {
     name: session.user.name,
     role,
     company,
+    image,
     home: homeForRole(role),
   });
 }

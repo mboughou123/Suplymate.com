@@ -7,6 +7,7 @@ import { Heart, MapPin, MessageCircle, Package, Tag, Trash2 } from "lucide-react
 import { Link } from "@/i18n/navigation";
 import { INDUSTRY_BY_ID } from "@/data/industries";
 import type { NetworkPostView } from "@/lib/network";
+import { ExampleBadge } from "./ExampleBadge";
 import { FollowButton } from "./FollowButton";
 import { Avatar, KIND_STYLE, authorLabel } from "./shared";
 
@@ -64,7 +65,10 @@ export function PostCard({
       <header className="flex items-start gap-3">
         <Avatar author={post.author} />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold text-ink">{authorLabel(post.author)}</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="max-w-full truncate font-semibold text-ink">{authorLabel(post.author)}</span>
+            <ExampleBadge userId={post.author.id} />
+          </p>
           <p className="truncate text-xs text-ink-dim">
             {[post.author.jobTitle, post.author.location].filter(Boolean).join(" · ") || industry || ""}
             {(post.author.jobTitle || post.author.location || industry) ? " · " : ""}

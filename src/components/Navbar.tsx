@@ -21,6 +21,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import MegaMenu, { MegaMenuMobile } from "@/components/nav/MegaMenu";
+import { UserPhoto } from "@/components/UserPhoto";
+import { useMyPhoto } from "@/lib/my-photo";
 import { isSupplierRole } from "@/lib/roles";
 
 type MenuItem = { href: string; label: string; icon: LucideIcon };
@@ -34,6 +36,7 @@ export default function Navbar() {
   const [unread, setUnread] = useState(0);
   const menuRef = useRef<HTMLDivElement>(null);
 
+  const photo = useMyPhoto(status === "authenticated");
   const supplier = isSupplierRole(session?.user?.role);
 
   useEffect(() => {
@@ -157,8 +160,8 @@ export default function Navbar() {
                   aria-haspopup="true"
                   className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-2 py-1.5 transition hover:bg-white/10"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-md bg-cyan/25 text-[11px] font-bold text-cyan-glow">
-                    {initials}
+                  <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-md bg-cyan/25 text-[11px] font-bold text-cyan-glow">
+                    <UserPhoto src={photo}>{initials}</UserPhoto>
                   </span>
                   <span className="max-w-[8rem] truncate text-sm font-medium">{name.split(" ")[0]}</span>
                   <ChevronDown className={`h-3.5 w-3.5 text-white/60 transition ${menuOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -223,6 +226,19 @@ export default function Navbar() {
           <div className="mt-3 border-t border-white/10 pt-3">
             {session?.user ? (
               <>
+                <Link
+                  href="/settings/account"
+                  onClick={() => setMobileOpen(false)}
+                  className="mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white/5"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-cyan/25 text-sm font-bold text-cyan-glow">
+                    <UserPhoto src={photo}>{initials}</UserPhoto>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold">{name}</span>
+                    <span className="block truncate text-xs text-white/60">{session.user.email}</span>
+                  </span>
+                </Link>
                 {accountItems.map((item) => (
                   <Link
                     key={item.href}

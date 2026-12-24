@@ -1,3 +1,4 @@
+import { UserPhoto } from "@/components/UserPhoto";
 import type { NetworkAuthor, NetworkPostKind } from "@/lib/network";
 
 export const KIND_STYLE: Record<NetworkPostKind, string> = {
@@ -18,17 +19,15 @@ export function Avatar({ author, size = 40 }: { author: Pick<NetworkAuthor, "com
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
-  if (author.image) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={author.image} alt="" width={size} height={size} className="shrink-0 rounded-xl object-cover" style={{ width: size, height: size }} />;
-  }
   return (
     <span
       aria-hidden
-      className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#14366A] to-[#0B1E3D] font-display font-bold text-sky-200"
+      className="flex shrink-0 items-center justify-center overflow-hidden rounded-xl font-display font-bold text-sky-200"
       style={{ width: size, height: size, fontSize: size * 0.36 }}
     >
-      {initials || "S"}
+      <UserPhoto src={author.image}>
+        <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#14366A] to-[#0B1E3D]">{initials || "S"}</span>
+      </UserPhoto>
     </span>
   );
 }

@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 import { localeRedirect } from "@/i18n/redirect";
 import { Link } from "@/i18n/navigation";
 import { getNetworkPost } from "@/lib/network";
+import { ExampleBadge } from "@/components/network/ExampleBadge";
 import { PostCard } from "@/components/network/PostCard";
 import { ReplyBox } from "@/components/network/ReplyBox";
 import { Avatar, authorLabel, timeAgo } from "@/components/network/shared";
@@ -48,8 +49,10 @@ export default async function NetworkPostPage({ params }: { params: Promise<{ id
                     <li key={r.id} className="flex gap-3">
                       <Avatar author={r.author} size={34} />
                       <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md bg-slate-50 px-4 py-3">
-                        <p className="text-sm font-semibold text-ink">
-                          {authorLabel(r.author)} <span className="font-normal text-ink-dim">· {timeAgo(r.createdAt, locale, now)}</span>
+                        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-ink">
+                          {authorLabel(r.author)}
+                          <ExampleBadge userId={r.author.id} />
+                          <span className="font-normal text-ink-dim">· {timeAgo(r.createdAt, locale, now)}</span>
                         </p>
                         <p className="mt-1 whitespace-pre-line text-sm text-ink-muted">{r.body}</p>
                       </div>

@@ -16,6 +16,13 @@ export const NETWORK_LIMITS = {
   maxPageSize: 100,
 } as const;
 
+/** Ids of invented accounts and their posts start with this. Real ids are cuids and never contain "-". */
+export const EXAMPLE_ID_PREFIX = "example-";
+
+export function isExampleAccount(userId: string): boolean {
+  return userId.startsWith(EXAMPLE_ID_PREFIX);
+}
+
 const INDUSTRY_IDS = new Set<string>(INDUSTRIES.map((i) => i.id));
 
 export function isIndustryId(value: unknown): value is string {

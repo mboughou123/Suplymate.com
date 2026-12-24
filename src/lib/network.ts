@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import {
+  EXAMPLE_ID_PREFIX,
   NETWORK_LIMITS,
   NETWORK_POST_KINDS,
   isIndustryId,
@@ -187,7 +188,8 @@ export async function getNetworkSidebar(viewerId: string, viewerIndustry: string
     industry
       ? prisma.networkPost.groupBy({
           by: ["kind"],
-          where: { industry, createdAt: { gte: weekAgo } },
+          // Invented activity must not count as market activity.
+          where: { industry, createdAt: { gte: weekAgo }, NOT: { authorId: { startsWith: EXAMPLE_ID_PREFIX } } },
           _count: { _all: true },
         })
       : Promise.resolve([]),
@@ -195,16 +197,24 @@ export async function getNetworkSidebar(viewerId: string, viewerIndustry: string
 
   const exclude = [viewerId, ...alreadyFollowing.map((f) => f.followingId)];
   // Active posters the viewer doesn't follow yet, same industry first.
-  const candidates = await prisma.user.findMany({
-    where: { id: { notIn: exclude }, networkPosts: { some: {} } },
-    select: authorSelect,
-    orderBy: { networkPosts: { _count: "desc" } },
-    take: 12,
-  });
-  const suggestions = [
-    ...candidates.filter((u) => industry && u.industry === industry),
-    ...candidates.filter((u) => !industry || u.industry !== industry),
-  ].slice(0, 4);
+  const posters = (examples: boolean) => {
+    const isExample = { id: { startsWith: EXAMPLE_ID_PREFIX } };
+    return prisma.user.findMany({
+      where: { id: { notIn: exclude }, networkPosts: { some: {} }, ...(examples ? { AND: isExample } : { NOT: isExample }) },
+      select: authorSelect,
+      orderBy: { networkPosts: { _count: "desc" } },
+      take: 12,
+    });
+  };
+  const sameIndustryFirst = <T extends { industry: string | null }>(users: T[]) => [
+    ...users.filter((u) => industry && u.industry === industry),
+    ...users.filter((u) => !industry || u.industry !== industry),
+  ];
+  // Example accounts only fill the places real members leave open.
+  const suggestions = sameIndustryFirst(await posters(false)).slice(0, 4);
+  if (suggestions.length < 4) {
+    suggestions.push(...sameIndustryFirst(await posters(true)).slice(0, 4 - suggestions.length));
+  }
 
   const thisWeek = Object.fromEntries(NETWORK_POST_KINDS.map((k) => [k, 0])) as Record<NetworkPostKind, number>;
   for (const row of industryCounts) {

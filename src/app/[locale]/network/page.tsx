@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
-import { Search } from "lucide-react";
+import { Camera, Search } from "lucide-react";
 import { auth } from "@/auth";
 import { localeRedirect } from "@/i18n/redirect";
 import { Link } from "@/i18n/navigation";
@@ -16,6 +16,7 @@ import {
   parseNetworkFilter,
 } from "@/lib/network";
 import { NetworkComposer } from "@/components/network/Composer";
+import { ExampleBadge } from "@/components/network/ExampleBadge";
 import { PostCard } from "@/components/network/PostCard";
 import { FollowButton } from "@/components/network/FollowButton";
 import { Avatar, KIND_STYLE, authorLabel, timeAgo } from "@/components/network/shared";
@@ -96,10 +97,18 @@ export default async function NetworkPage({ searchParams }: { searchParams: Sear
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl border border-slate-200 bg-white p-5">
             <div className="flex items-center gap-3">
-              <Avatar author={viewer} size={44} />
+              <Link href="/settings/account" aria-label={viewer.image ? t("changePhoto") : t("addPhoto")} className="group relative shrink-0">
+                <Avatar author={viewer} size={52} />
+                <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-sky-600 text-white transition group-hover:bg-sky-700">
+                  <Camera className="h-3 w-3" aria-hidden />
+                </span>
+              </Link>
               <div className="min-w-0">
                 <p className="truncate font-semibold text-ink">{authorLabel(viewer)}</p>
                 <p className="truncate text-xs text-ink-dim">{viewer.jobTitle || industryName || t("you")}</p>
+                <Link href="/settings/account" className="mt-0.5 inline-block text-xs font-semibold text-sky-700 hover:underline">
+                  {viewer.image ? t("changePhoto") : t("addPhoto")}
+                </Link>
               </div>
             </div>
             <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 text-center">
@@ -196,6 +205,7 @@ export default async function NetworkPage({ searchParams }: { searchParams: Sear
                     <Avatar author={s} size={34} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-ink">{authorLabel(s)}</p>
+                      <ExampleBadge userId={s.id} />
                       <p className="truncate text-[11px] text-ink-dim">{s.location || (s.industry && INDUSTRY_BY_ID.get(s.industry as never)?.name) || ""}</p>
                     </div>
                     <FollowButton userId={s.id} initial={false} compact />

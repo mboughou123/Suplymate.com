@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { getCurrentAccount } from "@/lib/account";
 import { getBillingState } from "@/lib/billing";
+import { UserPhoto } from "@/components/UserPhoto";
 import SettingsNav from "@/components/settings/SettingsNav";
 
 export async function generateMetadata({
@@ -44,12 +45,7 @@ export default async function SettingsLayout({
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-navy text-lg font-bold text-white">
-              {user.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={user.image} alt="" className="h-full w-full object-cover" />
-              ) : (
-                initials
-              )}
+              <UserPhoto src={user.image}>{initials}</UserPhoto>
             </span>
             <div>
               <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{t("title")}</h1>

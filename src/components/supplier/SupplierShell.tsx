@@ -1,5 +1,7 @@
 "use client";
 
+import { UserPhoto } from "@/components/UserPhoto";
+import { useMyPhoto } from "@/lib/my-photo";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { signOut } from "next-auth/react";
@@ -45,6 +47,7 @@ export default function SupplierShell({ children, user, profile }: Props) {
     { href: "/settings", label: t("settings"), icon: Settings },
   ];
 
+  const photo = useMyPhoto(true);
   const initials =
     user.name
       .split(" ")
@@ -124,8 +127,8 @@ export default function SupplierShell({ children, user, profile }: Props) {
 
       <div className="border-t border-white/10 p-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan/20 text-xs font-bold text-cyan-glow">
-            {initials}
+          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-cyan/20 text-xs font-bold text-cyan-glow">
+            <UserPhoto src={photo}>{initials}</UserPhoto>
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{user.name}</p>
