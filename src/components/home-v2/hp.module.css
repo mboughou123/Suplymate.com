@@ -481,3 +481,12 @@
 .hp .globe-sec .metrics .big b{font-size:60px}
 .hp .globe-sec .metrics b{font-size:36px}
 }
+
+/* Phones: shorter scroll story, and the small stats two by two. */
+@media (max-width:640px){
+.hp .nw{height:280vh}
+.hp .globe-sec .metrics .wrap{grid-template-columns:1fr 1fr;gap:12px}
+.hp .globe-sec .metrics .big,.hp .globe-sec .metrics .mw:nth-child(2){grid-column:1/-1}
+.hp .mw{padding:16px}
+.hp .globe-sec .metrics .mw+.mw{padding-left:16px}
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -51,6 +51,12 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
   const [selectedId, setSelectedId] = useState(
     preselect && initialMaterials.some((m) => m.id === preselect) ? preselect : initialMaterials[0]?.id ?? "",
   );
+  const detailRef = useRef<HTMLDivElement>(null);
+  /** The phone list sits below the chart, so bring the chart back into view. */
+  const selectFromList = (id: string) => {
+    setSelectedId(id);
+    detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const [watchlist, setWatchlist] = useState<string[]>([]);
 
   useEffect(() => {
@@ -109,7 +115,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
   const hasLiveData = pricing.configured && initialMaterials.some((m) => m.isLive);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-6">
         <div
           className={`flex items-start gap-2 rounded-xl border px-4 py-3 text-xs ${
@@ -136,7 +142,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&>button]:min-h-10 [&>button]:shrink-0 sm:[&>button]:min-h-0">
           <button
             type="button"
             onClick={() => selectCategory("all")}
@@ -170,7 +176,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
 
         {selected && ranged && (
           <>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div ref={detailRef} className="grid scroll-mt-20 grid-cols-2 gap-3 xl:grid-cols-4">
               <Stat label={t("currentPrice")} value={`${priceSymbol(selected)}${selected.currentPrice.toLocaleString(undefined, { maximumFractionDigits: selected.currentPrice < 10 ? 3 : 0 })}`} sub={selected.unit} />
               {selected.cadence === "monthly" ? (
                 <>
@@ -240,7 +246,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
             )}
 
             {knowledge && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+              <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="eyebrow text-cyan">{t("knowledgeTitle")}</p>
@@ -258,12 +264,12 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                     </Link>
                   </div>
                 </div>
-                <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-5">
                   <KList title={t("properties")} items={knowledge.properties} />
                   <KList title={t("applications")} items={knowledge.applications} />
                   <KList title={t("grades")} items={knowledge.grades ?? []} />
                   <KList title={t("priceDrivers")} items={knowledge.priceDrivers} />
-                  <div className="sm:col-span-2">
+                  <div className="col-span-2">
                     <KList title={t("manufacturing")} items={knowledge.manufacturingNotes} />
                   </div>
                 </div>
@@ -320,7 +326,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
 
         <div className="grid gap-2 sm:grid-cols-2 lg:hidden">
           {filtered.map((m) => (
-            <MarketSummaryCard key={m.id} material={m} selected={m.id === selectedId} onClick={() => setSelectedId(m.id)} />
+            <MarketSummaryCard key={m.id} material={m} selected={m.id === selectedId} onClick={() => selectFromList(m.id)} />
           ))}
         </div>
 

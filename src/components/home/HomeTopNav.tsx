@@ -34,7 +34,7 @@ export default function HomeTopNav({ light = false }: { light?: boolean }) {
     : "inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white/90 transition hover:border-white/35 hover:bg-white/10";
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <div
         className={`pointer-events-auto relative mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 backdrop-blur-xl transition-all duration-300 sm:px-5 ${
           scrolled
@@ -78,7 +78,7 @@ export default function HomeTopNav({ light = false }: { light?: boolean }) {
 
         <button
           type="button"
-          className={`rounded-lg p-2 lg:hidden ${scrolled ? "text-ink-muted" : "text-white"}`}
+          className={`-my-1 -mr-2 flex h-11 w-11 items-center justify-center rounded-lg lg:hidden ${scrolled ? "text-ink-muted" : "text-white"}`}
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={nav("toggleMenu")}
@@ -88,7 +88,7 @@ export default function HomeTopNav({ light = false }: { light?: boolean }) {
       </div>
 
       {open && (
-        <div className="pointer-events-auto mx-auto mt-2 max-h-[calc(100vh-6rem)] max-w-6xl overflow-y-auto rounded-2xl border border-white/80 bg-white/95 p-4 shadow-glass backdrop-blur-xl lg:hidden">
+        <div className="pointer-events-auto mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-6xl overflow-y-auto rounded-2xl border border-white/80 bg-white/95 p-4 shadow-glass backdrop-blur-xl lg:hidden">
           <MegaMenuMobile tone="light" onNavigate={() => setOpen(false)} />
           <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3">
             {signedIn ? (

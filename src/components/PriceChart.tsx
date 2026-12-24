@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import type { Material } from "@/data/materials";
@@ -14,11 +14,10 @@ type PriceChartProps = {
   material: Material & { observedAt?: string | null };
 };
 
-const WIDTH = 640;
-const HEIGHT = 300;
 const PAD = { top: 20, right: 16, bottom: 36, left: 56 };
-const CHART_W = WIDTH - PAD.left - PAD.right;
-const CHART_H = HEIGHT - PAD.top - PAD.bottom;
+/** Drawing sizes. The SVG scales to its box, so phones need a smaller canvas
+ *  or the axis labels shrink to about 4px. */
+const CANVAS = { wide: { w: 640, h: 300 }, narrow: { w: 340, h: 230 } };
 
 // Semantic market colors (see tailwind config: up/down)
 const UP = "#047857";
@@ -65,6 +64,17 @@ export default function PriceChart({ material }: PriceChartProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const { observedAt, source, lastUpdatedAt } = material;
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = matchMedia("(max-width: 639px)");
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const { w: WIDTH, h: HEIGHT } = narrow ? CANVAS.narrow : CANVAS.wide;
+  const CHART_W = WIDTH - PAD.left - PAD.right;
+  const CHART_H = HEIGHT - PAD.top - PAD.bottom;
 
   const { min, max, range, points, labels, trendUp, periodChange } = useMemo(() => {
     const lo = Math.min(...data);
@@ -90,7 +100,7 @@ export default function PriceChart({ material }: PriceChartProps) {
       trendUp: last >= first,
       periodChange: first ? ((last - first) / first) * 100 : 0,
     };
-  }, [data, observedAt, source, lastUpdatedAt]);
+  }, [data, observedAt, source, lastUpdatedAt, CHART_W, CHART_H]);
 
   const color = trendUp ? UP : DOWN;
   const line = points.map((p) => `${p.x},${p.y}`).join(" ");
@@ -109,7 +119,7 @@ export default function PriceChart({ material }: PriceChartProps) {
   const active = hover !== null ? points[hover] : null;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-heading-sm text-ink">{material.name}</h2>
@@ -144,7 +154,7 @@ export default function PriceChart({ material }: PriceChartProps) {
         <svg
           ref={svgRef}
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          className="w-full h-auto touch-none select-none"
+          className="w-full h-auto touch-pan-y select-none"
           role="img"
           aria-label={`${material.name} price chart, 12 months, ${
             trendUp ? "up" : "down"

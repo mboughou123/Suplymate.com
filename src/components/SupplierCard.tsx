@@ -78,7 +78,7 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
         />
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 px-5 pb-5 pt-9">
+      <div className="flex flex-1 flex-col gap-3.5 px-4 pb-4 pt-9 sm:gap-4 sm:px-5 sm:pb-5">
         {/* Identity — takes the spare height so products and buttons line up across a row */}
         <div className="flex-1">
           <h3 className="text-base font-bold leading-tight text-ink">{s.name}</h3>
@@ -159,11 +159,11 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
                       <Package className="h-5 w-5 text-cyan" aria-hidden />
                     )}
                   </div>
-                  <p className="truncate text-[11px] font-semibold text-ink" title={p.name}>
+                  <p className="line-clamp-2 text-[11px] font-semibold leading-tight text-ink sm:line-clamp-none sm:truncate sm:leading-[inherit]" title={p.name}>
                     {p.name}
                   </p>
                   {p.isReal ? (
-                    <p className="text-[10px] font-semibold text-cyan">{t("viewProduct")}</p>
+                    <p className="hidden text-[10px] font-semibold text-cyan sm:block">{t("viewProduct")}</p>
                   ) : null}
                 </>
               );

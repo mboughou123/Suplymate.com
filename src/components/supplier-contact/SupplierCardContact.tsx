@@ -7,15 +7,16 @@ import { useSupplierContact } from "@/lib/supplier-contact-client";
 import { telHref } from "@/lib/scraper/contactExtractor";
 
 const pill =
-  "inline-flex min-h-[30px] flex-1 items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-semibold transition";
+  "inline-flex min-h-10 flex-1 sm:min-h-[30px] items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 text-xs font-semibold transition";
 
 /** Call / email shortcuts on a directory card; an upgrade pill when the viewer's plan hides them. */
 export default function SupplierCardContact({ supplierId, supplierName }: { supplierId: string; supplierName: string }) {
   const t = useTranslations("supplierContact");
   const contact = useSupplierContact(supplierId);
 
-  // Keep the slot so every card in a row stays the same height.
-  const empty = <div className="h-[30px]" aria-hidden />;
+  // Keep the slot so every card in a row stays the same height. Phones show
+  // one card per row, so there it would only be a blank strip.
+  const empty = <div className="hidden h-[30px] md:block" aria-hidden />;
   if (!contact || contact.access === "none") return empty;
 
   if (contact.access === "locked") {

@@ -20,7 +20,7 @@ export default function PublicProductCard({ data: d, priority = false }: Props) 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-[border-color,box-shadow] duration-300 hover:border-cyan/40 hover:shadow-cardHover">
       <Link href={`/products/${d.id}`} className="relative block">
-        <div className="relative flex h-44 items-center justify-center overflow-hidden bg-slate-100">
+        <div className="relative flex h-40 sm:h-44 items-center justify-center overflow-hidden bg-slate-100">
           <ImageWithFallback
             src={d.imageUrl}
             fallbackSrc={getProductFallbackImage(d.name, d.category)}
@@ -47,7 +47,7 @@ export default function PublicProductCard({ data: d, priority = false }: Props) 
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <Link href={`/products/${d.id}`}>
           <h3 className="line-clamp-2 text-base font-semibold text-ink transition-colors group-hover:text-cyan">
             {d.name}
@@ -130,7 +130,7 @@ export default function PublicProductCard({ data: d, priority = false }: Props) 
           {d.supplierVisible && d.supplierId && (
             <Link
               href={`/supplier/${d.supplierId}`}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-cyan/40 bg-cyan/5 px-3 py-2 text-sm font-semibold text-cyan transition hover:bg-cyan/10"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-cyan/40 bg-cyan/5 px-3 py-2.5 text-sm font-semibold text-cyan transition sm:py-2 hover:bg-cyan/10"
             >
               {t("viewSupplier")}
               <ArrowUpRight className="h-4 w-4" aria-hidden />

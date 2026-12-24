@@ -52,7 +52,7 @@ export default async function PricingPage() {
   return (
     <div className="bg-white">
       {/* Dark hero */}
-      <section className="relative overflow-hidden bg-[#050B12] pb-28 pt-20 text-white sm:pt-24">
+      <section className="relative overflow-hidden bg-[#050B12] pb-24 pt-10 text-white sm:pb-28 sm:pt-24">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[-30%] h-[50vh] w-[70vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
         </div>
@@ -85,10 +85,10 @@ export default async function PricingPage() {
       <section className="container-page pb-16">
         <h2 className="text-heading-lg text-ink">{t("compareTitle")}</h2>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 shadow-card">
-          <table className="w-full min-w-[720px] text-left text-sm">
+          <table className="w-full min-w-[640px] sm:min-w-[720px] text-left text-sm">
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-ink-dim">
               <tr>
-                <th className="px-4 py-3 font-semibold">&nbsp;</th>
+                <th className="sticky left-0 z-10 w-32 border-r border-slate-200 bg-slate-50 px-3 py-3 font-semibold sm:static sm:w-auto sm:border-r-0 sm:px-4">&nbsp;</th>
                 {PLANS.map((p) => (
                   <th key={p.id} className={`px-4 py-3 font-semibold ${p.highlighted ? "text-navy" : ""}`}>
                     {p.name}
@@ -99,7 +99,7 @@ export default async function PricingPage() {
             <tbody className="divide-y divide-slate-100 bg-white">
               {COMPARE_ROWS.map((row) => (
                 <tr key={row.label}>
-                  <td className="px-4 py-3 font-medium text-ink">{row.label}</td>
+                  <td className="sticky left-0 z-10 border-r border-slate-200 bg-white px-3 py-3 font-medium text-ink sm:static sm:border-r-0 sm:px-4">{row.label}</td>
                   <td className="px-4 py-3 text-ink-muted">{row.free}</td>
                   <td className="px-4 py-3 text-ink-muted">{row.basic}</td>
                   <td className="px-4 py-3 font-medium text-ink">{row.premium}</td>
