@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
 import { Link } from "@/i18n/navigation";
 import { Menu, X } from "lucide-react";
-import MegaMenu, { MegaMenuMobile } from "@/components/nav/MegaMenu";
+import SiteNavLinks from "@/components/nav/SiteNavLinks";
 import { homeForRole } from "@/lib/roles";
 
 /** `light` keeps the solid, dark-text style for pages whose hero is white. */
@@ -57,7 +57,9 @@ export default function HomeTopNav({ light = false }: { light?: boolean }) {
           </span>
         </Link>
 
-        <MegaMenu tone={scrolled ? "light" : "dark"} className="hidden lg:flex" panelClassName="inset-x-0 top-full mt-2" />
+        <nav aria-label="Main" className="hidden lg:block">
+          <SiteNavLinks tone={scrolled ? "light" : "dark"} />
+        </nav>
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           {signedIn ? (
@@ -89,7 +91,9 @@ export default function HomeTopNav({ light = false }: { light?: boolean }) {
 
       {open && (
         <div className="pointer-events-auto mx-auto mt-2 max-h-[calc(100vh-6rem)] max-w-6xl overflow-y-auto rounded-2xl border border-white/80 bg-white/95 p-4 shadow-glass backdrop-blur-xl lg:hidden">
-          <MegaMenuMobile tone="light" onNavigate={() => setOpen(false)} />
+          <nav aria-label="Mobile">
+            <SiteNavLinks tone="light" layout="stack" onNavigate={() => setOpen(false)} />
+          </nav>
           <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3">
             {signedIn ? (
               <Link href={home} onClick={() => setOpen(false)} className="btn-primary justify-center py-2.5 text-sm">

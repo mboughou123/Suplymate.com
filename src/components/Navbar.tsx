@@ -20,7 +20,7 @@ import {
   FileText,
   type LucideIcon,
 } from "lucide-react";
-import MegaMenu, { MegaMenuMobile } from "@/components/nav/MegaMenu";
+import SiteNavLinks from "@/components/nav/SiteNavLinks";
 import { isSupplierRole } from "@/lib/roles";
 
 type MenuItem = { href: string; label: string; icon: LucideIcon };
@@ -119,11 +119,9 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <MegaMenu
-          tone="dark"
-          className="hidden lg:flex"
-          panelClassName="inset-x-4 top-full mt-1.5 sm:inset-x-6 lg:inset-x-8"
-        />
+        <nav aria-label="Main" className="hidden lg:block">
+          <SiteNavLinks tone="dark" />
+        </nav>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {status === "loading" ? (
@@ -218,7 +216,7 @@ export default function Navbar() {
 
       {mobileOpen && (
         <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-[#071521] px-4 py-4 lg:hidden" aria-label="Mobile">
-          <MegaMenuMobile tone="dark" onNavigate={() => setMobileOpen(false)} />
+          <SiteNavLinks tone="dark" layout="stack" onNavigate={() => setMobileOpen(false)} />
 
           <div className="mt-3 border-t border-white/10 pt-3">
             {session?.user ? (

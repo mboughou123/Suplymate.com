@@ -51,77 +51,8 @@
     "myProducts": "My products",
     "rfqs": "RFQs",
     "account": "Account",
-    "careers": "Careers"
-  },
-  "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
-    "top": {
-      "products": "Produkte",
-      "solutions": "Solutions",
-      "suppliers": "Lieferanten",
-      "materials": "Matières",
-      "pricing": "Preise",
-      "company": "Unternehmen"
-    },
-    "products": {
-      "heading": "Suplymate sourcing platform",
-      "body": "A verified supplier network with the tools to shortlist, compare and time every purchase.",
-      "explore": "Explore products",
-      "howItWorks": "So funktioniert es",
-      "featuredPrefix": "Mate, your",
-      "featuredAccent": "AI orchestrator",
-      "featuredSuffix": "in Suplymate",
-      "featuredBlurb": "Describe what you need to source in plain language. Mate routes it to Scout, Compare or Watch and hands back the answer.",
-      "readMore": "Lire la suite",
-      "scout": "Scout",
-      "scoutDescription": "Find verified suppliers and build a shortlist by spec, region and lead time.",
-      "compare": "Vergleichen",
-      "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
-      "watch": "Watch",
-      "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
-      "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
-    },
-    "solutions": {
-      "byIndustry": "By industry",
-      "byMaterial": "By material",
-      "byGoal": "By goal",
-      "goals": {
-        "findVerified": "Find verified suppliers",
-        "compareOffers": "Compare offers",
-        "timePurchase": "Time your purchase",
-        "sourceInternationally": "Source internationally",
-        "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
-      },
-      "byLogistics": "Logistik & Versicherung",
-      "logistics": {
-        "insurers": "Transport- & Warenversicherer",
-        "forwarders": "Spediteure & Zollagenten",
-        "all": "Alle Logistik- & Versicherungsanbieter"
-      }
-    },
-    "company": {
-      "about": "À propos",
-      "blog": "Blog",
-      "careers": "Careers",
-      "contact": "Kontakt"
-    },
-    "openSubmenu": "Menü {label} öffnen",
-    "suppliers": {
-      "all": "Alle Lieferanten",
-      "logistics": "Logistik & Versicherung",
-      "industries": {
-        "metals": "Metalle",
-        "construction": "Bau",
-        "packaging": "Verpackung",
-        "machinery": "Maschinen",
-        "hardwareComponents": "Hardware-Komponenten",
-        "biomedical": "Biomedizin & Medizin",
-        "electricalIndustrial": "Elektro & Industrie"
-      }
-    }
+    "careers": "Careers",
+    "contact": "Kontakt"
   },
   "footer": {
     "tagline": "Ihr KI-Beschaffungsfreund. Intelligenteres Beschaffung für moderne Unternehmen.",

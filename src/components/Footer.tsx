@@ -31,6 +31,7 @@ export default function Footer() {
               <li><Link href="/suppliers" className={linkClass}>{nav("suppliers")}</Link></li>
               <li><Link href="/products" className={linkClass}>{nav("products")}</Link></li>
               <li><Link href="/materials" className={linkClass}>{nav("materials")}</Link></li>
+              <li><Link href="/network" className={linkClass}>{nav("network")}</Link></li>
               <li><Link href="/ai-assistant" className={linkClass}>{nav("aiAssistant")}</Link></li>
             </ul>
           </div>

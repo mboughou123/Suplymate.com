@@ -51,77 +51,8 @@
     "myProducts": "My products",
     "rfqs": "RFQs",
     "account": "Account",
-    "careers": "Careers"
-  },
-  "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
-    "top": {
-      "products": "製品",
-      "solutions": "Solutions",
-      "suppliers": "サプライヤー",
-      "materials": "Matières",
-      "pricing": "料金",
-      "company": "会社"
-    },
-    "products": {
-      "heading": "Suplymate sourcing platform",
-      "body": "A verified supplier network with the tools to shortlist, compare and time every purchase.",
-      "explore": "Explore products",
-      "howItWorks": "Comment ça marche",
-      "featuredPrefix": "Mate, your",
-      "featuredAccent": "AI orchestrator",
-      "featuredSuffix": "in Suplymate",
-      "featuredBlurb": "Describe what you need to source in plain language. Mate routes it to Scout, Compare or Watch and hands back the answer.",
-      "readMore": "Lire la suite",
-      "scout": "Scout",
-      "scoutDescription": "Find verified suppliers and build a shortlist by spec, region and lead time.",
-      "compare": "比較",
-      "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
-      "watch": "Watch",
-      "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
-      "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
-    },
-    "solutions": {
-      "byIndustry": "By industry",
-      "byMaterial": "By material",
-      "byGoal": "By goal",
-      "goals": {
-        "findVerified": "Find verified suppliers",
-        "compareOffers": "Compare offers",
-        "timePurchase": "Time your purchase",
-        "sourceInternationally": "Source internationally",
-        "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
-      },
-      "byLogistics": "物流・保険",
-      "logistics": {
-        "insurers": "貨物・輸送保険会社",
-        "forwarders": "フォワーダー・通関業者",
-        "all": "物流・保険のすべての企業"
-      }
-    },
-    "company": {
-      "about": "À propos",
-      "blog": "Blog",
-      "careers": "Careers",
-      "contact": "お問い合わせ"
-    },
-    "openSubmenu": "{label}メニューを開く",
-    "suppliers": {
-      "all": "すべてのサプライヤー",
-      "logistics": "物流・保険",
-      "industries": {
-        "metals": "金属",
-        "construction": "建設",
-        "packaging": "包装",
-        "machinery": "機械",
-        "hardwareComponents": "ハードウェア部品",
-        "biomedical": "バイオメディカル・医療",
-        "electricalIndustrial": "電気・産業"
-      }
-    }
+    "careers": "Careers",
+    "contact": "お問い合わせ"
   },
   "footer": {
     "tagline": "Votre 助手 d'approvisionnement IA. Un sourcing p已读s intelligent向けles entreprises 模式rnes.",

@@ -51,77 +51,8 @@
     "myProducts": "My products",
     "rfqs": "RFQs",
     "account": "Account",
-    "careers": "Careers"
-  },
-  "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
-    "top": {
-      "products": "Productos",
-      "solutions": "Solutions",
-      "suppliers": "Proveedores",
-      "materials": "Matières",
-      "pricing": "Precios",
-      "company": "Empresa"
-    },
-    "products": {
-      "heading": "Suplymate sourcing platform",
-      "body": "A verified supplier network with the tools to shortlist, compare and time every purchase.",
-      "explore": "Explore products",
-      "howItWorks": "Cómo funciona",
-      "featuredPrefix": "Mate, your",
-      "featuredAccent": "AI orchestrator",
-      "featuredSuffix": "in Suplymate",
-      "featuredBlurb": "Describe what you need to source in plain language. Mate routes it to Scout, Compare or Watch and hands back the answer.",
-      "readMore": "Lire la suite",
-      "scout": "Scout",
-      "scoutDescription": "Find verified suppliers and build a shortlist by spec, region and lead time.",
-      "compare": "Comparar",
-      "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
-      "watch": "Watch",
-      "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
-      "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
-    },
-    "solutions": {
-      "byIndustry": "By industry",
-      "byMaterial": "By material",
-      "byGoal": "By goal",
-      "goals": {
-        "findVerified": "Find verified suppliers",
-        "compareOffers": "Compare offers",
-        "timePurchase": "Time your purchase",
-        "sourceInternationally": "Source internationally",
-        "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
-      },
-      "byLogistics": "Logística y seguros",
-      "logistics": {
-        "insurers": "Aseguradoras de carga y tránsito",
-        "forwarders": "Transitarios y agentes de aduanas",
-        "all": "Todos los proveedores de logística y seguros"
-      }
-    },
-    "company": {
-      "about": "À propos",
-      "blog": "Blog",
-      "careers": "Careers",
-      "contact": "Contacto"
-    },
-    "openSubmenu": "Abrir menú {label}",
-    "suppliers": {
-      "all": "Todos los proveedores",
-      "logistics": "Logística y seguros",
-      "industries": {
-        "metals": "Metales",
-        "construction": "Construcción",
-        "packaging": "Embalaje",
-        "machinery": "Maquinaria",
-        "hardwareComponents": "Componentes de hardware",
-        "biomedical": "Biomédico y médico",
-        "electricalIndustrial": "Eléctrico e industrial"
-      }
-    }
+    "careers": "Careers",
+    "contact": "Contacto"
   },
   "footer": {
     "tagline": "Su asistente de compras con IA. Un sourcing plus intelligent para les entreprises modernes.",

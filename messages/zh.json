@@ -51,77 +51,8 @@
     "myProducts": "My products",
     "rfqs": "RFQs",
     "account": "Account",
-    "careers": "Careers"
-  },
-  "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
-    "top": {
-      "products": "产品",
-      "solutions": "Solutions",
-      "suppliers": "供应商",
-      "materials": "Matières",
-      "pricing": "定价",
-      "company": "公司"
-    },
-    "products": {
-      "heading": "Suplymate sourcing platform",
-      "body": "A verified supplier network with the tools to shortlist, compare and time every purchase.",
-      "explore": "Explore products",
-      "howItWorks": "如何运作",
-      "featuredPrefix": "Mate, your",
-      "featuredAccent": "AI orchestrator",
-      "featuredSuffix": "in Suplymate",
-      "featuredBlurb": "Describe what you need to source in plain language. Mate routes it to Scout, Compare or Watch and hands back the answer.",
-      "readMore": "Lire la suite",
-      "scout": "Scout",
-      "scoutDescription": "Find verified suppliers and build a shortlist by spec, region and lead time.",
-      "compare": "比较",
-      "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
-      "watch": "Watch",
-      "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
-      "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
-    },
-    "solutions": {
-      "byIndustry": "By industry",
-      "byMaterial": "By material",
-      "byGoal": "By goal",
-      "goals": {
-        "findVerified": "Find verified suppliers",
-        "compareOffers": "Compare offers",
-        "timePurchase": "Time your purchase",
-        "sourceInternationally": "Source internationally",
-        "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
-      },
-      "byLogistics": "物流与保险",
-      "logistics": {
-        "insurers": "货物与运输保险公司",
-        "forwarders": "货运代理与报关行",
-        "all": "全部物流与保险服务商"
-      }
-    },
-    "company": {
-      "about": "À propos",
-      "blog": "Blog",
-      "careers": "Careers",
-      "contact": "联系"
-    },
-    "openSubmenu": "打开{label}菜单",
-    "suppliers": {
-      "all": "所有供应商",
-      "logistics": "物流与保险",
-      "industries": {
-        "metals": "金属",
-        "construction": "建筑",
-        "packaging": "包装",
-        "machinery": "机械",
-        "hardwareComponents": "硬件组件",
-        "biomedical": "生物医学与医疗",
-        "electricalIndustrial": "电气与工业"
-      }
-    }
+    "careers": "Careers",
+    "contact": "联系"
   },
   "footer": {
     "tagline": "您的 AI 采购伙伴. Un sourcing p已读s intelligent用于les entreprises 模式rnes.",

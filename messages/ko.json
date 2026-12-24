@@ -51,77 +51,8 @@
     "myProducts": "My products",
     "rfqs": "RFQs",
     "account": "Account",
-    "careers": "Careers"
-  },
-  "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
-    "top": {
-      "products": "제품",
-      "solutions": "Solutions",
-      "suppliers": "공급업체",
-      "materials": "Matières",
-      "pricing": "요금",
-      "company": "회사"
-    },
-    "products": {
-      "heading": "Suplymate sourcing platform",
-      "body": "A verified supplier network with the tools to shortlist, compare and time every purchase.",
-      "explore": "Explore products",
-      "howItWorks": "Comment ça marche",
-      "featuredPrefix": "Mate, your",
-      "featuredAccent": "AI orchestrator",
-      "featuredSuffix": "in Suplymate",
-      "featuredBlurb": "Describe what you need to source in plain language. Mate routes it to Scout, Compare or Watch and hands back the answer.",
-      "readMore": "Lire la suite",
-      "scout": "Scout",
-      "scoutDescription": "Find verified suppliers and build a shortlist by spec, region and lead time.",
-      "compare": "비교",
-      "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
-      "watch": "Watch",
-      "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
-      "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
-    },
-    "solutions": {
-      "byIndustry": "By industry",
-      "byMaterial": "By material",
-      "byGoal": "By goal",
-      "goals": {
-        "findVerified": "Find verified suppliers",
-        "compareOffers": "Compare offers",
-        "timePurchase": "Time your purchase",
-        "sourceInternationally": "Source internationally",
-        "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
-      },
-      "byLogistics": "물류 및 보험",
-      "logistics": {
-        "insurers": "화물 및 운송 보험사",
-        "forwarders": "포워더 및 관세사",
-        "all": "모든 물류 및 보험 업체"
-      }
-    },
-    "company": {
-      "about": "À propos",
-      "blog": "Blog",
-      "careers": "Careers",
-      "contact": "문의"
-    },
-    "openSubmenu": "{label} 메뉴 열기",
-    "suppliers": {
-      "all": "전체 공급업체",
-      "logistics": "물류 및 보험",
-      "industries": {
-        "metals": "금속",
-        "construction": "건설",
-        "packaging": "포장",
-        "machinery": "기계",
-        "hardwareComponents": "하드웨어 부품",
-        "biomedical": "바이오메디컬 및 의료",
-        "electricalIndustrial": "전기 및 산업"
-      }
-    }
+    "careers": "Careers",
+    "contact": "문의"
   },
   "footer": {
     "tagline": "Votre 助手 d'approvisionnement IA. Un sourcing p已读s intelligent用于les entreprises 模式rnes.",

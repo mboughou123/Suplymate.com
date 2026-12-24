@@ -51,77 +51,8 @@
     "myProducts": "My products",
     "rfqs": "RFQs",
     "account": "Account",
-    "careers": "Careers"
-  },
-  "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
-    "top": {
-      "products": "المنتجات",
-      "solutions": "Solutions",
-      "suppliers": "الموردون",
-      "materials": "Matières",
-      "pricing": "الأسعار",
-      "company": "الشركة"
-    },
-    "products": {
-      "heading": "Suplymate sourcing platform",
-      "body": "A verified supplier network with the tools to shortlist, compare and time every purchase.",
-      "explore": "Explore products",
-      "howItWorks": "Comment ça marche",
-      "featuredPrefix": "Mate, your",
-      "featuredAccent": "AI orchestrator",
-      "featuredSuffix": "in Suplymate",
-      "featuredBlurb": "Describe what you need to source in plain language. Mate routes it to Scout, Compare or Watch and hands back the answer.",
-      "readMore": "Lire la suite",
-      "scout": "Scout",
-      "scoutDescription": "Find verified suppliers and build a shortlist by spec, region and lead time.",
-      "compare": "قارن",
-      "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
-      "watch": "Watch",
-      "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
-      "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
-    },
-    "solutions": {
-      "byIndustry": "By industry",
-      "byMaterial": "By material",
-      "byGoal": "By goal",
-      "goals": {
-        "findVerified": "Find verified suppliers",
-        "compareOffers": "Compare offers",
-        "timePurchase": "Time your purchase",
-        "sourceInternationally": "Source internationally",
-        "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
-      },
-      "byLogistics": "الخدمات اللوجستية والتأمين",
-      "logistics": {
-        "insurers": "شركات تأمين البضائع والنقل",
-        "forwarders": "وكلاء الشحن والمخلّصون الجمركيون",
-        "all": "جميع مزوّدي الخدمات اللوجستية والتأمين"
-      }
-    },
-    "company": {
-      "about": "À propos",
-      "blog": "Blog",
-      "careers": "Careers",
-      "contact": "اتصل"
-    },
-    "openSubmenu": "فتح قائمة {label}",
-    "suppliers": {
-      "all": "جميع الموردين",
-      "logistics": "الخدمات اللوجستية والتأمين",
-      "industries": {
-        "metals": "المعادن",
-        "construction": "البناء",
-        "packaging": "التغليف",
-        "machinery": "الآلات",
-        "hardwareComponents": "مكونات الأجهزة",
-        "biomedical": "الطب الحيوي والطبي",
-        "electricalIndustrial": "الكهرباء والصناعة"
-      }
-    }
+    "careers": "Careers",
+    "contact": "اتصل"
   },
   "footer": {
     "tagline": "Votre المساعد d'approvisionnement IA. Un sourcing pمقروءs intelligent لـles entreprises الوضعrnes.",

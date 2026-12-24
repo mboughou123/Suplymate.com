@@ -51,77 +51,8 @@
     "myProducts": "My products",
     "rfqs": "RFQs",
     "account": "Account",
-    "careers": "Careers"
-  },
-  "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
-    "top": {
-      "products": "Ürünler",
-      "solutions": "Solutions",
-      "suppliers": "Tedarikçiler",
-      "materials": "Matières",
-      "pricing": "Fiyatlandırma",
-      "company": "Şirket"
-    },
-    "products": {
-      "heading": "Suplymate sourcing platform",
-      "body": "A verified supplier network with the tools to shortlist, compare and time every purchase.",
-      "explore": "Explore products",
-      "howItWorks": "Comment ça marche",
-      "featuredPrefix": "Mate, your",
-      "featuredAccent": "AI orchestrator",
-      "featuredSuffix": "in Suplymate",
-      "featuredBlurb": "Describe what you need to source in plain language. Mate routes it to Scout, Compare or Watch and hands back the answer.",
-      "readMore": "Lire la suite",
-      "scout": "Scout",
-      "scoutDescription": "Find verified suppliers and build a shortlist by spec, region and lead time.",
-      "compare": "Karşılaştır",
-      "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
-      "watch": "Watch",
-      "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
-      "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
-    },
-    "solutions": {
-      "byIndustry": "By industry",
-      "byMaterial": "By material",
-      "byGoal": "By goal",
-      "goals": {
-        "findVerified": "Find verified suppliers",
-        "compareOffers": "Compare offers",
-        "timePurchase": "Time your purchase",
-        "sourceInternationally": "Source internationally",
-        "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
-      },
-      "byLogistics": "Lojistik ve sigorta",
-      "logistics": {
-        "insurers": "Kargo ve nakliyat sigortacıları",
-        "forwarders": "Nakliye komisyoncuları ve gümrük müşavirleri",
-        "all": "Tüm lojistik ve sigorta sağlayıcıları"
-      }
-    },
-    "company": {
-      "about": "À propos",
-      "blog": "Blog",
-      "careers": "Careers",
-      "contact": "İletişim"
-    },
-    "openSubmenu": "{label} menüsünü aç",
-    "suppliers": {
-      "all": "Tüm tedarikçiler",
-      "logistics": "Lojistik ve sigorta",
-      "industries": {
-        "metals": "Metaller",
-        "construction": "İnşaat",
-        "packaging": "Ambalaj",
-        "machinery": "Makine",
-        "hardwareComponents": "Donanım bileşenleri",
-        "biomedical": "Biyomedikal ve tıbbi",
-        "electricalIndustrial": "Elektrik ve endüstriyel"
-      }
-    }
+    "careers": "Careers",
+    "contact": "İletişim"
   },
   "footer": {
     "tagline": "Votre asistan d'approvisionnement IA. Un sourcing pokundus intelligent içinles entreprises modrnes.",

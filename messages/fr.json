@@ -52,77 +52,8 @@
     "rfqs": "RFQs",
     "account": "Account",
     "careers": "Careers",
-    "openCart": "Ouvrir le panier"
-  },
-  "megaMenu": {
-    "menuLabel": "Main",
-    "mobileMenuLabel": "Mobile",
-    "top": {
-      "products": "Products",
-      "solutions": "Solutions",
-      "suppliers": "Suppliers",
-      "materials": "Materials",
-      "pricing": "Pricing",
-      "company": "Company"
-    },
-    "products": {
-      "heading": "Suplymate sourcing platform",
-      "body": "A verified supplier network with the tools to shortlist, compare and time every purchase.",
-      "explore": "Explore products",
-      "howItWorks": "How it works",
-      "featuredPrefix": "Mate, your",
-      "featuredAccent": "AI orchestrator",
-      "featuredSuffix": "in Suplymate",
-      "featuredBlurb": "Describe what you need to source in plain language. Mate routes it to Scout, Compare or Watch and hands back the answer.",
-      "readMore": "Read more",
-      "scout": "Scout",
-      "scoutDescription": "Find verified suppliers and build a shortlist by spec, region and lead time.",
-      "compare": "Compare",
-      "compareDescription": "Browse products and line up offers side by side — price, MOQ, lead time.",
-      "watch": "Watch",
-      "watchDescription": "Track material prices and rate signals to time your purchase.",
-      "catalogue": "Product catalogue",
-      "catalogueDescription": "Listed products with supplier photos — steel, cables, pipes, packaging and more."
-    },
-    "solutions": {
-      "byIndustry": "By industry",
-      "byMaterial": "By material",
-      "byGoal": "By goal",
-      "goals": {
-        "findVerified": "Find verified suppliers",
-        "compareOffers": "Compare offers",
-        "timePurchase": "Time your purchase",
-        "sourceInternationally": "Source internationally",
-        "sourceDomestically": "Source in your country",
-        "askMate": "Ask Mate"
-      },
-      "byLogistics": "Logistique et assurance",
-      "logistics": {
-        "insurers": "Assureurs marchandises et transport",
-        "forwarders": "Transitaires et commissionnaires en douane",
-        "all": "Tous les prestataires logistique et assurance"
-      }
-    },
-    "company": {
-      "about": "About",
-      "blog": "Blog",
-      "careers": "Careers",
-      "contact": "Contact"
-    },
-    "openSubmenu": "Ouvrir le menu {label}",
-    "suppliers": {
-      "all": "Tous les fournisseurs",
-      "logistics": "Logistique et assurance",
-      "industries": {
-        "metals": "Métaux",
-        "construction": "Construction",
-        "packaging": "Emballage",
-        "machinery": "Machines",
-        "hardwareComponents": "Composants matériels",
-        "biomedical": "Biomédical et médical",
-        "electricalIndustrial": "Électrique et industriel"
-      }
-    }
+    "openCart": "Ouvrir le panier",
+    "contact": "Contact"
   },
   "footer": {
     "tagline": "Votre assistant d'approvisionnement IA. Un sourcing plus intelligent pour les entreprises modernes.",
