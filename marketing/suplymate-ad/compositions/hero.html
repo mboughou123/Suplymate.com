@@ -1,0 +1,38 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:"Inter V",sans-serif;color:#0F172A}
+
+.world{position:absolute;inset:0;background:#0D3349}
+.h-s{position:absolute;left:0;top:-96px;width:1080px;height:1446px}.h-s svg,.h-s img{position:absolute;left:0;top:0;width:1080px;height:1446px}
+#h-a{top:-50px}#h-b{opacity:0;top:-10px}
+#h-g{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(rgba(8,30,45,.82),rgba(8,30,45,.5) 45%,transparent)}
+#h-t{position:absolute;left:0;right:0;top:82px;text-align:center;color:#fff;font:700 92px/1.05 "Outfit V";letter-spacing:-.03em;white-space:nowrap}
+
+</style>
+<div id="root" data-composition-id="hero" data-width="1080" data-height="1350">
+<div id="hero-world" class="world">
+
+<div class="h-s" id="h-a"><img src="assets/img/hero0.jpg" alt=""><svg viewBox="0 0 896 1200" data-layout-ignore><defs><linearGradient id="h-l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1B6FA3"/><stop offset="1" stop-color="#4DB6EE"/></linearGradient></defs><g id="h-lit" opacity="0"><path d="M437 1009L494 1000L563 1037L499 1046Z" fill="url(#h-l)"/><path d="M448 1012L496 1004.5L512 1013L463 1021Z" fill="#fff"/></g></svg></div>
+<div class="h-s" id="h-b"><img src="assets/img/hero1.jpg" alt=""></div>
+<div id="h-g"></div><div id="h-t">Your client needs parts.</div>
+
+</div>
+</div>
+<script>
+(()=>{
+const tl=gsap.timeline({paused:true});
+const click=(sel,t)=>tl.to(sel,{scale:.93,duration:.1,ease:"power2.in"},t-.1).to(sel,{scale:1,duration:.22,ease:"power2.out"},t+.02);
+
+gsap.set("#h-a",{transformOrigin:"600px 700px"});gsap.set("#h-b",{transformOrigin:"760px 935px"});
+tl.fromTo("#h-a",{scale:1},{scale:1.08,duration:1.6,ease:"power1.inOut"},0);
+tl.to("#h-lit",{opacity:1,duration:.07},.35);
+[.4,.46,.52,.58,.64,.7].forEach((t,i)=>tl.to("#h-lit",{x:i%2?-1:1,duration:.06,ease:"none"},t));
+tl.set("#h-b",{opacity:1},1.6);
+tl.fromTo("#h-b",{scale:1},{scale:1.04,duration:1.15,ease:"power1.out"},1.6);
+tl.to("#h-b",{scale:3.6,filter:"blur(10px)",duration:.45,ease:"power3.in"},2.75);
+tl.to("#h-t,#h-g",{opacity:0,duration:.2},2.8);
+
+window.__timelines["hero"]=tl;
+})();
+</script>
+</template>
