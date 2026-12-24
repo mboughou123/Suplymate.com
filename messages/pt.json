@@ -838,7 +838,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "Ver pedido",
+      "copyRef": "Copiar referência",
+      "noDestination": "Destino não informado",
+      "quoteValue": "Valor das cotações",
+      "quoteValueHint": "Preços enviados pelos fornecedores",
+      "viewOrders": "Ver encomendas",
+      "accepted": "Aceites",
+      "toDecide": "À espera da sua decisão",
+      "otherCurrencies": "Cotações noutras moedas, não incluídas: {count}",
+      "noQuotes": "Ainda não há cotações com preço. Aparecem aqui quando os fornecedores responderem.",
+      "yourSuppliers": "Os seus fornecedores",
+      "requestCount": "Pedidos: {count}",
+      "saved": "Guardado",
+      "insight": "Próximo passo",
+      "insightExpiring": "A cotação de {supplier} expira em breve. Dias restantes: {days}.",
+      "insightPrice": "{material} variou {change} hoje. Verifique o preço antes de comprar.",
+      "insightStart": "Guarde os fornecedores de que gosta e peça uma cotação para ver aqui os seus números.",
+      "map": "Mapa de fornecedores",
+      "mapYours": "Onde estão os seus fornecedores",
+      "mapAll": "Onde estão os fornecedores listados",
+      "viewDetails": "Ver detalhes",
+      "askGreeting": "Do que precisa hoje, {name}?"
+    }
   },
   "settings": {
     "title": "Configuração",

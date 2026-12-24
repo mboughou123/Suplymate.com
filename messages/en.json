@@ -878,7 +878,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "View request",
+      "copyRef": "Copy reference",
+      "noDestination": "Destination not set",
+      "quoteValue": "Quote value",
+      "quoteValueHint": "Prices suppliers have sent you",
+      "viewOrders": "View orders",
+      "accepted": "Accepted",
+      "toDecide": "Waiting for you",
+      "otherCurrencies": "Quotes in other currencies, not included: {count}",
+      "noQuotes": "No priced quotes yet. They appear here when suppliers reply to your requests.",
+      "yourSuppliers": "Your suppliers",
+      "requestCount": "Requests: {count}",
+      "saved": "Saved",
+      "insight": "Next step",
+      "insightExpiring": "The quote from {supplier} expires soon. Days left: {days}.",
+      "insightPrice": "{material} moved {change} today. Check the price before you buy.",
+      "insightStart": "Save the suppliers you like and ask for a quote to see your own figures here.",
+      "map": "Supplier map",
+      "mapYours": "Where your suppliers are",
+      "mapAll": "Where our listed suppliers are",
+      "viewDetails": "View details",
+      "askGreeting": "What do you need today, {name}?"
+    }
   },
   "settings": {
     "title": "Settings",

@@ -838,7 +838,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "अनुरोध देखें",
+      "copyRef": "संदर्भ कॉपी करें",
+      "noDestination": "गंतव्य तय नहीं",
+      "quoteValue": "कोटेशन का मूल्य",
+      "quoteValueHint": "आपूर्तिकर्ताओं द्वारा भेजी गई कीमतें",
+      "viewOrders": "ऑर्डर देखें",
+      "accepted": "स्वीकृत",
+      "toDecide": "आपके निर्णय की प्रतीक्षा",
+      "otherCurrencies": "अन्य मुद्राओं के कोटेशन, शामिल नहीं: {count}",
+      "noQuotes": "अभी कीमत वाला कोई कोटेशन नहीं है। आपूर्तिकर्ताओं के जवाब देने पर वे यहाँ दिखेंगे।",
+      "yourSuppliers": "आपके आपूर्तिकर्ता",
+      "requestCount": "अनुरोध: {count}",
+      "saved": "सहेजा गया",
+      "insight": "अगला कदम",
+      "insightExpiring": "{supplier} का कोटेशन जल्द समाप्त होगा। शेष दिन: {days}।",
+      "insightPrice": "{material} में आज {change} का बदलाव हुआ। खरीदने से पहले कीमत जाँचें।",
+      "insightStart": "अपने आँकड़े यहाँ देखने के लिए पसंदीदा आपूर्तिकर्ता सहेजें और कोटेशन माँगें।",
+      "map": "आपूर्तिकर्ता मानचित्र",
+      "mapYours": "आपके आपूर्तिकर्ता कहाँ हैं",
+      "mapAll": "सूचीबद्ध आपूर्तिकर्ता कहाँ हैं",
+      "viewDetails": "विवरण देखें",
+      "askGreeting": "आज आपको क्या चाहिए, {name}?"
+    }
   },
   "settings": {
     "title": "सेटिंग्स",

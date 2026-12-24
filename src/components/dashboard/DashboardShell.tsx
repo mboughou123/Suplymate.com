@@ -8,6 +8,8 @@ import type { DashboardUser } from "./types";
 type Props = {
   user: DashboardUser;
   unreadNotifications: number;
+  title: string;
+  subtitle: string;
   children: React.ReactNode;
 };
 
@@ -15,17 +17,12 @@ type Props = {
  * Client island for the workspace chrome (sidebar + topbar + their open/collapse
  * state). Page content is passed in as server-rendered children.
  */
-export default function DashboardShell({ user, unreadNotifications, children }: Props) {
+export default function DashboardShell({ user, unreadNotifications, title, subtitle, children }: Props) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   return (
-    <div className="relative flex min-h-screen bg-base text-ink">
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(ellipse_70%_60%_at_50%_-20%,rgba(56,189,248,0.16),transparent_65%)]"
-      />
-
+    <div className="relative flex min-h-screen bg-[linear-gradient(160deg,#D6E7F8_0%,#C3DAF2_100%)] text-ink">
       <DashboardSidebar
         open={sidebarOpen}
         collapsed={collapsed}
@@ -37,9 +34,11 @@ export default function DashboardShell({ user, unreadNotifications, children }: 
         <DashboardTopbar
           user={user}
           unreadNotifications={unreadNotifications}
+          title={title}
+          subtitle={subtitle}
           onMenuClick={() => setSidebarOpen(true)}
         />
-        <main className="flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">{children}</main>
+        <main className="flex-1 px-3 pb-6 sm:px-4 lg:ps-1">{children}</main>
       </div>
     </div>
   );

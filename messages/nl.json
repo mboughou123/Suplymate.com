@@ -838,7 +838,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "Aanvraag bekijken",
+      "copyRef": "Referentie kopiëren",
+      "noDestination": "Geen bestemming opgegeven",
+      "quoteValue": "Offertewaarde",
+      "quoteValueHint": "Prijzen die leveranciers je hebben gestuurd",
+      "viewOrders": "Bestellingen bekijken",
+      "accepted": "Geaccepteerd",
+      "toDecide": "Wacht op jou",
+      "otherCurrencies": "Offertes in andere valuta, niet meegeteld: {count}",
+      "noQuotes": "Nog geen offertes met prijs. Ze verschijnen hier zodra leveranciers reageren.",
+      "yourSuppliers": "Jouw leveranciers",
+      "requestCount": "Aanvragen: {count}",
+      "saved": "Opgeslagen",
+      "insight": "Volgende stap",
+      "insightExpiring": "De offerte van {supplier} verloopt binnenkort. Resterende dagen: {days}.",
+      "insightPrice": "{material} veranderde vandaag met {change}. Controleer de prijs voordat je koopt.",
+      "insightStart": "Sla leveranciers op en vraag een offerte aan om hier je eigen cijfers te zien.",
+      "map": "Leverancierskaart",
+      "mapYours": "Waar jouw leveranciers zitten",
+      "mapAll": "Waar de vermelde leveranciers zitten",
+      "viewDetails": "Details bekijken",
+      "askGreeting": "Wat heb je vandaag nodig, {name}?"
+    }
   },
   "settings": {
     "title": "Instellingen",

@@ -838,7 +838,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "عرض الطلب",
+      "copyRef": "نسخ المرجع",
+      "noDestination": "لم تُحدَّد الوجهة",
+      "quoteValue": "قيمة عروض الأسعار",
+      "quoteValueHint": "الأسعار التي أرسلها إليك الموردون",
+      "viewOrders": "عرض الطلبيات",
+      "accepted": "مقبولة",
+      "toDecide": "بانتظار قرارك",
+      "otherCurrencies": "عروض بعملات أخرى غير مشمولة: {count}",
+      "noQuotes": "لا توجد عروض مسعّرة بعد. ستظهر هنا عندما يرد الموردون على طلباتك.",
+      "yourSuppliers": "موردوك",
+      "requestCount": "الطلبات: {count}",
+      "saved": "محفوظ",
+      "insight": "الخطوة التالية",
+      "insightExpiring": "ينتهي عرض {supplier} قريبًا. الأيام المتبقية: {days}.",
+      "insightPrice": "تغيّر سعر {material} بنسبة {change} اليوم. تحقق من السعر قبل الشراء.",
+      "insightStart": "احفظ الموردين الذين يعجبونك واطلب عرض سعر لترى أرقامك هنا.",
+      "map": "خريطة الموردين",
+      "mapYours": "أماكن وجود مورديك",
+      "mapAll": "أماكن وجود الموردين المدرجين",
+      "viewDetails": "عرض التفاصيل",
+      "askGreeting": "ماذا تحتاج اليوم يا {name}؟"
+    }
   },
   "settings": {
     "title": "الإعدادات",

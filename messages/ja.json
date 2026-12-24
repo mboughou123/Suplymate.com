@@ -838,7 +838,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "依頼を見る",
+      "copyRef": "参照番号をコピー",
+      "noDestination": "納品先未設定",
+      "quoteValue": "見積金額",
+      "quoteValueHint": "サプライヤーから届いた価格",
+      "viewOrders": "注文を見る",
+      "accepted": "承認済み",
+      "toDecide": "あなたの判断待ち",
+      "otherCurrencies": "他の通貨の見積（合計に含まず）: {count}",
+      "noQuotes": "価格付きの見積はまだありません。サプライヤーが返信するとここに表示されます。",
+      "yourSuppliers": "あなたのサプライヤー",
+      "requestCount": "依頼: {count}",
+      "saved": "保存済み",
+      "insight": "次のステップ",
+      "insightExpiring": "{supplier}の見積はまもなく期限切れです。残り日数: {days}",
+      "insightPrice": "{material}は本日{change}変動しました。購入前に価格をご確認ください。",
+      "insightStart": "気に入ったサプライヤーを保存して見積を依頼すると、ここに数値が表示されます。",
+      "map": "サプライヤーマップ",
+      "mapYours": "あなたのサプライヤーの所在地",
+      "mapAll": "掲載サプライヤーの所在地",
+      "viewDetails": "詳細を見る",
+      "askGreeting": "{name}さん、今日は何が必要ですか？"
+    }
   },
   "settings": {
     "title": "設定",

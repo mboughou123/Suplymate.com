@@ -11,6 +11,7 @@ import {
   TrendingUp,
   Heart,
   Settings,
+  FileText,
   ChevronLeft,
   ChevronRight,
   X,
@@ -38,25 +39,27 @@ export default function DashboardSidebar({
   const pathname = usePathname();
   const nav = useTranslations("navigation");
   const settings = useTranslations("settings");
+  const rfqs = useTranslations("rfqs");
   const common = useTranslations("common");
 
   const NAV: NavItem[] = [
     { href: "/dashboard", label: nav("dashboard"), icon: LayoutDashboard },
+    { href: "/ai-assistant", label: nav("aiAssistant"), icon: Sparkles },
+    { href: "/rfqs", label: rfqs("title"), icon: FileText },
+    { href: "/messages", label: nav("messages"), icon: MessageSquare },
     { href: "/suppliers", label: nav("suppliers"), icon: Factory },
     { href: "/products", label: nav("products"), icon: Package },
-    { href: "/network", label: nav("network"), icon: Users },
     { href: "/materials", label: nav("materials"), icon: TrendingUp },
-    { href: "/ai-assistant", label: nav("aiAssistant"), icon: Sparkles },
-    { href: "/messages", label: nav("messages"), icon: MessageSquare },
+    { href: "/network", label: nav("network"), icon: Users },
     { href: "/saved", label: nav("saved"), icon: Heart },
     { href: "/settings", label: settings("title"), icon: Settings },
   ];
 
-  const inner = (
-    <div className="flex h-full flex-col bg-white">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4">
+  const inner = (collapsed: boolean) => (
+    <div className="flex h-full flex-col">
+      <div className={`flex items-center justify-between gap-2 p-3 ${collapsed ? "flex-col" : ""}`}>
         <Link href="/" className="flex items-center gap-2.5 overflow-hidden">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy text-sm font-bold text-white">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-cyan-glow to-cyan text-lg font-bold text-white">
             S
           </span>
           {!collapsed && (
@@ -99,17 +102,16 @@ export default function DashboardSidebar({
               href={item.href}
               onClick={onClose}
               title={item.label}
-              className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+              aria-label={item.label}
+              aria-current={active ? "page" : undefined}
+              className={`group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-cyan-soft text-ink"
-                  : "text-ink-muted hover:bg-slate-100 hover:text-ink"
+                  ? "bg-white text-ink shadow-sm"
+                  : "text-ink-muted hover:bg-white/60 hover:text-ink"
               }`}
             >
-              {active && (
-                <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-cyan" />
-              )}
               <item.icon
-                className={`h-4 w-4 shrink-0 ${active ? "text-cyan" : "text-ink-dim"}`}
+                className={`h-5 w-5 shrink-0 ${collapsed ? "mx-auto" : ""} ${active ? "text-cyan" : "text-ink-muted"}`}
                 aria-hidden
               />
               {!collapsed && <span className="truncate">{item.label}</span>}
@@ -136,11 +138,11 @@ export default function DashboardSidebar({
   return (
     <>
       <aside
-        className={`sticky top-0 hidden h-screen shrink-0 border-r border-slate-200 bg-white transition-all duration-300 lg:block ${
-          collapsed ? "w-[72px]" : "w-64"
+        className={`sticky top-3 m-3 hidden h-[calc(100vh-1.5rem)] shrink-0 rounded-3xl bg-[#EEF5FC] shadow-[0_1px_2px_rgba(11,46,79,0.05)] transition-[width] duration-300 lg:block ${
+          collapsed ? "w-[68px]" : "w-60"
         }`}
       >
-        {inner}
+        {inner(collapsed)}
       </aside>
 
       {open && (
@@ -149,8 +151,8 @@ export default function DashboardSidebar({
             className="fixed inset-0 z-40 bg-ink/30 lg:hidden"
             onClick={onClose}
           />
-          <aside className="fixed inset-y-0 left-0 z-50 w-72 border-r border-slate-200 bg-white lg:hidden">
-            {inner}
+          <aside className="fixed inset-y-0 left-0 z-50 w-72 bg-[#EEF5FC] lg:hidden">
+            {inner(false)}
           </aside>
         </>
       )}

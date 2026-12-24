@@ -21,18 +21,17 @@ export default async function MarketTrendsSection({ materials, limit = 6 }: Prop
       description={
         materials.length > 0 ? t("buyNowSignals", { count: buySignals }) : t("notEnoughData")
       }
-      icon={TrendingUp}
       action={shown.length > 0 ? { label: t("openWatch"), href: "/materials" } : undefined}
     >
       {shown.length > 0 ? (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((m) => {
             const up = m.dailyChange >= 0;
             return (
               <Link
                 key={m.id}
                 href="/materials"
-                className="group rounded-xl border border-slate-200 bg-white p-3.5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan/30 hover:shadow-cardHover"
+                className="group rounded-2xl border border-transparent bg-white p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan/30 hover:shadow-cardHover"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

@@ -1,8 +1,8 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../../../messages/en.json";
-import { SITE_NAV, navHrefPathname, navItemLinks, SOLUTIONS_COLUMN_SIZE, supplierIndustryHref } from "@/lib/site-nav";
+import { SITE_NAV, navHrefPathname, navItemLinks, supplierIndustryHref } from "@/lib/site-nav";
 import { INDUSTRIES } from "@/data/industries";
 import { logisticsDirectoryHref } from "@/data/logistics-providers";
 
@@ -18,35 +18,23 @@ function collectKeys(): string[] {
   const keys: string[] = [];
   for (const item of SITE_NAV) {
     keys.push(item.labelKey);
-    if (item.kind === "products") {
-      keys.push(item.intro.headingKey, item.intro.bodyKey);
-      keys.push(
-        item.featured.titlePrefixKey,
-        item.featured.titleAccentKey,
-        item.featured.titleSuffixKey,
-        item.featured.blurbKey,
-      );
-    }
-    if (item.kind === "columns") keys.push(...item.columns.map((c) => c.titleKey));
     for (const link of navItemLinks(item)) {
       if (link.labelKey) keys.push(link.labelKey);
-      if (link.descriptionKey) keys.push(link.descriptionKey);
     }
   }
   return keys;
 }
 
 describe("site navigation model", () => {
-  it("has the expected top-level order", () => {
-    expect(SITE_NAV.map((i) => i.id)).toEqual([
-      "products",
-      "solutions",
-      "suppliers",
-      "network",
-      "materials",
-      "pricing",
-      "company",
-    ]);
+  it("keeps only the essentials at the top level", () => {
+    expect(SITE_NAV.map((i) => i.id)).toEqual(["suppliers", "products", "mate", "network", "pricing"]);
+  });
+
+  it("still reaches the pages that left the menu from the footer", () => {
+    const footer = readFileSync(resolve(process.cwd(), "src/components/Footer.tsx"), "utf8");
+    for (const href of ["/about", "/blog", "/careers", "/contact", "/materials"]) {
+      expect(footer).toContain(`href="${href}"`);
+    }
   });
 
   it("resolves every i18n key in the megaMenu namespace", () => {
@@ -92,21 +80,5 @@ describe("site navigation model", () => {
       logisticsDirectoryHref(),
     ]);
     for (const link of suppliers.links) expect(link.icon, link.href).toBeTruthy();
-  });
-
-  it("puts Products before Solutions", () => {
-    const ids = SITE_NAV.map((i) => i.id);
-    expect(ids.indexOf("products")).toBeLessThan(ids.indexOf("solutions"));
-  });
-
-  it("fills each Solutions column with up to the configured number of entries", () => {
-    const solutions = SITE_NAV.find((i) => i.id === "solutions");
-    expect(solutions?.kind).toBe("columns");
-    if (solutions?.kind !== "columns") return;
-    expect(solutions.columns).toHaveLength(4);
-    for (const column of solutions.columns) {
-      expect(column.links.length).toBeGreaterThan(0);
-      expect(column.links.length).toBeLessThanOrEqual(SOLUTIONS_COLUMN_SIZE);
-    }
   });
 });

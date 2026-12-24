@@ -838,7 +838,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "Talebi görüntüle",
+      "copyRef": "Referansı kopyala",
+      "noDestination": "Varış yeri belirtilmedi",
+      "quoteValue": "Teklif değeri",
+      "quoteValueHint": "Tedarikçilerin size gönderdiği fiyatlar",
+      "viewOrders": "Siparişleri görüntüle",
+      "accepted": "Kabul edilen",
+      "toDecide": "Kararınızı bekleyen",
+      "otherCurrencies": "Diğer para birimlerindeki, dahil edilmeyen teklifler: {count}",
+      "noQuotes": "Henüz fiyatlı teklif yok. Tedarikçiler yanıtladığında burada görünür.",
+      "yourSuppliers": "Tedarikçileriniz",
+      "requestCount": "Talepler: {count}",
+      "saved": "Kaydedildi",
+      "insight": "Sonraki adım",
+      "insightExpiring": "{supplier} teklifinin süresi yakında doluyor. Kalan gün: {days}.",
+      "insightPrice": "{material} bugün {change} değişti. Satın almadan önce fiyatı kontrol edin.",
+      "insightStart": "Kendi rakamlarınızı burada görmek için tedarikçileri kaydedin ve teklif isteyin.",
+      "map": "Tedarikçi haritası",
+      "mapYours": "Tedarikçilerinizin bulunduğu yerler",
+      "mapAll": "Listelenen tedarikçilerin bulunduğu yerler",
+      "viewDetails": "Ayrıntıları görüntüle",
+      "askGreeting": "Bugün neye ihtiyacınız var, {name}?"
+    }
   },
   "settings": {
     "title": "Ayarlar",

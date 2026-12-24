@@ -838,7 +838,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "查看请求",
+      "copyRef": "复制编号",
+      "noDestination": "未填写目的地",
+      "quoteValue": "报价金额",
+      "quoteValueHint": "供应商发给您的价格",
+      "viewOrders": "查看订单",
+      "accepted": "已接受",
+      "toDecide": "等待您决定",
+      "otherCurrencies": "未计入的其他币种报价：{count}",
+      "noQuotes": "暂无带价格的报价。供应商回复后会显示在这里。",
+      "yourSuppliers": "您的供应商",
+      "requestCount": "请求：{count}",
+      "saved": "已收藏",
+      "insight": "下一步",
+      "insightExpiring": "{supplier} 的报价即将到期，剩余天数：{days}。",
+      "insightPrice": "{material} 今日变动 {change}，购买前请先查看价格。",
+      "insightStart": "收藏喜欢的供应商并索取报价，即可在此查看您的数据。",
+      "map": "供应商地图",
+      "mapYours": "您的供应商所在地",
+      "mapAll": "收录供应商所在地",
+      "viewDetails": "查看详情",
+      "askGreeting": "{name}，今天需要什么？"
+    }
   },
   "settings": {
     "title": "设置",

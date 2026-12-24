@@ -57,7 +57,7 @@ export default function HomeTopNav({ light = false }: { light?: boolean }) {
           </span>
         </Link>
 
-        <MegaMenu tone={scrolled ? "light" : "dark"} className="hidden lg:flex" panelClassName="inset-x-0 top-full mt-2" />
+        <MegaMenu tone={scrolled ? "light" : "dark"} className="hidden lg:flex" />
 
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           {signedIn ? (

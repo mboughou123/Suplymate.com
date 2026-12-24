@@ -861,7 +861,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "Voir la demande",
+      "copyRef": "Copier la référence",
+      "noDestination": "Destination non précisée",
+      "quoteValue": "Valeur des devis",
+      "quoteValueHint": "Les prix que les fournisseurs vous ont envoyés",
+      "viewOrders": "Voir les commandes",
+      "accepted": "Acceptés",
+      "toDecide": "En attente de votre décision",
+      "otherCurrencies": "Devis dans d'autres devises, non inclus : {count}",
+      "noQuotes": "Aucun devis chiffré pour l'instant. Ils apparaîtront ici quand les fournisseurs répondront.",
+      "yourSuppliers": "Vos fournisseurs",
+      "requestCount": "Demandes : {count}",
+      "saved": "Enregistré",
+      "insight": "Prochaine étape",
+      "insightExpiring": "Le devis de {supplier} expire bientôt. Jours restants : {days}.",
+      "insightPrice": "{material} a varié de {change} aujourd'hui. Vérifiez le prix avant d'acheter.",
+      "insightStart": "Enregistrez les fournisseurs qui vous plaisent et demandez un devis pour voir vos chiffres ici.",
+      "map": "Carte des fournisseurs",
+      "mapYours": "Où se trouvent vos fournisseurs",
+      "mapAll": "Où se trouvent les fournisseurs référencés",
+      "viewDetails": "Voir les détails",
+      "askGreeting": "De quoi avez-vous besoin aujourd'hui, {name} ?"
+    }
   },
   "settings": {
     "title": "Paramètres",

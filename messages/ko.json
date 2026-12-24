@@ -838,7 +838,31 @@
     "topSuppliersTitle": "Top-ranked suppliers",
     "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score"
+    "matchScore": "Supplier score",
+    "workspace": {
+      "viewRequest": "요청 보기",
+      "copyRef": "참조 번호 복사",
+      "noDestination": "목적지 미지정",
+      "quoteValue": "견적 금액",
+      "quoteValueHint": "공급업체가 보낸 가격",
+      "viewOrders": "주문 보기",
+      "accepted": "수락됨",
+      "toDecide": "결정 대기 중",
+      "otherCurrencies": "합계에서 제외된 다른 통화 견적: {count}",
+      "noQuotes": "아직 가격이 있는 견적이 없습니다. 공급업체가 답변하면 여기에 표시됩니다.",
+      "yourSuppliers": "내 공급업체",
+      "requestCount": "요청: {count}",
+      "saved": "저장됨",
+      "insight": "다음 단계",
+      "insightExpiring": "{supplier}의 견적이 곧 만료됩니다. 남은 일수: {days}.",
+      "insightPrice": "{material} 가격이 오늘 {change} 변동했습니다. 구매 전에 가격을 확인하세요.",
+      "insightStart": "마음에 드는 공급업체를 저장하고 견적을 요청하면 여기에 내 수치가 표시됩니다.",
+      "map": "공급업체 지도",
+      "mapYours": "내 공급업체 위치",
+      "mapAll": "등록된 공급업체 위치",
+      "viewDetails": "자세히 보기",
+      "askGreeting": "{name}님, 오늘은 무엇이 필요하세요?"
+    }
   },
   "settings": {
     "title": "설정",
