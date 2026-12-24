@@ -410,6 +410,22 @@ export function shapeOf(text: string): string | null {
   return formOf(text)?.[0] ?? null;
 }
 
+/** Finished parts, named without a material more often than not. */
+const PARTS = new Set(["bolt", "bearing", "valve", "flange", "pump", "motor"]);
+
+/**
+ * Like matchItem, for a material the buyer never named ("steel" added to "hex
+ * bolt" by the model). It may order suppliers of finished parts, not hide them.
+ */
+export function matchGuessedMaterial(suppliers: Supplier[], req: ParsedRequirement): SupplierMatch[] {
+  const strict = matchItem(suppliers, req);
+  if (!req.materials.length || !PARTS.has(shapeOf(req.text) ?? "")) return strict;
+  const guessed = new Set(req.materials.flatMap((m) => fold([m.name, ...m.aliases].join(" ")).split(/[^a-z0-9]+/)));
+  const open = matchItem(suppliers, { ...req, materials: [], keywords: req.keywords.filter((k) => !guessed.has(k)) });
+  const seen = new Set(strict.map((m) => m.supplier.id));
+  return [...strict, ...open.filter((m) => !seen.has(m.supplier.id))];
+}
+
 /** Below this a listing only shares a stray word with the item. */
 const MIN_ITEM_RELEVANCE = 25;
 
