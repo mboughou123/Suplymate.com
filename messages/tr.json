@@ -2137,6 +2137,14 @@
     "unit": {
       "tonne": "t",
       "index": "endeks puanı"
+    },
+    "product": {
+      "pipe": "boru",
+      "sheet": "sac",
+      "rebar": "inşaat demiri",
+      "cable": "kablo",
+      "valve": "vana",
+      "pump": "pompa"
     }
   },
   "earlyAccess": {

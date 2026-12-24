@@ -2124,6 +2124,14 @@
     "unit": {
       "tonne": "トン",
       "index": "指数ポイント"
+    },
+    "product": {
+      "pipe": "パイプ",
+      "sheet": "シート",
+      "rebar": "鉄筋",
+      "cable": "ケーブル",
+      "valve": "バルブ",
+      "pump": "ポンプ"
     }
   },
   "earlyAccess": {

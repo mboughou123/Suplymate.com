@@ -2287,6 +2287,14 @@
     "unit": {
       "tonne": "t",
       "index": "points d’indice"
+    },
+    "product": {
+      "pipe": "tubes",
+      "sheet": "tôle",
+      "rebar": "barres d’armature",
+      "cable": "câbles",
+      "valve": "vannes",
+      "pump": "pompes"
     }
   },
   "earlyAccess": {

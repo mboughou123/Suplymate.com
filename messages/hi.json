@@ -2121,6 +2121,14 @@
     "unit": {
       "tonne": "टन",
       "index": "सूचकांक अंक"
+    },
+    "product": {
+      "pipe": "पाइप",
+      "sheet": "शीट",
+      "rebar": "सरिया",
+      "cable": "केबल",
+      "valve": "वाल्व",
+      "pump": "पंप"
     }
   },
   "earlyAccess": {

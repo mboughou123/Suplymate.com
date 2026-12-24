@@ -2147,6 +2147,14 @@
     "unit": {
       "tonne": "t",
       "index": "puntos de índice"
+    },
+    "product": {
+      "pipe": "tubos",
+      "sheet": "chapa",
+      "rebar": "barras de refuerzo",
+      "cable": "cables",
+      "valve": "válvulas",
+      "pump": "bombas"
     }
   },
   "earlyAccess": {

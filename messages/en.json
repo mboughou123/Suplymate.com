@@ -2302,6 +2302,14 @@
     "unit": {
       "tonne": "t",
       "index": "index pts"
+    },
+    "product": {
+      "pipe": "pipe",
+      "sheet": "sheet",
+      "rebar": "rebar",
+      "cable": "cable",
+      "valve": "valve",
+      "pump": "pump"
     }
   },
   "plans": {

@@ -2124,6 +2124,14 @@
     "unit": {
       "tonne": "톤",
       "index": "지수 포인트"
+    },
+    "product": {
+      "pipe": "파이프",
+      "sheet": "시트",
+      "rebar": "철근",
+      "cable": "케이블",
+      "valve": "밸브",
+      "pump": "펌프"
     }
   },
   "earlyAccess": {

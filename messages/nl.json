@@ -2145,6 +2145,14 @@
     "unit": {
       "tonne": "t",
       "index": "indexpunten"
+    },
+    "product": {
+      "pipe": "buizen",
+      "sheet": "plaat",
+      "rebar": "betonstaal",
+      "cable": "kabels",
+      "valve": "afsluiters",
+      "pump": "pompen"
     }
   },
   "earlyAccess": {

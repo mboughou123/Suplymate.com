@@ -2127,6 +2127,14 @@
     "unit": {
       "tonne": "吨",
       "index": "指数点"
+    },
+    "product": {
+      "pipe": "管材",
+      "sheet": "板材",
+      "rebar": "钢筋",
+      "cable": "电缆",
+      "valve": "阀门",
+      "pump": "泵"
     }
   },
   "earlyAccess": {

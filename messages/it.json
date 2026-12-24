@@ -2145,6 +2145,14 @@
     "unit": {
       "tonne": "t",
       "index": "punti indice"
+    },
+    "product": {
+      "pipe": "tubi",
+      "sheet": "lamiera",
+      "rebar": "tondo per cemento armato",
+      "cable": "cavi",
+      "valve": "valvole",
+      "pump": "pompe"
     }
   },
   "earlyAccess": {

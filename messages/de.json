@@ -2155,6 +2155,14 @@
     "unit": {
       "tonne": "t",
       "index": "Indexpunkte"
+    },
+    "product": {
+      "pipe": "Rohre",
+      "sheet": "Blech",
+      "rebar": "Bewehrungsstahl",
+      "cable": "Kabel",
+      "valve": "Ventile",
+      "pump": "Pumpen"
     }
   },
   "earlyAccess": {

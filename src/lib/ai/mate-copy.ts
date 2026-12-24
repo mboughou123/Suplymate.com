@@ -26,7 +26,11 @@ export type MateCopy = {
   /** A stored country or category name in the visitor's language. */
   country: (stored: string) => string;
   category: (stored: string) => string;
+  /** "pipe", "valve": the product words the request parser adds. */
+  product: (word: string) => string | null;
 };
+
+const PRODUCTS = new Set(["pipe", "sheet", "rebar", "cable", "valve", "pump"]);
 
 export async function loadMateCopy(requested: unknown): Promise<MateCopy> {
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
@@ -40,6 +44,7 @@ export async function loadMateCopy(requested: unknown): Promise<MateCopy> {
       return (code && regions.of(code)) || stored;
     },
     category: (stored) => (CATEGORY_KEYS[stored] ? catalog(`category.${CATEGORY_KEYS[stored]}`) : stored),
+    product: (word) => (PRODUCTS.has(word) ? catalog(`product.${word}`) : null),
     language: new Intl.DisplayNames(["en"], { type: "language" }).of(locale) ?? "English",
     t: createTranslator({ locale, messages, namespace: "mateWorkspace" as never }) as unknown as Say,
     materials,
@@ -98,7 +103,7 @@ export function sayKnown(text: string, copy: MateCopy): string {
     if (!found) continue;
     const values = { ...found.groups };
     for (const list of ["materials", "terms"]) {
-      if (values[list]) values[list] = values[list].split(", ").map((x) => nameOf(x, copy)).join(", ");
+      if (values[list]) values[list] = values[list].split(", ").map((x) => copy.product(x) ?? nameOf(x, copy)).join(copy.locale === "ar" ? "، " : copy.locale === "zh" || copy.locale === "ja" ? "、" : ", ");
     }
     if (values.place) values.place = copy.country(values.place);
     return copy.t(`known.${key}`, values);
