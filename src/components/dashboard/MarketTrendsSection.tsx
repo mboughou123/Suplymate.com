@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import DashboardCard from "./DashboardCard";
@@ -10,8 +10,10 @@ type Props = {
   limit?: number;
 };
 
+const SIGNAL_KEYS = { "Buy now": "signal.buy", Wait: "signal.wait", Monitor: "signal.monitor" } as const;
+
 export default async function MarketTrendsSection({ materials, limit = 6 }: Props) {
-  const t = await getTranslations("dashboard");
+  const [t, locale] = await Promise.all([getTranslations("dashboard"), getLocale()]);
   const shown = materials.slice(0, limit);
   const buySignals = materials.filter((m) => m.signal === "Buy now").length;
 
@@ -41,7 +43,7 @@ export default async function MarketTrendsSection({ materials, limit = 6 }: Prop
                   <Sparkline uid={m.id} values={m.history} up={up} className="h-6 w-14 shrink-0" />
                 </div>
                 <p className="mt-3 font-display text-heading-sm text-ink">
-                  {m.currentPrice.toLocaleString()}{" "}
+                  {m.currentPrice.toLocaleString(locale)}{" "}
                   <span className="text-xs font-normal text-ink-dim">{m.unit}</span>
                 </p>
                 <div className="mt-1.5 flex items-center gap-1.5">
@@ -58,7 +60,7 @@ export default async function MarketTrendsSection({ materials, limit = 6 }: Prop
                     {up ? "+" : ""}
                     {m.dailyChange.toFixed(1)}%
                   </span>
-                  <span className="truncate text-[11px] text-ink-dim">· {m.signal}</span>
+                  <span className="truncate text-[11px] text-ink-dim">· {t(SIGNAL_KEYS[m.signal])}</span>
                 </div>
               </Link>
             );

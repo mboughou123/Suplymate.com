@@ -50,12 +50,20 @@ const STOP = new Set([
   "delivered", "help", "would", "like", "should", "there", "their", "them", "they",
 ]);
 
+// The other site languages, matched on folded text. Scripts without spaces, or
+// with prefixes and suffixes on the word, are matched anywhere.
+const QUOTE_REQUEST =
+  /\b(?:demande de devis|solicitud de cotizacion|angebotsanfrage|richiesta di preventivo|pedido de cotacao|offerteaanvraag|teklif talebi)|طلب عرض سعر|कोटेशन अनुरोध|見積依頼|견적 요청|询价/;
+const PRICE = /\b(?:prix|precios?|preise?|prezz[oi]|precos?|prijs|prijzen|fiyat\p{L}*)(?!\p{L})|سعر|أسعار|कीमत|価格|가격|价/u;
+
 function detectIntent(lower: string): Intent {
+  const folded = fold(lower);
+  if (QUOTE_REQUEST.test(folded)) return "rfq";
   if (/\b(rfq|request for quote|quote request|send (a )?(request|rfq))\b/.test(lower)) return "rfq";
   if (/\b(replace|substitute|alternative|alternatives|instead of|cheaper material|swap)\b/.test(lower)) {
     return "material_substitute";
   }
-  const mentionsPrice = /\b(price|prices|pricing|cost|costs|cheap|cheapest|expensive|budget|how much)\b/.test(lower);
+  const mentionsPrice = /\b(price|prices|pricing|cost|costs|cheap|cheapest|expensive|budget|how much)\b/.test(lower) || PRICE.test(folded);
   const mentionsSupplier = /\b(supplier|suppliers|vendor|vendors|manufacturer|manufacturers|mill|mills|factory|factories)\b/.test(lower);
   // "Compare steel and aluminum prices" is a price question; "compare these suppliers" is not.
   if (mentionsPrice && !mentionsSupplier) return "price";

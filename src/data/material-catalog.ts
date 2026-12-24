@@ -26,7 +26,7 @@ export type MaterialCatalogEntry = {
   priceDrivers: string[];
   /** Things to check when manufacturing / specifying. */
   manufacturingNotes: string[];
-  /** Search aliases (lowercase). */
+  /** Search aliases (lowercase, without Latin accents: text is folded before matching). */
   aliases: string[];
   /** Typical quoted unit. */
   unit: string;
@@ -60,7 +60,7 @@ export const MATERIAL_CATALOG: MaterialCatalogEntry[] = [
     alternatives: ["steel", "aluminum", "titanium"],
     priceDrivers: ["Nickel and chromium prices", "Alloy surcharges", "Energy", "Mill lead times"],
     manufacturingNotes: ["316L for chlorides / marine", "Specify surface finish (2B, No.4, BA)", "Avoid carbon-steel contamination during fabrication"],
-    aliases: ["stainless", "inox", "inoxydable", "inoxidable", "acier inoxydable", "acero inoxidable", "edelstahl", "304", "316", "316l", "ss304", "ss316"],
+    aliases: ["stainless", "inox", "inoxydable", "inoxidable", "acier inoxydable", "acero inoxidable", "edelstahl", "acciaio inossidabile", "aco inoxidavel", "roestvrij staal", "paslanmaz celik", "فولاذ المقاوم للصدأ", "स्टेनलेस स्टील", "ステンレス", "스테인리스", "不锈钢", "304", "316", "316l", "ss304", "ss316"],
     unit: "USD/ton",
   },
   {
@@ -93,7 +93,7 @@ export const MATERIAL_CATALOG: MaterialCatalogEntry[] = [
     alternatives: ["steel", "stainless-steel", "titanium"],
     priceDrivers: ["LME aluminium price", "Alumina and electricity costs", "Regional premiums", "Extrusion / conversion fees"],
     manufacturingNotes: ["6061 vs 7075: 7075 is ~1.5x stronger but not weldable and costs more", "Anodise or powder-coat for finish", "Check temper (T6, T651)"],
-    aliases: ["aluminium", "aluminio", "6061", "7075", "5052", "6063", "alu", "aluminum extrusion", "aluminum sheet"],
+    aliases: ["aluminium", "aluminio", "alluminio", "aluminyum", "الألومنيوم", "एल्युमिनियम", "アルミニウム", "铝", "알루미늄", "6061", "7075", "5052", "6063", "alu", "aluminum extrusion", "aluminum sheet"],
     unit: "USD/ton",
   },
   {
@@ -108,7 +108,7 @@ export const MATERIAL_CATALOG: MaterialCatalogEntry[] = [
     alternatives: ["aluminum", "brass"],
     priceDrivers: ["LME / COMEX copper", "Mine supply and China demand", "Energy transition demand", "Scrap availability"],
     manufacturingNotes: ["Aluminium conductors need ~1.6x cross-section for same current", "Specify purity for electrical use", "Consider copper-clad aluminium for cost"],
-    aliases: ["cu", "cuivre", "cobre", "kupfer", "copper wire", "copper tube", "copper cathode", "busbar"],
+    aliases: ["cu", "cuivre", "cobre", "kupfer", "rame", "koper", "bakır", "النحاس", "तांबे", "तांबा", "銅", "铜", "구리", "copper wire", "copper tube", "copper cathode", "busbar"],
     unit: "USD/lb",
   },
   {

@@ -777,40 +777,18 @@
     "title": "Dashboard",
     "welcome": "Welcome back, {name}",
     "welcomeSubtitle": "Your procurement command center",
-    "verifiedSuppliers": "Verified suppliers",
-    "totalIndexed": "{count} total indexed",
-    "activeRfqs": "Active RFQs",
-    "openQuotations": "Open quotations",
-    "noRfqsYet": "No RFQs yet",
-    "priceAlerts": "Price alerts",
-    "monitoringMarkets": "Monitoring markets",
-    "noAlertsSet": "No alerts set",
-    "aiRecommendations": "AI recommendations",
-    "askAssistantToStart": "Ask the assistant to get started",
     "marketTrends": "Market trends",
     "buyNowSignals": "{count, plural, one {# buy-now signal} other {# buy-now signals}}",
     "notEnoughData": "Not enough data",
-    "deliveryRisk": "Delivery risk",
-    "procurementSavings": "Procurement savings",
-    "supplierResponseRate": "Supplier response rate",
-    "conversations": "{count, plural, one {# conversation} other {# conversations}}",
-    "noConversationsYet": "No conversations yet",
     "quotesToReview": "{count, plural, one {# RFQ has new quotes to review.} other {# RFQs have new quotes to review.}}",
-    "newRfq": "New RFQ",
     "askMate": "Ask Mate",
     "unavailable": "Unavailable right now",
     "kpiSectionLabel": "Key metrics",
     "kpiSavedSuppliers": "Saved suppliers",
-    "kpiSavedSuppliersSub": "In your shortlist",
-    "kpiSavedSuppliersEmpty": "Save suppliers while you scout",
     "kpiOpenRfqs": "Open RFQs",
-    "kpiOpenRfqsSub": "{total, plural, one {# request in total} other {# requests in total}}",
     "kpiPriceAlerts": "Price alerts",
     "kpiUnread": "Unread updates",
-    "kpiUnreadSub": "Messages, quotes and alerts",
-    "kpiUnreadEmpty": "You're all caught up",
     "recentRfqsTitle": "Recent RFQs",
-    "recentRfqsDescription": "{count, plural, =0 {No requests yet} one {# request for quote} other {# requests for quote}}",
     "viewAllRfqs": "View all RFQs",
     "anySupplier": "Any supplier",
     "quotesReceived": "{count, plural, one {# quote} other {# quotes}}",
@@ -841,10 +819,7 @@
       "completed": "Completed"
     },
     "mate": {
-      "eyebrow": "Mate",
-      "title": "Quick ask",
-      "body": "Your procurement copilot. Ask about suppliers, prices or specs — or start from a prompt.",
-      "open": "Open assistant",
+      "body": "Your procurement copilot. Ask about suppliers, prices or specs, or start from a prompt.",
       "prompt1": "Find verified stainless steel suppliers in Turkey with MOQ under 5 tons",
       "prompt2": "Compare copper prices this month — should I buy now or wait?",
       "prompt3": "Draft an RFQ for 2,000 aluminium extrusion profiles, 6063-T5",
@@ -852,33 +827,9 @@
       "placeholder": "Ask anything about sourcing…",
       "ask": "Ask"
     },
-    "priceMoversTitle": "Watch · price movers",
-    "priceMoversDescription": "Biggest moves across tracked materials today",
     "openWatch": "Open Watch",
-    "quickLinks": {
-      "title": "Quick links",
-      "description": "Jump straight into a workflow",
-      "scout": {
-        "label": "Scout",
-        "hint": "Find verified suppliers"
-      },
-      "compare": {
-        "label": "Compare",
-        "hint": "Browse and compare offers"
-      },
-      "watch": {
-        "label": "Watch",
-        "hint": "Material price charts"
-      },
-      "settings": {
-        "label": "Settings",
-        "hint": "Account, team and billing"
-      }
-    },
     "topSuppliersTitle": "Top-ranked suppliers",
-    "topSuppliersDescription": "Highest scored in the directory",
     "scoutSuppliers": "Scout suppliers",
-    "matchScore": "Supplier score",
     "workspace": {
       "viewRequest": "View request",
       "copyRef": "Copy reference",
@@ -902,6 +853,11 @@
       "mapAll": "Where our listed suppliers are",
       "viewDetails": "View details",
       "askGreeting": "What do you need today, {name}?"
+    },
+    "signal": {
+      "buy": "Buy now",
+      "wait": "Wait",
+      "monitor": "Monitor"
     }
   },
   "settings": {

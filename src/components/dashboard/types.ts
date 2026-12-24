@@ -1,3 +1,5 @@
+import type { AiSignal } from "@/data/materials";
+
 /** `null` means the underlying query failed (e.g. DB unavailable) — render "—". */
 export type Count = number | null;
 
@@ -15,7 +17,7 @@ export type MaterialSummary = {
   currentPrice: number;
   unit: string;
   dailyChange: number;
-  signal: string;
+  signal: AiSignal;
   history: number[];
 };
 
