@@ -6,6 +6,7 @@ import { glass } from "@/components/ai-workspace/types";
 import SupplierMatchCard from "@/components/ai-workspace/blocks/SupplierMatchCard";
 import PriceComparisonTable from "@/components/ai-workspace/blocks/PriceComparisonTable";
 import MaterialIntelCard from "@/components/ai-workspace/blocks/MaterialIntelCard";
+import RequestMatches from "@/components/ai-workspace/blocks/RequestMatches";
 import SourcingPlanCard from "@/components/ai-workspace/blocks/SourcingPlanCard";
 
 type Props = {
@@ -22,9 +23,11 @@ const TABS: { id: PanelTab; label: string; icon: typeof Factory; type: AiBlock["
 ];
 
 export default function IntelligencePanel({ blocks, tab, onTab }: Props) {
-  const has = (type: AiBlock["type"]) => blocks.some((b) => b.type === type);
+  // A list of items fills the same tab as a single shortlist.
+  const fills = (b: AiBlock, type: AiBlock["type"]) => b.type === type || (type === "supplier_matches" && b.type === "request_matches");
+  const has = (type: AiBlock["type"]) => blocks.some((b) => fills(b, type));
   const current = TABS.find((t) => t.id === tab);
-  const block = current ? blocks.find((b) => b.type === current.type) : undefined;
+  const block = current ? blocks.find((b) => fills(b, current.type)) : undefined;
 
   return (
     <div className="flex h-full flex-col">
@@ -69,6 +72,8 @@ export default function IntelligencePanel({ blocks, tab, onTab }: Props) {
               <SupplierMatchCard key={m.supplier.id} match={m} rank={i + 1} />
             ))}
           </>
+        ) : block.type === "request_matches" ? (
+          <RequestMatches block={block} />
         ) : block.type === "price_comparison" ? (
           <PriceComparisonTable rows={block.rows} />
         ) : block.type === "material_intel" ? (
