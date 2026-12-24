@@ -61,6 +61,7 @@ const PROMPT = `You read a buyer's request for industrial goods and return it as
 Return only this JSON object:
 {"items":[{"item":"name as written","material":null,"grade":null,"dimensions":null,"quantity":null,"search":"product in plain English"}],"destination":null,"source_country":null,"deadline":null}
 - One entry per product to buy. Skip titles, addresses, totals, notes and contact details.
+- grade: the grade, standard or class of the product, often in its own column, e.g. "DX51D", "8.8", "PE100". Copy it for every item that has one.
 - dimensions: every size with its unit, e.g. "2400 x 1200 x 2 mm". quantity: number and unit, e.g. "500 pcs".
 - search: material plus product type in English, without sizes or quantities, e.g. "galvanized steel sheet".
 - destination: where the goods go. source_country: only if the buyer says where suppliers must be. deadline: as written.
@@ -149,7 +150,7 @@ function looksLikeItem(i: RequestItem): boolean {
 
 const NOT_AN_ITEM = /^(total|sub-?total|date|dear|hello|hi|regards|best|thanks|thank you|from|to|tel|phone|email|e-mail|address|contact|client|company|project|request|rfq|note|delivery|deliver|deadline|due|please|ship)\b/i;
 
-export function parseListText(source: string): ClientRequest {
+export function parseListText(source: string): ClientRequest & { isTable: boolean } {
   const items: RequestItem[] = [];
   let header: Map<Column, number[]> | null = null;
   let titles: string[] = [];
@@ -187,7 +188,7 @@ export function parseListText(source: string): ClientRequest {
     const item = lineToItem(line);
     if (item && !NOT_AN_ITEM.test(item.item) && looksLikeItem(item)) items.push(item);
   }
-  return { items: items.slice(0, MAX_ITEMS), incomplete: items.length > MAX_ITEMS, ...termsOfRequest(source) };
+  return { items: items.slice(0, MAX_ITEMS), incomplete: items.length > MAX_ITEMS, isTable: header !== null, ...termsOfRequest(source) };
 }
 
 function termsOfRequest(source: string): Pick<ClientRequest, "destination" | "sourceCountry" | "deadline"> {
@@ -217,6 +218,32 @@ export function listInMessage(message: string): ClientRequest | null {
   return { items: items.slice(0, MAX_ITEMS), incomplete: items.length > MAX_ITEMS, destination, deadline, sourceCountry: sourceCountry ?? (req.isDestination ? null : req.country) };
 }
 
+const wordsOf = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/**
+ * Models skip columns now and then. Fill what is missing from the built-in
+ * reader, but only when it is certain which line an item came from.
+ */
+export function fillGaps(request: ClientRequest, source: string): ClientRequest {
+  const table = parseListText(source);
+  if (!table.isTable) return request;
+  const same = (a: RequestItem, b: RequestItem) => {
+    const said = new Set(wordsOf(`${a.item} ${a.grade ?? ""} ${a.dimensions ?? ""}`));
+    return wordsOf(b.item).every((w) => said.has(w));
+  };
+  const aligned = request.items.length === table.items.length;
+  const items = request.items.map((item, i) => {
+    const rows = table.items.filter((row) => same(item, row));
+    // The same product can appear twice with different sizes: trust the order.
+    const row = aligned && same(item, table.items[i]) ? table.items[i] : rows.length === 1 ? rows[0] : null;
+    const twins = request.items.filter((other) => row && same(other, row)).length;
+    if (!row || (!aligned && twins > 1)) return item;
+    return { ...item, grade: item.grade ?? row.grade, dimensions: item.dimensions ?? row.dimensions, quantity: item.quantity ?? row.quantity };
+  });
+  // Fewer items than table rows: the buyer must know something may be missing.
+  return { ...request, items, incomplete: request.incomplete || table.incomplete || items.length < table.items.length };
+}
+
 /** Read the request out of an attached file, with the buyer's note as context. */
 export async function readRequest(file: Attachment, note: string): Promise<ClientRequest> {
   const cut = file.kind === "text" && file.truncated;
@@ -237,6 +264,7 @@ export async function readRequest(file: Attachment, note: string): Promise<Clien
               response_format: { type: "json_object" },
             });
       request = parseJson(raw);
+      if (request?.items.length && file.kind === "text") request = fillGaps(request, file.text);
     } catch (err) {
       logOpenAiError("request-list", err);
     }

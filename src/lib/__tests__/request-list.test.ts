@@ -76,6 +76,41 @@ describe("with a model", () => {
     expect(r.sourceCountry).toMatch(/T(u|ü)rk/);
   });
 
+  // What GPT-4o mini returned for this file: grades of lines 1, 4 and 5 lost.
+  it("restores grades the model left out of a table", async () => {
+    model.on = true;
+    const seen = [
+      ["Galvanized steel sheet", null, "1200 x 2400 x 2 mm", "500 pcs"],
+      ["Hex bolt", "8.8", "M10 x 40", "2000 pcs"],
+      ["Ball bearing", "6204", null, "300 pcs"],
+      ["Aluminium profile", null, "40 x 40", "1200 m"],
+      ["HDPE pipe", null, "DN110", "800 m"],
+      ["Safety gloves", "EN388", null, null],
+    ].map(([item, grade, dimensions, quantity]) => ({ item, grade, dimensions, quantity }));
+    model.chat.mockResolvedValue(JSON.stringify({ items: seen }));
+    const file = await readAttachment(fixture("parts-list.xlsx"));
+    const r = await readRequest(file, "");
+    expect(r.items.map((i) => i.grade)).toEqual(["DX51D", "8.8", "6204", "6063", "PE100", "EN388"]);
+    expect(r.items[5].quantity).toBe("100 pairs");
+    expect(r.incomplete).toBe(false);
+
+    // A dropped line is flagged, and the others still get the right grade.
+    model.chat.mockResolvedValue(JSON.stringify({ items: seen.slice(1) }));
+    const short = await readRequest(file, "");
+    expect(short.incomplete).toBe(true);
+    expect(short.items.map((i) => i.grade)).toEqual(["8.8", "6204", "6063", "PE100", "EN388"]);
+  });
+
+  it("never gives an item the grade of a similar line", async () => {
+    model.on = true;
+    const csv = "Item,Grade,Thickness (mm),Qty\nSteel sheet,S235,2,10\nSteel sheet,S355,5,20\nSteel bar,C45,20,5\n";
+    const file = await readAttachment(new File([csv], "a.csv"));
+    model.chat.mockResolvedValue(JSON.stringify({ items: [{ item: "Steel sheet", dimensions: "2 mm" }, { item: "Steel sheet", dimensions: "5 mm" }, { item: "Steel bar" }] }));
+    expect((await readRequest(file, "")).items.map((i) => i.grade)).toEqual(["S235", "S355", "C45"]);
+    model.chat.mockResolvedValue(JSON.stringify({ items: [{ item: "Steel sheet", dimensions: "5 mm" }, { item: "Steel bar" }] }));
+    expect((await readRequest(file, "")).items.map((i) => i.grade)).toEqual([null, "C45"]);
+  });
+
   it("falls back to the built-in reader when the model fails", async () => {
     model.on = true;
     model.chat.mockRejectedValue(new Error("down"));
