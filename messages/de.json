@@ -17,7 +17,11 @@
     "aiAssistantDescription": "Intelligenter beschaffen mit Lieferantenintelligenz, l'analyse des Preise und les recommandations IA.",
     "adminTitle": "Administration | Suplymate",
     "careersTitle": "Careers | Suplymate",
-    "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond."
+    "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond.",
+    "suppliersTitle": "Verzeichnis für Industrielieferanten | Suplymate",
+    "suppliersDescription": "Industrielieferanten nach Kategorie und Land durchsuchen, verifizierte Einträge erkennen und Angebote direkt anfragen.",
+    "productsTitle": "Industrieprodukte und Materialien | Suplymate",
+    "productsDescription": "Industrieprodukte nach Kategorie durchsuchen: Metalle, Rohre, Kabel, Verpackung, Bau und Bauteile. Angebot beim Lieferanten anfragen."
   },
   "navigation": {
     "brand": "Suplymate",

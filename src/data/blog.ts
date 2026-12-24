@@ -4,6 +4,7 @@
 
 export type BlogSection = {
   heading?: string;
+  /** Paragraphs and bullets may link to a site page: `[words](/page)`. */
   paragraphs: string[];
   bullets?: string[];
 };
@@ -64,7 +65,7 @@ export const BLOG_POSTS: BlogPost[] = [
         bullets: [
           "Inspect before shipment — a paid third-party inspection is cheaper than a rejected container.",
           "Ask for the same Incoterm from every supplier so quotes are comparable.",
-          "Track the underlying material price so you know whether a quote is high or the market moved.",
+          "[Track the underlying material price](/materials) so you know whether a quote is high or the market moved.",
           "Negotiate MOQ with a sample order and a clear reorder plan.",
         ],
       },
@@ -107,7 +108,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "AI price comparison and material intelligence",
         paragraphs: [
-          "Assistants can place a quote in context: what the underlying material has done over 30 days, whether an alternative grade would meet the spec at lower cost, and what questions to ask before switching. This is where beginners gain the most.",
+          "Assistants can place a quote in context: [what the underlying material has done over 30 days](/materials), whether an alternative grade would meet the spec at lower cost, and what questions to ask before switching. This is where beginners gain the most.",
         ],
       },
       {
@@ -168,7 +169,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The guardrails that make it trustworthy",
         paragraphs: [
-          "Grounded data, visible sources, explicit uncertainty and human verification for anything marked 'verified'. The future of procurement is not autonomous purchasing; it is better-informed people making faster, defensible decisions.",
+          "Grounded data, visible sources, explicit uncertainty and [human verification](/supplier-verification-policy) for anything marked 'verified'. The future of procurement is not autonomous purchasing; it is better-informed people making faster, defensible decisions.",
         ],
       },
     ],
@@ -222,7 +223,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "5. Compare on total cost and risk",
         paragraphs: [
-          "Unit price, plus freight, duties, inspection, payment risk and the cost of a late delivery. The lowest quote is frequently not the lowest cost.",
+          "Unit price, plus freight, duties, inspection, payment risk and the cost of a late delivery. [The lowest quote is frequently not the lowest cost](/blog/why-price-isnt-the-only-thing-that-matters).",
         ],
       },
       {
@@ -258,7 +259,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Their information is complete and consistent",
         paragraphs: [
-          "Website, email domain, phone and address agree with each other. Certifications carry numbers and dates. Product lists are specific. On Suplymate this is what the trust score measures: how much verifiable, self-consistent information a supplier has put on the table.",
+          "Website, email domain, phone and address agree with each other. [Certifications carry numbers and dates](/blog/how-to-find-the-right-industrial-supplier). Product lists are specific. On Suplymate this is what the trust score measures: how much verifiable, self-consistent information a supplier has put on the table.",
         ],
       },
       {
@@ -323,7 +324,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: "A simple scorecard",
-        paragraphs: ["Weight what matters to you and score each shortlisted supplier on the same five axes:"],
+        paragraphs: ["Weight what matters to you and [score each shortlisted supplier](/blog/how-to-compare-suppliers-without-getting-lost-in-spreadsheets) on the same five axes:"],
         bullets: ["Price (landed)", "Delivery (lead time and reliability)", "Quality (evidence, not adjectives)", "Location (freight, time zone, regulation)", "Trust (verification, consistency, responsiveness)"],
       },
       {
@@ -404,7 +405,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Start from the product, not the supplier",
         paragraphs: [
-          "Write what the product must do, in what environment, at what volume and at what target cost. Only then ask which materials and components meet that. Suplymate's material intelligence exists for exactly this step: properties, alternatives and price drivers without the jargon.",
+          "Write what the product must do, in what environment, at what volume and at what target cost. Only then ask which materials and components meet that. Suplymate's [material intelligence](/materials) exists for exactly this step: properties, alternatives and price drivers without the jargon.",
         ],
       },
       {

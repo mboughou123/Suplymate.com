@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { buildPageAlternates } from "@/lib/locale-metadata";
 import HomeTopNav from "@/components/home/HomeTopNav";
 import HomeOrchestratorSection from "@/components/home/HomeOrchestratorSection";
 import HomeFaqSection from "@/components/home/HomeFaqSection";
@@ -20,6 +23,15 @@ import { isGoogleAuthConfigured, isPhoneAuthConfigured } from "@/lib/social-auth
 // Static + ISR. Supplier totals come from the same listing as the Suppliers
 // page.
 export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: buildPageAlternates(locale as Locale) };
+}
 
 export default async function HomePage({
   params,

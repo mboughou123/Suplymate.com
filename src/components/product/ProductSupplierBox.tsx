@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { BadgeCheck, Star, MapPin, Clock, Truck, Repeat, ArrowUpRight } from "lucide-react";
 import type { ProductSupplierCard } from "@/lib/product-detail";
 import ContactSupplierButton from "@/components/chat/ContactSupplierButton";
@@ -52,7 +52,7 @@ export default function ProductSupplierBox({
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
             <span className="inline-flex items-center gap-1">
               <span aria-hidden>{supplier.flag}</span>
-              {supplier.city}, {supplier.country}
+              {[supplier.city, supplier.country].filter(Boolean).join(", ")}
             </span>
             {supplier.rating != null && (
               <span className="inline-flex items-center gap-1 font-semibold text-ink">
@@ -84,19 +84,32 @@ export default function ProductSupplierBox({
       </div>
       )}
 
+      {!supplier.known && (
+        <p className="mt-4 text-sm text-ink-muted">
+          This listing does not name a supplier yet. Browse the directory to find one.
+        </p>
+      )}
+
       <div className="mt-5 flex flex-wrap gap-2">
+        {supplier.known && (
         <ContactSupplierButton
           supplierId={supplier.id}
           supplierName={supplier.name}
           label="Contact Supplier"
           className="btn-primary inline-flex flex-1 items-center justify-center gap-1.5"
         />
+        )}
         {supplier.href ? (
           <Link
             href={supplier.href}
             className="btn-secondary inline-flex flex-1 items-center justify-center gap-1.5"
           >
             View Profile
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </Link>
+        ) : !supplier.known ? (
+          <Link href="/suppliers" className="btn-secondary inline-flex flex-1 items-center justify-center gap-1.5">
+            Browse suppliers
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
         ) : null}

@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { buildPageAlternates } from "@/lib/locale-metadata";
 import { getMaterialsWithPricing, pricingStatus } from "@/lib/pricing/pricingService";
 import MaterialsClient from "./MaterialsClient";
 
@@ -15,6 +17,7 @@ export async function generateMetadata({
   return {
     title: meta("titleTemplate", { title: t("pageEyebrow") }),
     description: t("pageSubtitle"),
+    alternates: buildPageAlternates(locale as Locale, "/materials"),
   };
 }
 
