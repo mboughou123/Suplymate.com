@@ -1,9 +1,11 @@
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
 import { buildPageAlternates } from "@/lib/locale-metadata";
 import { getMaterialsWithPricing, pricingStatus } from "@/lib/pricing/pricingService";
+import { loadMaterialCopy } from "@/lib/load-material-copy";
+import { materialName } from "@/lib/material-copy";
 import MaterialsClient from "./MaterialsClient";
 
 export async function generateMetadata({
@@ -25,7 +27,8 @@ export const dynamic = "force-dynamic";
 
 export default async function MaterialsPage() {
   const t = await getTranslations("priceCharts");
-  const materials = await getMaterialsWithPricing();
+  const copy = await loadMaterialCopy(await getLocale());
+  const materials = (await getMaterialsWithPricing()).map((m) => ({ ...m, name: materialName(m.id, copy) }));
   const pricing = pricingStatus();
 
   return (
@@ -45,7 +48,7 @@ export default async function MaterialsPage() {
 
       <div className="container-page py-10">
         <Suspense fallback={null}>
-          <MaterialsClient initialMaterials={materials} pricing={pricing} />
+          <MaterialsClient initialMaterials={materials} pricing={pricing} copy={copy} />
         </Suspense>
       </div>
     </div>

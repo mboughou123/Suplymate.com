@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import type { Material } from "@/data/materials";
 
@@ -25,8 +25,8 @@ const UP = "#047857";
 const DOWN = "#B91C1C";
 
 /** Month labels for `count` points, the last one being the month of `end`. */
-function monthLabels(count: number, end: Date): string[] {
-  const fmt = new Intl.DateTimeFormat("en-US", { month: "short" });
+function monthLabels(count: number, end: Date, locale: string): string[] {
+  const fmt = new Intl.DateTimeFormat(locale, { month: "short" });
   return Array.from({ length: count }, (_, i) => {
     const d = new Date(end.getFullYear(), end.getMonth() - (count - 1 - i), 1);
     return fmt.format(d);
@@ -61,6 +61,8 @@ function formatPrice(v: number, currency: string): string {
  */
 export default function PriceChart({ material }: PriceChartProps) {
   const t = useTranslations("priceCharts");
+  const page = useTranslations("materialsPage");
+  const locale = useLocale();
   const data = material.history;
   const svgRef = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -86,11 +88,11 @@ export default function PriceChart({ material }: PriceChartProps) {
       max: maxV,
       range: rangeV,
       points: pts,
-      labels: monthLabels(data.length, seriesEnd(observedAt, source, lastUpdatedAt)),
+      labels: monthLabels(data.length, seriesEnd(observedAt, source, lastUpdatedAt), locale),
       trendUp: last >= first,
       periodChange: first ? ((last - first) / first) * 100 : 0,
     };
-  }, [data, observedAt, source, lastUpdatedAt]);
+  }, [data, observedAt, source, lastUpdatedAt, locale]);
 
   const color = trendUp ? UP : DOWN;
   const line = points.map((p) => `${p.x},${p.y}`).join(" ");
@@ -117,7 +119,7 @@ export default function PriceChart({ material }: PriceChartProps) {
             {t("rangeLabel", { symbol: material.symbol, count: data.length })}
           </p>
         </div>
-        <div className="text-right">
+        <div className="text-end">
           <p className="text-heading-lg font-bold tabular-nums text-ink">
             {formatPrice(material.currentPrice, material.currency)}
           </p>
@@ -146,9 +148,11 @@ export default function PriceChart({ material }: PriceChartProps) {
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="w-full h-auto touch-none select-none"
           role="img"
-          aria-label={`${material.name} price chart, 12 months, ${
-            trendUp ? "up" : "down"
-          } ${Math.abs(periodChange).toFixed(1)} percent over the period`}
+          aria-label={page("chartLabel", {
+            name: material.name,
+            change: `${periodChange >= 0 ? "+" : ""}${periodChange.toFixed(1)}`,
+            count: data.length,
+          })}
           onMouseMove={(e) => locate(e.clientX)}
           onMouseLeave={() => setHover(null)}
           onTouchStart={(e) => locate(e.touches[0].clientX)}

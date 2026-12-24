@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, RotateCcw, Trash2, Sparkles, LogIn, Lock, ChevronRight } from "lucide-react";
@@ -27,24 +28,24 @@ import {
 
 type AiQuotaState = { limit: number | null; used: number; remaining: number | null };
 
-const EXAMPLES = [
-  "Find aluminum suppliers in California.",
-  "I need 10 tons of steel delivered to San Diego.",
-  "What's the difference between 6061 and 7075 aluminum?",
-  "I want to build a house. What materials do I need?",
-  "Compare steel, aluminum and stainless prices.",
-  "I'm starting a manufacturing company. What suppliers should I look for?",
-];
+/**
+ * Suggested questions. The label is `mateWorkspace.examples.<key>`; this English
+ * wording goes along with it so matching works the same in every language.
+ */
+const EXAMPLES = {
+  aluminum: "Find aluminum suppliers in California.",
+  steel: "I need 10 tons of steel delivered to San Diego.",
+  grades: "What's the difference between 6061 and 7075 aluminum?",
+  house: "I want to build a house. What materials do I need?",
+  prices: "Compare steel, aluminum and stainless prices.",
+  startup: "I'm starting a manufacturing company. What suppliers should I look for?",
+} as const;
+const EXAMPLE_KEYS = Object.keys(EXAMPLES) as (keyof typeof EXAMPLES)[];
 
 /** Same limit as the server; checked here so a big file is refused at once. */
 const ATTACHMENT_LIMIT = 4 * 1024 * 1024;
 
-const CAPABILITIES = [
-  { title: "Supplier matches", body: "Real listed suppliers scored on price, delivery, quality, location and trust — with the reasons." },
-  { title: "Price comparison", body: "Catalog material prices side by side, every row labelled with its source." },
-  { title: "Material intelligence", body: "Properties, grades, alternatives, price drivers and manufacturing notes." },
-  { title: "Sourcing strategy", body: "An 8-step plan from requirement to selected supplier, built for beginners too." },
-];
+const CAPABILITIES = ["matches", "prices", "materials", "strategy"] as const;
 
 function uid(p: string) {
   return `${p}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -58,8 +59,11 @@ function tabForBlocks(blocks: AiBlock[]): PanelTab {
 }
 
 export default function AiWorkspace() {
+  const t = useTranslations("mateWorkspace");
+  const locale = useLocale();
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q");
+  const initialParseAs = searchParams.get("as") ?? undefined;
   const { status } = useSession();
 
   const [messages, setMessages] = useState<ChatTurn[]>([]);
@@ -80,7 +84,7 @@ export default function AiWorkspace() {
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const sentInitial = useRef(false);
-  const lastSent = useRef<{ text: string; file: File | null }>({ text: "", file: null });
+  const lastSent = useRef<{ text: string; file: File | null; parseAs?: string }>({ text: "", file: null });
 
   const latestBlocks = useMemo(() => {
     for (let i = messages.length - 1; i >= 0; i--) {
@@ -126,17 +130,17 @@ export default function AiWorkspace() {
   const pickFile = useCallback((next: File | null) => {
     setError(null);
     if (next && next.size > ATTACHMENT_LIMIT) {
-      setError("This file is too large. The limit is 4 MB.");
+      setError(t("known.fileTooLarge"));
       return;
     }
     setFile(next);
-  }, []);
+  }, [t]);
 
   const send = useCallback(
-    async (text: string, attached: File | null = null) => {
+    async (text: string, attached: File | null = null, parseAs?: string) => {
       const trimmed = text.trim();
       if ((!trimmed && !attached) || busy) return;
-      lastSent.current = { text: trimmed, file: attached };
+      lastSent.current = { text: trimmed, file: attached, parseAs };
       const putBack = () => {
         setInput(trimmed);
         setFile(attached);
@@ -152,18 +156,18 @@ export default function AiWorkspace() {
       const userTurn: ChatTurn = { id: uid("u"), role: "user", content: [trimmed, attached && `📎 ${attached.name}`].filter(Boolean).join("\n") };
       setMessages((m) => [...m, userTurn]);
       setBusy(true);
-      setOrb(attached || /find|supplier|source|need/i.test(trimmed) ? "searching" : /compare|price|cheap/i.test(trimmed) ? "solving" : "working");
+      setOrb(attached || /find|supplier|source|need/i.test(parseAs ?? trimmed) ? "searching" : /compare|price|cheap/i.test(parseAs ?? trimmed) ? "solving" : "working");
 
       const controller = new AbortController();
       abortRef.current = controller;
       try {
-        const payload = JSON.stringify({ message: trimmed, history, conversationId: conversationId.current });
+        const payload = JSON.stringify({ message: trimmed, history, conversationId: conversationId.current, parseAs });
         const form = new FormData();
         if (attached) {
           form.set("payload", payload);
           form.set("file", attached);
         }
-        const res = await fetch("/api/ai", {
+        const res = await fetch(`/api/ai?locale=${locale}`, {
           method: "POST",
           ...(attached ? { body: form } : { headers: { "Content-Type": "application/json" }, body: payload }),
           signal: controller.signal,
@@ -200,7 +204,7 @@ export default function AiWorkspace() {
           setError(data.error ?? null);
           return;
         }
-        if (!res.ok || !data) throw new Error(data?.error || "The assistant is unavailable. Please try again.");
+        if (!res.ok || !data) throw new Error(data?.error || t("known.unavailable"));
         if (data.conversationId) conversationId.current = data.conversationId;
         setGuestRemaining(data.guest && typeof data.guestRemaining === "number" ? data.guestRemaining : null);
         setAiQuota(data.aiQuota ?? null);
@@ -224,7 +228,7 @@ export default function AiWorkspace() {
           setMessages((m) => m.filter((x) => x.id !== userTurn.id));
           putBack();
         } else {
-          setError(err instanceof Error ? err.message : "Something went wrong.");
+          setError(err instanceof Error ? err.message : t("somethingWrong"));
         }
       } finally {
         setBusy(false);
@@ -232,13 +236,13 @@ export default function AiWorkspace() {
         window.setTimeout(() => setOrb("listening"), 400);
       }
     },
-    [busy, messages],
+    [busy, messages, locale, t],
   );
 
   useEffect(() => {
     if (initialQuery && !sentInitial.current && status !== "loading") {
       sentInitial.current = true;
-      void send(initialQuery);
+      void send(initialQuery, null, initialParseAs);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialQuery, status]);
@@ -247,7 +251,7 @@ export default function AiWorkspace() {
     const lastUser = [...messages].reverse().find((m) => m.role === "user");
     if (!lastUser) return;
     setMessages((m) => m.slice(0, m.lastIndexOf(lastUser)));
-    void send(lastSent.current.text, lastSent.current.file);
+    void send(lastSent.current.text, lastSent.current.file, lastSent.current.parseAs);
   }
 
   function reset() {
@@ -284,18 +288,18 @@ export default function AiWorkspace() {
                 <b className="font-semibold">Mate</b>
                 <span className="inline-flex items-center gap-1 text-emerald-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
-                  Online
+                  {t("online")}
                 </span>
               </p>
-              <p className="eyebrow text-sky-300">Meet Mate — your AI sourcing expert</p>
+              <p className="eyebrow text-sky-300">{t("eyebrow")}</p>
               <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-                Source smarter <span className="whitespace-nowrap text-sky-400">with AI.</span>
+                {t("titleStart")} <span className="whitespace-nowrap text-sky-400">{t("titleAccent")}</span>
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
-                Find suppliers, compare prices, understand materials, and make better procurement decisions with an AI trained for industrial sourcing.
+                {t("subtitle")}
               </p>
 
-              <div className="mx-auto mt-10 max-w-3xl text-left">
+              <div className="mx-auto mt-10 max-w-3xl text-start">
                 <Composer
                   value={input}
                   onChange={setInput}
@@ -304,22 +308,22 @@ export default function AiWorkspace() {
                   onFile={pickFile}
                   onStop={() => abortRef.current?.abort()}
                   busy={busy}
-                  placeholder="Describe what you need, or attach a parts list…"
+                  placeholder={t("placeholder")}
                   large
                 />
                 <p className="mt-2.5 text-center text-xs text-white/60">
-                  Have a parts list? Attach it as Excel, CSV, PDF, Word or a photo. Suplymate doesn&apos;t keep the file.
+                  {t("attachHint")}
                 </p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {EXAMPLES.map((ex) => (
+                  {EXAMPLE_KEYS.map((ex) => (
                     <button
                       key={ex}
                       type="button"
-                      onClick={() => send(ex)}
+                      onClick={() => send(t(`examples.${ex}`), null, EXAMPLES[ex])}
                       disabled={busy}
                       className="cursor-pointer rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-white/75 transition hover:border-sky-300/40 hover:bg-sky-400/10 hover:text-sky-100 disabled:opacity-50"
                     >
-                      {ex}
+                      {t(`examples.${ex}`)}
                     </button>
                   ))}
                 </div>
@@ -333,12 +337,12 @@ export default function AiWorkspace() {
                 <WorkflowStrip stage={null} />
               </div>
 
-              <div className="mt-10 grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-10 grid gap-3 text-start sm:grid-cols-2 lg:grid-cols-4">
                 {CAPABILITIES.map((c) => (
-                  <div key={c.title} className={`${glass} p-4`}>
+                  <div key={c} className={`${glass} p-4`}>
                     <Sparkles className="h-4 w-4 text-sky-300" aria-hidden />
-                    <p className="mt-3 text-sm font-semibold text-white">{c.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-white/60">{c.body}</p>
+                    <p className="mt-3 text-sm font-semibold text-white">{t(`tabs.${c}`)}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/60">{t(`capabilities.${c}`)}</p>
                   </div>
                 ))}
               </div>
@@ -359,7 +363,7 @@ export default function AiWorkspace() {
                   disabled={busy}
                   className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs text-white/55 transition hover:bg-white/5 hover:text-white disabled:opacity-40"
                 >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden /> New conversation
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden /> {t("newConversation")}
                 </button>
               </div>
 
@@ -404,8 +408,8 @@ export default function AiWorkspace() {
                                     }}
                                     className={mateChip}
                                   >
-                                    View {b.type === "request_matches" ? "suppliers by item" : b.type.replace("_", " ")}
-                                    <ChevronRight className="h-3 w-3" aria-hidden />
+                                    {t(`view.${b.type}`)}
+                                    <ChevronRight className="h-3 w-3 rtl:rotate-180" aria-hidden />
                                   </button>
                                 ))}
                               </div>
@@ -426,7 +430,7 @@ export default function AiWorkspace() {
                           ))}
                         </span>
                         <p className="text-xs text-white/60">
-                          {orb === "searching" ? "Searching listed suppliers…" : orb === "solving" ? "Comparing options…" : "Working on it…"}
+                          {t(orb === "searching" ? "searching" : orb === "solving" ? "comparing" : "working")}
                         </p>
                       </div>
                     )}
@@ -445,27 +449,26 @@ export default function AiWorkspace() {
                   onFile={pickFile}
                       onStop={() => abortRef.current?.abort()}
                       busy={busy}
-                      placeholder="Ask a follow-up…"
+                      placeholder={t("followUp")}
                     />
                     {aiQuota?.limit != null && aiQuota.remaining !== null && status === "authenticated" && (
                       <p className="mt-2 text-center text-[11px] text-sky-200/80">
-                        {aiQuota.remaining} of {aiQuota.limit} AI questions left this month ·{" "}
+                        {t("questionsLeft", { remaining: aiQuota.remaining, limit: aiQuota.limit })} ·{" "}
                         <Link href="/pricing" className="underline underline-offset-2 hover:text-white">
-                          Upgrade
+                          {t("upgrade")}
                         </Link>
                       </p>
                     )}
                     {guestRemaining !== null && status !== "authenticated" && (
                       <p className="mt-2 text-center text-[11px] text-sky-200/80">
-                        Guest mode · {guestRemaining} free {guestRemaining === 1 ? "question" : "questions"} left ·{" "}
+                        {t("guestLeft", { count: guestRemaining })} ·{" "}
                         <Link href="/login?callbackUrl=/ai-assistant" className="underline underline-offset-2 hover:text-white">
-                          Sign in
-                        </Link>{" "}
-                        to save your conversation
+                          {t("guestSignIn")}
+                        </Link>
                       </p>
                     )}
                     <p className="mt-2 text-center text-[11px] text-white/40">
-                      Mate uses Suplymate data for suppliers and prices. Verify important decisions.
+                      {t("verifyNote")}
                     </p>
                   </div>
                 </div>
@@ -484,58 +487,61 @@ export default function AiWorkspace() {
 }
 
 function AuthPrompt({ limitReached = false }: { limitReached?: boolean }) {
+  const t = useTranslations("mateWorkspace");
   return (
-    <div className={`${glass} mx-auto mt-6 flex max-w-xl flex-col items-center gap-3 p-5 text-center sm:flex-row sm:text-left`}>
+    <div className={`${glass} mx-auto mt-6 flex max-w-xl flex-col items-center gap-3 p-5 text-center sm:flex-row sm:text-start`}>
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan/15 text-cyan-glow">
         <LogIn className="h-5 w-5" aria-hidden />
       </span>
       <div className="flex-1">
         <p className="text-sm font-semibold text-white">
-          {limitReached ? "You've used your 3 free questions — sign in to keep asking Mate" : "Sign in to ask Mate"}
+          {t(limitReached ? "guestLimitTitle" : "signInTitle")}
         </p>
         <p className="text-xs text-white/60">
           {limitReached
-            ? `Free accounts include ${PLAN_LIMITS.free.aiQuestionsPerMonth} AI questions a month, saved conversations, supplier matching and material intelligence.`
-            : "Free accounts include AI questions, supplier matching and material intelligence."}
+            ? t("guestLimitBody", { count: PLAN_LIMITS.free.aiQuestionsPerMonth })
+            : t("signInBody")}
         </p>
       </div>
       <Link href="/login?callbackUrl=/ai-assistant" className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-navy-deep transition hover:bg-cyan-glow">
-        Sign in
+        {t("signIn")}
       </Link>
     </div>
   );
 }
 
 function QuotaPrompt({ limit }: { limit: number | null }) {
+  const t = useTranslations("mateWorkspace");
   return (
-    <div className={`${glass} mx-auto mt-6 flex max-w-xl flex-col items-center gap-3 p-5 text-center sm:flex-row sm:text-left`}>
+    <div className={`${glass} mx-auto mt-6 flex max-w-xl flex-col items-center gap-3 p-5 text-center sm:flex-row sm:text-start`}>
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan/15 text-cyan-glow">
         <Lock className="h-5 w-5" aria-hidden />
       </span>
       <div className="flex-1">
         <p className="text-sm font-semibold text-white">
-          {limit !== null ? `You've used your ${limit} AI questions this month` : "You've reached your AI question limit"}
+          {limit !== null ? t("quotaTitle", { count: limit }) : t("quotaTitleUnknown")}
         </p>
         <p className="text-xs text-white/60">
-          Basic includes {PLAN_LIMITS.basic.aiQuestionsPerMonth} questions a month; Pro and Enterprise are unlimited.
+          {t("quotaBody", { count: PLAN_LIMITS.basic.aiQuestionsPerMonth })}
         </p>
       </div>
       <Link href="/pricing" className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-navy-deep transition hover:bg-cyan-glow">
-        Upgrade
+        {t("upgrade")}
       </Link>
     </div>
   );
 }
 
 function ErrorBanner({ error, onRetry }: { error: string; onRetry?: () => void }) {
+  const t = useTranslations("mateWorkspace");
   return (
-    <div className="mx-auto mt-4 flex max-w-xl items-start gap-3 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-left">
+    <div className="mx-auto mt-4 flex max-w-xl items-start gap-3 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-start">
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden />
       <div className="flex-1 text-sm text-red-100">
         <p>{error}</p>
         {onRetry && (
         <button type="button" onClick={onRetry} className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold hover:underline">
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Retry
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden /> {t("retry")}
         </button>
         )}
       </div>

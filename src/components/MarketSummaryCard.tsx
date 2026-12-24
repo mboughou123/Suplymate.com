@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import type { Material } from "@/data/materials";
+import { signalKey } from "@/lib/market-intelligence";
 import { priceSymbol } from "@/lib/pricing/format";
 import type { PriceCadence } from "@/lib/pricing/types";
 
@@ -31,6 +32,7 @@ function ChangeValue({ value }: { value: number }) {
 }
 
 function SignalBadge({ signal }: { signal: Material["signal"] }) {
+  const t = useTranslations("materialsPage.signals");
   const config = {
     "Buy now": {
       cls: "bg-emerald-100 text-emerald-800 border-emerald-200",
@@ -45,7 +47,7 @@ function SignalBadge({ signal }: { signal: Material["signal"] }) {
       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${cls}`}
     >
       <Icon className="h-3 w-3" aria-hidden />
-      {signal}
+      {t(`${signalKey(signal)}.label`)}
     </span>
   );
 }
@@ -56,7 +58,8 @@ export default function MarketSummaryCard({
   onClick,
 }: MarketSummaryCardProps) {
   const t = useTranslations("priceCharts");
-  const className = `w-full rounded-xl border p-4 text-left transition-all duration-200 ease-cinema cursor-pointer ${
+  const table = useTranslations("mateWorkspace.table");
+  const className = `w-full rounded-xl border p-4 text-start transition-all duration-200 ease-cinema cursor-pointer ${
     selected
       ? "border-cyan/40 bg-cyan-soft shadow-card ring-1 ring-inset ring-cyan/20"
       : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-card"
@@ -79,7 +82,7 @@ export default function MarketSummaryCard({
         <div>
           <p className="text-ink-muted">{t("daily")}</p>
           {material.cadence === "monthly" ? (
-            <span className="font-semibold text-ink-dim" title="Monthly benchmark — no daily quote">
+            <span className="font-semibold text-ink-dim" title={table("monthlyOnly")}>
               —
             </span>
           ) : (

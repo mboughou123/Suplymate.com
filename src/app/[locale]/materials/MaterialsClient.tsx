@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { Link } from "@/i18n/navigation";
 import { Star, Sparkles, Factory, Info, Database, Lock } from "lucide-react";
@@ -15,7 +15,8 @@ import { priceCategoriesFor } from "@/data/price-categories";
 import { priceSymbol } from "@/lib/pricing/format";
 import MarketSummaryCard from "@/components/MarketSummaryCard";
 import PriceAlertForm from "@/components/PriceAlertForm";
-import { explainSignal } from "@/lib/market-intelligence";
+import { signalKey } from "@/lib/market-intelligence";
+import { localizeMaterial, materialName, type MaterialCopy } from "@/lib/material-copy";
 
 const PriceChart = dynamic(() => import("@/components/PriceChart"), {
   loading: () => (
@@ -31,13 +32,17 @@ type Range = 3 | 6 | 12;
 type Props = {
   initialMaterials: MaterialWithProvenance[];
   pricing: PricingStatus;
+  /** Material facts in the visitor's language; null in English. */
+  copy: MaterialCopy | null;
 };
 
 function pct(from: number, to: number): number {
   return from ? ((to - from) / from) * 100 : 0;
 }
 
-export default function MaterialsClient({ initialMaterials, pricing }: Props) {
+export default function MaterialsClient({ initialMaterials, pricing, copy }: Props) {
+  const page = useTranslations("materialsPage");
+  const locale = useLocale();
   const t = useTranslations("priceCharts");
   const searchParams = useSearchParams();
   const preselect = searchParams.get("m");
@@ -88,12 +93,13 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
     const q = search.toLowerCase().trim();
     if (!q) return true;
     const cat = getCatalogMaterial(m.id);
-    return m.name.toLowerCase().includes(q) || m.id.includes(q) || (cat?.aliases ?? []).some((a) => a.includes(q));
+    return m.name.toLowerCase().includes(q) || cat?.name.toLowerCase().includes(q) || m.id.includes(q) || (cat?.aliases ?? []).some((a) => a.includes(q));
   });
 
   const selected = initialMaterials.find((m) => m.id === selectedId) ?? initialMaterials[0];
-  const knowledge = selected ? getCatalogMaterial(selected.id) : undefined;
-  const signalInfo = selected ? explainSignal(selected) : null;
+  const catalogEntry = selected ? getCatalogMaterial(selected.id) : undefined;
+  const knowledge = catalogEntry && localizeMaterial(catalogEntry, copy);
+  const signal = selected ? signalKey(selected.signal) : null;
 
   const ranged = useMemo(() => {
     if (!selected) return null;
@@ -132,7 +138,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                     provider: pricing.providerName ?? pricing.provider ?? "provider",
                     minutes: pricing.refreshIntervalMinutes ?? 60,
                   })}
-            {pricing.lastError && <span className="block text-amber-800"> Provider error: {pricing.lastError}</span>}
+            {pricing.lastError && <span className="block text-amber-800"> {page("providerError", { error: pricing.lastError })}</span>}
           </p>
         </div>
 
@@ -155,7 +161,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                 category === c.id ? "border-navy bg-navy text-white" : "border-slate-200 bg-white text-ink-muted hover:border-slate-300"
               }`}
             >
-              {c.name}
+              {copy?.categories[c.id] ?? c.name}
             </button>
           ))}
         </div>
@@ -171,7 +177,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
         {selected && ranged && (
           <>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <Stat label={t("currentPrice")} value={`${priceSymbol(selected)}${selected.currentPrice.toLocaleString(undefined, { maximumFractionDigits: selected.currentPrice < 10 ? 3 : 0 })}`} sub={selected.unit} />
+              <Stat label={t("currentPrice")} value={`${priceSymbol(selected)}${selected.currentPrice.toLocaleString(locale, { maximumFractionDigits: selected.currentPrice < 10 ? 3 : 0 })}`} sub={selected.unit} />
               {selected.cadence === "monthly" ? (
                 <>
                   {/* Monthly benchmark series: no 24h figure exists, show month-over-month + yearly instead. */}
@@ -184,7 +190,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                   <Stat label={t("change30d")} value={`${selected.monthlyChange > 0 ? "+" : ""}${selected.monthlyChange.toFixed(1)}%`} tone={selected.monthlyChange} />
                 </>
               )}
-              <Stat label={`${t("changeRange")} (${range}M)`} value={`${rangeChange > 0 ? "+" : ""}${rangeChange.toFixed(1)}%`} tone={rangeChange} />
+              <Stat label={`${t("changeRange")} (${t(`range${range}m` as "range3m" | "range6m" | "range12m")})`} value={`${rangeChange > 0 ? "+" : ""}${rangeChange.toFixed(1)}%`} tone={rangeChange} />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -219,27 +225,30 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                   }`}
                 >
                   <Database className="h-3 w-3" aria-hidden />
-                  {selected.isLive ? selected.sourceLabel : t("reference")}
+                  {selected.isLive ? page("liveFrom", { provider: selected.sourceLabel.replace(/^Live from /, "") }) : t("reference")}
                 </span>
                 <span className="text-ink-dim">
-                  {t("lastUpdated")}: {selected.lastUpdatedAt ? new Date(selected.lastUpdatedAt).toLocaleString() : t("notAvailable")}
+                  {t("lastUpdated")}: {selected.lastUpdatedAt ? new Date(selected.lastUpdatedAt).toLocaleString(locale) : t("notAvailable")}
                 </span>
               </div>
             </div>
 
             <PriceChart material={ranged} />
 
-            {signalInfo && (
+            {signal && (
               <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
-                <p className="font-semibold text-ink">{t("signal", { label: signalInfo.label })}</p>
-                <p className="mt-1 text-xs text-ink-muted">{signalInfo.reason}</p>
+                <p className="font-semibold text-ink">{t("signal", { label: page(`signals.${signal}.label`) })}</p>
+                <p className="mt-1 text-xs text-ink-muted">{page(`signals.${signal}.reason`)}</p>
                 <p className="mt-2 text-[11px] text-ink-dim">
-                  {t("sourceUpdated", { source: signalInfo.source, date: signalInfo.lastUpdated })}
+                  {t("sourceUpdated", {
+                    source: selected.isLive ? page("sourceProvider", { provider: pricing.providerName ?? selected.source }) : page("sourceSeed"),
+                    date: (selected.lastUpdatedAt ?? new Date().toISOString()).slice(0, 10),
+                  })}
                 </p>
               </div>
             )}
 
-            {knowledge && (
+            {knowledge && catalogEntry && (
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -248,11 +257,11 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                     <p className="mt-1 text-sm text-ink-muted">{knowledge.summary}</p>
                   </div>
                   <div className="flex gap-2">
-                    <Link href={`/ai-assistant?q=${encodeURIComponent(`Tell me about ${knowledge.name}: properties, grades, alternatives and price considerations.`)}`} className="btn-accent px-3 py-2 text-xs">
+                    <Link href={`/ai-assistant?q=${encodeURIComponent(page("askQuestion", { name: knowledge.name }))}&as=${encodeURIComponent(`Tell me about ${catalogEntry.name}: properties, grades, alternatives and price considerations.`)}`} className="btn-accent px-3 py-2 text-xs">
                       <Sparkles className="h-3.5 w-3.5" aria-hidden />
                       {t("askAi", { name: knowledge.name })}
                     </Link>
-                    <Link href={`/suppliers?q=${encodeURIComponent(knowledge.name)}`} className="btn-secondary px-3 py-2 text-xs">
+                    <Link href={`/suppliers?q=${encodeURIComponent(catalogEntry.name)}`} className="btn-secondary px-3 py-2 text-xs">
                       <Factory className="h-3.5 w-3.5" aria-hidden />
                       {t("findSuppliers", { name: knowledge.name })}
                     </Link>
@@ -274,11 +283,11 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                       const cat = getCatalogMaterial(a);
                       return cat && initialMaterials.some((m) => m.id === cat.id) ? (
                         <button key={a} type="button" onClick={() => setSelectedId(cat.id)} className="cursor-pointer rounded-md border border-slate-200 px-2 py-1 font-medium text-ink transition hover:border-cyan/50 hover:text-cyan">
-                          {cat.name}
+                          {materialName(cat.id, copy)}
                         </button>
                       ) : (
                         <span key={a} className="rounded-md border border-slate-100 bg-slate-50 px-2 py-1 text-ink-muted">
-                          {cat?.name ?? a}
+                          {materialName(a, copy)}
                         </span>
                       );
                     })}
@@ -308,7 +317,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                 <button
                   type="button"
                   onClick={() => toggleWatch(m.id)}
-                  className="absolute right-2 top-2 cursor-pointer rounded p-1 text-ink-dim hover:text-cyan"
+                  className="absolute end-2 top-2 cursor-pointer rounded p-1 text-ink-dim hover:text-cyan"
                   aria-label={watchlist.includes(m.id) ? t("removeFromWatchlist") : t("addToWatchlist")}
                 >
                   <Star className={`h-4 w-4 ${watchlist.includes(m.id) ? "fill-cyan text-cyan" : ""}`} />

@@ -938,16 +938,16 @@
     "ctaFree": "無料で始める",
     "ctaTrial": "3 日間の無料トライアルを始める",
     "ctaSales": "営業に相談",
-    "ctaCurrent": "Your current plan",
+    "ctaCurrent": "現在のプラン",
     "compareTitle": "プランに含まれる内容",
     "faqTitle": "ご質問",
     "faq1q": "{days} 日間のトライアル後はどうなりますか？",
     "faq1a": "Pro と Basic 年払い（{yearly}/年）は {days} 日間の無料トライアルから始まります。トライアル終了前に解約しない限り、選択したプランの料金がカードに請求されます。いずれの場合も保存した内容は残ります。",
-    "faq2q": "Is the Free plan really free?",
+    "faq2q": "Free プランは本当に無料ですか？",
     "faq2a": "はい。カード登録なしで、サプライヤーの閲覧（カテゴリごとに 5 社）、基本的なサプライヤー紹介の閲覧、3 か月分の価格チャートの確認、最大 5 社のサプライヤー保存、Mate への月 5 回の質問ができます。",
-    "faq3q": "Can I switch plans?",
-    "faq3a": "Any time from Settings → Subscription. Upgrades apply immediately; downgrades apply at the end of the billing period.",
-    "faq4q": "Do you offer team or enterprise pricing?",
+    "faq3q": "プランは変更できますか？",
+    "faq3a": "「設定 → サブスクリプション」からいつでも変更できます。アップグレードはすぐに、ダウングレードは請求期間の終了時に適用されます。",
+    "faq4q": "チーム向けや企業向けの料金はありますか？",
     "faq4a": "Enterprise は $94.95/月（年払いなら 10% オフ）で、複数ユーザー、調達ワークフロー、API アクセス、カスタム AI ナレッジをご利用いただけます。このページまたは「設定 → サブスクリプション」からお申し込みください。",
     "billingPeriod": "請求期間",
     "billingMonthly": "月払い",
@@ -2193,5 +2193,354 @@
     "thinking": "考え中",
     "error": "問題が発生しました。もう一度お試しください。",
     "note": "回答は Suplymate のページに基づいています。材料の調達については Mate にお尋ねください。"
+  },
+  "plans": {
+    "free": {
+      "audience": "Suplymate を試してみたい方向け。",
+      "description": "お支払いの前に、AI を活用した調達の価値をお確かめください。",
+      "features": {
+        "browse": "サプライヤーの閲覧",
+        "results": "カテゴリごとにサプライヤーと製品の検索結果 {results} 件",
+        "intro": "サプライヤーの基本紹介",
+        "questions": "AI への質問 月 {questions} 回",
+        "saved": "サプライヤーを {saved} 社まで保存",
+        "charts": "{months} か月分の価格チャート",
+        "message": "Suplymate でサプライヤーにメッセージを送信"
+      }
+    },
+    "basic": {
+      "audience": "定期的に調達を行う個人バイヤー向け。",
+      "description": "閲覧は無制限。サプライヤーの連絡先もすべて確認できます。",
+      "features": {
+        "browse": "サプライヤーと製品の閲覧が無制限",
+        "contacts": "サプライヤー情報を開放：電話番号、メール、ウェブサイト",
+        "questions": "AI への質問 月 {questions} 回",
+        "charts": "{months} か月分の価格チャートデータ",
+        "saved": "サプライヤーの保存が無制限",
+        "alerts": "価格アラート",
+        "message": "サプライヤーへのメッセージと見積依頼",
+        "comparisons": "サプライヤーの比較"
+      }
+    },
+    "premium": {
+      "audience": "複数のカテゴリで調達を行うチーム向け。",
+      "description": "すべての機能を開放：AI 無制限、全期間の価格履歴と分析。",
+      "features": {
+        "inherits": "Basic のすべての機能",
+        "questions": "AI への質問が無制限",
+        "history": "全期間の価格履歴と分析",
+        "matching": "高度なサプライヤーマッチング",
+        "quotes": "見積もりの比較",
+        "reports": "調達レポートの書き出し",
+        "team": "チームワークスペース",
+        "support": "優先サポート"
+      }
+    },
+    "enterprise": {
+      "audience": "調達部門・調達組織向け。",
+      "description": "複数ユーザーでの調達ワークフロー、API アクセス、カスタム AI ナレッジ。",
+      "features": {
+        "inherits": "Pro のすべての機能",
+        "users": "複数ユーザーとチーム管理",
+        "workflows": "調達ワークフロー",
+        "api": "API アクセス",
+        "knowledge": "カスタム AI ナレッジ",
+        "integrations": "サプライヤーとのカスタム連携",
+        "security": "エンタープライズ向けセキュリティ",
+        "support": "専任サポート"
+      }
+    },
+    "compare": {
+      "rows": {
+        "browsing": "サプライヤーと製品の閲覧",
+        "contacts": "サプライヤーの電話番号・メール・ウェブサイト",
+        "questions": "AI への質問（Mate）",
+        "saved": "保存できるサプライヤー",
+        "history": "価格チャートの履歴",
+        "alerts": "価格アラート",
+        "messaging": "サプライヤーへのメッセージと見積依頼",
+        "quotes": "見積もりの比較とレポート",
+        "users": "ユーザー",
+        "support": "サポート"
+      },
+      "perCategory": "カテゴリごとに {count} 件",
+      "perMonth": "{count} 回/月",
+      "upTo": "{count} 社まで",
+      "months": "{count} か月",
+      "unlimited": "無制限",
+      "unlimitedKnowledge": "無制限 + カスタムナレッジ",
+      "locked": "利用不可",
+      "unlocked": "利用可能",
+      "fullHistory": "全期間の履歴",
+      "included": "含まれます",
+      "includedApi": "含まれます + API",
+      "workflows": "ワークフロー",
+      "teamWorkspaces": "チームワークスペース",
+      "multipleUsers": "複数 + チーム管理",
+      "community": "コミュニティ",
+      "email": "メール",
+      "priority": "優先",
+      "dedicated": "専任"
+    }
+  },
+  "mateWorkspace": {
+    "online": "オンライン",
+    "eyebrow": "AI 調達エキスパート、Mate のご紹介",
+    "titleStart": "もっとスマートな調達を、",
+    "titleAccent": "AI で。",
+    "subtitle": "産業調達向けにトレーニングされた AI で、サプライヤーを探し、価格を比較し、材料を理解して、より良い調達判断を。",
+    "placeholder": "必要なものを入力するか、部品リストを添付してください…",
+    "followUp": "続けて質問…",
+    "attachHint": "部品リストをお持ちですか？Excel、CSV、PDF、Word、または写真で添付できます。Suplymate がファイルを保管することはありません。",
+    "examples": {
+      "aluminum": "カリフォルニア州のアルミニウムのサプライヤーを探して。",
+      "steel": "鋼材 10 トンをサンディエゴに納品してほしい。",
+      "grades": "アルミニウムの 6061 と 7075 の違いは？",
+      "house": "家を建てたいのですが、どんな材料が必要ですか？",
+      "prices": "鉄鋼、アルミニウム、ステンレス鋼の価格を比較して。",
+      "startup": "製造会社を立ち上げます。どんなサプライヤーを探せばいいですか？"
+    },
+    "capabilities": {
+      "matches": "実際に掲載されているサプライヤーを、価格、納期、品質、所在地、信頼性で採点し、その理由も示します。",
+      "prices": "カタログ材料の価格を並べて表示。すべての行に出典を明記します。",
+      "materials": "特性、グレード、代替材料、価格変動要因、製造上の注意点。",
+      "strategy": "要件の整理からサプライヤーの決定までの 8 ステップの計画。初めての方にも使えます。"
+    },
+    "tabs": {
+      "matches": "サプライヤー候補",
+      "prices": "価格比較",
+      "materials": "材料インテリジェンス",
+      "strategy": "調達戦略"
+    },
+    "empty": {
+      "matches": "「カリフォルニア州のアルミニウムのサプライヤーを探して」のように質問すると、ここに候補が表示されます。各掲載情報から Suplymate が裏付けられる理由も示します。",
+      "prices": "「鉄鋼とアルミニウムの価格を比較して」のように価格について質問すると、出典付きの比較表が表示されます。",
+      "materials": "「アルミニウムの 6061 と 7075 の比較」のように材料について質問すると、特性、グレード、代替材料が表示されます。",
+      "strategy": "「製造会社を立ち上げます」のように計画について相談すると、8 ステップの調達戦略が表示されます。"
+    },
+    "view": {
+      "supplier_matches": "サプライヤー候補を見る",
+      "request_matches": "品目別にサプライヤーを見る",
+      "material_intel": "材料インテリジェンスを見る",
+      "price_comparison": "価格比較を見る",
+      "sourcing_plan": "調達計画を見る"
+    },
+    "workflowLabel": "調達の流れ",
+    "workflow": {
+      "requirement": "要件",
+      "material": "材料の特定",
+      "discovery": "サプライヤーの検索",
+      "price": "価格比較",
+      "delivery": "納期比較",
+      "matching": "サプライヤーのマッチング",
+      "contact": "サプライヤーに連絡"
+    },
+    "newConversation": "新しい会話",
+    "searching": "掲載サプライヤーを検索中…",
+    "comparing": "選択肢を比較中…",
+    "working": "処理中…",
+    "questionsLeft": "今月の AI への質問：残り {remaining}/{limit} 回",
+    "upgrade": "アップグレード",
+    "guestLeft": "{count, plural, other {ゲストモード · 無料の質問 残り # 回}}",
+    "guestSignIn": "ログインして会話を保存",
+    "verifyNote": "Mate はサプライヤーと価格に Suplymate のデータを使用しています。重要な判断の際は内容をご確認ください。",
+    "signIn": "ログイン",
+    "signInTitle": "ログインして Mate に聞く",
+    "signInBody": "無料アカウントでは、AI への質問、サプライヤーのマッチング、材料インテリジェンスをご利用いただけます。",
+    "guestLimitTitle": "無料の質問 3 回を使い切りました。ログインすると引き続き Mate に質問できます",
+    "guestLimitBody": "無料アカウントでは、月 {count} 回の AI への質問、会話の保存、サプライヤーのマッチング、材料インテリジェンスをご利用いただけます。",
+    "quotaTitle": "今月の AI への質問 {count} 回を使い切りました",
+    "quotaTitleUnknown": "AI への質問回数の上限に達しました",
+    "quotaBody": "Basic は月 {count} 回まで、Pro と Enterprise は無制限です。",
+    "retry": "再試行",
+    "somethingWrong": "問題が発生しました。",
+    "removeFile": "{name} を削除",
+    "attach": "部品リストを添付",
+    "ask": "Mate に聞く",
+    "stop": "停止",
+    "engine": {
+      "openai": "リアルタイム AI + Suplymate データ",
+      "demo": "デモ用の文章 · 実データ",
+      "fallback": "AI オフライン · 実データ",
+      "connecting": "接続中…"
+    },
+    "workspace": "ワークスペース",
+    "materialsLink": "材料",
+    "getStarted": "始める",
+    "shortlisted": "掲載サプライヤー {total} 社から {count} 社を選出",
+    "verified": "検証済み",
+    "listed": "掲載中",
+    "why": "理由",
+    "moq": "MOQ {value}",
+    "quoteOnRequest": "価格は要見積もり",
+    "profile": "プロフィール",
+    "contact": "連絡する",
+    "listingCompleteness": "掲載情報の充実度",
+    "notAvailable": "なし",
+    "table": {
+      "material": "材料",
+      "price": "価格",
+      "day": "24 時間",
+      "month": "30 日",
+      "signal": "シグナル",
+      "source": "出典",
+      "reference": "参考",
+      "monthlyOnly": "月次ベンチマーク（日次価格なし）",
+      "referenceNote": "「参考」の行は目安となる初期データ系列であり、リアルタイムの価格ではありません。"
+    },
+    "request": {
+      "checked": "{count, plural, other {# 品目を掲載サプライヤー {total} 社と照合しました}}",
+      "deliverTo": "納品先：{place}",
+      "deadline": "期限：{date}",
+      "combined": "複数品目の見積もりが可能",
+      "items": "品目 {list}",
+      "none": "この品目に対応する掲載サプライヤーはまだありません。"
+    },
+    "planTitle": "AI 調達計画",
+    "plan": {
+      "requirements": {
+        "title": "要件を定める",
+        "detail": "部品や材料に求める機能、{quantity}、希望納期{where}、必須の認証（例：ISO 9001、CE、食品接触）を書き出します。要件があいまいだと、見積もりもあいまいになります。"
+      },
+      "yourQuantity": "必要な数量と再発注の頻度",
+      "whereTo": "（納品先：{place}）",
+      "anyMaterial": "必要な材料や部品",
+      "materials": {
+        "title": "材料を特定する",
+        "detail": "ご希望の材料：{materials}。一般的なグレード：{grades}。価格を確認する価値のある代替材料：{alternatives}。",
+        "detailUnknown": "まず材料の種類（金属、建設、包装、部品…）を選び、次に正確なグレードや仕様を決めます。「材料インテリジェンス」で特性と主な用途を比較できます。",
+        "askGrade": "標準グレードをサプライヤーに確認",
+        "action": "材料を開く"
+      },
+      "suppliers": {
+        "title": "サプライヤーを探す",
+        "detail": "{count, plural, other {{materials} に関連する掲載サプライヤーが Suplymate で # 社見つかりました。}}3〜5 社に絞り込み、プロフィール、認証、レビューを確認しましょう。",
+        "detailNone": "ディレクトリで {materials}{where} を検索し、サプライヤーを 3〜5 社に絞り込みます。検証済みのプロフィールや、実際の写真と認証があるサプライヤーを優先しましょう。",
+        "action": "サプライヤーを見る"
+      },
+      "prices": {
+        "title": "価格を比較する",
+        "detail": "候補のサプライヤー全社に、同じ仕様と同じインコタームズ（例：FOB か CIF か）で依頼すると、見積もりを比較できます。材料の価格チャートで、相場が上昇中か下落中かも確認しましょう。",
+        "action": "価格チャート"
+      },
+      "delivery": {
+        "title": "納期を比較する",
+        "detail": "提示されたリードタイム、輸送ルート{where}、MOQ を比較します。単価が安くてもリードタイムが 12 週間なら、欠品の損失を含めると割高になることがよくあります。"
+      },
+      "contact": {
+        "title": "サプライヤーに連絡する",
+        "detail": "サプライヤーのプロフィールから会話を始めます。MOQ の柔軟性、サンプル、支払条件、品質検査の担当を確認しましょう。"
+      },
+      "quotes": {
+        "title": "見積もりを依頼する",
+        "detail": "数量、仕様、納品先、期限をまとめた見積依頼を候補のサプライヤーに送ります。Suplymate ではすべての見積もりを一か所で比較できます。",
+        "action": "自分の見積依頼"
+      },
+      "select": {
+        "title": "サプライヤーを決める",
+        "detail": "価格だけでなく、リードタイム、品質の裏付け、信頼性を総合的に判断します。最初の大量発注の前に有償サンプルを注文し、取引条件を書面で合意しましょう。"
+      }
+    },
+    "reply": {
+      "foundInFile": "{count, plural, other {{file} から # 品目が見つかりました。}}",
+      "foundInRequest": "{count, plural, other {ご依頼から # 品目が見つかりました。}}",
+      "allMatched": "すべての品目について、Suplymate に該当するサプライヤーがあります。",
+      "oneMatched": "この品目について、Suplymate に該当するサプライヤーがあります。",
+      "someMatched": "{count, plural, other {そのうち # 品目について、Suplymate に該当するサプライヤーがあります。}}",
+      "noSupplier": "掲載サプライヤーなし",
+      "best": "{supplier} は {count} 品目（{list}）の見積もりに対応できそうです。別々に発注する手間を省けるかもしれません。",
+      "noted": "次の条件も確認しました：{terms}。",
+      "deliveryTo": "納品先 {place}",
+      "deadline": "期限 {date}",
+      "incomplete": "リストが長く一度に処理しきれなかったか、不明瞭な行がありました。抜けている品目がないか確認し、別途お送りください。",
+      "check": "リストを元の内容と照らし合わせてご確認ください。サプライヤーは正確な寸法、在庫、価格をここでは公開していないため、連絡の際にご確認ください。",
+      "noItems": "ファイルを読み取りましたが、調達できる製品が見つかりませんでした。1 行に 1 製品ずつ、材料、サイズ、数量を記載すると Mate が正しく読み取りやすくなります。ここにリストを直接入力することもできます。",
+      "itemCount": "{count, plural, other {# 品目}}",
+      "offline": "現在、完全な回答を作成できません。カードには Suplymate のデータから見つかった内容を表示しています。しばらくしてからもう一度お試しください。"
+    },
+    "known": {
+      "ratedReviews": "評価 {rating}/5（公開レビュー {count} 件）",
+      "rated": "評価 {rating}/5",
+      "noRating": "公開された評価はまだありません",
+      "completeness": "掲載情報の充実度 {score}/100",
+      "basedIn": "所在地：{place}",
+      "shipsTo": "{place} への発送に対応",
+      "sameRegion": "同じ地域（{region}）",
+      "notLocated": "{place} に所在しておらず、発送対応の記載もありません",
+      "noLeadTime": "リードタイムは未公開です。見積依頼でご確認ください",
+      "noPricing": "公開価格はありません。見積もりを依頼してください",
+      "notMentioned": "この掲載情報に {materials} の記載はありません。先にご確認ください",
+      "descriptionOnly": "{materials} は説明文に記載があるのみです。取り扱いの有無をご確認ください",
+      "lists": "{product} を掲載",
+      "matches": "一致：{terms}",
+      "tooFastFiles": "ファイルの送信が速すぎます。{seconds} 秒待ってからもう一度お試しください。",
+      "tooFast": "メッセージの送信が速すぎます。{seconds} 秒待ってからもう一度お試しください。",
+      "fileTooLarge": "ファイルが大きすぎます。上限は 4 MB です。",
+      "fileTooLong": "ファイルが大きすぎて読み取れません。短いリストをお送りください。",
+      "fileEmpty": "このファイルは空です。",
+      "pdfScan": "この PDF はスキャン画像で、読み取れるテキストがありません。写真（JPG または PNG）か Excel でお送りください。",
+      "unsupported": "Mate が読み取れるのは、Excel (.xlsx)、CSV、PDF、Word (.docx)、テキストファイル、写真（JPG、PNG、WebP）です。",
+      "oldOffice": "これは古い形式の Office ファイルです。.xlsx または .docx で保存してからもう一度お試しください。",
+      "fileDamaged": "Mate はこのファイルを開けませんでした。破損しているか、パスワードで保護されている可能性があります。",
+      "fileNoText": "このファイルにはテキストが見つかりませんでした。",
+      "photoUnreadable": "Mate はこの写真を読み取れませんでした。より鮮明な写真を使うか、リストを Excel、PDF、テキストでお送りください。",
+      "invalid": "無効なリクエストです。",
+      "messageRequired": "メッセージを入力してください。",
+      "messageTooLong": "メッセージが長すぎます（最大 {max} 文字）。",
+      "unavailable": "アシスタントは一時的に利用できません。しばらくしてからもう一度お試しください。"
+    }
+  },
+  "materialsPage": {
+    "signals": {
+      "buy": {
+        "label": "今が買い時",
+        "reason": "直近のトレンドとモメンタム指標から、価格は過去 12 か月と比べて局所的な安値に近い可能性があります。これは取引の助言ではありません。"
+      },
+      "wait": {
+        "label": "様子見",
+        "reason": "変動の大きさや上昇の勢いから、待つことで短期的な購入リスクを抑えられる可能性があります。自社の調達戦略と照らし合わせてご確認ください。"
+      },
+      "monitor": {
+        "label": "注視",
+        "reason": "シグナルはまちまちです。大口発注を決める前に、毎週の動きを確認しましょう。"
+      }
+    },
+    "sourceSeed": "参考系列（リアルタイム価格ではありません）",
+    "sourceProvider": "価格提供元：{provider}",
+    "liveFrom": "{provider} によるリアルタイム価格",
+    "providerError": "提供元のエラー：{error}",
+    "chartLabel": "{name} の価格チャート：{count} か月で {change}%",
+    "askQuestion": "{name} について教えてください：特性、グレード、代替材料、価格面の考慮事項。",
+    "alert": {
+      "title": "価格アラート",
+      "savedNote": "作成するとアカウントに保存されます。",
+      "signInNote": "ログインすると、アラートをアカウントに保存できます。",
+      "material": "材料",
+      "target": "目標価格",
+      "targetExample": "例：600",
+      "notification": "通知方法",
+      "email": "メール",
+      "sms": "SMS",
+      "mobile": "携帯電話番号",
+      "countryCode": "国番号を含めてください。",
+      "create": "アラートを作成",
+      "saving": "保存中…",
+      "signIn": "ログイン",
+      "signInFirst": "価格アラートをアカウントに保存するには、ログインしてください。",
+      "failed": "アラートを作成できませんでした。もう一度お試しください。",
+      "saved": "アラートを保存しました",
+      "reachedEmail": "{material} はすでに目標価格に達しています。{contact} にメールをお送りしました。",
+      "reachedSms": "{material} はすでに目標価格に達しています。{contact} に SMS をお送りしました。",
+      "confirmEmail": "{contact} に確認メールをお送りしました。{material} が目標価格に達したら、改めてメールでお知らせします。",
+      "confirmSms": "{contact} に確認の SMS をお送りしました。{material} が目標価格に達したら、改めて SMS でお知らせします。",
+      "dashboard": "ダッシュボードを見る",
+      "another": "別のアラートを作成",
+      "needsPlan": "価格アラートのご利用には、Basic、Pro、Enterprise のいずれかのプランが必要です。",
+      "badPhone": "国番号を含む携帯電話番号を入力してください（例：+212 6 12 34 56 78）。",
+      "badEmail": "有効なメールアドレスを入力してください。",
+      "unreachable": "この電話番号ではメッセージを受信できませんでした。国番号をご確認ください。",
+      "smsUnavailable": "SMS アラートはまだご利用いただけません。メールをお試しください。",
+      "emailUnavailable": "メールアラートはまだご利用いただけません。SMS をお試しください。"
+    }
   }
 }

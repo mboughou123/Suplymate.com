@@ -941,16 +941,16 @@
     "ctaFree": "免费开始",
     "ctaTrial": "开始 3 天免费试用",
     "ctaSales": "联系销售",
-    "ctaCurrent": "Your current plan",
+    "ctaCurrent": "您当前的方案",
     "compareTitle": "包含内容",
     "faqTitle": "常见疑问",
     "faq1q": "{days} 天试用结束后会怎样？",
     "faq1a": "Pro 和 Basic 年付（{yearly}/年）以 {days} 天免费试用开始。除非您在试用结束前取消，否则将从您的银行卡收取所选方案的费用。无论如何，您保存的内容都会保留。",
-    "faq2q": "Is the Free plan really free?",
+    "faq2q": "Free 方案真的免费吗？",
     "faq2a": "可以。无需绑卡即可浏览供应商（每个类别 5 家）、阅读供应商基本介绍、查看 3 个月的价格图表、最多收藏 5 家供应商，并每月向 Mate 提问 5 次。",
-    "faq3q": "Can I switch plans?",
-    "faq3a": "Any time from Settings → Subscription. Upgrades apply immediately; downgrades apply at the end of the billing period.",
-    "faq4q": "Do you offer team or enterprise pricing?",
+    "faq3q": "可以更换方案吗？",
+    "faq3a": "可随时在“设置 → 订阅”中更换。升级立即生效；降级在计费周期结束时生效。",
+    "faq4q": "你们提供团队或企业定价吗？",
     "faq4a": "Enterprise 为 $94.95/月（按年付费再减 10%），支持多用户、采购工作流、API 访问和定制 AI 知识库。可在本页面或“设置 → 订阅”中订阅。",
     "billingPeriod": "计费周期",
     "billingMonthly": "按月",
@@ -2196,5 +2196,354 @@
     "thinking": "正在思考",
     "error": "出现错误，请重试。",
     "note": "回答来自 Suplymate 自有页面。如需采购材料，请咨询 Mate。"
+  },
+  "plans": {
+    "free": {
+      "audience": "适合初步了解 Suplymate 的用户。",
+      "description": "付费之前，先了解 AI 采购的价值。",
+      "features": {
+        "browse": "浏览供应商",
+        "results": "每个类别 {results} 条供应商和产品结果",
+        "intro": "供应商基本介绍",
+        "questions": "每月 {questions} 次 AI 提问",
+        "saved": "最多收藏 {saved} 家供应商",
+        "charts": "{months} 个月的价格图表",
+        "message": "在 Suplymate 上给供应商发消息"
+      }
+    },
+    "basic": {
+      "audience": "适合定期采购的个人买家。",
+      "description": "无限浏览，并可查看供应商的完整联系方式。",
+      "features": {
+        "browse": "无限浏览供应商和产品",
+        "contacts": "解锁供应商信息：电话、邮箱和网站",
+        "questions": "每月 {questions} 次 AI 提问",
+        "charts": "{months} 个月的价格图表数据",
+        "saved": "无限收藏供应商",
+        "alerts": "价格提醒",
+        "message": "供应商消息和询价",
+        "comparisons": "供应商比较"
+      }
+    },
+    "premium": {
+      "audience": "适合跨类别采购的团队。",
+      "description": "全部解锁：无限 AI、完整价格历史和分析。",
+      "features": {
+        "inherits": "包含 Basic 的全部功能",
+        "questions": "无限次 AI 提问",
+        "history": "完整价格历史和分析",
+        "matching": "高级供应商匹配",
+        "quotes": "报价比较",
+        "reports": "导出采购报告",
+        "team": "团队工作区",
+        "support": "优先支持"
+      }
+    },
+    "enterprise": {
+      "audience": "适合采购组织。",
+      "description": "多用户采购流程、API 访问和定制 AI 知识库。",
+      "features": {
+        "inherits": "包含 Pro 的全部功能",
+        "users": "多用户和团队管理",
+        "workflows": "采购流程",
+        "api": "API 访问",
+        "knowledge": "定制 AI 知识库",
+        "integrations": "定制供应商集成",
+        "security": "企业级安全",
+        "support": "专属支持"
+      }
+    },
+    "compare": {
+      "rows": {
+        "browsing": "浏览供应商和产品",
+        "contacts": "供应商电话、邮箱和网站",
+        "questions": "AI 提问（Mate）",
+        "saved": "收藏的供应商",
+        "history": "价格图表历史",
+        "alerts": "价格提醒",
+        "messaging": "供应商消息和询价",
+        "quotes": "报价比较和报告",
+        "users": "用户",
+        "support": "支持"
+      },
+      "perCategory": "每个类别 {count} 条",
+      "perMonth": "{count} 次/月",
+      "upTo": "最多 {count} 家",
+      "months": "{count} 个月",
+      "unlimited": "无限",
+      "unlimitedKnowledge": "无限 + 定制知识库",
+      "locked": "未解锁",
+      "unlocked": "已解锁",
+      "fullHistory": "完整历史",
+      "included": "包含",
+      "includedApi": "包含 + API",
+      "workflows": "流程",
+      "teamWorkspaces": "团队工作区",
+      "multipleUsers": "多用户 + 团队管理",
+      "community": "社区",
+      "email": "邮件",
+      "priority": "优先",
+      "dedicated": "专属"
+    }
+  },
+  "mateWorkspace": {
+    "online": "在线",
+    "eyebrow": "认识 Mate——您的 AI 采购专家",
+    "titleStart": "更智慧的采购，",
+    "titleAccent": "由 AI 助力。",
+    "subtitle": "借助专为工业采购训练的 AI，查找供应商、比较价格、了解材料，做出更好的采购决策。",
+    "placeholder": "描述您的需求，或附上零件清单…",
+    "followUp": "继续提问…",
+    "attachHint": "有零件清单？可以 Excel、CSV、PDF、Word 或照片形式附上。Suplymate 不会保留该文件。",
+    "examples": {
+      "aluminum": "帮我找加利福尼亚州的铝材供应商。",
+      "steel": "我需要 10 吨钢材，送到圣迭戈。",
+      "grades": "6061 和 7075 铝合金有什么区别？",
+      "house": "我想盖一栋房子，需要哪些材料？",
+      "prices": "比较一下钢、铝和不锈钢的价格。",
+      "startup": "我正在创办一家制造公司，应该找哪些供应商？"
+    },
+    "capabilities": {
+      "matches": "真实收录的供应商，按价格、交付、质量、地点和信任度评分，并附上理由。",
+      "prices": "并排显示目录材料价格，每一行都标明来源。",
+      "materials": "性能、牌号、替代材料、价格驱动因素和制造说明。",
+      "strategy": "从需求到选定供应商的 8 步计划，新手也适用。"
+    },
+    "tabs": {
+      "matches": "供应商匹配",
+      "prices": "价格比较",
+      "materials": "材料情报",
+      "strategy": "采购策略"
+    },
+    "empty": {
+      "matches": "请提问查找供应商，例如“帮我找加利福尼亚州的铝材供应商”，匹配结果会显示在这里，并附上 Suplymate 能从各条收录信息中找到依据的理由。",
+      "prices": "请询问价格，例如“比较一下钢和铝的价格”，即可查看附有来源的比较表。",
+      "materials": "请询问某种材料，例如“6061 和 7075 铝合金对比”，即可了解性能、牌号和替代材料。",
+      "strategy": "请要求制定计划，例如“我正在创办一家制造公司”，即可获得 8 步采购策略。"
+    },
+    "view": {
+      "supplier_matches": "查看供应商匹配",
+      "request_matches": "按物品查看供应商",
+      "material_intel": "查看材料情报",
+      "price_comparison": "查看价格比较",
+      "sourcing_plan": "查看采购计划"
+    },
+    "workflowLabel": "采购流程",
+    "workflow": {
+      "requirement": "需求",
+      "material": "确定材料",
+      "discovery": "查找供应商",
+      "price": "价格比较",
+      "delivery": "交付比较",
+      "matching": "供应商匹配",
+      "contact": "联系供应商"
+    },
+    "newConversation": "新对话",
+    "searching": "正在搜索已收录的供应商…",
+    "comparing": "正在比较选项…",
+    "working": "正在处理…",
+    "questionsLeft": "本月 AI 提问剩余 {remaining}/{limit} 次",
+    "upgrade": "升级",
+    "guestLeft": "{count, plural, other {访客模式 · 剩余 # 次免费提问}}",
+    "guestSignIn": "登录以保存对话",
+    "verifyNote": "Mate 使用 Suplymate 的供应商和价格数据。重要决策请自行核实。",
+    "signIn": "登录",
+    "signInTitle": "登录后咨询 Mate",
+    "signInBody": "免费账户包含 AI 提问、供应商匹配和材料情报。",
+    "guestLimitTitle": "您的 3 次免费提问已用完，登录后可继续咨询 Mate",
+    "guestLimitBody": "免费账户每月包含 {count} 次 AI 提问，以及对话保存、供应商匹配和材料情报。",
+    "quotaTitle": "您本月的 {count} 次 AI 提问已用完",
+    "quotaTitleUnknown": "您的 AI 提问次数已达上限",
+    "quotaBody": "Basic 每月包含 {count} 次提问；Pro 和 Enterprise 不限次数。",
+    "retry": "重试",
+    "somethingWrong": "出现错误。",
+    "removeFile": "移除 {name}",
+    "attach": "附上零件清单",
+    "ask": "咨询 Mate",
+    "stop": "停止",
+    "engine": {
+      "openai": "实时 AI + Suplymate 数据",
+      "demo": "演示文本 · 真实数据",
+      "fallback": "AI 离线 · 真实数据",
+      "connecting": "正在连接…"
+    },
+    "workspace": "工作区",
+    "materialsLink": "材料",
+    "getStarted": "开始使用",
+    "shortlisted": "从 {total} 家收录供应商中筛选出 {count} 家",
+    "verified": "已验证",
+    "listed": "已收录",
+    "why": "理由",
+    "moq": "MOQ {value}",
+    "quoteOnRequest": "价格需询价",
+    "profile": "资料",
+    "contact": "联系",
+    "listingCompleteness": "收录信息完整度",
+    "notAvailable": "暂无",
+    "table": {
+      "material": "材料",
+      "price": "价格",
+      "day": "24 小时",
+      "month": "30 天",
+      "signal": "信号",
+      "source": "来源",
+      "reference": "参考",
+      "monthlyOnly": "月度基准价，无每日报价",
+      "referenceNote": "标为“参考”的行是指示性的初始数据序列，并非实时报价。"
+    },
+    "request": {
+      "checked": "{count, plural, other {已将 # 项物品与 {total} 家收录供应商进行比对}}",
+      "deliverTo": "送至 {place}",
+      "deadline": "截止日期：{date}",
+      "combined": "可为多项物品报价",
+      "items": "物品 {list}",
+      "none": "目前还没有供应此物品的收录供应商。"
+    },
+    "planTitle": "AI 采购计划",
+    "plan": {
+      "requirements": {
+        "title": "明确需求",
+        "detail": "写明零件或材料需要实现的功能、{quantity}、目标交货日期{where}，以及必须具备的认证（例如 ISO 9001、CE、食品接触）。需求含糊，报价也会含糊。"
+      },
+      "yourQuantity": "您的数量和再订购频率",
+      "whereTo": "（送至 {place}）",
+      "anyMaterial": "您需要的材料或零部件",
+      "materials": {
+        "title": "确定材料",
+        "detail": "您提到了：{materials}。常用牌号：{grades}。值得询价的替代材料：{alternatives}。",
+        "detailUnknown": "先选择材料大类（金属、建筑、包装、零部件…），再确定具体牌号或规格。可使用“材料情报”比较性能和典型用途。",
+        "askGrade": "向供应商询问标准牌号",
+        "action": "打开材料页面"
+      },
+      "suppliers": {
+        "title": "查找供应商",
+        "detail": "{count, plural, other {Suplymate 找到 # 家与{materials}相关的收录供应商。}}筛选出 3–5 家，并查看其资料、认证和评价。",
+        "detailNone": "在目录中搜索{materials}{where}，并筛选出 3–5 家供应商。优先选择已验证的资料，以及有真实照片和认证的供应商。",
+        "action": "浏览供应商"
+      },
+      "prices": {
+        "title": "比较价格",
+        "detail": "请每家入选供应商按相同的规格和贸易术语（例如 FOB 或 CIF）报价，这样报价才有可比性。关注材料价格图表，了解市场是在上涨还是下跌。",
+        "action": "价格图表"
+      },
+      "delivery": {
+        "title": "比较交付",
+        "detail": "比较各家标明的交期、运输路线{where}和 MOQ。单价较低但交期长达 12 周的方案，算上缺货损失后往往更贵。"
+      },
+      "contact": {
+        "title": "联系供应商",
+        "detail": "从供应商资料页发起对话。询问 MOQ 是否可协商、样品、付款条件，以及由谁负责质量检验。"
+      },
+      "quotes": {
+        "title": "索取报价",
+        "detail": "向入选供应商发送一份结构清晰的询价，写明数量、规格、目的地和截止日期。Suplymate 会将所有报价集中在一处，方便比较。",
+        "action": "我的询价"
+      },
+      "select": {
+        "title": "选定供应商",
+        "detail": "综合权衡价格、交期、质量证明和信任度，不要只看价格。首次批量下单前先订购付费样品，并以书面形式商定条款。"
+      }
+    },
+    "reply": {
+      "foundInFile": "{count, plural, other {我在 {file} 中找到了 # 项物品。}}",
+      "foundInRequest": "{count, plural, other {我在您的需求中找到了 # 项物品。}}",
+      "allMatched": "所有物品在 Suplymate 上都有匹配的供应商。",
+      "oneMatched": "该物品在 Suplymate 上有匹配的供应商。",
+      "someMatched": "{count, plural, other {其中 # 项在 Suplymate 上有匹配的供应商。}}",
+      "noSupplier": "暂无收录供应商",
+      "best": "{supplier} 看来可以为其中 {count} 项物品（{list}）报价，这样您或许不必分开下单。",
+      "noted": "我还记下了：{terms}。",
+      "deliveryTo": "送至 {place}",
+      "deadline": "截止日期 {date}",
+      "incomplete": "清单过长，我无法一次处理完，或者有些行不够清楚。请检查是否有遗漏的物品，并单独发送。",
+      "check": "请将此清单与您的原件核对。供应商不会在这里公布确切的尺寸、库存或价格，请在联系时确认。",
+      "noItems": "我已读取您的文件，但没有找到可采购的产品。每行写一个产品，并注明材料、尺寸和数量，Mate 的效果最好。您也可以直接在这里输入清单。",
+      "itemCount": "{count, plural, other {# 项物品}}",
+      "offline": "我现在无法给出完整的回答。卡片中显示了我在 Suplymate 数据中找到的内容。请稍后重试。"
+    },
+    "known": {
+      "ratedReviews": "评分 {rating}/5，基于 {count} 条公开评价",
+      "rated": "评分 {rating}/5",
+      "noRating": "暂无公开评分",
+      "completeness": "收录信息完整度 {score}/100",
+      "basedIn": "位于 {place}",
+      "shipsTo": "可发货至 {place}",
+      "sameRegion": "同一地区（{region}）",
+      "notLocated": "不在 {place}，收录信息也未注明可发货至该地",
+      "noLeadTime": "未公布交期，请在询价时确认",
+      "noPricing": "无公开价格，请询价",
+      "notMentioned": "此收录信息未提及{materials}，请先询问",
+      "descriptionOnly": "仅在描述中提及{materials}，请确认对方是否供应",
+      "lists": "收录产品包括 {product}",
+      "matches": "匹配：{terms}",
+      "tooFastFiles": "您发送文件过于频繁。请等待 {seconds} 秒后重试。",
+      "tooFast": "您发送消息过于频繁。请等待 {seconds} 秒后重试。",
+      "fileTooLarge": "文件过大。上限为 4 MB。",
+      "fileTooLong": "文件内容过长，无法读取。请发送较短的清单。",
+      "fileEmpty": "此文件为空。",
+      "pdfScan": "此 PDF 是扫描件，没有可读取的文字。请以照片（JPG 或 PNG）或 Excel 形式发送。",
+      "unsupported": "Mate 可以读取 Excel (.xlsx)、CSV、PDF、Word (.docx)、文本文件和照片（JPG、PNG、WebP）。",
+      "oldOffice": "这是旧版 Office 文件。请另存为 .xlsx 或 .docx 后重试。",
+      "fileDamaged": "Mate 无法打开此文件。文件可能已损坏或受密码保护。",
+      "fileNoText": "Mate 在此文件中没有找到任何文字。",
+      "photoUnreadable": "Mate 无法识别这张照片。请换一张更清晰的图片，或以 Excel、PDF 或文本形式发送清单。",
+      "invalid": "请求无效。",
+      "messageRequired": "请输入消息。",
+      "messageTooLong": "消息过长（最多 {max} 个字符）。",
+      "unavailable": "助手暂时不可用。请稍后重试。"
+    }
+  },
+  "materialsPage": {
+    "signals": {
+      "buy": {
+        "label": "立即购买",
+        "reason": "近期趋势和动量指标显示，相对于过去 12 个月，价格可能接近阶段性低点。这不构成交易建议。"
+      },
+      "wait": {
+        "label": "等待",
+        "reason": "波动或上行动能显示，等待可能会降低近期的采购风险。请结合您自己的采购策略确认。"
+      },
+      "monitor": {
+        "label": "关注",
+        "reason": "信号不一，下大额订单前请每周跟踪。"
+      }
+    },
+    "sourceSeed": "参考序列（非实时价格）",
+    "sourceProvider": "价格提供方：{provider}",
+    "liveFrom": "实时数据来自 {provider}",
+    "providerError": "提供方错误：{error}",
+    "chartLabel": "{name}价格图表：{count} 个月内变动 {change}%",
+    "askQuestion": "请介绍一下{name}：性能、牌号、替代材料和价格考量。",
+    "alert": {
+      "title": "价格提醒",
+      "savedNote": "创建后保存到您的账户。",
+      "signInNote": "登录后可将提醒保存到您的账户。",
+      "material": "材料",
+      "target": "目标价格",
+      "targetExample": "例如 600",
+      "notification": "通知方式",
+      "email": "邮件",
+      "sms": "短信",
+      "mobile": "手机号码",
+      "countryCode": "请包含国家/地区代码。",
+      "create": "创建提醒",
+      "saving": "正在保存…",
+      "signIn": "登录",
+      "signInFirst": "请登录，以便将价格提醒保存到您的账户。",
+      "failed": "无法创建提醒，请重试。",
+      "saved": "提醒已保存",
+      "reachedEmail": "{material}已达到您的目标价格，我们刚刚向 {contact} 发送了一封邮件。",
+      "reachedSms": "{material}已达到您的目标价格，我们刚刚向 {contact} 发送了一条短信。",
+      "confirmEmail": "我们已向 {contact} 发送确认邮件。当{material}达到您的目标价格时，您会再收到一封。",
+      "confirmSms": "我们已向 {contact} 发送确认短信。当{material}达到您的目标价格时，您会再收到一条。",
+      "dashboard": "查看仪表板",
+      "another": "再创建一个提醒",
+      "needsPlan": "价格提醒需要 Basic、Pro 或 Enterprise 方案。",
+      "badPhone": "请输入带国家/地区代码的手机号码，例如 +212 6 12 34 56 78。",
+      "badEmail": "请输入有效的邮箱地址。",
+      "unreachable": "该手机号码无法接收短信。请检查国家/地区代码。",
+      "smsUnavailable": "短信提醒暂不可用。请改用邮件。",
+      "emailUnavailable": "邮件提醒暂不可用。请改用短信。"
+    }
   }
 }

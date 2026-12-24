@@ -1,17 +1,19 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { WORKFLOW_STAGES, type WorkflowStageId } from "@/lib/ai/sourcing-plan";
 import { Check } from "lucide-react";
 
 export default function WorkflowStrip({ stage }: { stage: WorkflowStageId | null }) {
-  const activeIdx = stage ? WORKFLOW_STAGES.findIndex((s) => s.id === stage) : -1;
+  const t = useTranslations("mateWorkspace");
+  const activeIdx = stage ? WORKFLOW_STAGES.indexOf(stage) : -1;
   return (
-    <ol className="flex items-center gap-1 overflow-x-auto pb-1 text-[11px]" aria-label="Sourcing workflow">
+    <ol className="flex items-center gap-1 overflow-x-auto pb-1 text-[11px]" aria-label={t("workflowLabel")}>
       {WORKFLOW_STAGES.map((s, i) => {
         const done = i < activeIdx;
         const active = i === activeIdx;
         return (
-          <li key={s.id} className="flex shrink-0 items-center gap-1">
+          <li key={s} className="flex shrink-0 items-center gap-1">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition-colors ${
                 active
@@ -26,7 +28,7 @@ export default function WorkflowStrip({ stage }: { stage: WorkflowStageId | null
               ) : (
                 <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-sky-300" : "bg-white/25"}`} />
               )}
-              {s.label}
+              {t(`workflow.${s}`)}
             </span>
             {i < WORKFLOW_STAGES.length - 1 && <span className="h-px w-3 bg-white/15" aria-hidden />}
           </li>

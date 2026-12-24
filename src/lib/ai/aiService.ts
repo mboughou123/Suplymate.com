@@ -19,6 +19,7 @@ import { parseRequirement, type ParsedRequirement } from "@/lib/ai/requirement-p
 import { matchSuppliers, type SupplierMatch } from "@/lib/ai/supplier-matching";
 import type { Attachment } from "@/lib/ai/attachment";
 import { listInMessage, matchRequest, readRequest, requestReply, type ClientRequest, type RequestBlock } from "@/lib/ai/request-list";
+import { loadMateCopy, localizeAnswer, type MateCopy } from "@/lib/ai/mate-copy";
 import { buildSourcingPlan, stageForIntent, type PlanStep, type WorkflowStageId } from "@/lib/ai/sourcing-plan";
 
 export const MAX_MESSAGE_LENGTH = 2000;
@@ -164,10 +165,14 @@ export type AssistantInput = {
   message: string;
   history: { role: "user" | "assistant"; content: string }[];
   attachment?: Attachment | null;
+  /** Language of the page. */
+  locale?: string;
+  /** English version of a suggested question, which the parser reads best. */
+  parseAs?: string;
 };
 
 /** Gather grounded blocks for a requirement. Never throws. */
-export async function gatherBlocks(req: ParsedRequirement): Promise<{ blocks: AiBlock[]; matches: SupplierMatch[] }> {
+export async function gatherBlocks(req: ParsedRequirement, copy: MateCopy): Promise<{ blocks: AiBlock[]; matches: SupplierMatch[] }> {
   const blocks: AiBlock[] = [];
   let matches: SupplierMatch[] = [];
 
@@ -217,7 +222,7 @@ export async function gatherBlocks(req: ParsedRequirement): Promise<{ blocks: Ai
   }
 
   if (req.intent === "sourcing_plan" || req.beginner) {
-    blocks.push({ type: "sourcing_plan", steps: buildSourcingPlan(req, matches.length) });
+    blocks.push({ type: "sourcing_plan", steps: buildSourcingPlan(req, matches.length, copy) });
   }
 
   return { blocks, matches };
@@ -364,12 +369,12 @@ export function engineStatus(): EngineStatus {
 }
 
 /** A list of items: suppliers per item instead of one shortlist for everything. */
-async function answerRequest(request: ClientRequest, fileName: string | null): Promise<AiResponse> {
+async function answerRequest(request: ClientRequest, fileName: string | null, { t }: MateCopy): Promise<AiResponse> {
   const suppliers = await getSuppliersFromDb().catch(() => []);
   const block = matchRequest(suppliers, request, fileName);
   const { engine, engineNote } = engineStatus();
   return {
-    reply: requestReply(block),
+    reply: requestReply(block, t),
     source: engine,
     engineNote,
     state: "searching",
@@ -378,7 +383,7 @@ async function answerRequest(request: ClientRequest, fileName: string | null): P
       intent: "find_suppliers",
       materials: [],
       industries: [],
-      quantity: `${request.items.length} items`,
+      quantity: t("reply.itemCount", { count: request.items.length }),
       location: request.destination ?? request.sourceCountry,
       beginner: false,
     },
@@ -386,20 +391,22 @@ async function answerRequest(request: ClientRequest, fileName: string | null): P
   };
 }
 
-const NO_ITEMS_REPLY =
-  "I read your file but couldn't find any products to source in it. Mate works best with one product per line, with its material, size and quantity. You can also type the list here.";
-
 export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
+  const copy = await loadMateCopy(input.locale);
+  return localizeAnswer(await answer(input, copy), copy);
+}
+
+async function answer(input: AssistantInput, copy: MateCopy): Promise<AiResponse> {
   if (input.attachment) {
     const request = await readRequest(input.attachment, input.message);
-    const answer = await answerRequest(request, input.attachment.name);
-    return request.items.length ? answer : { ...answer, reply: NO_ITEMS_REPLY, blocks: [], stage: "requirement", state: "listening" };
+    const found = await answerRequest(request, input.attachment.name, copy);
+    return request.items.length ? found : { ...found, reply: copy.t("reply.noItems"), blocks: [], stage: "requirement", state: "listening" };
   }
   const list = listInMessage(input.message);
-  if (list) return answerRequest(list, null);
+  if (list) return answerRequest(list, null, copy);
 
-  const req = parseRequirement(input.message);
-  const { blocks, matches } = await gatherBlocks(req);
+  const req = parseRequirement(input.parseAs ?? input.message);
+  const { blocks, matches } = await gatherBlocks(req, copy);
   const stage = stageForIntent(req, matches.length > 0);
   const requirement: RequirementSummary = {
     intent: req.intent,
@@ -421,6 +428,12 @@ export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
     role: "system",
     content: `SUPLYMATE DATA\n${grounded || "No matching supplier or material records for this request."}\n\nPARSED REQUIREMENT: intent=${req.intent}; materials=${requirement.materials.join(", ") || "none"}; quantity=${requirement.quantity ?? "n/a"}; location=${requirement.location ?? "n/a"}; country=${req.country ?? "n/a"}; beginner=${req.beginner}.`,
   });
+  if (copy.locale !== "en") {
+    messages.push({
+      role: "system",
+      content: `The page is in ${copy.language}. Answer in the language of the user's last message; if that is unclear, answer in ${copy.language}. Translate the supplier notes and material facts you use, but keep company names, grades and codes as written.`,
+    });
+  }
   for (const m of input.history.slice(-MAX_HISTORY_MESSAGES)) {
     messages.push({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) });
   }
@@ -439,7 +452,7 @@ export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
     const note = describeOpenAiError(err);
     lastOpenAiFailure = { note, at: new Date() };
     return {
-      reply: `${composeDemoReply(req, blocks)}\n\n(Live AI narrative unavailable right now — this answer was composed from Suplymate data only.)`,
+      reply: copy.locale !== "en" ? copy.t("reply.offline") : `${composeDemoReply(req, blocks)}\n\n(Live AI narrative unavailable right now — this answer was composed from Suplymate data only.)`,
       source: "fallback",
       engineNote: note,
       ...base,

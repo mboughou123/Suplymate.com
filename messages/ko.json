@@ -938,16 +938,16 @@
     "ctaFree": "무료로 시작하기",
     "ctaTrial": "3일 무료 체험 시작",
     "ctaSales": "영업팀에 문의",
-    "ctaCurrent": "Your current plan",
+    "ctaCurrent": "현재 요금제",
     "compareTitle": "포함된 기능",
     "faqTitle": "질문",
     "faq1q": "{days}일 체험 후에는 어떻게 되나요?",
     "faq1a": "Pro와 Basic 연간(연 {yearly})은 {days}일 무료 체험으로 시작합니다. 체험이 끝나기 전에 해지하지 않으면 선택한 요금제 금액이 카드로 청구됩니다. 어느 경우든 저장한 내용은 그대로 유지됩니다.",
-    "faq2q": "Is the Free plan really free?",
+    "faq2q": "Free 요금제는 정말 무료인가요?",
     "faq2a": "네. 카드 등록 없이 공급업체 둘러보기(카테고리당 5곳), 기본 공급업체 소개 보기, 3개월 가격 차트 확인, 공급업체 최대 5곳 저장, Mate에게 월 5회 질문이 가능합니다.",
-    "faq3q": "Can I switch plans?",
-    "faq3a": "Any time from Settings → Subscription. Upgrades apply immediately; downgrades apply at the end of the billing period.",
-    "faq4q": "Do you offer team or enterprise pricing?",
+    "faq3q": "요금제를 변경할 수 있나요?",
+    "faq3a": "설정 → 구독에서 언제든지 변경할 수 있습니다. 업그레이드는 즉시 적용되고, 다운그레이드는 결제 기간이 끝날 때 적용됩니다.",
+    "faq4q": "팀 또는 기업용 요금제가 있나요?",
     "faq4a": "Enterprise는 월 $94.95(연간 결제 시 10% 할인)이며 다중 사용자, 구매 워크플로, API 액세스, 맞춤형 AI 지식을 제공합니다. 이 페이지 또는 설정 → 구독에서 가입하세요.",
     "billingPeriod": "결제 주기",
     "billingMonthly": "월간",
@@ -2193,5 +2193,354 @@
     "thinking": "생각 중",
     "error": "문제가 발생했습니다. 다시 시도하세요.",
     "note": "답변은 Suplymate의 자체 페이지를 바탕으로 합니다. 자재를 소싱하려면 Mate에게 물어보세요."
+  },
+  "plans": {
+    "free": {
+      "audience": "Suplymate를 둘러보는 사용자를 위한 요금제입니다.",
+      "description": "결제하기 전에 AI 기반 소싱의 가치를 확인해 보세요.",
+      "features": {
+        "browse": "공급업체 둘러보기",
+        "results": "카테고리당 공급업체 및 제품 결과 {results}개",
+        "intro": "기본 공급업체 소개",
+        "questions": "월 AI 질문 {questions}회",
+        "saved": "공급업체 최대 {saved}곳 저장",
+        "charts": "{months}개월 가격 차트",
+        "message": "Suplymate에서 공급업체에 메시지 보내기"
+      }
+    },
+    "basic": {
+      "audience": "정기적으로 소싱하는 개인 구매자를 위한 요금제입니다.",
+      "description": "무제한 둘러보기와 공급업체 전체 연락처를 제공합니다.",
+      "features": {
+        "browse": "공급업체 및 제품 무제한 둘러보기",
+        "contacts": "공급업체 정보 열람: 전화, 이메일, 웹사이트",
+        "questions": "월 AI 질문 {questions}회",
+        "charts": "{months}개월 가격 차트 데이터",
+        "saved": "공급업체 저장 무제한",
+        "alerts": "가격 알림",
+        "message": "공급업체 메시지 및 견적 요청",
+        "comparisons": "공급업체 비교"
+      }
+    },
+    "premium": {
+      "audience": "여러 카테고리에서 소싱하는 팀을 위한 요금제입니다.",
+      "description": "모든 기능 이용 가능: 무제한 AI, 전체 가격 기록 및 분석.",
+      "features": {
+        "inherits": "Basic의 모든 기능",
+        "questions": "AI 질문 무제한",
+        "history": "전체 가격 기록 및 분석",
+        "matching": "고급 공급업체 매칭",
+        "quotes": "견적 비교",
+        "reports": "소싱 보고서 내보내기",
+        "team": "팀 워크스페이스",
+        "support": "우선 지원"
+      }
+    },
+    "enterprise": {
+      "audience": "구매 조직을 위한 요금제입니다.",
+      "description": "다중 사용자 구매 워크플로, API 액세스, 맞춤형 AI 지식을 제공합니다.",
+      "features": {
+        "inherits": "Pro의 모든 기능",
+        "users": "다중 사용자 및 팀 관리",
+        "workflows": "구매 워크플로",
+        "api": "API 액세스",
+        "knowledge": "맞춤형 AI 지식",
+        "integrations": "맞춤형 공급업체 연동",
+        "security": "엔터프라이즈급 보안",
+        "support": "전담 지원"
+      }
+    },
+    "compare": {
+      "rows": {
+        "browsing": "공급업체 및 제품 둘러보기",
+        "contacts": "공급업체 전화, 이메일, 웹사이트",
+        "questions": "AI 질문(Mate)",
+        "saved": "저장한 공급업체",
+        "history": "가격 차트 기록",
+        "alerts": "가격 알림",
+        "messaging": "공급업체 메시지 및 견적 요청",
+        "quotes": "견적 비교 및 보고서",
+        "users": "사용자",
+        "support": "지원"
+      },
+      "perCategory": "카테고리당 {count}개",
+      "perMonth": "월 {count}회",
+      "upTo": "최대 {count}",
+      "months": "{count}개월",
+      "unlimited": "무제한",
+      "unlimitedKnowledge": "무제한 + 맞춤형 지식",
+      "locked": "잠김",
+      "unlocked": "열람 가능",
+      "fullHistory": "전체 기록",
+      "included": "포함",
+      "includedApi": "포함 + API",
+      "workflows": "워크플로",
+      "teamWorkspaces": "팀 워크스페이스",
+      "multipleUsers": "다중 사용자 + 팀 관리",
+      "community": "커뮤니티",
+      "email": "이메일",
+      "priority": "우선 지원",
+      "dedicated": "전담 지원"
+    }
+  },
+  "mateWorkspace": {
+    "online": "온라인",
+    "eyebrow": "AI 소싱 전문가 Mate를 만나 보세요",
+    "titleStart": "더 스마트한 소싱,",
+    "titleAccent": "AI와 함께.",
+    "subtitle": "산업 소싱에 맞춰 학습된 AI로 공급업체를 찾고, 가격을 비교하고, 자재를 이해하고, 더 나은 구매 결정을 내리세요.",
+    "placeholder": "필요한 것을 설명하거나 부품 목록을 첨부하세요…",
+    "followUp": "추가로 질문하기…",
+    "attachHint": "부품 목록이 있으신가요? Excel, CSV, PDF, Word 또는 사진으로 첨부하세요. Suplymate는 파일을 보관하지 않습니다.",
+    "examples": {
+      "aluminum": "캘리포니아에 있는 알루미늄 공급업체를 찾아 주세요.",
+      "steel": "샌디에이고로 납품받을 강철 10톤이 필요해요.",
+      "grades": "6061과 7075 알루미늄은 어떤 차이가 있나요?",
+      "house": "집을 지으려고 해요. 어떤 자재가 필요한가요?",
+      "prices": "강철, 알루미늄, 스테인리스강 가격을 비교해 주세요.",
+      "startup": "제조 회사를 창업하려고 해요. 어떤 공급업체를 찾아야 하나요?"
+    },
+    "capabilities": {
+      "matches": "실제 등재된 공급업체를 가격, 납기, 품질, 위치, 신뢰도로 평가하고 그 이유까지 보여 드립니다.",
+      "prices": "카탈로그 자재 가격을 나란히 비교하고, 모든 행에 출처를 표시합니다.",
+      "materials": "특성, 등급, 대체 자재, 가격 변동 요인, 제조 참고 사항.",
+      "strategy": "요구 사항 정의부터 공급업체 선정까지 8단계 계획. 초보자에게도 적합합니다."
+    },
+    "tabs": {
+      "matches": "공급업체 매칭",
+      "prices": "가격 비교",
+      "materials": "자재 인텔리전스",
+      "strategy": "소싱 전략"
+    },
+    "empty": {
+      "matches": "공급업체를 물어보세요. 예: “캘리포니아에 있는 알루미늄 공급업체를 찾아 주세요”. 매칭 결과와 함께 각 등재 정보로 뒷받침되는 이유가 여기에 표시됩니다.",
+      "prices": "가격을 물어보세요. 예: “강철과 알루미늄 가격을 비교해 주세요”. 출처가 표시된 비교표를 볼 수 있습니다.",
+      "materials": "자재에 대해 물어보세요. 예: “6061과 7075 알루미늄 비교해 주세요”. 특성, 등급, 대체 자재를 볼 수 있습니다.",
+      "strategy": "계획을 요청하세요. 예: “제조 회사를 창업하려고 해요”. 8단계 소싱 전략을 받을 수 있습니다."
+    },
+    "view": {
+      "supplier_matches": "공급업체 매칭 보기",
+      "request_matches": "품목별 공급업체 보기",
+      "material_intel": "자재 인텔리전스 보기",
+      "price_comparison": "가격 비교 보기",
+      "sourcing_plan": "소싱 계획 보기"
+    },
+    "workflowLabel": "소싱 워크플로",
+    "workflow": {
+      "requirement": "요구 사항",
+      "material": "자재 파악",
+      "discovery": "공급업체 탐색",
+      "price": "가격 비교",
+      "delivery": "납기 비교",
+      "matching": "공급업체 매칭",
+      "contact": "공급업체에 문의"
+    },
+    "newConversation": "새 대화",
+    "searching": "등재된 공급업체 검색 중…",
+    "comparing": "옵션 비교 중…",
+    "working": "처리 중…",
+    "questionsLeft": "이번 달 AI 질문 {limit}회 중 {remaining}회 남음",
+    "upgrade": "업그레이드",
+    "guestLeft": "{count, plural, other {게스트 모드 · 무료 질문 #회 남음}}",
+    "guestSignIn": "로그인하고 대화 저장하기",
+    "verifyNote": "Mate는 공급업체와 가격에 Suplymate 데이터를 사용합니다. 중요한 결정은 직접 확인하세요.",
+    "signIn": "로그인",
+    "signInTitle": "로그인하고 Mate에게 질문하세요",
+    "signInBody": "무료 계정에는 AI 질문, 공급업체 매칭, 자재 인텔리전스가 포함됩니다.",
+    "guestLimitTitle": "무료 질문 3회를 모두 사용했습니다. 로그인하면 Mate에게 계속 질문할 수 있습니다",
+    "guestLimitBody": "무료 계정에는 월 AI 질문 {count}회, 대화 저장, 공급업체 매칭, 자재 인텔리전스가 포함됩니다.",
+    "quotaTitle": "이번 달 AI 질문 {count}회를 모두 사용했습니다",
+    "quotaTitleUnknown": "AI 질문 한도에 도달했습니다",
+    "quotaBody": "Basic에는 월 {count}회의 질문이 포함되며, Pro와 Enterprise는 무제한입니다.",
+    "retry": "다시 시도",
+    "somethingWrong": "문제가 발생했습니다.",
+    "removeFile": "{name} 제거",
+    "attach": "부품 목록 첨부",
+    "ask": "Mate에게 질문",
+    "stop": "중지",
+    "engine": {
+      "openai": "실시간 AI + Suplymate 데이터",
+      "demo": "데모 설명 · 실제 데이터",
+      "fallback": "AI 오프라인 · 실제 데이터",
+      "connecting": "연결 중…"
+    },
+    "workspace": "워크스페이스",
+    "materialsLink": "자재",
+    "getStarted": "시작하기",
+    "shortlisted": "등재된 공급업체 {total}곳 중 {count}곳 선별",
+    "verified": "인증됨",
+    "listed": "등재됨",
+    "why": "선정 이유",
+    "moq": "MOQ {value}",
+    "quoteOnRequest": "요청 시 견적 제공",
+    "profile": "프로필",
+    "contact": "문의",
+    "listingCompleteness": "등재 정보 완성도",
+    "notAvailable": "없음",
+    "table": {
+      "material": "자재",
+      "price": "가격",
+      "day": "24시간",
+      "month": "30일",
+      "signal": "신호",
+      "source": "출처",
+      "reference": "참고",
+      "monthlyOnly": "월간 벤치마크 — 일일 시세 없음",
+      "referenceNote": "“참고” 행은 실시간 시세가 아닌 참고용 시드 데이터입니다."
+    },
+    "request": {
+      "checked": "{count, plural, other {품목 #개를 등재된 공급업체 {total}곳과 대조함}}",
+      "deliverTo": "납품지: {place}",
+      "deadline": "기한: {date}",
+      "combined": "여러 품목 견적 가능",
+      "items": "품목 {list}",
+      "none": "이 품목에 해당하는 등재된 공급업체가 아직 없습니다."
+    },
+    "planTitle": "AI 소싱 계획",
+    "plan": {
+      "requirements": {
+        "title": "요구 사항 정의",
+        "detail": "부품이나 자재에 필요한 기능, {quantity}, 목표 납품일{where}, 필수 인증(예: ISO 9001, CE, 식품 접촉용)을 적어 두세요. 요구 사항이 모호하면 견적도 모호해집니다."
+      },
+      "yourQuantity": "필요 수량과 재주문 주기",
+      "whereTo": "(납품지: {place})",
+      "anyMaterial": "필요한 자재 또는 부품",
+      "materials": {
+        "title": "자재 파악",
+        "detail": "언급하신 자재: {materials}. 일반 등급: {grades}. 견적을 받아 볼 만한 대체 자재: {alternatives}.",
+        "detailUnknown": "먼저 자재군(금속, 건설, 포장, 부품 등)을 고른 다음 정확한 등급이나 사양을 정하세요. 자재 인텔리전스에서 특성과 일반적인 용도를 비교할 수 있습니다.",
+        "askGrade": "표준 등급은 공급업체에 문의",
+        "action": "자재 열기"
+      },
+      "suppliers": {
+        "title": "공급업체 찾기",
+        "detail": "{count, plural, other {Suplymate에서 {materials} 관련 등재 공급업체 #곳을 찾았습니다.}} 3~5곳을 선별해 프로필, 인증서, 리뷰를 확인하세요.",
+        "detailNone": "디렉터리에서 다음 조건으로 검색해 공급업체 3~5곳을 선별하세요: {materials}{where}. 인증된 프로필과 실제 사진 및 인증서가 있는 업체를 우선하세요.",
+        "action": "공급업체 둘러보기"
+      },
+      "prices": {
+        "title": "가격 비교",
+        "detail": "견적을 비교할 수 있도록 선별한 모든 공급업체에 동일한 사양과 인코텀즈(예: FOB 또는 CIF)로 요청하세요. 자재 가격 차트를 보며 시장이 오르는지 내리는지 파악하세요.",
+        "action": "가격 차트"
+      },
+      "delivery": {
+        "title": "납기 비교",
+        "detail": "제시된 리드타임, 운송 경로{where}, MOQ를 비교하세요. 단가가 더 낮아도 리드타임이 12주라면 재고 부족 비용까지 고려할 때 오히려 더 비싼 경우가 많습니다."
+      },
+      "contact": {
+        "title": "공급업체에 문의",
+        "detail": "공급업체 프로필에서 대화를 시작하세요. MOQ 조정 가능 여부, 샘플, 결제 조건, 품질 검사 책임 주체를 문의하세요."
+      },
+      "quotes": {
+        "title": "견적 요청",
+        "detail": "수량, 사양, 목적지, 기한을 담은 체계적인 견적 요청 하나를 선별한 업체에 보내세요. Suplymate는 비교하기 쉽도록 모든 견적을 한곳에 보관합니다.",
+        "action": "내 견적 요청"
+      },
+      "select": {
+        "title": "공급업체 선정",
+        "detail": "가격만 보지 말고 리드타임, 품질 근거, 신뢰도를 함께 따져 보세요. 첫 대량 주문 전에 유상 샘플을 주문하고 조건을 서면으로 합의하세요."
+      }
+    },
+    "reply": {
+      "foundInFile": "{count, plural, other {{file}에서 품목 #개를 찾았습니다.}}",
+      "foundInRequest": "{count, plural, other {요청에서 품목 #개를 찾았습니다.}}",
+      "allMatched": "모든 품목에 맞는 공급업체가 Suplymate에 있습니다.",
+      "oneMatched": "이 품목에 맞는 공급업체가 Suplymate에 있습니다.",
+      "someMatched": "{count, plural, other {그중 #개 품목에 맞는 공급업체가 Suplymate에 있습니다.}}",
+      "noSupplier": "등재된 공급업체 아직 없음",
+      "best": "{supplier}에서 품목 {count}개({list})의 견적을 낼 수 있을 것으로 보입니다. 그러면 따로 주문하는 번거로움을 줄일 수 있습니다.",
+      "noted": "추가로 확인한 내용: {terms}.",
+      "deliveryTo": "납품지 {place}",
+      "deadline": "기한 {date}",
+      "incomplete": "목록이 한 번에 처리할 수 있는 양보다 길거나 일부 줄이 불분명했습니다. 빠진 품목이 있는지 확인하고 따로 보내 주세요.",
+      "check": "목록을 원본과 대조해 주세요. 공급업체는 이곳에 정확한 치수, 재고, 가격을 공개하지 않으므로 문의할 때 확인하세요.",
+      "noItems": "파일을 읽었지만 소싱할 제품을 찾지 못했습니다. 한 줄에 제품 하나씩 재질, 크기, 수량을 함께 적으면 Mate가 가장 잘 처리합니다. 목록을 여기에 직접 입력해도 됩니다.",
+      "itemCount": "{count, plural, other {품목 #개}}",
+      "offline": "지금은 전체 답변을 작성할 수 없습니다. 카드에는 Suplymate 데이터에서 찾은 내용이 표시됩니다. 잠시 후 다시 시도해 주세요."
+    },
+    "known": {
+      "ratedReviews": "공개 리뷰 {count}개 기준 평점 {rating}/5",
+      "rated": "평점 {rating}/5",
+      "noRating": "아직 공개 평점 없음",
+      "completeness": "등재 정보 완성도 {score}/100",
+      "basedIn": "소재지: {place}",
+      "shipsTo": "배송 가능 지역: {place}",
+      "sameRegion": "같은 지역({region})",
+      "notLocated": "소재지나 배송 가능 지역에 {place} 없음",
+      "noLeadTime": "리드타임 비공개 — 견적 요청 시 문의하세요",
+      "noPricing": "공개 가격 없음 — 견적을 요청하세요",
+      "notMentioned": "이 등재 정보에 {materials} 언급 없음 — 먼저 문의하세요",
+      "descriptionOnly": "{materials} 관련 내용은 설명에만 언급됨 — 공급 여부를 확인하세요",
+      "lists": "등재 품목: {product}",
+      "matches": "일치 항목: {terms}",
+      "tooFastFiles": "파일을 너무 빠르게 보내고 있습니다. {seconds}초 후에 다시 시도해 주세요.",
+      "tooFast": "메시지를 너무 빠르게 보내고 있습니다. {seconds}초 후에 다시 시도해 주세요.",
+      "fileTooLarge": "파일이 너무 큽니다. 최대 4 MB까지 가능합니다.",
+      "fileTooLong": "파일이 너무 커서 읽을 수 없습니다. 더 짧은 목록을 보내 주세요.",
+      "fileEmpty": "빈 파일입니다.",
+      "pdfScan": "이 PDF는 읽을 수 있는 텍스트가 없는 스캔본입니다. 사진(JPG 또는 PNG)이나 Excel로 보내 주세요.",
+      "unsupported": "Mate는 Excel(.xlsx), CSV, PDF, Word(.docx), 텍스트 파일, 사진(JPG, PNG, WebP)을 읽을 수 있습니다.",
+      "oldOffice": "이전 형식의 Office 파일입니다. .xlsx 또는 .docx로 저장한 후 다시 시도해 주세요.",
+      "fileDamaged": "Mate가 이 파일을 열 수 없습니다. 파일이 손상되었거나 암호로 보호되어 있을 수 있습니다.",
+      "fileNoText": "Mate가 이 파일에서 텍스트를 찾지 못했습니다.",
+      "photoUnreadable": "Mate가 이 사진을 읽을 수 없습니다. 더 선명한 사진을 사용하거나 목록을 Excel, PDF 또는 텍스트로 보내 주세요.",
+      "invalid": "잘못된 요청입니다.",
+      "messageRequired": "메시지를 입력해 주세요.",
+      "messageTooLong": "메시지가 너무 깁니다(최대 {max}자).",
+      "unavailable": "어시스턴트를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요."
+    }
+  },
+  "materialsPage": {
+    "signals": {
+      "buy": {
+        "label": "지금 구매",
+        "reason": "최근 추세와 모멘텀 지표에 따르면 가격이 지난 12개월 대비 국지적 저점에 가까울 수 있습니다. 이는 투자 조언이 아닙니다."
+      },
+      "wait": {
+        "label": "대기",
+        "reason": "변동성 또는 상승 모멘텀을 볼 때, 기다리면 단기 구매 위험이 줄어들 수 있습니다. 자체 소싱 전략에 비추어 확인하세요."
+      },
+      "monitor": {
+        "label": "관찰",
+        "reason": "신호가 엇갈립니다. 대량 주문을 확정하기 전에 매주 추이를 확인하세요."
+      }
+    },
+    "sourceSeed": "참고용 데이터(실시간 가격 아님)",
+    "sourceProvider": "가격 제공업체: {provider}",
+    "liveFrom": "{provider} 실시간 데이터",
+    "providerError": "제공업체 오류: {error}",
+    "chartLabel": "{name} 가격 차트: {count}개월간 {change}%",
+    "askQuestion": "{name}에 대해 알려 주세요: 특성, 등급, 대체 자재, 가격 고려 사항.",
+    "alert": {
+      "title": "가격 알림",
+      "savedNote": "생성하면 계정에 저장됩니다.",
+      "signInNote": "계정에 알림을 저장하려면 로그인하세요.",
+      "material": "자재",
+      "target": "목표 가격",
+      "targetExample": "예: 600",
+      "notification": "알림 방법",
+      "email": "이메일",
+      "sms": "SMS",
+      "mobile": "휴대전화 번호",
+      "countryCode": "국가 번호를 포함하세요.",
+      "create": "알림 만들기",
+      "saving": "저장 중…",
+      "signIn": "로그인",
+      "signInFirst": "계정에 가격 알림을 저장하려면 로그인하세요.",
+      "failed": "알림을 만들 수 없습니다. 다시 시도해 주세요.",
+      "saved": "알림이 저장되었습니다",
+      "reachedEmail": "{material} 가격이 이미 목표에 도달했습니다. 방금 {contact} 주소로 이메일을 보냈습니다.",
+      "reachedSms": "{material} 가격이 이미 목표에 도달했습니다. 방금 {contact} 번호로 문자 메시지를 보냈습니다.",
+      "confirmEmail": "확인을 위해 {contact} 주소로 이메일을 보냈습니다. {material} 가격이 목표에 도달하면 다시 보내 드립니다.",
+      "confirmSms": "확인을 위해 {contact} 번호로 문자 메시지를 보냈습니다. {material} 가격이 목표에 도달하면 다시 보내 드립니다.",
+      "dashboard": "대시보드 보기",
+      "another": "다른 알림 만들기",
+      "needsPlan": "가격 알림을 사용하려면 Basic, Pro 또는 Enterprise 요금제가 필요합니다.",
+      "badPhone": "국가 번호를 포함한 휴대전화 번호를 입력하세요. 예: +212 6 12 34 56 78.",
+      "badEmail": "올바른 이메일 주소를 입력하세요.",
+      "unreachable": "해당 전화번호로 메시지를 보낼 수 없습니다. 국가 번호를 확인하세요.",
+      "smsUnavailable": "SMS 알림은 아직 제공되지 않습니다. 대신 이메일을 이용해 주세요.",
+      "emailUnavailable": "이메일 알림은 아직 제공되지 않습니다. 대신 SMS를 이용해 주세요."
+    }
   }
 }

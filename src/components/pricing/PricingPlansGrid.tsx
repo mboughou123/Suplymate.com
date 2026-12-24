@@ -13,18 +13,20 @@ import {
   planPriceCents,
   trialDaysFor,
   type BillingInterval,
+  type PlanId,
 } from "@/lib/billing";
+import { planCopy } from "@/lib/plan-copy";
 import PlanCta from "@/components/pricing/PlanCta";
 import PlanPrice from "@/components/pricing/PlanPrice";
 import BillingIntervalToggle from "@/components/pricing/BillingIntervalToggle";
 
 type Props = { signedIn: boolean; introEligible: boolean };
 
-/** "Everything in Basic" is the heading of the list, not one of its items. */
-const INHERITS = /^Everything in (.+)$/;
+const INHERITS_FROM: Partial<Record<PlanId, string>> = { premium: "Basic", enterprise: "Pro" };
 
 export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
   const t = useTranslations("pricing");
+  const plans = useTranslations("plans");
   const [interval, setBillingInterval] = useState<BillingInterval>("month");
   const intro = formatUsdCents(introPriceCents());
 
@@ -32,7 +34,7 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
     <>
       <div className="flex flex-col items-center gap-4">
         <BillingIntervalToggle value={interval} onChange={setBillingInterval} />
-        <p className="inline-flex max-w-2xl items-start gap-2 rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-2.5 text-left text-sm text-neutral-800">
+        <p className="inline-flex max-w-2xl items-start gap-2 rounded-xl border border-neutral-200 bg-neutral-100 px-4 py-2.5 text-start text-sm text-neutral-800">
           <Clock className="mt-0.5 h-4 w-4 shrink-0 text-neutral-500" aria-hidden />
           <span>
             <strong className="font-semibold">{t("earlyBirdTitle")}</strong>{" "}
@@ -51,8 +53,10 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
           const offer = basicMonthly && introEligible;
           const featured = plan.id === "basic";
           const trialDays = trialDaysFor(plan.id, interval);
-          const inherits = plan.features[0].match(INHERITS)?.[1];
-          const features = inherits ? plan.features.slice(1) : plan.features;
+          const copy = planCopy(plans, plan.id);
+          // "Everything in Basic" is the heading of the list, not one of its items.
+          const inherits = INHERITS_FROM[plan.id];
+          const features = copy.features.filter((f) => f.key !== "inherits");
           const price = formatUsdCents(planPriceCents("basic", "month"));
           return (
             <article
@@ -72,7 +76,7 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
               </div>
               <h2 className="mt-2 text-xl font-medium text-neutral-900">{plan.name}</h2>
               <p className="mt-2 text-sm leading-relaxed text-neutral-500 md:min-h-[5.75rem]">
-                {plan.audience} {plan.description}
+                {copy.audience} {copy.description}
               </p>
               <div className="mt-6">
                 <PlanPrice plan={plan} interval={interval} introEligible={introEligible} />
@@ -107,11 +111,11 @@ export default function PricingPlansGrid({ signedIn, introEligible }: Props) {
                 )}
                 <ul className="space-y-3.5">
                   {features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm text-neutral-500">
+                    <li key={f.key} className="flex items-start gap-2.5 text-sm text-neutral-500">
                       <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white">
                         <Check className="h-2.5 w-2.5" strokeWidth={3.5} aria-hidden />
                       </span>
-                      {f}
+                      {f.text}
                     </li>
                   ))}
                 </ul>

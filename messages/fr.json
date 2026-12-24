@@ -1026,16 +1026,16 @@
     "ctaFree": "Commencer gratuitement",
     "ctaTrial": "Commencer l'essai gratuit de 3 jours",
     "ctaSales": "Contacter les ventes",
-    "ctaCurrent": "Your current plan",
+    "ctaCurrent": "Votre offre actuelle",
     "compareTitle": "Ce qui est inclus",
     "faqTitle": "Questions",
     "faq1q": "Que se passe-t-il après l’essai de {days} jours ?",
     "faq1a": "Pro et Basic annuel ({yearly}/an) commencent par un essai gratuit de {days} jours. Votre carte est ensuite débitée pour l’offre choisie, sauf si vous résiliez avant la fin de l’essai. Dans tous les cas, vous gardez tout ce que vous avez enregistré.",
-    "faq2q": "Is the Free plan really free?",
+    "faq2q": "L’offre Free est-elle vraiment gratuite ?",
     "faq2a": "Oui. Parcourez les fournisseurs (5 par catégorie), lisez leurs présentations de base, consultez 3 mois d'historique de prix, enregistrez jusqu'à 5 fournisseurs et posez 5 questions par mois à Mate, sans carte bancaire.",
-    "faq3q": "Can I switch plans?",
-    "faq3a": "Any time from Settings → Subscription. Upgrades apply immediately; downgrades apply at the end of the billing period.",
-    "faq4q": "Do you offer team or enterprise pricing?",
+    "faq3q": "Puis-je changer d’offre ?",
+    "faq3a": "À tout moment depuis Paramètres → Abonnement. Le passage à une offre supérieure est immédiat ; le passage à une offre inférieure prend effet à la fin de la période de facturation.",
+    "faq4q": "Proposez-vous des tarifs pour les équipes ou les entreprises ?",
     "faq4a": "Enterprise coûte $94.95/mois (ou 10 % de moins en facturation annuelle) et inclut plusieurs utilisateurs, des workflows d'achat, l'accès API et une base de connaissances IA personnalisée. Abonnez-vous depuis cette page ou via Paramètres → Abonnement.",
     "starter": "Starter",
     "starterPrice": "Gratuit",
@@ -2356,5 +2356,354 @@
     "thinking": "Réflexion en cours",
     "error": "Une erreur s’est produite. Veuillez réessayer.",
     "note": "Les réponses proviennent des pages de Suplymate. Pour trouver des matériaux, demandez à Mate."
+  },
+  "plans": {
+    "free": {
+      "audience": "Pour découvrir Suplymate.",
+      "description": "Comprenez l’intérêt du sourcing assisté par l’IA avant de payer.",
+      "features": {
+        "browse": "Parcourir les fournisseurs",
+        "results": "{results} résultats de fournisseurs et de produits par catégorie",
+        "intro": "Présentation de base des fournisseurs",
+        "questions": "{questions} questions à l’IA par mois",
+        "saved": "Jusqu’à {saved} fournisseurs enregistrés",
+        "charts": "{months} mois de graphiques de prix",
+        "message": "Messages aux fournisseurs sur Suplymate"
+      }
+    },
+    "basic": {
+      "audience": "Pour les acheteurs individuels qui sourcent régulièrement.",
+      "description": "Navigation illimitée et coordonnées complètes des fournisseurs.",
+      "features": {
+        "browse": "Navigation illimitée parmi les fournisseurs et les produits",
+        "contacts": "Accès aux coordonnées des fournisseurs : téléphone, e-mail et site web",
+        "questions": "{questions} questions à l’IA par mois",
+        "charts": "{months} mois de données de prix",
+        "saved": "Fournisseurs enregistrés illimités",
+        "alerts": "Alertes de prix",
+        "message": "Messagerie fournisseurs et demandes de devis",
+        "comparisons": "Comparaison de fournisseurs"
+      }
+    },
+    "premium": {
+      "audience": "Pour les équipes qui sourcent dans plusieurs catégories.",
+      "description": "Tout est débloqué : IA illimitée, historique de prix complet et analyses.",
+      "features": {
+        "inherits": "Tout ce qui est inclus dans Basic",
+        "questions": "Questions à l’IA illimitées",
+        "history": "Historique de prix complet et analyses",
+        "matching": "Mise en relation avancée avec les fournisseurs",
+        "quotes": "Comparaison de devis",
+        "reports": "Export de rapports de sourcing",
+        "team": "Espaces de travail d’équipe",
+        "support": "Support prioritaire"
+      }
+    },
+    "enterprise": {
+      "audience": "Pour les organisations d’achats.",
+      "description": "Workflows d’achat multi-utilisateurs, accès API et base de connaissances IA personnalisée.",
+      "features": {
+        "inherits": "Tout ce qui est inclus dans Pro",
+        "users": "Plusieurs utilisateurs et gestion d’équipe",
+        "workflows": "Workflows d’achat",
+        "api": "Accès API",
+        "knowledge": "Base de connaissances IA personnalisée",
+        "integrations": "Intégrations fournisseurs personnalisées",
+        "security": "Sécurité de niveau entreprise",
+        "support": "Support dédié"
+      }
+    },
+    "compare": {
+      "rows": {
+        "browsing": "Navigation fournisseurs et produits",
+        "contacts": "Téléphone, e-mail et site web des fournisseurs",
+        "questions": "Questions à l’IA (Mate)",
+        "saved": "Fournisseurs enregistrés",
+        "history": "Historique des graphiques de prix",
+        "alerts": "Alertes de prix",
+        "messaging": "Messagerie fournisseurs et demandes de devis",
+        "quotes": "Comparaison de devis et rapports",
+        "users": "Utilisateurs",
+        "support": "Support"
+      },
+      "perCategory": "{count} par catégorie",
+      "perMonth": "{count} / mois",
+      "upTo": "Jusqu’à {count}",
+      "months": "{count} mois",
+      "unlimited": "Illimité",
+      "unlimitedKnowledge": "Illimité + connaissances personnalisées",
+      "locked": "Verrouillé",
+      "unlocked": "Débloqué",
+      "fullHistory": "Historique complet",
+      "included": "Inclus",
+      "includedApi": "Inclus + API",
+      "workflows": "Workflows",
+      "teamWorkspaces": "Espaces de travail d’équipe",
+      "multipleUsers": "Plusieurs + gestion d’équipe",
+      "community": "Communauté",
+      "email": "E-mail",
+      "priority": "Prioritaire",
+      "dedicated": "Dédié"
+    }
+  },
+  "mateWorkspace": {
+    "online": "En ligne",
+    "eyebrow": "Voici Mate, votre expert en sourcing IA",
+    "titleStart": "Sourcez plus intelligemment",
+    "titleAccent": "avec l’IA.",
+    "subtitle": "Trouvez des fournisseurs, comparez les prix, comprenez les matériaux et prenez de meilleures décisions d’achat avec une IA formée au sourcing industriel.",
+    "placeholder": "Décrivez votre besoin ou joignez une liste de pièces…",
+    "followUp": "Posez une autre question…",
+    "attachHint": "Vous avez une liste de pièces ? Joignez-la en Excel, CSV, PDF, Word ou photo. Suplymate ne conserve pas le fichier.",
+    "examples": {
+      "aluminum": "Trouve des fournisseurs d’aluminium en Californie.",
+      "steel": "J’ai besoin de 10 tonnes d’acier livrées à San Diego.",
+      "grades": "Quelle est la différence entre l’aluminium 6061 et 7075 ?",
+      "house": "Je veux construire une maison. De quels matériaux ai-je besoin ?",
+      "prices": "Compare les prix de l’acier, de l’aluminium et de l’inox.",
+      "startup": "Je crée une entreprise de fabrication. Quels fournisseurs dois-je chercher ?"
+    },
+    "capabilities": {
+      "matches": "De vrais fournisseurs référencés, notés sur le prix, la livraison, la qualité, la localisation et la confiance, avec les raisons.",
+      "prices": "Les prix des matériaux du catalogue côte à côte, avec la source indiquée sur chaque ligne.",
+      "materials": "Propriétés, nuances, alternatives, facteurs de prix et notes de fabrication.",
+      "strategy": "Un plan en 8 étapes, du besoin au fournisseur retenu, également conçu pour les débutants."
+    },
+    "tabs": {
+      "matches": "Fournisseurs correspondants",
+      "prices": "Comparaison des prix",
+      "materials": "Infos matériaux",
+      "strategy": "Stratégie de sourcing"
+    },
+    "empty": {
+      "matches": "Demandez des fournisseurs, par exemple « Trouve des fournisseurs d’aluminium en Californie » : les correspondances s’affichent ici avec les raisons que Suplymate peut justifier à partir de chaque fiche.",
+      "prices": "Posez une question sur les prix, par exemple « Compare les prix de l’acier et de l’aluminium », pour voir un tableau comparatif avec les sources.",
+      "materials": "Posez une question sur un matériau, par exemple « Aluminium 6061 ou 7075 ? », pour voir ses propriétés, ses nuances et ses alternatives.",
+      "strategy": "Demandez un plan, par exemple « Je crée une entreprise de fabrication », pour obtenir une stratégie de sourcing en 8 étapes."
+    },
+    "view": {
+      "supplier_matches": "Voir les fournisseurs correspondants",
+      "request_matches": "Voir les fournisseurs par article",
+      "material_intel": "Voir les infos matériaux",
+      "price_comparison": "Voir la comparaison des prix",
+      "sourcing_plan": "Voir le plan de sourcing"
+    },
+    "workflowLabel": "Processus de sourcing",
+    "workflow": {
+      "requirement": "Besoin",
+      "material": "Identification du matériau",
+      "discovery": "Recherche de fournisseurs",
+      "price": "Comparaison des prix",
+      "delivery": "Comparaison des livraisons",
+      "matching": "Sélection des fournisseurs adaptés",
+      "contact": "Contact avec le fournisseur"
+    },
+    "newConversation": "Nouvelle conversation",
+    "searching": "Recherche parmi les fournisseurs référencés…",
+    "comparing": "Comparaison des options…",
+    "working": "Traitement en cours…",
+    "questionsLeft": "Il vous reste {remaining} questions à l’IA sur {limit} ce mois-ci",
+    "upgrade": "Changer d’offre",
+    "guestLeft": "{count, plural, one {Mode invité · # question gratuite restante} other {Mode invité · # questions gratuites restantes}}",
+    "guestSignIn": "Connectez-vous pour enregistrer votre conversation",
+    "verifyNote": "Mate utilise les données de Suplymate pour les fournisseurs et les prix. Vérifiez les décisions importantes.",
+    "signIn": "Se connecter",
+    "signInTitle": "Connectez-vous pour interroger Mate",
+    "signInBody": "Les comptes gratuits incluent des questions à l’IA, la mise en relation avec des fournisseurs et des informations sur les matériaux.",
+    "guestLimitTitle": "Vous avez utilisé vos 3 questions gratuites : connectez-vous pour continuer à interroger Mate",
+    "guestLimitBody": "Les comptes gratuits incluent {count} questions à l’IA par mois, l’enregistrement des conversations, la mise en relation avec des fournisseurs et des informations sur les matériaux.",
+    "quotaTitle": "Vous avez utilisé vos {count} questions à l’IA de ce mois-ci",
+    "quotaTitleUnknown": "Vous avez atteint votre limite de questions à l’IA",
+    "quotaBody": "Basic inclut {count} questions par mois ; elles sont illimitées avec Pro et Enterprise.",
+    "retry": "Réessayer",
+    "somethingWrong": "Une erreur s’est produite.",
+    "removeFile": "Retirer {name}",
+    "attach": "Joindre une liste de pièces",
+    "ask": "Demander à Mate",
+    "stop": "Arrêter",
+    "engine": {
+      "openai": "IA en direct + données Suplymate",
+      "demo": "Texte de démonstration · données réelles",
+      "fallback": "IA hors ligne · données réelles",
+      "connecting": "Connexion…"
+    },
+    "workspace": "Espace de travail",
+    "materialsLink": "Matériaux",
+    "getStarted": "Commencer",
+    "shortlisted": "{count} présélectionnés sur {total} fournisseurs référencés",
+    "verified": "Vérifié",
+    "listed": "Référencé",
+    "why": "Pourquoi",
+    "moq": "MOQ {value}",
+    "quoteOnRequest": "Prix sur devis",
+    "profile": "Profil",
+    "contact": "Contacter",
+    "listingCompleteness": "Complétude de la fiche",
+    "notAvailable": "n/d",
+    "table": {
+      "material": "Matériau",
+      "price": "Prix",
+      "day": "24 h",
+      "month": "30 j",
+      "signal": "Signal",
+      "source": "Source",
+      "reference": "référence",
+      "monthlyOnly": "Indice mensuel, sans cotation quotidienne",
+      "referenceNote": "Les lignes « référence » sont des séries initiales indicatives, et non des cotations en direct."
+    },
+    "request": {
+      "checked": "{count, plural, one {# article comparé} other {# articles comparés}} à {total} fournisseurs référencés",
+      "deliverTo": "Livrer à {place}",
+      "deadline": "Date limite : {date}",
+      "combined": "Peut chiffrer plusieurs articles",
+      "items": "Articles {list}",
+      "none": "Aucun fournisseur référencé pour cet article pour l’instant."
+    },
+    "planTitle": "Plan de sourcing IA",
+    "plan": {
+      "requirements": {
+        "title": "Définir le besoin",
+        "detail": "Notez la fonction de la pièce ou du matériau, {quantity}, la date de livraison souhaitée{where} et les certifications indispensables (p. ex. ISO 9001, CE, contact alimentaire). Un besoin vague donne des devis vagues."
+      },
+      "yourQuantity": "votre quantité et la fréquence de vos commandes",
+      "whereTo": " (destination : {place})",
+      "anyMaterial": "le matériau ou le composant dont vous avez besoin",
+      "materials": {
+        "title": "Identifier les matériaux",
+        "detail": "Vous avez mentionné : {materials}. Nuances courantes : {grades}. Alternatives à faire chiffrer : {alternatives}.",
+        "detailUnknown": "Choisissez d’abord la famille de matériaux (métaux, construction, emballage, composants…), puis la nuance ou la spécification exacte. Utilisez les infos matériaux pour comparer les propriétés et les usages courants.",
+        "askGrade": "demandez la nuance standard au fournisseur",
+        "action": "Ouvrir les matériaux"
+      },
+      "suppliers": {
+        "title": "Trouver des fournisseurs",
+        "detail": "{count, plural, one {Suplymate a trouvé # fournisseur référencé pertinent pour : {materials}.} other {Suplymate a trouvé # fournisseurs référencés pertinents pour : {materials}.}} Présélectionnez-en 3 à 5 et lisez leurs profils, certifications et avis.",
+        "detailNone": "Cherchez dans l’annuaire des fournisseurs pour {materials}{where} et présélectionnez-en 3 à 5. Privilégiez les profils vérifiés et ceux qui présentent de vraies photos et des certifications.",
+        "action": "Parcourir les fournisseurs"
+      },
+      "prices": {
+        "title": "Comparer les prix",
+        "detail": "Demandez à chaque fournisseur présélectionné la même spécification et le même Incoterm (p. ex. FOB ou CIF) pour que les devis soient comparables. Suivez le graphique de prix du matériau pour savoir si le marché monte ou baisse.",
+        "action": "Graphiques de prix"
+      },
+      "delivery": {
+        "title": "Comparer les livraisons",
+        "detail": "Comparez les délais annoncés, l’itinéraire d’expédition{where} et le MOQ. Un prix unitaire plus bas avec un délai de 12 semaines revient souvent plus cher une fois les ruptures de stock prises en compte."
+      },
+      "contact": {
+        "title": "Contacter les fournisseurs",
+        "detail": "Ouvrez une conversation depuis le profil du fournisseur. Renseignez-vous sur la flexibilité du MOQ, les échantillons, les conditions de paiement et la responsabilité du contrôle qualité."
+      },
+      "quotes": {
+        "title": "Demander des devis",
+        "detail": "Envoyez une demande de devis structurée à votre présélection avec la quantité, la spécification, la destination et la date limite. Suplymate regroupe tous les devis au même endroit pour les comparer.",
+        "action": "Mes demandes de devis"
+      },
+      "select": {
+        "title": "Choisir le fournisseur",
+        "detail": "Évaluez le prix, le délai, les preuves de qualité et la confiance, pas seulement le prix. Commandez un échantillon payant avant la première commande en volume et convenez de conditions écrites."
+      }
+    },
+    "reply": {
+      "foundInFile": "{count, plural, one {J’ai trouvé # article dans {file}.} other {J’ai trouvé # articles dans {file}.}}",
+      "foundInRequest": "{count, plural, one {J’ai trouvé # article dans votre demande.} other {J’ai trouvé # articles dans votre demande.}}",
+      "allMatched": "Tous ont un fournisseur correspondant sur Suplymate.",
+      "oneMatched": "Il a un fournisseur correspondant sur Suplymate.",
+      "someMatched": "{count, plural, one {# d’entre eux a un fournisseur correspondant sur Suplymate.} other {# d’entre eux ont un fournisseur correspondant sur Suplymate.}}",
+      "noSupplier": "aucun fournisseur référencé pour l’instant",
+      "best": "{supplier} semble pouvoir chiffrer {count} des articles ({list}), ce qui pourrait vous éviter des commandes séparées.",
+      "noted": "J’ai aussi noté : {terms}.",
+      "deliveryTo": "livraison à {place}",
+      "deadline": "date limite {date}",
+      "incomplete": "La liste est trop longue pour que je la traite en une fois, ou certaines lignes n’étaient pas claires. Vérifiez s’il manque des articles et envoyez-les séparément.",
+      "check": "Veuillez comparer la liste avec votre original. Les fournisseurs ne publient pas ici les dimensions, stocks ou prix exacts : confirmez-les lorsque vous les contactez.",
+      "noItems": "J’ai lu votre fichier, mais je n’y ai trouvé aucun produit à sourcer. Mate fonctionne mieux avec un produit par ligne, accompagné de son matériau, de ses dimensions et de sa quantité. Vous pouvez aussi saisir la liste ici.",
+      "itemCount": "{count, plural, one {# article} other {# articles}}",
+      "offline": "Je ne peux pas rédiger de réponse complète pour le moment. Les fiches affichent ce que j’ai trouvé dans les données de Suplymate. Veuillez réessayer dans un instant."
+    },
+    "known": {
+      "ratedReviews": "Note de {rating}/5 sur la base de {count} avis publics",
+      "rated": "Note de {rating}/5",
+      "noRating": "Pas encore de note publique",
+      "completeness": "Complétude de la fiche : {score}/100",
+      "basedIn": "Implantation : {place}",
+      "shipsTo": "Expédie vers : {place}",
+      "sameRegion": "Même région ({region})",
+      "notLocated": "{place} : ni implantation ni expédition indiquée sur la fiche",
+      "noLeadTime": "Délai non publié : à demander dans une demande de devis",
+      "noPricing": "Aucun prix public : demandez un devis",
+      "notMentioned": "{materials} : non mentionné sur cette fiche, renseignez-vous d’abord",
+      "descriptionOnly": "{materials} : mentionné uniquement dans la description, confirmez que le fournisseur en propose",
+      "lists": "Produit référencé : {product}",
+      "matches": "Correspondances : {terms}",
+      "tooFastFiles": "Vous envoyez des fichiers trop rapidement. Patientez {seconds} s, puis réessayez.",
+      "tooFast": "Vous envoyez des messages trop rapidement. Patientez {seconds} s, puis réessayez.",
+      "fileTooLarge": "Ce fichier est trop volumineux. La limite est de 4 Mo.",
+      "fileTooLong": "Ce fichier est trop long à lire. Veuillez envoyer une liste plus courte.",
+      "fileEmpty": "Ce fichier est vide.",
+      "pdfScan": "Ce PDF est un scan sans texte lisible. Veuillez l’envoyer en photo (JPG ou PNG) ou en Excel.",
+      "unsupported": "Mate peut lire les fichiers Excel (.xlsx), CSV, PDF, Word (.docx), les fichiers texte et les photos (JPG, PNG, WebP).",
+      "oldOffice": "Ce fichier provient d’une ancienne version d’Office. Enregistrez-le en .xlsx ou .docx, puis réessayez.",
+      "fileDamaged": "Mate n’a pas pu ouvrir ce fichier. Il est peut-être endommagé ou protégé par un mot de passe.",
+      "fileNoText": "Mate n’a trouvé aucun texte dans ce fichier.",
+      "photoUnreadable": "Mate n’a pas pu lire cette photo. Essayez une image plus nette ou envoyez la liste en Excel, PDF ou texte.",
+      "invalid": "Demande non valide.",
+      "messageRequired": "Le message est obligatoire.",
+      "messageTooLong": "Le message est trop long ({max} caractères maximum).",
+      "unavailable": "L’assistant est temporairement indisponible. Veuillez réessayer dans un instant."
+    }
+  },
+  "materialsPage": {
+    "signals": {
+      "buy": {
+        "label": "Acheter maintenant",
+        "reason": "La tendance récente et les indicateurs de dynamique suggèrent que les prix pourraient être proches d’un creux local par rapport aux 12 derniers mois. Ceci n’est pas un conseil d’investissement."
+      },
+      "wait": {
+        "label": "Attendre",
+        "reason": "La volatilité ou une dynamique haussière suggère qu’attendre peut réduire le risque d’achat à court terme. À confirmer avec votre propre stratégie de sourcing."
+      },
+      "monitor": {
+        "label": "Surveiller",
+        "reason": "Signaux contrastés : suivez les prix chaque semaine avant de vous engager sur de grosses commandes."
+      }
+    },
+    "sourceSeed": "Série de référence (prix non actualisés en direct)",
+    "sourceProvider": "Fournisseur de prix : {provider}",
+    "liveFrom": "En direct de {provider}",
+    "providerError": "Erreur du fournisseur de prix : {error}",
+    "chartLabel": "Graphique de prix, {name} : {change} % sur {count} mois",
+    "askQuestion": "Parlez-moi de ce matériau : {name}. Propriétés, nuances, alternatives et éléments de prix à prendre en compte.",
+    "alert": {
+      "title": "Alerte de prix",
+      "savedNote": "Enregistrée dans votre compte dès sa création.",
+      "signInNote": "Connectez-vous pour enregistrer des alertes dans votre compte.",
+      "material": "Matériau",
+      "target": "Prix cible",
+      "targetExample": "p. ex. 600",
+      "notification": "Notification",
+      "email": "E-mail",
+      "sms": "SMS",
+      "mobile": "Numéro de mobile",
+      "countryCode": "Indiquez l’indicatif du pays.",
+      "create": "Créer l’alerte",
+      "saving": "Enregistrement…",
+      "signIn": "Se connecter",
+      "signInFirst": "Connectez-vous pour enregistrer des alertes de prix dans votre compte.",
+      "failed": "Impossible de créer l’alerte. Réessayez.",
+      "saved": "Alerte enregistrée",
+      "reachedEmail": "{material} : votre prix cible est déjà atteint. Nous venons d’envoyer un e-mail à {contact}.",
+      "reachedSms": "{material} : votre prix cible est déjà atteint. Nous venons d’envoyer un SMS au {contact}.",
+      "confirmEmail": "Nous avons envoyé un e-mail de confirmation à {contact}. Vous en recevrez un autre lorsque votre prix cible sera atteint ({material}).",
+      "confirmSms": "Nous avons envoyé un SMS de confirmation au {contact}. Vous en recevrez un autre lorsque votre prix cible sera atteint ({material}).",
+      "dashboard": "Voir le tableau de bord",
+      "another": "Créer une autre alerte",
+      "needsPlan": "Les alertes de prix nécessitent une offre Basic, Pro ou Enterprise.",
+      "badPhone": "Saisissez un numéro de mobile avec l’indicatif du pays, p. ex. +212 6 12 34 56 78.",
+      "badEmail": "Saisissez une adresse e-mail valide.",
+      "unreachable": "Ce numéro de téléphone n’a pas pu recevoir de messages. Vérifiez l’indicatif du pays.",
+      "smsUnavailable": "Les alertes par SMS ne sont pas encore disponibles. Essayez plutôt l’e-mail.",
+      "emailUnavailable": "Les alertes par e-mail ne sont pas encore disponibles. Essayez plutôt le SMS."
+    }
   }
 }
