@@ -260,6 +260,8 @@ RULES
 - Only call a supplier "verified" if the data says VERIFIED.
 - Never invent prices, lead times, MOQs, certifications or ratings. Reference values marked "REFERENCE seed value" must be described as indicative reference series, not live market prices.
 - The user interface already renders cards/tables for the data. Do not repeat every field — interpret it: what stands out, trade-offs, what to ask next.
+- Suppliers are already filtered by material and country. If a "gaps" note says a supplier is outside the requested place or does not mention the material, say so plainly.
+- If materials=none and the user named no product, say the cards are general listings for that place and ask which material or product they need.
 - Prefix your own general knowledge with "Generally," or "As a rule of thumb,".
 - For beginners, be concrete and encouraging: next 2–3 actions.
 - Plain text, short paragraphs or bullets, no markdown headings. Under 220 words.`;
@@ -278,9 +280,12 @@ export function composeDemoReply(req: ParsedRequirement, blocks: AiBlock[]): str
     const top = matches.matches[0];
     const verified = matches.matches.filter((m) => m.supplier.verified).length;
     parts.push(
-      `I checked ${matches.totalConsidered} listed suppliers and shortlisted ${matches.matches.length}${matText ? ` for ${matText}` : ""}${where}. ${top.supplier.name} ranks first because ${top.reasons.slice(0, 2).join(" and ").toLowerCase()}.` +
+      `I checked ${matches.totalConsidered} listed suppliers and shortlisted ${matches.matches.length}${matText ? ` for ${matText}` : ""}${where}. ${top.supplier.name} ranks first because it ${top.reasons.slice(0, 2).join(" and ").replace("Matches: ", "matches ").replace("Lists ", "lists ").replace("Rated ", "is rated ")}.` +
         (verified ? ` ${verified} of them ${verified === 1 ? "is" : "are"} verified by Suplymate.` : " None of them is independently verified yet, so treat their claims as supplier-provided."),
     );
+    if (!req.materials.length && !req.industries.length && !req.keywords.length) {
+      parts.push("These are general listings. Tell me which material or product you need and I will narrow them down.");
+    }
     const gaps = Array.from(new Set(matches.matches.flatMap((m) => m.gaps))).slice(0, 2);
     if (gaps.length) parts.push(`Gaps to close before you decide: ${gaps.join("; ").toLowerCase()}.`);
   } else if (["find_suppliers", "compare_suppliers", "rfq", "delivery"].includes(req.intent)) {
@@ -376,7 +381,7 @@ export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
   const grounded = describeBlocksForModel(blocks);
   messages.push({
     role: "system",
-    content: `SUPLYMATE DATA\n${grounded || "No matching supplier or material records for this request."}\n\nPARSED REQUIREMENT: intent=${req.intent}; materials=${requirement.materials.join(", ") || "none"}; quantity=${requirement.quantity ?? "n/a"}; location=${requirement.location ?? "n/a"}; beginner=${req.beginner}.`,
+    content: `SUPLYMATE DATA\n${grounded || "No matching supplier or material records for this request."}\n\nPARSED REQUIREMENT: intent=${req.intent}; materials=${requirement.materials.join(", ") || "none"}; quantity=${requirement.quantity ?? "n/a"}; location=${requirement.location ?? "n/a"}; country=${req.country ?? "n/a"}; beginner=${req.beginner}.`,
   });
   for (const m of input.history.slice(-MAX_HISTORY_MESSAGES)) {
     messages.push({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) });

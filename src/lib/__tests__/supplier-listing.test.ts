@@ -92,3 +92,21 @@ describe("supplierInIndustry", () => {
     }
   });
 });
+
+describe("directory search by material and place", () => {
+  const listed = packSuppliers.filter((s) => !s.productHostOnly).map((s) => toListingSupplier(toDirectorySupplier(s)));
+  const find = (q: string) => listed.filter((s) => listingSupplierMatches(s, q));
+
+  it("combines a product with a country in any order or case", () => {
+    for (const q of ["steel india", "Steel suppliers in India", "india steel"]) {
+      const found = find(q);
+      expect(found.length, q).toBeGreaterThan(0);
+      expect(found.every((s) => s.country === "India"), q).toBe(true);
+    }
+    expect(find("cable uae").some((s) => s.country === "United Arab Emirates")).toBe(true);
+  });
+
+  it("does not match everything on filler words", () => {
+    expect(find("unobtainium in india")).toHaveLength(0);
+  });
+});
