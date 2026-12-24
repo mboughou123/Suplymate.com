@@ -29,4 +29,5 @@ it("has Chinese and Arabic for every city, product and worded certificate in the
   const certs = suppliers.flatMap((s) => s.certs.map((c) => c.name)).filter((n) => /[a-z]{3}/.test(n));
   const all = [...cities, ...suppliers.flatMap((s) => s.products), ...certs];
   expect(all.filter((name) => !FINDER_NAMES[name])).toEqual([]);
+  expect(suppliers.flatMap((s) => s.products).filter((name) => !FINDER_NAMES[name].fr)).toEqual([]);
 });

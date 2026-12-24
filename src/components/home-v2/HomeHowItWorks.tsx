@@ -209,7 +209,7 @@ function PriceDemo() {
         <div className={c("seg")}>
           {RANGES.map((r) => (
             <button key={r} type="button" className={c(r === range ? "on" : "")} aria-pressed={r === range} onClick={() => setRange(r)}>
-              {["zh", "ar", "ja", "ko", "hi"].includes(locale) ? t(r === 30 ? "range1m" : r === 180 ? "range6m" : "range1y") : r === 30 ? "1M" : r === 180 ? "6M" : "1Y"}
+              {["zh", "ar", "ja", "ko", "hi"].includes(locale) ? t(r === 30 ? "range1m" : r === 180 ? "range6m" : "range1y") : r === 30 ? "1M" : r === 180 ? "6M" : locale === "fr" ? "1A" : "1Y"}
             </button>
           ))}
         </div>

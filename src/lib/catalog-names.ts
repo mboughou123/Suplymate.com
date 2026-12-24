@@ -29,7 +29,7 @@ export async function getCatalogNames(forLocale?: string) {
     const code = countryCode(stored);
     return (code && regions.of(code)) || stored;
   };
-  const listed = (stored: string) => (locale === "zh" || locale === "ar" ? FINDER_NAMES[stored]?.[locale] : undefined) ?? stored;
+  const listed = (stored: string) => (locale === "zh" || locale === "ar" || locale === "fr" ? FINDER_NAMES[stored]?.[locale] : undefined) ?? stored;
   return {
     country,
     /** A city, product or certificate of a supplier in the homepage finder. */

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, AlertCircle } from "lucide-react";
-import { locales, localeNames, type Locale } from "@/i18n/routing";
+import { localeNames, menuLocales, type Locale } from "@/i18n/routing";
 import { type UserPreferences } from "@/lib/preferences";
 
 const TOGGLE_KEYS: {
@@ -147,9 +147,9 @@ export default function PreferencesForm({ initial }: { initial: UserPreferences 
           }}
           className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:border-gold/50 focus:outline-none focus:ring-2 focus:ring-gold/15"
         >
-          {locales.map((locale) => (
+          {menuLocales(initial.language as Locale).map((locale) => (
             <option key={locale} value={locale}>
-              {localeNames[locale as Locale]}
+              {localeNames[locale]}
             </option>
           ))}
         </select>

@@ -20,6 +20,7 @@ import {
   FileText,
   type LucideIcon,
 } from "lucide-react";
+import LanguageMenu from "@/components/nav/LanguageMenu";
 import MegaMenu, { MegaMenuMobile } from "@/components/nav/MegaMenu";
 import { isSupplierRole } from "@/lib/roles";
 
@@ -125,6 +126,7 @@ export default function Navbar() {
         />
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <LanguageMenu dark className="hidden lg:inline-flex" />
           {status === "loading" ? (
             <span className="hidden h-9 w-24 sm:block" />
           ) : session?.user ? (
@@ -220,6 +222,7 @@ export default function Navbar() {
           <MegaMenuMobile tone="dark" onNavigate={() => setMobileOpen(false)} />
 
           <div className="mt-3 border-t border-white/10 pt-3">
+            <LanguageMenu dark className="mb-3 w-full border border-white/20" />
             {session?.user ? (
               <>
                 {accountItems.map((item) => (

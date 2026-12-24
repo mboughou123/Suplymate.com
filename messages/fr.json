@@ -248,14 +248,14 @@
   "homeOrchestrator": {
     "eyebrow": "Comment ça marche",
     "title": "Un orchestrateur, trois agents spécialisés",
-    "subtitle": "Dites à Mate ce que vous cherchez. Il transmet la demande à Scout, Compare ou Watch, puis vous remet une présélection, un tableau d’offres ou une fenêtre de prix.",
+    "subtitle": "Dites à Mate ce que vous cherchez. Il transmet la demande à Recherche, Comparaison ou Veille, puis vous remet une présélection, un tableau d’offres ou une fenêtre de prix.",
     "cardTitlePrefix": "Mate, votre",
     "cardTitleAccent": "orchestrateur IA",
     "cardTitleSuffix": "dans Suplymate",
     "learnMore": "En savoir plus",
     "askWhat": "Que cherchez-vous à acheter ?",
     "userAsk": "HDPE pipe DN110, 270 meters, UAE or India, verified, 14-day lead.",
-    "recommend": "Je recommande l’agent Scout : il présélectionne des usines vérifiées selon les spécifications et le délai.",
+    "recommend": "Je recommande l’agent Recherche : il présélectionne des usines vérifiées selon les spécifications et le délai.",
     "agentChip": "Scout agent",
     "inputHint": "Can you compare offers from the three verified mills?",
     "ghostLeft": "Agent demandes de devis",
@@ -270,27 +270,27 @@
     "demo": [
       {
         "user": "Tube PEHD DN110, 270 mètres, EAU ou Inde, vérifié, délai de 14 jours.",
-        "mate": "Je recommande l’agent Scout. Il présélectionne des usines vérifiées selon les spécifications et le délai.",
+        "mate": "Je recommande l’agent Recherche. Il présélectionne des usines vérifiées selon les spécifications et le délai.",
         "agent": "scout",
         "result": "3 usines vérifiées correspondent : Al Gharbia Pipe Co., Ispat Alloys & Tube, AJ STEEL."
       },
       {
         "user": "Pouvez-vous comparer les offres des trois usines vérifiées ?",
-        "mate": "Je transmets à l’agent Compare. Il met en regard le prix, la MOQ et le délai.",
+        "mate": "Je transmets à l’agent Comparaison. Il met en regard le prix, la quantité minimale et le délai.",
         "agent": "compare",
         "result": "Prix le plus bas : $13.40 / m avec un délai de 14 jours. Le plus rapide : 10 jours à $15.10 / m."
       },
       {
         "user": "Prévenez-moi quand le prix du PEHD baisse, avant que je commande.",
-        "mate": "L’agent Watch suivra l’indice PEHD et vous alertera lorsqu’il baissera.",
+        "mate": "L’agent Veille suivra l’indice PEHD et vous alertera lorsqu’il baissera.",
         "agent": "watch",
         "result": "Alerte activée. L’indice PEHD est en baisse de 2,1 % ce mois-ci."
       }
     ],
     "agents": {
-      "scout": "Agent Scout",
-      "compare": "Agent Compare",
-      "watch": "Agent Watch"
+      "scout": "Agent Recherche",
+      "compare": "Agent Comparaison",
+      "watch": "Agent Veille"
     },
     "phoneHello": "Bonjour,",
     "phoneAsk": "Comment puis-je vous aider ?"
@@ -302,12 +302,12 @@
   },
   "homeModules": {
     "title": "Trois agents, trois atouts",
-    "subtitle": "Scout, Compare et Watch suivent la façon dont les équipes achats travaillent réellement : de la présélection à la demande de devis, puis au bon moment d’achat.",
-    "scoutTitle": "Scout",
+    "subtitle": "Recherche, Comparaison et Veille suivent la façon dont les équipes achats travaillent réellement : de la présélection à la demande de devis, puis au bon moment d’achat.",
+    "scoutTitle": "Recherche",
     "scoutDescription": "Trouvez des usines vérifiées et établissez une présélection adaptée à vos spécifications, votre région et vos contraintes de délai.",
-    "compareTitle": "Compare",
-    "compareDescription": "Mettez les offres côte à côte avec prix, MOQ et délai, comme dans une demande de devis, sans le chaos des tableurs.",
-    "watchTitle": "Watch",
+    "compareTitle": "Comparaison",
+    "compareDescription": "Mettez les offres côte à côte avec prix, quantité minimale et délai, comme dans une demande de devis, sans le chaos des tableurs.",
+    "watchTitle": "Veille",
     "watchDescription": "Suivez les fenêtres de prix et les signaux de taux pour savoir quand bloquer un volume ou attendre une semaine.",
     "readMore": "Lire la suite"
   },
@@ -1163,7 +1163,7 @@
       },
       "ai": {
         "title": "Une IA utile",
-        "body": "Scout, Compare et Watch sont des agents conçus pour les achats, pas de simples habillages de chat. Vous contribuerez à façonner leur raisonnement."
+        "body": "Recherche, Comparaison et Veille sont des agents conçus pour les achats, pas de simples habillages de chat. Vous contribuerez à façonner leur raisonnement."
       },
       "global": {
         "title": "Un réseau mondial, bâti depuis les États-Unis",
@@ -1180,7 +1180,7 @@
     "roles": {
       "foundingEngineer": {
         "title": "Ingénieur full-stack fondateur (H/F)",
-        "summary": "Prenez en charge des fonctionnalités de bout en bout sur notre stack Next.js, Prisma et IA, des pipelines de données fournisseurs aux agents Scout / Compare / Watch.",
+        "summary": "Prenez en charge des fonctionnalités de bout en bout sur notre stack Next.js, Prisma et IA, des pipelines de données fournisseurs aux agents Recherche / Comparaison / Veille.",
         "location": "Télétravail · États-Unis",
         "type": "Temps plein"
       },
@@ -1913,7 +1913,7 @@
       "countries": [
         "EAU",
         "Inde",
-        "Türkiye"
+        "Turquie"
       ]
     },
     "network": {
