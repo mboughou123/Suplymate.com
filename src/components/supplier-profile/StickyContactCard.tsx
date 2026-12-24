@@ -29,7 +29,7 @@ export default function StickyContactCard({
     return (
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-slate-200 bg-white/95 px-3 py-2.5 shadow-[0_-4px_24px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden">
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <SupplierLogo logoUrl={base.logoUrl} initials={base.logoText} name={base.name} className="h-9 w-9 rounded-xl text-xs" />
+          <SupplierLogo compact logoUrl={base.logoUrl} initials={base.logoText} name={base.name} className="h-9 w-9 rounded-xl text-xs" />
           <div className="min-w-0">
             <p className="truncate text-xs font-bold text-ink">{base.name}</p>
             <p className="truncate text-[10px] text-ink-dim">{base.city}, {base.country}</p>
@@ -62,7 +62,7 @@ export default function StickyContactCard({
       {/* Header */}
       <div className="border-b border-slate-100 p-5">
         <div className="flex items-center gap-3">
-          <SupplierLogo logoUrl={base.logoUrl} initials={base.logoText} name={base.name} className="h-12 w-12 rounded-xl text-base" />
+          <SupplierLogo compact logoUrl={base.logoUrl} initials={base.logoText} name={base.name} className="h-12 w-12 rounded-xl text-base" />
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-ink">{base.name}</p>
             <p className="truncate text-xs text-ink-muted">{base.city}, {base.country}</p>
