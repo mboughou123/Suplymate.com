@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {暂无回复} one {# 条回复} other {# 条回复}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "电缆与电气",
+      "steelMetals": "钢铁与金属",
+      "tubes": "管材与管道",
+      "construction": "建筑",
+      "parts": "工业零件",
+      "packaging": "包装"
+    },
+    "industry": {
+      "metals": "金属",
+      "construction": "建筑",
+      "packaging": "包装",
+      "machinery": "机械",
+      "hardware-components": "五金零部件",
+      "biomedical": "生物医学与医疗制造",
+      "electrical-industrial": "电气与工业"
+    },
+    "material": {
+      "steel": "钢铁",
+      "stainless-steel": "不锈钢",
+      "wear-resistant-steel": "耐磨钢",
+      "aluminum": "铝",
+      "copper": "铜",
+      "brass": "黄铜",
+      "titanium": "钛",
+      "iron-ore": "铁矿石",
+      "zinc": "锌",
+      "nickel": "镍",
+      "cement": "水泥",
+      "lumber": "木材",
+      "plastics-index": "塑料（树脂指数）",
+      "glass": "玻璃",
+      "insulation": "保温材料",
+      "tin": "锡",
+      "lead": "铅",
+      "chromium": "铬",
+      "molybdenum": "钼",
+      "cobalt": "钴",
+      "silver": "银",
+      "platinum": "铂",
+      "silicon": "金属硅",
+      "energy-transition-metals": "能源转型金属指数",
+      "base-metals-index": "基本金属指数",
+      "rubber": "天然橡胶",
+      "hardwood": "硬木（锯材）",
+      "coal": "动力煤"
+    },
+    "preview": {
+      "quote": "报价",
+      "exampleLayout": "示例",
+      "hdpeIndex": "HDPE 指数",
+      "waitWindow": "等待"
+    }
   }
 }

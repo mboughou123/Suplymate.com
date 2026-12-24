@@ -14,6 +14,7 @@ import RecentConversations from "@/components/dashboard/RecentConversations";
 import StatStrip from "@/components/dashboard/StatStrip";
 import SupplierMap from "@/components/dashboard/SupplierMap";
 import SuppliersPanel, { type SupplierRow } from "@/components/dashboard/SuppliersPanel";
+import { getCatalogNames } from "@/lib/catalog-names";
 import { nextInsight, quoteValue, supplierShares } from "@/lib/dashboard";
 import type {
   ConversationStatus,
@@ -72,7 +73,7 @@ export default async function DashboardPage() {
   if (!session?.user?.id) return await localeRedirect("/login");
 
   const userId = session.user.id;
-  const [locale, t] = await Promise.all([getLocale(), getTranslations("dashboard")]);
+  const [locale, t, names] = await Promise.all([getLocale(), getTranslations("dashboard"), getCatalogNames()]);
 
   const [
     alertCount,
@@ -196,7 +197,7 @@ export default async function DashboardPage() {
 
   const materialSummaries = materials.map((m) => ({
     id: m.id,
-    name: m.name,
+    name: names.material(m.name),
     symbol: m.symbol,
     currentPrice: m.currentPrice,
     unit: m.unit,
@@ -219,7 +220,7 @@ export default async function DashboardPage() {
       // Suppliers that left the directory have no page to open.
       id: s?.id ?? null,
       name: row.name,
-      detail: [s?.category ?? s?.industry, s?.country].filter(Boolean).join(" · "),
+      detail: [s && names.category(s.category ?? s.industry), s?.country && names.country(s.country)].filter(Boolean).join(" · "),
       logoUrl: s?.logoUrl ?? null,
       initials: row.name.slice(0, 2).toUpperCase(),
       requests,
@@ -248,7 +249,7 @@ export default async function DashboardPage() {
         <div className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-2 xl:grid-cols-3">
           <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
             <LatestRequests rfqs={recentRfqs} locale={locale} />
-            <SupplierMap countries={countries} own={own} />
+            <SupplierMap countries={countries.map((c) => ({ ...c, label: names.country(c.name) }))} own={own} />
           </div>
           <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
             <QuoteValueCard value={quoteValue(quotes ?? [])} locale={locale} />

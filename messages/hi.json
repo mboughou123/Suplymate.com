@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {कोई जवाब नहीं} one {# जवाब} other {# जवाब}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "केबल और इलेक्ट्रिकल",
+      "steelMetals": "स्टील और धातु",
+      "tubes": "ट्यूब और पाइप",
+      "construction": "निर्माण",
+      "parts": "औद्योगिक पुर्जे",
+      "packaging": "पैकेजिंग"
+    },
+    "industry": {
+      "metals": "धातु",
+      "construction": "निर्माण",
+      "packaging": "पैकेजिंग",
+      "machinery": "मशीनरी",
+      "hardware-components": "हार्डवेयर पुर्जे",
+      "biomedical": "बायोमेडिकल और चिकित्सा निर्माण",
+      "electrical-industrial": "इलेक्ट्रिकल और औद्योगिक"
+    },
+    "material": {
+      "steel": "स्टील",
+      "stainless-steel": "स्टेनलेस स्टील",
+      "wear-resistant-steel": "घिसाव-रोधी स्टील",
+      "aluminum": "एल्युमिनियम",
+      "copper": "तांबा",
+      "brass": "पीतल",
+      "titanium": "टाइटेनियम",
+      "iron-ore": "लौह अयस्क",
+      "zinc": "जस्ता",
+      "nickel": "निकल",
+      "cement": "सीमेंट",
+      "lumber": "इमारती लकड़ी",
+      "plastics-index": "प्लास्टिक (रेज़िन सूचकांक)",
+      "glass": "काँच",
+      "insulation": "इन्सुलेशन",
+      "tin": "टिन",
+      "lead": "सीसा",
+      "chromium": "क्रोमियम",
+      "molybdenum": "मोलिब्डेनम",
+      "cobalt": "कोबाल्ट",
+      "silver": "चाँदी",
+      "platinum": "प्लैटिनम",
+      "silicon": "सिलिकॉन धातु",
+      "energy-transition-metals": "ऊर्जा संक्रमण धातु सूचकांक",
+      "base-metals-index": "आधार धातु सूचकांक",
+      "rubber": "प्राकृतिक रबर",
+      "hardwood": "कठोर लकड़ी (चिरी हुई)",
+      "coal": "तापीय कोयला"
+    },
+    "preview": {
+      "quote": "कोटेशन",
+      "exampleLayout": "उदाहरण",
+      "hdpeIndex": "HDPE सूचकांक",
+      "waitWindow": "इंतज़ार करें"
+    }
   }
 }

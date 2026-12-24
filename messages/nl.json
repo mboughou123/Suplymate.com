@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {Geen reacties} one {# reactie} other {# reacties}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "Kabels en elektra",
+      "steelMetals": "Staal en metalen",
+      "tubes": "Buizen en leidingen",
+      "construction": "Bouw",
+      "parts": "Industriële onderdelen",
+      "packaging": "Verpakking"
+    },
+    "industry": {
+      "metals": "Metalen",
+      "construction": "Bouw",
+      "packaging": "Verpakking",
+      "machinery": "Machines",
+      "hardware-components": "IJzerwaren en componenten",
+      "biomedical": "Biomedische en medische productie",
+      "electrical-industrial": "Elektra en industrie"
+    },
+    "material": {
+      "steel": "Staal",
+      "stainless-steel": "Roestvrij staal",
+      "wear-resistant-steel": "Slijtvast staal",
+      "aluminum": "Aluminium",
+      "copper": "Koper",
+      "brass": "Messing",
+      "titanium": "Titanium",
+      "iron-ore": "IJzererts",
+      "zinc": "Zink",
+      "nickel": "Nikkel",
+      "cement": "Cement",
+      "lumber": "Timmerhout",
+      "plastics-index": "Kunststoffen (harsindex)",
+      "glass": "Glas",
+      "insulation": "Isolatie",
+      "tin": "Tin",
+      "lead": "Lood",
+      "chromium": "Chroom",
+      "molybdenum": "Molybdeen",
+      "cobalt": "Kobalt",
+      "silver": "Zilver",
+      "platinum": "Platina",
+      "silicon": "Siliciummetaal",
+      "energy-transition-metals": "Index energietransitiemetalen",
+      "base-metals-index": "Basismetalenindex",
+      "rubber": "Natuurrubber",
+      "hardwood": "Hardhout (gezaagd)",
+      "coal": "Ketelkolen"
+    },
+    "preview": {
+      "quote": "Offerte",
+      "exampleLayout": "Voorbeeld",
+      "hdpeIndex": "HDPE-index",
+      "waitWindow": "Wachten"
+    }
   }
 }

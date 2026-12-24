@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {답글 없음} one {답글 #개} other {답글 #개}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "케이블 및 전기",
+      "steelMetals": "철강 및 금속",
+      "tubes": "튜브 및 파이프",
+      "construction": "건설",
+      "parts": "산업용 부품",
+      "packaging": "포장"
+    },
+    "industry": {
+      "metals": "금속",
+      "construction": "건설",
+      "packaging": "포장",
+      "machinery": "기계",
+      "hardware-components": "하드웨어 부품",
+      "biomedical": "바이오메디컬 및 의료 제조",
+      "electrical-industrial": "전기 및 산업"
+    },
+    "material": {
+      "steel": "철강",
+      "stainless-steel": "스테인리스강",
+      "wear-resistant-steel": "내마모강",
+      "aluminum": "알루미늄",
+      "copper": "구리",
+      "brass": "황동",
+      "titanium": "티타늄",
+      "iron-ore": "철광석",
+      "zinc": "아연",
+      "nickel": "니켈",
+      "cement": "시멘트",
+      "lumber": "목재",
+      "plastics-index": "플라스틱(수지 지수)",
+      "glass": "유리",
+      "insulation": "단열재",
+      "tin": "주석",
+      "lead": "납",
+      "chromium": "크롬",
+      "molybdenum": "몰리브덴",
+      "cobalt": "코발트",
+      "silver": "은",
+      "platinum": "백금",
+      "silicon": "금속 실리콘",
+      "energy-transition-metals": "에너지 전환 금속 지수",
+      "base-metals-index": "비철금속 지수",
+      "rubber": "천연고무",
+      "hardwood": "활엽수(제재목)",
+      "coal": "발전용 석탄"
+    },
+    "preview": {
+      "quote": "견적",
+      "exampleLayout": "예시",
+      "hdpeIndex": "HDPE 지수",
+      "waitWindow": "대기"
+    }
   }
 }

@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {Nessuna risposta} one {# risposta} other {# risposte}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "Cavi ed elettricità",
+      "steelMetals": "Acciaio e metalli",
+      "tubes": "Tubi",
+      "construction": "Edilizia",
+      "parts": "Componenti industriali",
+      "packaging": "Imballaggio"
+    },
+    "industry": {
+      "metals": "Metalli",
+      "construction": "Edilizia",
+      "packaging": "Imballaggio",
+      "machinery": "Macchinari",
+      "hardware-components": "Ferramenta e componenti",
+      "biomedical": "Produzione biomedica e medicale",
+      "electrical-industrial": "Elettrico e industriale"
+    },
+    "material": {
+      "steel": "Acciaio",
+      "stainless-steel": "Acciaio inossidabile",
+      "wear-resistant-steel": "Acciaio antiusura",
+      "aluminum": "Alluminio",
+      "copper": "Rame",
+      "brass": "Ottone",
+      "titanium": "Titanio",
+      "iron-ore": "Minerale di ferro",
+      "zinc": "Zinco",
+      "nickel": "Nichel",
+      "cement": "Cemento",
+      "lumber": "Legname",
+      "plastics-index": "Plastiche (indice resine)",
+      "glass": "Vetro",
+      "insulation": "Isolamento",
+      "tin": "Stagno",
+      "lead": "Piombo",
+      "chromium": "Cromo",
+      "molybdenum": "Molibdeno",
+      "cobalt": "Cobalto",
+      "silver": "Argento",
+      "platinum": "Platino",
+      "silicon": "Silicio metallico",
+      "energy-transition-metals": "Indice dei metalli per la transizione energetica",
+      "base-metals-index": "Indice dei metalli di base",
+      "rubber": "Gomma naturale",
+      "hardwood": "Legno duro (segato)",
+      "coal": "Carbone termico"
+    },
+    "preview": {
+      "quote": "Preventivo",
+      "exampleLayout": "Esempio",
+      "hdpeIndex": "Indice HDPE",
+      "waitWindow": "Aspetta"
+    }
   }
 }

@@ -2235,5 +2235,60 @@
     "send": "Reply",
     "sending": "Sending…",
     "notFound": "This post doesn't exist or was deleted."
+  },
+  "catalog": {
+    "category": {
+      "cables": "Cables & Electrical",
+      "steelMetals": "Steel & Metals",
+      "tubes": "Tubes & Pipes",
+      "construction": "Construction",
+      "parts": "Industrial Parts",
+      "packaging": "Packaging"
+    },
+    "industry": {
+      "metals": "Metals",
+      "construction": "Construction",
+      "packaging": "Packaging",
+      "machinery": "Machinery",
+      "hardware-components": "Hardware Components",
+      "biomedical": "Biomedical & Medical Manufacturing",
+      "electrical-industrial": "Electrical & Industrial"
+    },
+    "material": {
+      "steel": "Steel",
+      "stainless-steel": "Stainless Steel",
+      "wear-resistant-steel": "Wear-Resistant Steel",
+      "aluminum": "Aluminum",
+      "copper": "Copper",
+      "brass": "Brass",
+      "titanium": "Titanium",
+      "iron-ore": "Iron Ore",
+      "zinc": "Zinc",
+      "nickel": "Nickel",
+      "cement": "Cement",
+      "lumber": "Lumber",
+      "plastics-index": "Plastics (resin index)",
+      "glass": "Glass",
+      "insulation": "Insulation",
+      "tin": "Tin",
+      "lead": "Lead (metal)",
+      "chromium": "Chromium",
+      "molybdenum": "Molybdenum",
+      "cobalt": "Cobalt",
+      "silver": "Silver",
+      "platinum": "Platinum",
+      "silicon": "Silicon Metal",
+      "energy-transition-metals": "Energy Transition Metals Index",
+      "base-metals-index": "Base Metals Index",
+      "rubber": "Natural Rubber",
+      "hardwood": "Hardwood (sawn)",
+      "coal": "Thermal Coal"
+    },
+    "preview": {
+      "quote": "Quote",
+      "exampleLayout": "Example layout",
+      "hdpeIndex": "HDPE Index",
+      "waitWindow": "Wait window"
+    }
   }
 }

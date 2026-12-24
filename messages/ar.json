@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {لا توجد ردود} one {رد واحد} other {# ردود}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "الكابلات والكهرباء",
+      "steelMetals": "الصلب والمعادن",
+      "tubes": "الأنابيب والمواسير",
+      "construction": "البناء",
+      "parts": "القطع الصناعية",
+      "packaging": "التغليف"
+    },
+    "industry": {
+      "metals": "المعادن",
+      "construction": "البناء",
+      "packaging": "التغليف",
+      "machinery": "الآلات",
+      "hardware-components": "العدد والمكونات",
+      "biomedical": "التصنيع الطبي والطبي الحيوي",
+      "electrical-industrial": "الكهرباء والصناعة"
+    },
+    "material": {
+      "steel": "الصلب",
+      "stainless-steel": "الفولاذ المقاوم للصدأ",
+      "wear-resistant-steel": "الفولاذ المقاوم للتآكل بالاحتكاك",
+      "aluminum": "الألومنيوم",
+      "copper": "النحاس",
+      "brass": "النحاس الأصفر",
+      "titanium": "التيتانيوم",
+      "iron-ore": "خام الحديد",
+      "zinc": "الزنك",
+      "nickel": "النيكل",
+      "cement": "الأسمنت",
+      "lumber": "الأخشاب",
+      "plastics-index": "البلاستيك (مؤشر الراتنجات)",
+      "glass": "الزجاج",
+      "insulation": "العزل",
+      "tin": "القصدير",
+      "lead": "الرصاص",
+      "chromium": "الكروم",
+      "molybdenum": "الموليبدينوم",
+      "cobalt": "الكوبالت",
+      "silver": "الفضة",
+      "platinum": "البلاتين",
+      "silicon": "معدن السيليكون",
+      "energy-transition-metals": "مؤشر معادن التحول الطاقي",
+      "base-metals-index": "مؤشر المعادن الأساسية",
+      "rubber": "المطاط الطبيعي",
+      "hardwood": "الخشب الصلب (المنشور)",
+      "coal": "الفحم الحراري"
+    },
+    "preview": {
+      "quote": "عرض سعر",
+      "exampleLayout": "مثال",
+      "hdpeIndex": "مؤشر HDPE",
+      "waitWindow": "انتظر"
+    }
   }
 }

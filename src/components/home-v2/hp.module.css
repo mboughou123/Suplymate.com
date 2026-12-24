@@ -70,6 +70,9 @@
 .hp .mq-view{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .hp .mq-track{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
+/* Right-to-left pages lay the track out from the right, so it has to travel the other way. */
+.hp .mq-track:dir(rtl){animation-name:mq-rtl}
+@keyframes mq-rtl{to{transform:translateX(50%)}}
 .hp .mq-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 16px 9px 10px;background:#fff;flex:none}
 .hp .mq-item img{width:36px;height:36px;object-fit:contain;border-radius:6px}
 .hp .mq-item b{display:block;font-size:14px;font-weight:500;color:var(--ink);line-height:1.2;white-space:nowrap}
@@ -460,8 +463,8 @@
 .hp .mw ul{list-style:none;margin:8px 0 0;padding:0}
 .hp .mw-logos{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
 .hp .mw-logos .stack{display:flex}
-.hp .mw-logos .stack img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:2px solid #0B1E3D;margin-left:-8px}
-.hp .mw-logos .stack img:first-child{margin-left:0}
+.hp .mw-logos .stack img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:2px solid #0B1E3D;margin-inline-start:-8px}
+.hp .mw-logos .stack img:first-child{margin-inline-start:0}
 .hp .mw-chip{display:inline-flex;align-items:center;gap:6px;border-radius:9999px;padding:5px 11px;font-size:12.5px;font-weight:500;color:#6EE7B7;background:rgba(16,185,129,.14);border:1px solid rgba(110,231,183,.25)}
 .hp .mw-chip svg{width:14px;height:14px}
 .hp .mw-bars li{display:grid;grid-template-columns:minmax(0,92px) 1fr 26px;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.75);margin-top:7px}

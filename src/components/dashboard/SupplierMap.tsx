@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { mapPosition } from "@/data/country-coords";
 import DashboardCard from "./DashboardCard";
 
-type Props = { countries: { name: string; count: number }[]; own: boolean };
+type Props = { countries: { name: string; label: string; count: number }[]; own: boolean };
 
 /** Where suppliers are: the buyer's own, or the whole directory until they have some. */
 export default async function SupplierMap({ countries, own }: Props) {
@@ -22,11 +22,11 @@ export default async function SupplierMap({ countries, own }: Props) {
             return (
               <li
                 key={c.name}
-                title={`${c.name}: ${c.count}`}
+                title={`${c.label}: ${c.count}`}
                 className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-cyan shadow-sm"
                 style={{ left: `${at.left}%`, top: `${at.top}%`, width: size, height: size }}
               >
-                <span className="sr-only">{`${c.name}: ${c.count}`}</span>
+                <span className="sr-only">{`${c.label}: ${c.count}`}</span>
               </li>
             );
           })}

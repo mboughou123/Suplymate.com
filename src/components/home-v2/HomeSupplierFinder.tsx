@@ -24,7 +24,8 @@ export default function HomeSupplierFinder({
   supplierCount,
   countryCount,
 }: {
-  categories: FinderCategory[];
+  /** `name` is the stored category, `label` what the visitor reads. */
+  categories: (FinderCategory & { label: string })[];
   supplierCount: number;
   countryCount: number;
 }) {
@@ -58,7 +59,7 @@ export default function HomeSupplierFinder({
                 }}
               >
                 <Icon aria-hidden />
-                <b>{item.name}</b>
+                <b>{item.label}</b>
                 <small>{t("count", { count: item.count })}</small>
               </button>
             );

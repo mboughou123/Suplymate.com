@@ -15,6 +15,7 @@ import SiteAssistantWidget from "@/components/SiteAssistantWidget";
 import { getHomePageContent } from "@/lib/home-page-data";
 import { MATERIAL_CATALOG } from "@/data/material-catalog";
 import { INDUSTRIES } from "@/data/industries";
+import { getCatalogNames } from "@/lib/catalog-names";
 import { getHomeV2Data } from "@/lib/home-v2-data";
 import { getSupplierFinderData } from "@/lib/supplier-finder-data";
 import { isGoogleAuthConfigured, isPhoneAuthConfigured } from "@/lib/social-auth";
@@ -31,8 +32,12 @@ export default async function HomePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const home = getHomePageContent();
-  const suppliers = await getHomeV2Data();
-  const finder = await getSupplierFinderData();
+  const [suppliers, finder, names] = await Promise.all([
+    getHomeV2Data(),
+    getSupplierFinderData(),
+    getCatalogNames(locale),
+  ]);
+  const logos = suppliers.logos.map((l) => ({ ...l, country: names.country(l.country) }));
 
   return (
     <HomeV2Root>
@@ -45,20 +50,24 @@ export default async function HomePage({
       <HomeNetworkTeaser />
       <HomeOrchestratorSection />
       <HomeSupplierFinder
-        categories={finder}
+        categories={finder.map((c) => ({
+          ...c,
+          label: names.category(c.name),
+          suppliers: c.suppliers.map((s) => ({ ...s, location: names.location(s.location) })),
+        }))}
         supplierCount={suppliers.supplierCount}
         countryCount={suppliers.countryCount}
       />
-      <HomeLogoMarquee logos={suppliers.logos} />
+      <HomeLogoMarquee logos={logos} />
       <HomeGlobe
         supplierCount={suppliers.supplierCount}
         countryCount={suppliers.countryCount}
         verifiedCount={suppliers.verifiedCount}
-        topCountries={suppliers.topCountries}
+        topCountries={suppliers.topCountries.map((c) => ({ ...c, name: names.country(c.name) }))}
         logos={suppliers.logos.slice(0, 5)}
         materialCount={home.materialCount}
-        materialNames={MATERIAL_CATALOG.map((m) => m.name)}
-        industries={INDUSTRIES.map((i) => ({ id: i.id, name: i.name }))}
+        materialNames={MATERIAL_CATALOG.map((m) => names.material(m.id))}
+        industries={INDUSTRIES.map((i) => ({ id: i.id, name: names.industry(i.id, i.name) }))}
       />
       <HomeHowItWorks />
       <HomeDirectSection />

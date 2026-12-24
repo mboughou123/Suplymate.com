@@ -1771,5 +1771,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {Aucune réponse} one {# réponse} other {# réponses}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "Câbles et électricité",
+      "steelMetals": "Acier et métaux",
+      "tubes": "Tubes et tuyaux",
+      "construction": "Construction",
+      "parts": "Pièces industrielles",
+      "packaging": "Emballage"
+    },
+    "industry": {
+      "metals": "Métaux",
+      "construction": "Construction",
+      "packaging": "Emballage",
+      "machinery": "Machines",
+      "hardware-components": "Quincaillerie et composants",
+      "biomedical": "Fabrication biomédicale et médicale",
+      "electrical-industrial": "Électricité et industrie"
+    },
+    "material": {
+      "steel": "Acier",
+      "stainless-steel": "Acier inoxydable",
+      "wear-resistant-steel": "Acier anti-abrasion",
+      "aluminum": "Aluminium",
+      "copper": "Cuivre",
+      "brass": "Laiton",
+      "titanium": "Titane",
+      "iron-ore": "Minerai de fer",
+      "zinc": "Zinc",
+      "nickel": "Nickel",
+      "cement": "Ciment",
+      "lumber": "Bois de construction",
+      "plastics-index": "Plastiques (indice des résines)",
+      "glass": "Verre",
+      "insulation": "Isolation",
+      "tin": "Étain",
+      "lead": "Plomb",
+      "chromium": "Chrome",
+      "molybdenum": "Molybdène",
+      "cobalt": "Cobalt",
+      "silver": "Argent",
+      "platinum": "Platine",
+      "silicon": "Silicium métal",
+      "energy-transition-metals": "Indice des métaux de la transition énergétique",
+      "base-metals-index": "Indice des métaux de base",
+      "rubber": "Caoutchouc naturel",
+      "hardwood": "Bois dur (scié)",
+      "coal": "Charbon thermique"
+    },
+    "preview": {
+      "quote": "Devis",
+      "exampleLayout": "Exemple",
+      "hdpeIndex": "Indice PEHD",
+      "waitWindow": "Attendre"
+    }
   }
 }

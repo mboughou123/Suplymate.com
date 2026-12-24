@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {Keine Antworten} one {# Antwort} other {# Antworten}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "Kabel und Elektro",
+      "steelMetals": "Stahl und Metalle",
+      "tubes": "Rohre",
+      "construction": "Bau",
+      "parts": "Industrieteile",
+      "packaging": "Verpackung"
+    },
+    "industry": {
+      "metals": "Metalle",
+      "construction": "Bau",
+      "packaging": "Verpackung",
+      "machinery": "Maschinen",
+      "hardware-components": "Eisenwaren und Komponenten",
+      "biomedical": "Biomedizin und Medizintechnik",
+      "electrical-industrial": "Elektro und Industrie"
+    },
+    "material": {
+      "steel": "Stahl",
+      "stainless-steel": "Edelstahl",
+      "wear-resistant-steel": "Verschleißfester Stahl",
+      "aluminum": "Aluminium",
+      "copper": "Kupfer",
+      "brass": "Messing",
+      "titanium": "Titan",
+      "iron-ore": "Eisenerz",
+      "zinc": "Zink",
+      "nickel": "Nickel",
+      "cement": "Zement",
+      "lumber": "Bauholz",
+      "plastics-index": "Kunststoffe (Harzindex)",
+      "glass": "Glas",
+      "insulation": "Dämmstoffe",
+      "tin": "Zinn",
+      "lead": "Blei",
+      "chromium": "Chrom",
+      "molybdenum": "Molybdän",
+      "cobalt": "Kobalt",
+      "silver": "Silber",
+      "platinum": "Platin",
+      "silicon": "Siliziummetall",
+      "energy-transition-metals": "Index der Energiewende-Metalle",
+      "base-metals-index": "Basismetallindex",
+      "rubber": "Naturkautschuk",
+      "hardwood": "Hartholz (gesägt)",
+      "coal": "Kraftwerkskohle"
+    },
+    "preview": {
+      "quote": "Angebot",
+      "exampleLayout": "Beispiel",
+      "hdpeIndex": "HDPE-Index",
+      "waitWindow": "Abwarten"
+    }
   }
 }

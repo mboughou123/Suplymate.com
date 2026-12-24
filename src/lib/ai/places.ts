@@ -29,7 +29,7 @@ const EXTRA: Record<string, string[]> = {
 const US_STATES =
   "alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|san diego|los angeles|chicago|houston".split("|");
 
-type Country = { name: string; terms: string[] };
+type Country = { code: string; name: string; terms: string[] };
 
 let countries: Country[] | null = null;
 
@@ -38,6 +38,7 @@ function list(): Country[] {
   const byLocale = routing.locales.map((l) => new Intl.DisplayNames([l], { type: "region" }));
   const english = new Intl.DisplayNames(["en"], { type: "region" });
   countries = CODES.map((code) => ({
+    code,
     // The directory writes "Turkey"; newer ICU data says "Türkiye".
     name: code === "TR" ? "Turkey" : (english.of(code) ?? code),
     terms: Array.from(
@@ -50,6 +51,11 @@ function list(): Country[] {
     ),
   }));
   return countries;
+}
+
+/** ISO code of a country named as in the supplier directory. */
+export function countryCode(name: string): string | null {
+  return list().find((c) => c.name === name)?.code ?? null;
 }
 
 /** The country a text refers to, spelled as in the supplier directory. */

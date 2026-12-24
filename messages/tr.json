@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {Yanıt yok} one {# yanıt} other {# yanıt}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "Kablo ve elektrik",
+      "steelMetals": "Çelik ve metaller",
+      "tubes": "Borular",
+      "construction": "İnşaat",
+      "parts": "Endüstriyel parçalar",
+      "packaging": "Ambalaj"
+    },
+    "industry": {
+      "metals": "Metaller",
+      "construction": "İnşaat",
+      "packaging": "Ambalaj",
+      "machinery": "Makine",
+      "hardware-components": "Hırdavat ve bileşenler",
+      "biomedical": "Biyomedikal ve tıbbi üretim",
+      "electrical-industrial": "Elektrik ve endüstri"
+    },
+    "material": {
+      "steel": "Çelik",
+      "stainless-steel": "Paslanmaz çelik",
+      "wear-resistant-steel": "Aşınmaya dayanıklı çelik",
+      "aluminum": "Alüminyum",
+      "copper": "Bakır",
+      "brass": "Pirinç",
+      "titanium": "Titanyum",
+      "iron-ore": "Demir cevheri",
+      "zinc": "Çinko",
+      "nickel": "Nikel",
+      "cement": "Çimento",
+      "lumber": "Kereste",
+      "plastics-index": "Plastikler (reçine endeksi)",
+      "glass": "Cam",
+      "insulation": "Yalıtım",
+      "tin": "Kalay",
+      "lead": "Kurşun",
+      "chromium": "Krom",
+      "molybdenum": "Molibden",
+      "cobalt": "Kobalt",
+      "silver": "Gümüş",
+      "platinum": "Platin",
+      "silicon": "Silisyum metali",
+      "energy-transition-metals": "Enerji dönüşümü metalleri endeksi",
+      "base-metals-index": "Baz metaller endeksi",
+      "rubber": "Doğal kauçuk",
+      "hardwood": "Sert ağaç (biçilmiş)",
+      "coal": "Termal kömür"
+    },
+    "preview": {
+      "quote": "Teklif",
+      "exampleLayout": "Örnek",
+      "hdpeIndex": "HDPE endeksi",
+      "waitWindow": "Bekleyin"
+    }
   }
 }

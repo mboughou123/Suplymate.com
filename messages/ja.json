@@ -1698,5 +1698,60 @@
   },
   "networkApp": {
     "replies": "{count, plural, =0 {返信なし} one {# 件の返信} other {# 件の返信}}"
+  },
+  "catalog": {
+    "category": {
+      "cables": "ケーブル・電気",
+      "steelMetals": "鉄鋼・金属",
+      "tubes": "チューブ・パイプ",
+      "construction": "建設",
+      "parts": "産業用部品",
+      "packaging": "包装"
+    },
+    "industry": {
+      "metals": "金属",
+      "construction": "建設",
+      "packaging": "包装",
+      "machinery": "機械",
+      "hardware-components": "ハードウェア部品",
+      "biomedical": "バイオメディカル・医療機器製造",
+      "electrical-industrial": "電気・産業"
+    },
+    "material": {
+      "steel": "鉄鋼",
+      "stainless-steel": "ステンレス鋼",
+      "wear-resistant-steel": "耐摩耗鋼",
+      "aluminum": "アルミニウム",
+      "copper": "銅",
+      "brass": "真鍮",
+      "titanium": "チタン",
+      "iron-ore": "鉄鉱石",
+      "zinc": "亜鉛",
+      "nickel": "ニッケル",
+      "cement": "セメント",
+      "lumber": "木材",
+      "plastics-index": "プラスチック（樹脂指数）",
+      "glass": "ガラス",
+      "insulation": "断熱材",
+      "tin": "スズ",
+      "lead": "鉛",
+      "chromium": "クロム",
+      "molybdenum": "モリブデン",
+      "cobalt": "コバルト",
+      "silver": "銀",
+      "platinum": "プラチナ",
+      "silicon": "金属シリコン",
+      "energy-transition-metals": "エネルギー転換金属指数",
+      "base-metals-index": "ベースメタル指数",
+      "rubber": "天然ゴム",
+      "hardwood": "広葉樹（製材）",
+      "coal": "一般炭"
+    },
+    "preview": {
+      "quote": "見積",
+      "exampleLayout": "例",
+      "hdpeIndex": "HDPE指数",
+      "waitWindow": "待ち時"
+    }
   }
 }
