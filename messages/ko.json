@@ -1693,6 +1693,37 @@
     },
     "network": {
       "step": "{n}단계"
+    },
+    "finder": {
+      "eyebrow": "공급업체 찾기",
+      "lines": [
+        "카테고리를 고르고 공급업체를 확인하세요.",
+        "공급업체를 고르고 위치와 생산 품목을 확인하세요.",
+        "전화, 이메일, 웹사이트를 확인하고 직접 연락하세요.",
+        "주문 전에 게시된 인증을 확인하세요."
+      ],
+      "step": "{n}단계",
+      "title": "공급업체",
+      "search": "공급업체 {count}곳 검색",
+      "steps": [
+        "카테고리",
+        "공급업체",
+        "연락처",
+        "인증"
+      ],
+      "categories": "카테고리 선택",
+      "count": "{count, plural, one {공급업체 #곳} other {공급업체 #곳}}",
+      "certified": "공급업체: {category}",
+      "select": "선택",
+      "selected": "선택됨",
+      "listed": "확인된 업체",
+      "profile": "전체 프로필 보기",
+      "certs": "인증",
+      "certsNote": "공급업체가 표시한 내용입니다.",
+      "viewCert": "인증서 보기",
+      "cta": "모든 공급업체 보기",
+      "ctaNote": "공급업체 {count}곳, {countries}개국",
+      "seeAll": "{count}곳 모두 보기"
     }
   },
   "socialAuth": {

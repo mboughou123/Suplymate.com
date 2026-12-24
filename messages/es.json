@@ -1693,6 +1693,37 @@
     },
     "network": {
       "step": "Paso {n}"
+    },
+    "finder": {
+      "eyebrow": "Encuentra un proveedor",
+      "lines": [
+        "Elige una categoría y mira quién la suministra.",
+        "Elige un proveedor. Mira dónde está y qué fabrica.",
+        "Consigue su teléfono, correo y web, y contáctalo directamente.",
+        "Revisa las certificaciones que muestra antes de comprar."
+      ],
+      "step": "Paso {n}",
+      "title": "Proveedores",
+      "search": "Buscar entre {count} proveedores",
+      "steps": [
+        "Categoría",
+        "Proveedor",
+        "Contacto",
+        "Certificaciones"
+      ],
+      "categories": "Elige una categoría",
+      "count": "{count, plural, one {# proveedor} other {# proveedores}}",
+      "certified": "Proveedores: {category}",
+      "select": "Elegir",
+      "selected": "Elegido",
+      "listed": "Ficha verificada",
+      "profile": "Ver perfil completo",
+      "certs": "Certificaciones",
+      "certsNote": "Según lo muestra el proveedor.",
+      "viewCert": "Ver certificado",
+      "cta": "Ver todos los proveedores",
+      "ctaNote": "{count} proveedores en {countries} países",
+      "seeAll": "Ver los {count}"
     }
   },
   "socialAuth": {

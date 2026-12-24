@@ -8,6 +8,7 @@ import HomeLogoMarquee from "@/components/home-v2/HomeLogoMarquee";
 import HomeGlobe from "@/components/home-v2/HomeGlobe";
 import HomeHowItWorks from "@/components/home-v2/HomeHowItWorks";
 import HomeNetworkTeaser from "@/components/home-v2/HomeNetworkTeaser";
+import HomeSupplierFinder from "@/components/home-v2/HomeSupplierFinder";
 import HomeDirectSection from "@/components/home-v2/HomeDirectSection";
 import HomeCloseV2 from "@/components/home-v2/HomeCloseV2";
 import SiteAssistantWidget from "@/components/SiteAssistantWidget";
@@ -15,6 +16,7 @@ import { getHomePageContent } from "@/lib/home-page-data";
 import { MATERIAL_CATALOG } from "@/data/material-catalog";
 import { INDUSTRIES } from "@/data/industries";
 import { getHomeV2Data } from "@/lib/home-v2-data";
+import { getSupplierFinderData } from "@/lib/supplier-finder-data";
 import { isGoogleAuthConfigured, isPhoneAuthConfigured } from "@/lib/social-auth";
 
 // Static + ISR. Supplier totals come from the same listing as the Suppliers
@@ -30,6 +32,7 @@ export default async function HomePage({
   setRequestLocale(locale);
   const home = getHomePageContent();
   const suppliers = await getHomeV2Data();
+  const finder = await getSupplierFinderData();
 
   return (
     <HomeV2Root>
@@ -41,6 +44,11 @@ export default async function HomePage({
       />
       <HomeNetworkTeaser />
       <HomeOrchestratorSection />
+      <HomeSupplierFinder
+        categories={finder}
+        supplierCount={suppliers.supplierCount}
+        countryCount={suppliers.countryCount}
+      />
       <HomeLogoMarquee logos={suppliers.logos} />
       <HomeGlobe
         supplierCount={suppliers.supplierCount}

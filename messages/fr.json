@@ -1766,6 +1766,37 @@
     },
     "network": {
       "step": "Étape {n}"
+    },
+    "finder": {
+      "eyebrow": "Trouver un fournisseur",
+      "lines": [
+        "Choisissez une catégorie et voyez qui la fournit.",
+        "Choisissez un fournisseur. Voyez où il se trouve et ce qu’il fabrique.",
+        "Obtenez son téléphone, son e-mail et son site, et contactez-le directement.",
+        "Vérifiez les certifications qu’il affiche avant de commander."
+      ],
+      "step": "Étape {n}",
+      "title": "Fournisseurs",
+      "search": "Rechercher parmi {count} fournisseurs",
+      "steps": [
+        "Catégorie",
+        "Fournisseur",
+        "Contact",
+        "Certifications"
+      ],
+      "categories": "Choisir une catégorie",
+      "count": "{count, plural, one {# fournisseur} other {# fournisseurs}}",
+      "certified": "Fournisseurs : {category}",
+      "select": "Choisir",
+      "selected": "Choisi",
+      "listed": "Fiche vérifiée",
+      "profile": "Voir le profil complet",
+      "certs": "Certifications",
+      "certsNote": "Telles qu’affichées par le fournisseur.",
+      "viewCert": "Voir le certificat",
+      "cta": "Voir tous les fournisseurs",
+      "ctaNote": "{count} fournisseurs dans {countries} pays",
+      "seeAll": "Voir les {count}"
     }
   },
   "socialAuth": {

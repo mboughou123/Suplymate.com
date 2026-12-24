@@ -156,12 +156,17 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
     [filters.search, providerGroupFilter, providerLogos],
   );
 
-  // Deep link from the Solutions menu: `/suppliers?industry=<id>` pre-selects
+  // Deep links: `/suppliers?category=<name>` from the homepage finder. From the Solutions menu: `/suppliers?industry=<id>` pre-selects
   // the matching directory category (or falls back to a text search). Read from
   // window.location so this statically rendered page needs no Suspense boundary.
   useEffect(() => {
     if (embedded) return;
     const query = new URLSearchParams(window.location.search);
+    const wanted = query.get("category");
+    if (wanted && categories.includes(wanted)) {
+      setFilters((f) => ({ ...f, category: wanted }));
+      return;
+    }
     const industryId = query.get("industry");
     if (!industryId) return;
     if (industryId === LOGISTICS_CATEGORY_ID) {

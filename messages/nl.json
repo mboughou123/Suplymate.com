@@ -1693,6 +1693,37 @@
     },
     "network": {
       "step": "Stap {n}"
+    },
+    "finder": {
+      "eyebrow": "Vind een leverancier",
+      "lines": [
+        "Kies een categorie en zie wie levert.",
+        "Kies een leverancier. Zie waar die zit en wat die maakt.",
+        "Krijg telefoon, e-mail en website en neem direct contact op.",
+        "Bekijk de vermelde certificaten voordat je bestelt."
+      ],
+      "step": "Stap {n}",
+      "title": "Leveranciers",
+      "search": "Zoek in {count} leveranciers",
+      "steps": [
+        "Categorie",
+        "Leverancier",
+        "Contact",
+        "Certificaten"
+      ],
+      "categories": "Kies een categorie",
+      "count": "{count, plural, one {# leverancier} other {# leveranciers}}",
+      "certified": "Leveranciers: {category}",
+      "select": "Kiezen",
+      "selected": "Gekozen",
+      "listed": "Geverifieerde vermelding",
+      "profile": "Volledig profiel",
+      "certs": "Certificaten",
+      "certsNote": "Zoals getoond door de leverancier.",
+      "viewCert": "Certificaat bekijken",
+      "cta": "Alle leveranciers bekijken",
+      "ctaNote": "{count} leveranciers in {countries} landen",
+      "seeAll": "Bekijk alle {count}"
     }
   },
   "socialAuth": {

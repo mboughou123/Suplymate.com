@@ -2126,6 +2126,37 @@
       "lead": "Join free, browse suppliers and products, and ask Mate your first questions.",
       "join": "Join free",
       "plans": "See plans"
+    },
+    "finder": {
+      "eyebrow": "Find a supplier",
+      "lines": [
+        "Pick a category and see who supplies it.",
+        "Choose a supplier. See where they are and what they make.",
+        "Get their phone, email and website, and contact them directly.",
+        "Check the certifications they list before you order."
+      ],
+      "step": "Step {n}",
+      "title": "Suppliers",
+      "search": "Search {count} suppliers",
+      "steps": [
+        "Category",
+        "Supplier",
+        "Contact",
+        "Certifications"
+      ],
+      "categories": "Choose a category",
+      "count": "{count, plural, one {# supplier} other {# suppliers}}",
+      "certified": "{category} suppliers",
+      "select": "Select",
+      "selected": "Selected",
+      "listed": "Verified listing",
+      "profile": "View full profile",
+      "certs": "Certifications",
+      "certsNote": "As displayed by the supplier.",
+      "viewCert": "View certificate",
+      "cta": "Browse all suppliers",
+      "ctaNote": "{count} suppliers in {countries} countries",
+      "seeAll": "See all {count}"
     }
   },
   "siteAssistant": {

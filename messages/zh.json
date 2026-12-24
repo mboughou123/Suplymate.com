@@ -1693,6 +1693,37 @@
     },
     "network": {
       "step": "第 {n} 步"
+    },
+    "finder": {
+      "eyebrow": "查找供应商",
+      "lines": [
+        "选择类别，查看谁能供货。",
+        "选择供应商，了解其所在地和产品。",
+        "获取电话、邮箱和网站，直接联系。",
+        "下单前查看其展示的认证。"
+      ],
+      "step": "第 {n} 步",
+      "title": "供应商",
+      "search": "搜索 {count} 家供应商",
+      "steps": [
+        "类别",
+        "供应商",
+        "联系方式",
+        "认证"
+      ],
+      "categories": "选择类别",
+      "count": "{count, plural, one {# 家供应商} other {# 家供应商}}",
+      "certified": "供应商：{category}",
+      "select": "选择",
+      "selected": "已选择",
+      "listed": "已核实信息",
+      "profile": "查看完整资料",
+      "certs": "认证",
+      "certsNote": "以供应商展示为准。",
+      "viewCert": "查看证书",
+      "cta": "浏览所有供应商",
+      "ctaNote": "{count} 家供应商，覆盖 {countries} 个国家",
+      "seeAll": "查看全部 {count} 家"
     }
   },
   "socialAuth": {

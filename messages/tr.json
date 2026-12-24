@@ -1693,6 +1693,37 @@
     },
     "network": {
       "step": "Adım {n}"
+    },
+    "finder": {
+      "eyebrow": "Tedarikçi bul",
+      "lines": [
+        "Bir kategori seçin, kimlerin tedarik ettiğini görün.",
+        "Bir tedarikçi seçin. Nerede olduğunu ve ne ürettiğini görün.",
+        "Telefon, e-posta ve web sitesini alın, doğrudan iletişime geçin.",
+        "Sipariş vermeden önce sertifikalarını inceleyin."
+      ],
+      "step": "Adım {n}",
+      "title": "Tedarikçiler",
+      "search": "{count} tedarikçi içinde ara",
+      "steps": [
+        "Kategori",
+        "Tedarikçi",
+        "İletişim",
+        "Sertifikalar"
+      ],
+      "categories": "Kategori seçin",
+      "count": "{count, plural, one {# tedarikçi} other {# tedarikçi}}",
+      "certified": "Tedarikçiler: {category}",
+      "select": "Seç",
+      "selected": "Seçildi",
+      "listed": "Doğrulanmış kayıt",
+      "profile": "Tam profili gör",
+      "certs": "Sertifikalar",
+      "certsNote": "Tedarikçinin gösterdiği şekilde.",
+      "viewCert": "Sertifikayı gör",
+      "cta": "Tüm tedarikçilere göz at",
+      "ctaNote": "{count} tedarikçi, {countries} ülke",
+      "seeAll": "Tümünü gör ({count})"
     }
   },
   "socialAuth": {
