@@ -90,7 +90,7 @@ describe("with a model", () => {
     model.chat.mockResolvedValue(JSON.stringify({ items: seen }));
     const file = await readAttachment(fixture("parts-list.xlsx"));
     const r = await readRequest(file, "");
-    expect(r.items.map((i) => i.grade)).toEqual(["DX51D", "8.8", "6204", "6063", "PE100", "EN388"]);
+    expect(r.items.map((i) => i.grade)).toEqual(["DX51D", "8.8", null, "6063", "PE100", "EN388"]);
     expect(r.items[5].quantity).toBe("100 pairs");
     expect(r.incomplete).toBe(false);
 
@@ -98,7 +98,27 @@ describe("with a model", () => {
     model.chat.mockResolvedValue(JSON.stringify({ items: seen.slice(1) }));
     const short = await readRequest(file, "");
     expect(short.incomplete).toBe(true);
-    expect(short.items.map((i) => i.grade)).toEqual(["8.8", "6204", "6063", "PE100", "EN388"]);
+    expect(short.items.map((i) => i.grade)).toEqual(["8.8", null, "6063", "PE100", "EN388"]);
+  });
+
+  // Copied from the live site, 24 December 2026.
+  it("checks the live model's answer against the file", async () => {
+    model.on = true;
+    model.chat.mockResolvedValue(JSON.stringify({ items: [
+      { item: "Galvanized steel sheet", material: "steel", grade: "DX51D", dimensions: "1200 x 2400 x 2 mm", quantity: "500 pcs", search: "galvanized steel sheet" },
+      { item: "Hex bolt", material: "steel", grade: "8.8", dimensions: "M10 x 40", quantity: "2000 pcs", search: "steel hex bolt" },
+      { item: "Ball bearing", material: null, grade: null, dimensions: null, quantity: "300 pcs", search: "ball bearing" },
+      { item: "Aluminium profile", material: "aluminium", grade: "6063", dimensions: "40 x 40", quantity: "1200 m", search: "aluminium profile" },
+      { item: "HDPE pipe", material: "HDPE", grade: "PE100", dimensions: "DN110", quantity: "800 m", search: "HDPE pipe" },
+      { item: "Safety gloves", material: null, grade: "EN388", dimensions: null, quantity: "100 pairs", search: "safety gloves" },
+    ] }));
+    const r = await readRequest(await readAttachment(fixture("parts-list.xlsx")), "");
+    expect(r.items.map((i) => i.item)).toEqual(["Galvanized steel sheet", "Hex bolt", "Ball bearing 6204", "Aluminium profile", "HDPE pipe", "Safety gloves"]);
+    expect(r.items.map((i) => i.material)).toEqual(["steel", null, null, "aluminium", "HDPE", null]);
+    const block = matchRequest(await getSuppliersFromDb(), r, null);
+    expect(block.items.map((i) => i.matches.length)).toEqual([3, 3, 3, 2, 2, 0]);
+    expect(block.items[1].matches.map((m) => m.supplier.name)).toContain("Bulten AB");
+    expect(block.combined[0].items).toEqual([1, 2]);
   });
 
   it("never gives an item the grade of a similar line", async () => {
@@ -138,6 +158,36 @@ describe("matching each item", () => {
     const text = requestReply(block);
     expect(text).toContain("5 of them have a matching supplier");
     expect(text).toContain("6. Safety gloves, EN388, 100 pairs: no listed supplier yet");
+  });
+});
+
+describe("when the model words the search itself", () => {
+  const suppliersOf = async (item: string, search: string, material: string | null = null) => {
+    const request = { items: [{ item, material, grade: null, dimensions: null, quantity: null, search }], incomplete: false, destination: null, sourceCountry: null, deadline: null };
+    return matchRequest(await getSuppliersFromDb(), request, null).items[0].matches.map((m) => m.supplier.name).sort();
+  };
+
+  it("gives the same bolt suppliers whether or not it adds steel", async () => {
+    const plain = await suppliersOf("Hex bolt M10 x 40", "hex bolt");
+    expect(plain).toHaveLength(3);
+    for (const search of ["steel hex bolt", "steel bolt", "hexagon bolt"]) expect(await suppliersOf("Hex bolt M10 x 40", search)).toEqual(plain);
+  });
+
+  it("keeps to the material when the buyer names it", async () => {
+    const stated = await suppliersOf("Steel hex bolt", "steel hex bolt");
+    expect(stated).not.toContain("Bulten AB");
+    expect(await suppliersOf("Hex bolt", "steel hex bolt", "Steel")).toEqual(stated);
+  });
+
+  it("does not repeat a size that is already in the name", async () => {
+    model.on = true;
+    model.chat.mockResolvedValue(JSON.stringify({ items: [
+      { item: "Hex bolt M10 x 40", grade: "8.8", dimensions: "M10 x 40" },
+      { item: "Steel sheet 1200 x 2400", dimensions: "1200 x 2400 x 2 mm" },
+      { item: "Pipe DN110", dimensions: "6 m" },
+    ] }));
+    const r = await readRequest(await readAttachment(new File(["any text at all"], "a.txt")), "");
+    expect(r.items.map((i) => i.item)).toEqual(["Hex bolt", "Steel sheet", "Pipe DN110"]);
   });
 });
 
