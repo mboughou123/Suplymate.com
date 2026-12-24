@@ -1,12 +1,15 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSuppliersFromDb } from "@/lib/data-service";
 import { BadgeCheck, MapPin, Star } from "lucide-react";
+import { buildEnglishOnlyAlternates } from "@/lib/locale-metadata";
 import ReportButton from "@/components/ReportButton";
 
 export const metadata: Metadata = {
   title: "Compare suppliers | Suplymate",
+  description: "Compare two to four suppliers side by side: verification status, location, category and Google rating.",
+  alternates: buildEnglishOnlyAlternates("/suppliers/compare"),
 };
 
 export const dynamic = "force-dynamic";

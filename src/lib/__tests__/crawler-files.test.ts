@@ -12,9 +12,13 @@ describe("crawler files", () => {
     expect(rules.disallow).not.toContain("/*/supplier/");
   });
 
-  it("sitemap lists locale-prefixed pages without duplicates", () => {
-    const urls = sitemap().map((e) => e.url);
+  it("sitemap lists locale-prefixed pages without duplicates", async () => {
+    const urls = (await sitemap()).map((e) => e.url);
     expect(urls.some((u) => u.endsWith("/en/suppliers"))).toBe(true);
+    // English-only pages are listed once, not per locale.
+    expect(urls.filter((u) => u.endsWith("/blog")).length).toBe(1);
+    expect(urls.some((u) => u.includes("/en/products/"))).toBe(true);
+    expect(urls.some((u) => u.includes("/fr/products/"))).toBe(false);
     expect(new Set(urls).size).toBe(urls.length);
   });
 });

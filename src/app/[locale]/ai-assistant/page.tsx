@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { buildPageAlternates } from "@/lib/locale-metadata";
 import AiWorkspace from "@/components/ai-workspace/AiWorkspace";
 
 export async function generateMetadata({
@@ -13,6 +15,7 @@ export async function generateMetadata({
   return {
     title: t("aiAssistantTitle"),
     description: t("aiAssistantDescription"),
+    alternates: buildPageAlternates(locale as Locale, "/ai-assistant"),
   };
 }
 

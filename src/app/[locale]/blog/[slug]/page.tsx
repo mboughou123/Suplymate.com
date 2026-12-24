@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { BLOG_POSTS, getBlogPost, relatedPosts } from "@/data/blog";
 import { routing } from "@/i18n/routing";
+import { buildEnglishOnlyAlternates } from "@/lib/locale-metadata";
+import InlineLinks from "@/components/blog/InlineLinks";
 import BlogCard from "@/components/blog/BlogCard";
 
 type Params = { locale: string; slug: string };
@@ -21,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: meta("titleTemplate", { title: post.title }),
     description: post.excerpt,
+    alternates: buildEnglishOnlyAlternates(`/blog/${slug}`),
     openGraph: { title: post.title, description: post.excerpt, type: "article", publishedTime: post.publishedAt },
   };
 }
@@ -66,7 +69,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
               )}
               {section.paragraphs.map((p, j) => (
                 <p key={j} className="mt-4 text-[17px] leading-[1.8] text-ink-muted">
-                  {p}
+                  <InlineLinks text={p} />
                 </p>
               ))}
               {section.bullets && (
@@ -74,7 +77,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
                   {section.bullets.map((b) => (
                     <li key={b} className="flex gap-3 text-[16px] leading-relaxed text-ink-muted">
                       <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
-                      {b}
+                      <span>
+                        <InlineLinks text={b} />
+                      </span>
                     </li>
                   ))}
                 </ul>

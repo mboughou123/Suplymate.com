@@ -17,7 +17,11 @@
     "aiAssistantDescription": "Kaynakz pokundus intelligemment avec l'intelligence tedarikçiler, l'analyse des fiyatlar veles öneriler IA.",
     "adminTitle": "Yönetim | Suplymate",
     "careersTitle": "Careers | Suplymate",
-    "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond."
+    "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond.",
+    "suppliersTitle": "Endüstriyel Tedarikçi Rehberi | Suplymate",
+    "suppliersDescription": "Endüstriyel tedarikçileri kategoriye ve ülkeye göre inceleyin, hangi kayıtların doğrulandığını görün ve doğrudan teklif isteyin.",
+    "productsTitle": "Endüstriyel Ürünler ve Malzemeler | Suplymate",
+    "productsDescription": "Endüstriyel ürünleri kategoriye göre inceleyin: metaller, borular, kablolar, ambalaj, inşaat ve parçalar. Tedarikçiden teklif isteyin."
   },
   "navigation": {
     "brand": "Suplymate",

@@ -17,7 +17,11 @@
     "aiAssistantDescription": "来源z p已读s intelligemment avec l'情报 공급업체, l'analyse des 가격和les 推荐 IA.",
     "adminTitle": "관리 | Suplymate",
     "careersTitle": "Careers | Suplymate",
-    "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond."
+    "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond.",
+    "suppliersTitle": "산업 공급업체 목록 | Suplymate",
+    "suppliersDescription": "카테고리와 국가별로 산업 공급업체를 찾아보고, 인증된 업체를 확인하고, 직접 견적을 요청하세요.",
+    "productsTitle": "산업용 제품 및 자재 | Suplymate",
+    "productsDescription": "금속, 파이프, 케이블, 포장, 건설 자재, 부품 등 산업용 제품을 카테고리별로 찾아보고 공급업체에 견적을 요청하세요."
   },
   "navigation": {
     "brand": "Suplymate",

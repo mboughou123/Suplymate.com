@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { buildPageAlternates } from "@/lib/locale-metadata";
 import { Sparkles } from "lucide-react";
 import { auth } from "@/auth";
 import {
@@ -22,6 +24,7 @@ export async function generateMetadata({
   return {
     title: t("pricingTitle"),
     description: t("pricingDescription"),
+    alternates: buildPageAlternates(locale as Locale, "/pricing"),
   };
 }
 

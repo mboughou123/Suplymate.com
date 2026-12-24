@@ -5,7 +5,7 @@ import { useSession } from "next-auth/react";
 import { entitlementsFor } from "@/lib/permissions";
 import { toPublicEntitlements, type PublicEntitlements } from "@/lib/plan-gating";
 
-const GUEST: PublicEntitlements = toPublicEntitlements(entitlementsFor(null), false);
+export const GUEST: PublicEntitlements = toPublicEntitlements(entitlementsFor(null), false);
 
 const cache = new Map<string, Promise<PublicEntitlements>>();
 

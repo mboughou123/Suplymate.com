@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { buildPageAlternates } from "@/lib/locale-metadata";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSuppliersFromDb } from "@/lib/data-service";
 import { getPublishedProviderLogos, getPublishedProviderPhotos } from "@/lib/media-store";
@@ -8,6 +11,20 @@ import SuppliersClient from "./SuppliersClient";
 // Static + ISR: the directory is read-mostly (admin approvals land within the
 // revalidation window) and the slim listing is filtered client-side.
 export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata" });
+  return {
+    title: t("suppliersTitle"),
+    description: t("suppliersDescription"),
+    alternates: buildPageAlternates(locale as Locale, "/suppliers"),
+  };
+}
 
 export default async function SuppliersPage({
   params,

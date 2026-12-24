@@ -26,7 +26,7 @@ import {
 } from "@/data/logistics-providers";
 import LogisticsProviderCard from "@/components/logistics/LogisticsProviderCard";
 import LockedResultsPanel from "@/components/plan/LockedResultsPanel";
-import { useViewerEntitlements } from "@/lib/entitlements-client";
+import { GUEST, useViewerEntitlements } from "@/lib/entitlements-client";
 import { splitByCategoryAllowance } from "@/lib/plan-gating";
 
 type Props = {
@@ -138,7 +138,8 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
         const score =
           (b.score ?? b.reliabilityScore) - (a.score ?? a.reliabilityScore);
         if (score) return score;
-        return a.name.localeCompare(b.name);
+        // Fixed locale: server and browser must agree on the order.
+        return a.name.localeCompare(b.name, "en");
       });
   }, [filters, initialSuppliers]);
 
@@ -181,15 +182,23 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Reset to page 1 and show a brief loading state whenever filters change.
+  // Reset to page 1 and show a brief loading state whenever filters change
+  // (not on first load: the server already rendered the first page).
+  const lastFilters = useRef(filters);
   useEffect(() => {
+    if (lastFilters.current === filters) return;
+    lastFilters.current = filters;
     setPage(1);
     setLoading(true);
     const t = setTimeout(() => setLoading(false), 280);
     return () => clearTimeout(t);
   }, [filters]);
 
-  const entitlements = useViewerEntitlements();
+  // The page is static HTML, so it starts from the guest view; that puts real
+  // supplier links in the page for search engines. A signed-in viewer's plan
+  // replaces it once known.
+  const viewer = useViewerEntitlements();
+  const entitlements = viewer ?? (embedded ? null : GUEST);
   const supplierLimit = entitlements?.suppliersPerCategory ?? null;
   const { open: visible, locked } = useMemo(
     () => splitByCategoryAllowance(filtered, supplierLimit, categoryOf),

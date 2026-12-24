@@ -17,7 +17,11 @@
     "aiAssistantDescription": "المصدرz pمقروءs intelligemment avec l'intelligence الموردون, l'analyse des الأسعار وles التوصيات IA.",
     "adminTitle": "الإدارة | Suplymate",
     "careersTitle": "Careers | Suplymate",
-    "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond."
+    "careersDescription": "Join the Suplymate team. Help build the AI procurement platform for industrial buyers across the UAE, India, and beyond.",
+    "suppliersTitle": "دليل الموردين الصناعيين | Suplymate",
+    "suppliersDescription": "تصفّح الموردين الصناعيين حسب الفئة والبلد، واعرف أي الملفات موثّقة، واطلب عروض الأسعار مباشرة.",
+    "productsTitle": "المنتجات والمواد الصناعية | Suplymate",
+    "productsDescription": "تصفّح المنتجات الصناعية حسب الفئة: المعادن والأنابيب والكابلات والتغليف والبناء وقطع الغيار. اطلب عرض سعر من المورد."
   },
   "navigation": {
     "brand": "Suplymate",

@@ -12,6 +12,7 @@ import type { Supplier } from "@/data/suppliers";
 import { verifiedSuppliers } from "@/data/verified-suppliers";
 import { outscraperSuppliers } from "@/data/outscraper-suppliers";
 import { getPackSupplier, toDirectorySupplier } from "@/data/pack-catalog";
+import { resolveCatalogSupplier, supplierIdCandidates } from "@/lib/catalog-supplier";
 import { toDisplaySupplier } from "@/lib/supplier-display";
 import { publicMoq, sourcedGoogleRating, sourcedGoogleReviews } from "@/lib/sourced-facts";
 import {
@@ -142,7 +143,10 @@ export type ProductSupplierCard = {
   yearsInBusiness: number | null;
   onTimeDelivery: number | null;
   reorderRate: number | null;
+  /** Profile page, or "" when the supplier has none. */
   href: string;
+  /** False when the product record names no supplier at all. */
+  known: boolean;
 };
 
 export type ProductDetail = {
@@ -246,14 +250,6 @@ function flagFor(country: string): string {
 
 /* ----------------------------- Linkage --------------------------------- */
 
-// A supplier "has a real photo" if it carries a banner or gallery photograph
-// (Google Maps / website media, or a local curated pack photo). Used to prefer
-// image-bearing suppliers so the products they back can show a genuine
-// photograph rather than a category tile.
-function supplierHasRealPhoto(s: Supplier): boolean {
-  return isRealImageUrl(s.imageUrl) || Boolean(s.supplierImages?.some(isRealImageUrl));
-}
-
 // Real photos linked to a supplier record (banner + gallery), de-duplicated.
 function supplierPhotos(s: Supplier): string[] {
   return [
@@ -263,34 +259,30 @@ function supplierPhotos(s: Supplier): string[] {
   ];
 }
 
-// Link a catalogue product to a REAL supplier. Products that carry a
-// `supplierId` (imported / pack products) resolve to that exact supplier — the
-// curated pack first, then the directory. Legacy demo products without one are
-// deterministically linked to an image-bearing Outscraper supplier so the card
-// can surface a real photo, falling back to the generated verified directory
-// only when no image-bearing supplier exists for the category.
-function linkedSupplier(product: Product): Supplier {
-  if (product.supplierId) {
-    const pack = getPackSupplier(product.supplierId);
+/** Shown when a product record names no supplier. */
+export const SUPPLIER_NOT_CONFIRMED = "Supplier not confirmed";
+
+/**
+ * The directory supplier a product record names, or null. Never substitute
+ * another company: the result appears in page titles and receives the buyer's
+ * quote request.
+ */
+export function linkedSupplier(product: Product): Supplier | null {
+  if (!product.supplierId) return null;
+  for (const id of supplierIdCandidates(product.supplierId)) {
+    const pack = getPackSupplier(id);
     if (pack) return toDirectorySupplier(pack);
     const known =
-      outscraperSuppliers.find((s) => s.id === product.supplierId) ??
-      verifiedSuppliers.find((s) => s.id === product.supplierId);
+      outscraperSuppliers.find((s) => s.id === id) ?? verifiedSuppliers.find((s) => s.id === id);
     if (known) return known;
   }
-  const seed = hashString(product.id || product.name);
+  return null;
+}
 
-  const sameCatWithPhoto = outscraperSuppliers.filter(
-    (s) => s.category === product.category && supplierHasRealPhoto(s)
-  );
-  if (sameCatWithPhoto.length) return sameCatWithPhoto[seed % sameCatWithPhoto.length];
-
-  const anyWithPhoto = outscraperSuppliers.filter(supplierHasRealPhoto);
-  if (anyWithPhoto.length) return anyWithPhoto[seed % anyWithPhoto.length];
-
-  const verifiedSameCat = verifiedSuppliers.filter((s) => s.category === product.category);
-  const list = verifiedSameCat.length ? verifiedSameCat : verifiedSuppliers;
-  return list[seed % list.length];
+/** Name to show for a supplier that has no directory record. */
+function recordedSupplierName(product: Product): string | null {
+  if (!product.supplierId && !product.supplierName?.trim()) return null;
+  return resolveCatalogSupplier(product.supplierId, product.supplierName, new Map()).name;
 }
 
 /* ----------------------------- Card data ------------------------------- */
@@ -325,11 +317,11 @@ export type ProductCardData = {
 export function getProductCardData(product: Product): ProductCardData {
   const seed = hashString(product.id || product.name);
   const supplierRecord = linkedSupplier(product);
-  const sd = toDisplaySupplier(supplierRecord);
+  const sd = supplierRecord && toDisplaySupplier(supplierRecord);
   const rate = product.commissionRate ?? COMMISSION_RATE;
   const base = product.basePrice ?? product.priceMin;
 
-  const photos = supplierPhotos(supplierRecord);
+  const photos = supplierRecord ? supplierPhotos(supplierRecord) : [];
   const ownImages = (product.images ?? []).map((url) => ({
     url,
     ...readImageAttribution({ url }),
@@ -348,8 +340,8 @@ export function getProductCardData(product: Product): ProductCardData {
   const realImage = getRealProductImage(imageInput);
   const showingAi = !realImage && aiOwn.length > 0;
 
-  const completenessScore = calculateSupplierCompletenessScore({
-    verified: sd.verified,
+  const completenessScore = !supplierRecord ? 0 : calculateSupplierCompletenessScore({
+    verified: sd?.verified ?? false,
     website: supplierRecord.website,
     logoUrl: supplierRecord.logoUrl,
     imageUrl: supplierRecord.imageUrl,
@@ -372,10 +364,10 @@ export function getProductCardData(product: Product): ProductCardData {
     imageUrl: realImage ?? (showingAi ? displayImageUrl(aiOwn[0].url) : undefined),
     hasRealPhoto: hasRealProductImage(imageInput),
     aiGenerated: showingAi,
-    supplierId: sd.id,
-    supplierName: sd.name,
-    supplierLocation: [sd.city, sd.country].filter(Boolean).join(", "),
-    verified: sd.verified,
+    supplierId: sd?.id ?? product.supplierId ?? "",
+    supplierName: sd?.name ?? recordedSupplierName(product) ?? SUPPLIER_NOT_CONFIRMED,
+    supplierLocation: sd ? [sd.city, sd.country].filter(Boolean).join(", ") : product.supplierCountry ?? "",
+    verified: sd?.verified ?? false,
     completenessScore,
     unit: product.unit,
     bulkPriceLabel: base > 0 ? `${formatPrice(applyCommission(base, rate), product.currency)} / ${product.unit}` : "",
@@ -403,13 +395,40 @@ export function compareProductsForCatalogue(a: Product, b: Product): number {
   return a.name.localeCompare(b.name);
 }
 
+function directorySupplierCard(record: Supplier, productHostOnly: boolean): ProductSupplierCard {
+  const sd = toDisplaySupplier(record);
+  return {
+    id: sd.id,
+    name: sd.name,
+    logoText: sd.logoText,
+    logoGradient: sd.logoGradient,
+    logoUrl: sd.logoUrl,
+    country: sd.country,
+    city: sd.city,
+    flag: sd.flag,
+    verified: sd.verified,
+    rating: sourcedGoogleRating(record),
+    reviewCount: sourcedGoogleReviews(record),
+    responseTime: null,
+    yearsInBusiness: record.yearsInBusiness ?? null,
+    onTimeDelivery: null,
+    reorderRate: null,
+    href: productHostOnly ? "" : `/supplier/${sd.id}`,
+    known: true,
+  };
+}
+
 /* ----------------------------- Generator ------------------------------- */
 
-export function getProductDetail(product: Product): ProductDetail {
+/**
+ * @param supplierRecord the product's supplier when the caller already looked
+ *   it up (e.g. a supplier that exists only in the database).
+ */
+export function getProductDetail(
+  product: Product,
+  supplierRecord: Supplier | null = linkedSupplier(product),
+): ProductDetail {
   const seed = hashString(product.id || product.name);
-
-  const supplierRecord = linkedSupplier(product);
-  const sd = toDisplaySupplier(supplierRecord);
 
   const unit = product.unit;
   const icon = ICONS_BY_CATEGORY[product.category];
@@ -493,7 +512,7 @@ export function getProductDetail(product: Product): ProductDetail {
       .filter((entry): entry is [string, string] => typeof entry[1] === "string" && entry[1].trim().length > 0)
       .map(([label, value]) => ({ label, value })),
   ];
-  if (supplierRecord.country) specs.push({ label: "Place of Origin", value: supplierRecord.country });
+  if (supplierRecord?.country) specs.push({ label: "Place of Origin", value: supplierRecord.country });
   if (moq) specs.push({ label: "MOQ", value: moq });
   if (leadTime) specs.push({ label: "Delivery Time", value: leadTime });
 
@@ -545,24 +564,27 @@ export function getProductDetail(product: Product): ProductDetail {
 
   /* --- supplier card --- */
   const packHost = product.supplierId ? getPackSupplier(product.supplierId) : undefined;
-  const supplier: ProductSupplierCard = {
-    id: sd.id,
-    name: sd.name,
-    logoText: sd.logoText,
-    logoGradient: sd.logoGradient,
-    logoUrl: sd.logoUrl,
-    country: sd.country,
-    city: sd.city,
-    flag: sd.flag,
-    verified: sd.verified,
-    rating: sourcedGoogleRating(supplierRecord),
-    reviewCount: sourcedGoogleReviews(supplierRecord),
-    responseTime: null,
-    yearsInBusiness: supplierRecord.yearsInBusiness ?? null,
-    onTimeDelivery: null,
-    reorderRate: null,
-    href: packHost?.productHostOnly ? "" : `/supplier/${sd.id}`,
-  };
+  const recordedName = recordedSupplierName(product);
+  const supplier: ProductSupplierCard = supplierRecord
+    ? directorySupplierCard(supplierRecord, Boolean(packHost?.productHostOnly))
+    : {
+        id: product.supplierId ?? "",
+        name: recordedName ?? SUPPLIER_NOT_CONFIRMED,
+        logoText: (recordedName ?? "?").charAt(0).toUpperCase(),
+        logoGradient: GALLERY_GRADIENTS[0],
+        country: product.supplierCountry ?? "",
+        city: "",
+        flag: product.supplierCountry ? flagFor(product.supplierCountry) : "",
+        verified: false,
+        rating: null,
+        reviewCount: null,
+        responseTime: null,
+        yearsInBusiness: null,
+        onTimeDelivery: null,
+        reorderRate: null,
+        href: "",
+        known: recordedName !== null,
+      };
 
   return {
     product,
