@@ -148,7 +148,6 @@
   },
   "languageSelector": {
     "label": "Dil",
-    "selectLanguage": "Choisir la langue",
     "currentLanguage": "Dil actuelle : {language}"
   },
   "common": {
@@ -195,24 +194,13 @@
     "fiveStars": "5 üzerinden 5 yıldız"
   },
   "home": {
-    "askAiAssistant": "Demander à l'asistan IA",
-    "verifiedNetwork": "Réseau vérifié",
-    "sourcingCatalogue": "Catalogue de sourcing",
     "industriesTitle": "Secteurs kapsanans",
-    "industryMetalSteel": "Métal veacier",
     "industryConstruction": "Construction veBTP",
-    "industryIndustrialEquipment": "Équipement industriel",
-    "industryElectrotechnical": "Électrotechnique",
     "industryPlasticsPackaging": "Plastiques veemballage",
     "industryAgriculture": "Agriculture veagroalimentaire",
     "industryChemicals": "Chimie",
-    "industryEnergy": "Énergie veservices publics",
-    "howItWorksTitle": "Comment ça marche",
     "stepSearch": "Ara",
     "stepCompare": "Karşılaştır",
-    "stepCompareText": "Examinez tedarikçiler, fiyatlar, MOQ veoptions de teslimat en un seul endroit.",
-    "stepDecide": "Décider",
-    "ctaTitle": "Prêt à prendre de meilleures décisions d'achat ?",
     "ctaSubtitle": "Run the Scout → Compare → Watch walkthrough, then see plans for your procurement team.",
     "tryWalkthrough": "Try the walkthrough",
     "seePlans": "See plans"
@@ -284,7 +272,6 @@
     "readMore": "Devamını oku"
   },
   "homeSuppliers": {
-    "eyebrow": "Réseau vérifié",
     "title": "Suppliers around the world",
     "subtitle": "Real mills and manufacturers on Suplymate — factory-verified profiles across the UAE, India, and beyond.",
     "viewProfile": "View profile",
@@ -415,7 +402,6 @@
   },
   "authentication": {
     "signIn": "Giriş yap",
-    "signInSubtitle": "Accédez à sizin tableau de bord d'approvisionnement Suplymate.",
     "signUp": "Kayıt ol",
     "createAccount": "Hesap oluştur",
     "noAccount": "Hesabınız yok mu?",
@@ -647,8 +633,6 @@
     "noMatchTitle": "Filtrelerinize uyan tedarikçi yok",
     "noMatchSubtitle": "Aramanızı genişletmeyi veya filtreleri temizlemeyi deneyin.",
     "pageInfo": "Sayfa {current} / {total} · {totalResults} sonuçtan {shown} tanesi gösteriliyor",
-    "statVerifiedSuppliers": "Tedarikçiler vérifiés",
-    "statSourcingVolume": "Vookundume de sourcing suivi",
     "statCountriesCovered": "Ülkeler kapsanans",
     "testimonial1Name": "Karim Alaoui",
     "testimonial1Role": "Responsable satın almalar, CasaSteel",
@@ -671,7 +655,6 @@
     "suppliersPlus": "{count}+ suppliers",
     "reliabilityScoreTitle": "Suplymate reliability score",
     "requestQuote": "Teklif iste",
-    "startingPrice": "Prix de départ",
     "shippingTime": "Sevkiyat süresi",
     "supplierCount": "{count, plural, one {# tedarikçi} other {# tedarikçi}}",
     "filters": "Filtreler",
@@ -1193,25 +1176,16 @@
   "aiAssistant": {
     "title": "Assistant d'approvisionnement IA",
     "badge": "Expertise IA + humaine",
-    "description": "Suplymate combine outils IA veuzmanlar humains içintrouver le bon tedarikçi au bon fiyatlar.",
     "capabilityAiMatching": "Matching tedarikçiler IA",
     "capabilityHumanExperts": "Experts approvisionnement humains",
-    "capabilityVerifiedNetwork": "Réseau de tedarikçiler vérifiés",
-    "capabilityVerifiedNetworkText": "Chaque tedarikçi est évaokundué içinses références, avis vehistorique de teslimat.",
     "capabilitySourcingIntelligence": "Intelligence sourcing",
-    "capabilityPriceAlerts": "Alertes baisse de fiyatlar",
-    "statVerifiedSuppliers": "Tedarikçiler vérifiés",
     "statIndustries": "Secteurs kapsanans",
-    "statAiMatching": "Matching propulsé",
     "statSupport": "Support approvisionnement"
   },
   "onboarding": {
     "welcome": "Suplymate’e hoş geldiniz",
     "welcomeSubtitle": "Satın alma çalışma alanınızı kuralım.",
     "stepProfile": "Profiliniz",
-    "stepPreferences": "Préférences",
-    "stepComplete": "C'est prêt",
-    "completeProfile": "Compléter sizin profil",
     "getStarted": "Başlayın",
     "skipForNow": "Şimdilik atla"
   },

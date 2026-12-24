@@ -149,7 +149,7 @@
   "languageSelector": {
     "label": "语言",
     "selectLanguage": "选择语言",
-    "currentLanguage": "语言 actuelle : {language}"
+    "currentLanguage": "Current language: {language}"
   },
   "common": {
     "search": "搜索",
@@ -196,24 +196,10 @@
   },
   "home": {
     "featuresTitle": "更智能采购所需的一切",
-    "askAiAssistant": "Demander à l'助手 IA",
-    "verifiedNetwork": "Réseau 已验证",
-    "sourcingCatalogue": "Catalogue de sourcing",
-    "industriesTitle": "Secteurs 覆盖s",
-    "industryMetalSteel": "Métal和acier",
     "industryConstruction": "Construction和BTP",
-    "industryIndustrialEquipment": "Équipement industriel",
-    "industryElectrotechnical": "Électrotechnique",
-    "industryPlasticsPackaging": "Plastiques和emballage",
-    "industryAgriculture": "Agriculture和agroalimentaire",
-    "industryChemicals": "Chimie",
-    "industryEnergy": "Énergie和services publics",
     "howItWorksTitle": "如何运作",
     "stepSearch": "搜索",
     "stepCompare": "比较",
-    "stepCompareText": "Examinez 供应商, 价格, MOQ和options de 交付 en un seul endroit.",
-    "stepDecide": "Décider",
-    "ctaTitle": "Prêt à p使 de meilleures 决策 d'achat ?",
     "ctaSubtitle": "Run the Scout → Compare → Watch walkthrough, then see plans for your procurement team.",
     "tryWalkthrough": "Try the walkthrough",
     "seePlans": "See plans"
@@ -285,7 +271,6 @@
     "readMore": "阅读更多"
   },
   "homeSuppliers": {
-    "eyebrow": "Réseau 已验证",
     "title": "Suppliers around the world",
     "subtitle": "Real mills and manufacturers on Suplymate — factory-verified profiles across the UAE, India, and beyond.",
     "viewProfile": "View profile",
@@ -416,7 +401,6 @@
   },
   "authentication": {
     "signIn": "登录",
-    "signInSubtitle": "Accédez à 您的tableau de bord d'approvisionnement Suplymate.",
     "signUp": "注册",
     "createAccount": "创建账户",
     "noAccount": "还没有账户？",
@@ -426,7 +410,6 @@
     "creatingAccount": "正在创建账户…",
     "fullName": "全名",
     "companyOptional": "公司（可选）",
-    "passwordRequirements": "密码 (min. 8 car., majuscule, minuscule和chiffre)",
     "emailPlaceholder": "you@company.com",
     "showPassword": "显示密码",
     "hidePassword": "隐藏密码",
@@ -648,13 +631,8 @@
     "noMatchTitle": "没有符合筛选条件的供应商",
     "noMatchSubtitle": "请尝试扩大搜索范围或清除筛选条件。",
     "pageInfo": "第 {current} / {total} 页 · 显示 {totalResults} 条中的 {shown} 条",
-    "statVerifiedSuppliers": "供应商 已验证s",
-    "statSourcingVolume": "Vo已读me de sourcing suivi",
-    "statCountriesCovered": "国家 覆盖s",
     "testimonial1Name": "Karim Alaoui",
-    "testimonial1Role": "Responsable 采购, CasaSteel",
     "testimonial2Name": "Élodie Martin",
-    "testimonial2Role": "Responsable supply chain, BuildPro",
     "testimonial3Name": "David Okonkwo",
     "moreFilters": "更多筛选"
   },
@@ -672,7 +650,6 @@
     "suppliersPlus": "{count}+ suppliers",
     "reliabilityScoreTitle": "Suplymate reliability score",
     "requestQuote": "询价",
-    "startingPrice": "Prix de départ",
     "shippingTime": "运输时间",
     "supplierCount": "{count, plural, other {# 家供应商}}",
     "filters": "筛选",
@@ -949,9 +926,8 @@
   },
   "notifications": {
     "title": "通知",
-    "markAllRead": "Tout 标记 comme 已读",
     "noNotifications": "暂无通知",
-    "unreadCount": "{count, plural, =0 {无e 通知ication non 已读e} one {# 通知ication non 已读e} other {# 通知ications non 已读es}}"
+    "unreadCount": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}"
   },
   "pricing": {
     "pageEyebrow": "定价",
@@ -1194,27 +1170,13 @@
     "contactSupport": "联系支持团队"
   },
   "aiAssistant": {
-    "title": "Assistant d'approvisionnement IA",
-    "badge": "Expertise IA + humaine",
-    "description": "Suplymate 结合 工具s IA和专家 humains用于找到 le bon 供应商 au bon 价格.",
-    "capabilityAiMatching": "Matching 供应商 IA",
-    "capabilityHumanExperts": "Experts approvisionnement humains",
-    "capabilityVerifiedNetwork": "Réseau de 供应商 已验证s",
-    "capabilityVerifiedNetworkText": "Chaque 供应商 est éva已读é用于ses références, avis和历史 de 交付.",
-    "capabilitySourcingIntelligence": "Intelligence sourcing",
-    "capabilityPriceAlerts": "Alertes baisse de 价格",
-    "statVerifiedSuppliers": "供应商 已验证s",
-    "statIndustries": "Secteurs 覆盖s",
-    "statAiMatching": "Matching propulsé",
-    "statSupport": "Support approvisionnement"
+    "capabilitySourcingIntelligence": "Intelligence sourcing"
   },
   "onboarding": {
     "welcome": "欢迎使用 Suplymate",
     "welcomeSubtitle": "让我们设置您的采购工作区。",
     "stepProfile": "您的资料",
     "stepPreferences": "偏好设置",
-    "stepComplete": "C'est prêt",
-    "completeProfile": "Compléter 您的profil",
     "getStarted": "开始使用",
     "skipForNow": "暂时跳过"
   },

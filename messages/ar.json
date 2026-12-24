@@ -148,8 +148,7 @@
   },
   "languageSelector": {
     "label": "اللغة",
-    "selectLanguage": "Choisir la langue",
-    "currentLanguage": "اللغة actuelle : {language}"
+    "currentLanguage": "Current language: {language}"
   },
   "common": {
     "search": "بحث",
@@ -195,24 +194,9 @@
     "fiveStars": "5 من 5 نجوم"
   },
   "home": {
-    "askAiAssistant": "Demander à l'المساعد IA",
-    "verifiedNetwork": "Réseau vérifié",
-    "sourcingCatalogue": "Catalogue de sourcing",
-    "industriesTitle": "Secteurs مغطىs",
-    "industryMetalSteel": "Métal وacier",
     "industryConstruction": "Construction وBTP",
-    "industryIndustrialEquipment": "Équipement industriel",
-    "industryElectrotechnical": "Électrotechnique",
-    "industryPlasticsPackaging": "Plastiques وemballage",
-    "industryAgriculture": "Agriculture وagroalimentaire",
-    "industryChemicals": "Chimie",
-    "industryEnergy": "Énergie وservices publics",
-    "howItWorksTitle": "Comment ça marche",
     "stepSearch": "بحث",
     "stepCompare": "قارن",
-    "stepCompareText": "Examinez الموردون, الأسعار, MOQ وoptions de التسليم en un seul endroit.",
-    "stepDecide": "Décider",
-    "ctaTitle": "Prêt à prendre de meilleures décisions d'achat ?",
     "ctaSubtitle": "Run the Scout → Compare → Watch walkthrough, then see plans for your procurement team.",
     "tryWalkthrough": "Try the walkthrough",
     "seePlans": "See plans"
@@ -284,7 +268,6 @@
     "readMore": "اقرأ المزيد"
   },
   "homeSuppliers": {
-    "eyebrow": "Réseau vérifié",
     "title": "Suppliers around the world",
     "subtitle": "Real mills and manufacturers on Suplymate — factory-verified profiles across the UAE, India, and beyond.",
     "viewProfile": "View profile",
@@ -415,7 +398,6 @@
   },
   "authentication": {
     "signIn": "تسجيل الدخول",
-    "signInSubtitle": "Accédez à خاصتك tableau de bord d'approvisionnement Suplymate.",
     "signUp": "إنشاء حساب",
     "createAccount": "إنشاء حساب",
     "noAccount": "ليس لديك حساب؟",
@@ -425,7 +407,6 @@
     "creatingAccount": "جارٍ إنشاء الحساب…",
     "fullName": "الاسم الكامل",
     "companyOptional": "الشركة (اختياري)",
-    "passwordRequirements": "كلمة المرور (min. 8 car., majuscule, minuscule وchiffre)",
     "emailPlaceholder": "you@company.com",
     "showPassword": "إظهار كلمة المرور",
     "hidePassword": "إخفاء كلمة المرور",
@@ -647,13 +628,8 @@
     "noMatchTitle": "لا يوجد مورّدون يطابقون عوامل التصفية",
     "noMatchSubtitle": "جرّب توسيع البحث أو مسح عوامل التصفية.",
     "pageInfo": "الصفحة {current} من {total} · يُعرض {shown} من {totalResults}",
-    "statVerifiedSuppliers": "الموردون vérifiés",
-    "statSourcingVolume": "Voمقروءme de sourcing suivi",
-    "statCountriesCovered": "الدول مغطىs",
     "testimonial1Name": "Karim Alaoui",
-    "testimonial1Role": "Responsable المشتريات, CasaSteel",
     "testimonial2Name": "Élodie Martin",
-    "testimonial2Role": "Responsable supply chain, BuildPro",
     "testimonial3Name": "David Okonkwo",
     "moreFilters": "المزيد من عوامل التصفية"
   },
@@ -671,7 +647,6 @@
     "suppliersPlus": "{count}+ suppliers",
     "reliabilityScoreTitle": "Suplymate reliability score",
     "requestQuote": "طلب عرض سعر",
-    "startingPrice": "Prix de départ",
     "shippingTime": "مدة الشحن",
     "supplierCount": "{count, plural, zero {لا مورّدين} one {مورّد واحد} two {مورّدان} few {# مورّدين} many {# مورّدًا} other {# مورّد}}",
     "filters": "عوامل التصفية",
@@ -948,9 +923,8 @@
   },
   "notifications": {
     "title": "الإشعارات",
-    "markAllRead": "Tout وضع علامة comme مقروء",
     "noNotifications": "لا توجد إشعارات بعد",
-    "unreadCount": "{count, plural, =0 {لا يوجدe إشعارication non مقروءe} one {# إشعارication non مقروءe} other {# إشعارications non مقروءes}}"
+    "unreadCount": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}"
   },
   "pricing": {
     "pageEyebrow": "الأسعار",
@@ -1193,27 +1167,12 @@
     "contactSupport": "التواصل مع الدعم"
   },
   "aiAssistant": {
-    "title": "Assistant d'approvisionnement IA",
-    "badge": "Expertise IA + humaine",
-    "description": "Suplymate combine outils IA والخبراء humains لـtrouver le bon المورد au bon الأسعار.",
-    "capabilityAiMatching": "Matching الموردون IA",
-    "capabilityHumanExperts": "Experts approvisionnement humains",
-    "capabilityVerifiedNetwork": "Réseau de الموردون vérifiés",
-    "capabilityVerifiedNetworkText": "Chaque المورد est évaمقروءé لـses références, avis وhistorique de التسليم.",
-    "capabilitySourcingIntelligence": "Intelligence sourcing",
-    "capabilityPriceAlerts": "Alertes baisse de الأسعار",
-    "statVerifiedSuppliers": "الموردون vérifiés",
-    "statIndustries": "Secteurs مغطىs",
-    "statAiMatching": "Matching propulsé",
-    "statSupport": "Support approvisionnement"
+    "capabilitySourcingIntelligence": "Intelligence sourcing"
   },
   "onboarding": {
     "welcome": "مرحبًا بك في Suplymate",
     "welcomeSubtitle": "لنُعِدّ مساحة عمل المشتريات الخاصة بك.",
     "stepProfile": "ملفك الشخصي",
-    "stepPreferences": "Préférences",
-    "stepComplete": "C'est prêt",
-    "completeProfile": "Compléter خاصتك profil",
     "getStarted": "ابدأ الآن",
     "skipForNow": "التخطي الآن"
   },
@@ -1546,7 +1505,6 @@
   },
   "emptyStates": {
     "noResults": "لم يُعثر على نتائج",
-    "noSuppliers": "لا يوجد المورد disponible",
     "noProducts": "لا توجد منتجات متاحة",
     "noNotifications": "لا توجد إشعارات بعد",
     "noMessages": "لا توجد رسائل بعد",
