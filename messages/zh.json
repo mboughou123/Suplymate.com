@@ -911,7 +911,12 @@
     "invoicesEmpty": "首次通过 Stripe 扣款后，账单会显示在此处。您也可以从“管理订阅”中打开。",
     "invoicePaid": "已支付",
     "invoiceOpen": "待支付",
-    "invoiceView": "查看账单"
+    "invoiceView": "查看账单",
+    "statusActive": "有效",
+    "statusPastDue": "付款逾期",
+    "statusCanceled": "已取消",
+    "checkoutReceived": "已收到付款信息。Stripe 确认后，您的方案会在此更新，通常只需几秒钟。",
+    "checkoutCancelled": "结账已取消，未向您收取任何费用。"
   },
   "rfqs": {
     "title": "询价请求",
@@ -2120,7 +2125,8 @@
       "waitWindow": "等待"
     },
     "unit": {
-      "tonne": "吨"
+      "tonne": "吨",
+      "index": "指数点"
     }
   },
   "earlyAccess": {
@@ -2255,6 +2261,7 @@
     },
     "compare": {
       "rows": {
+        "price": "月费",
         "browsing": "浏览供应商和产品",
         "contacts": "供应商电话、邮箱和网站",
         "questions": "AI 提问（Mate）",
@@ -2459,7 +2466,9 @@
       "check": "请将此清单与您的原件核对。供应商不会在这里公布确切的尺寸、库存或价格，请在联系时确认。",
       "noItems": "我已读取您的文件，但没有找到可采购的产品。每行写一个产品，并注明材料、尺寸和数量，Mate 的效果最好。您也可以直接在这里输入清单。",
       "itemCount": "{count, plural, other {# 项物品}}",
-      "offline": "我现在无法给出完整的回答。卡片中显示了我在 Suplymate 数据中找到的内容。请稍后重试。"
+      "offline": "我现在无法给出完整的回答。卡片中显示了我在 Suplymate 数据中找到的内容。请稍后重试。",
+      "shortlist": "我比较了 {total} 家已收录供应商，筛选出 {count} 家，排名第一的是 {supplier}。卡片中说明了入选理由，以及决定前需要核实的事项。",
+      "askMore": "请告诉我您的需求：产品或材料、数量、目的地和交期。例如：“查找印度的钢管供应商”。"
     },
     "known": {
       "ratedReviews": "评分 {rating}/5，基于 {count} 条公开评价",

@@ -45,7 +45,7 @@ export const MATERIAL_CATALOG: MaterialCatalogEntry[] = [
     alternatives: ["stainless-steel", "aluminum"],
     priceDrivers: ["Iron ore and scrap prices", "Coking coal / energy", "Mill capacity and tariffs", "Freight"],
     manufacturingNotes: ["Specify grade + standard, not just 'steel'", "Ask for mill test certificates (MTC)", "Confirm coating (galvanised / painted) for corrosion"],
-    aliases: ["acier", "acero", "stahl", "carbon steel", "mild steel", "rebar", "hrc", "crc", "structural steel", "steel coil", "steel plate"],
+    aliases: ["acier", "acero", "stahl", "stahlrohr", "stahlrohre", "stahlblech", "acciaio", "aco", "staal", "stalen", "celik", "الصلب", "فولاذ", "स्टील", "इस्पात", "鋼", "スチール", "철강", "강철", "강관", "钢", "carbon steel", "mild steel", "rebar", "hrc", "crc", "structural steel", "steel coil", "steel plate"],
     unit: "USD/ton",
   },
   {
@@ -60,7 +60,7 @@ export const MATERIAL_CATALOG: MaterialCatalogEntry[] = [
     alternatives: ["steel", "aluminum", "titanium"],
     priceDrivers: ["Nickel and chromium prices", "Alloy surcharges", "Energy", "Mill lead times"],
     manufacturingNotes: ["316L for chlorides / marine", "Specify surface finish (2B, No.4, BA)", "Avoid carbon-steel contamination during fabrication"],
-    aliases: ["stainless", "inox", "inoxydable", "inoxidable", "acier inoxydable", "acero inoxidable", "edelstahl", "acciaio inossidabile", "aco inoxidavel", "roestvrij staal", "paslanmaz celik", "فولاذ المقاوم للصدأ", "स्टेनलेस स्टील", "ステンレス", "스테인리스", "不锈钢", "304", "316", "316l", "ss304", "ss316"],
+    aliases: ["stainless", "inox", "inoxydable", "inoxidable", "acier inoxydable", "acero inoxidable", "edelstahl", "acciaio inossidabile", "aco inoxidavel", "roestvrij staal", "paslanmaz celik", "فولاذ المقاوم للصدأ", "الصلب المقاوم للصدأ", "स्टेनलेस स्टील", "ステンレス鋼", "ステンレススチール", "ステンレス", "스테인리스", "不锈钢", "304", "316", "316l", "ss304", "ss316"],
     unit: "USD/ton",
   },
   {

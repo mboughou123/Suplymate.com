@@ -933,7 +933,12 @@
     "invoicesEmpty": "Rechnungen erscheinen hier nach Ihrer ersten Abbuchung über Stripe. Sie können sie auch über „Abonnement verwalten“ öffnen.",
     "invoicePaid": "Bezahlt",
     "invoiceOpen": "Offen",
-    "invoiceView": "Rechnung ansehen"
+    "invoiceView": "Rechnung ansehen",
+    "statusActive": "Aktiv",
+    "statusPastDue": "Zahlung überfällig",
+    "statusCanceled": "Gekündigt",
+    "checkoutReceived": "Zahlungsdaten erhalten. Ihr Tarif wird hier aktualisiert, sobald Stripe ihn bestätigt, meist innerhalb weniger Sekunden.",
+    "checkoutCancelled": "Der Bezahlvorgang wurde abgebrochen. Es wurde nichts abgebucht."
   },
   "rfqs": {
     "title": "Angebotsanfragen",
@@ -2148,7 +2153,8 @@
       "waitWindow": "Abwarten"
     },
     "unit": {
-      "tonne": "t"
+      "tonne": "t",
+      "index": "Indexpunkte"
     }
   },
   "earlyAccess": {
@@ -2283,6 +2289,7 @@
     },
     "compare": {
       "rows": {
+        "price": "Monatspreis",
         "browsing": "Lieferanten & Produkte durchsuchen",
         "contacts": "Telefon, E-Mail & Website der Lieferanten",
         "questions": "KI-Fragen (Mate)",
@@ -2487,7 +2494,9 @@
       "check": "Bitte gleichen Sie die Liste mit Ihrem Original ab. Lieferanten veröffentlichen hier keine genauen Maße, Bestände oder Preise. Klären Sie diese Angaben daher bei der Kontaktaufnahme.",
       "noItems": "Ich habe Ihre Datei gelesen, konnte darin aber keine Produkte zur Beschaffung finden. Am besten arbeitet Mate mit einem Produkt pro Zeile, mit Material, Größe und Menge. Sie können die Liste auch hier eintippen.",
       "itemCount": "{count, plural, one {# Position} other {# Positionen}}",
-      "offline": "Ich kann gerade keine vollständige Antwort schreiben. Die Karten zeigen, was ich in den Daten von Suplymate gefunden habe. Bitte versuchen Sie es gleich noch einmal."
+      "offline": "Ich kann gerade keine vollständige Antwort schreiben. Die Karten zeigen, was ich in den Daten von Suplymate gefunden habe. Bitte versuchen Sie es gleich noch einmal.",
+      "shortlist": "Ich habe {total} gelistete Lieferanten verglichen und {count} in die engere Auswahl genommen. {supplier} steht an erster Stelle. Die Karten zeigen die Gründe und was Sie vor der Entscheidung prüfen sollten.",
+      "askMore": "Sagen Sie mir, was Sie brauchen: Produkt oder Material, Menge, Zielort und Termin. Zum Beispiel: „Stahlrohr-Lieferanten in Indien finden“."
     },
     "known": {
       "ratedReviews": "Mit {rating}/5 bewertet, aus {count} öffentlichen Bewertungen",

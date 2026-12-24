@@ -972,7 +972,12 @@
     "ownerAccess": "Owner account: every plan feature is unlocked for you, whatever plan is shown here.",
     "renewsFor": "Renews on {date} for {amount}",
     "endsOn": "Cancelled. You keep access until {date}.",
-    "introUnavailable": "The first-month offer is for customers who have never had a paid Suplymate subscription. Basic is {price}/month for you."
+    "introUnavailable": "The first-month offer is for customers who have never had a paid Suplymate subscription. Basic is {price}/month for you.",
+    "statusActive": "Active",
+    "statusPastDue": "Payment overdue",
+    "statusCanceled": "Cancelled",
+    "checkoutReceived": "Payment details received. Your plan updates here as soon as Stripe confirms it, usually within a few seconds.",
+    "checkoutCancelled": "Checkout was cancelled. You have not been charged."
   },
   "rfqs": {
     "title": "Requests for Quote",
@@ -2295,7 +2300,8 @@
       "waitWindow": "Wait window"
     },
     "unit": {
-      "tonne": "t"
+      "tonne": "t",
+      "index": "index pts"
     }
   },
   "plans": {
@@ -2356,6 +2362,7 @@
     },
     "compare": {
       "rows": {
+        "price": "Monthly price",
         "browsing": "Supplier & product browsing",
         "contacts": "Supplier phone, email & website",
         "questions": "AI questions (Mate)",
@@ -2560,7 +2567,9 @@
       "check": "Please check the list against your original. Suppliers don't publish exact sizes, stock or prices here, so confirm those when you contact them.",
       "noItems": "I read your file but couldn't find any products to source in it. Mate works best with one product per line, with its material, size and quantity. You can also type the list here.",
       "itemCount": "{count, plural, one {# item} other {# items}}",
-      "offline": "I can't write a full answer right now. The cards show what I found in Suplymate's data. Please try again in a moment."
+      "offline": "I can't write a full answer right now. The cards show what I found in Suplymate's data. Please try again in a moment.",
+      "shortlist": "I compared {total} listed suppliers and shortlisted {count}. {supplier} comes first. The cards show why each one was picked and what to check before you decide.",
+      "askMore": "Tell me what you need: the product or material, the quantity, the destination and the deadline. For example: \"Find steel pipe suppliers in India\"."
     },
     "known": {
       "ratedReviews": "Rated {rating}/5 from {count} public reviews",

@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { TrendingDown, TrendingUp } from "lucide-react";
+import { unitLabel } from "@/lib/unit-label";
 import DashboardCard from "./DashboardCard";
 import Sparkline from "./Sparkline";
 import type { MaterialSummary } from "./types";
@@ -13,7 +14,11 @@ type Props = {
 const SIGNAL_KEYS = { "Buy now": "signal.buy", Wait: "signal.wait", Monitor: "signal.monitor" } as const;
 
 export default async function MarketTrendsSection({ materials, limit = 6 }: Props) {
-  const [t, locale] = await Promise.all([getTranslations("dashboard"), getLocale()]);
+  const [t, unit, locale] = await Promise.all([
+    getTranslations("dashboard"),
+    getTranslations("catalog.unit"),
+    getLocale(),
+  ]);
   const shown = materials.slice(0, limit);
   const buySignals = materials.filter((m) => m.signal === "Buy now").length;
 
@@ -44,7 +49,7 @@ export default async function MarketTrendsSection({ materials, limit = 6 }: Prop
                 </div>
                 <p className="mt-3 font-display text-heading-sm text-ink">
                   {m.currentPrice.toLocaleString(locale)}{" "}
-                  <span className="text-xs font-normal text-ink-dim">{m.unit}</span>
+                  <span className="text-xs font-normal text-ink-dim">{unitLabel(m.unit, unit)}</span>
                 </p>
                 <div className="mt-1.5 flex items-center gap-1.5">
                   <span
@@ -57,8 +62,10 @@ export default async function MarketTrendsSection({ materials, limit = 6 }: Prop
                     ) : (
                       <TrendingDown className="h-3.5 w-3.5" aria-hidden />
                     )}
-                    {up ? "+" : ""}
-                    {m.dailyChange.toFixed(1)}%
+                    <span dir="ltr">
+                      {up ? "+" : ""}
+                      {m.dailyChange.toFixed(1)}%
+                    </span>
                   </span>
                   <span className="truncate text-[11px] text-ink-dim">· {t(SIGNAL_KEYS[m.signal])}</span>
                 </div>

@@ -923,7 +923,12 @@
     "invoicesEmpty": "Le fatture compaiono qui dopo il primo addebito Stripe. Può aprirle anche da Gestisci abbonamento.",
     "invoicePaid": "Pagata",
     "invoiceOpen": "Da pagare",
-    "invoiceView": "Vedi fattura"
+    "invoiceView": "Vedi fattura",
+    "statusActive": "Attivo",
+    "statusPastDue": "Pagamento scaduto",
+    "statusCanceled": "Disdetto",
+    "checkoutReceived": "Dati di pagamento ricevuti. Il piano si aggiorna qui appena Stripe conferma, di solito in pochi secondi.",
+    "checkoutCancelled": "Il pagamento è stato annullato. Non ti è stato addebitato nulla."
   },
   "rfqs": {
     "title": "Richieste di preventivo",
@@ -2138,7 +2143,8 @@
       "waitWindow": "Aspetta"
     },
     "unit": {
-      "tonne": "t"
+      "tonne": "t",
+      "index": "punti indice"
     }
   },
   "earlyAccess": {
@@ -2273,6 +2279,7 @@
     },
     "compare": {
       "rows": {
+        "price": "Prezzo mensile",
         "browsing": "Esplorazione di fornitori e prodotti",
         "contacts": "Telefono, email e sito web dei fornitori",
         "questions": "Domande all’IA (Mate)",
@@ -2477,7 +2484,9 @@
       "check": "Confronti l’elenco con l’originale. Qui i fornitori non pubblicano misure esatte, disponibilità o prezzi: ne chieda conferma quando li contatta.",
       "noItems": "Ho letto il file ma non vi ho trovato prodotti da acquistare. Mate funziona meglio con un prodotto per riga, con materiale, misura e quantità. Può anche scrivere l’elenco qui.",
       "itemCount": "{count, plural, one {# articolo} other {# articoli}}",
-      "offline": "Al momento non riesco a scrivere una risposta completa. Le schede mostrano ciò che ho trovato nei dati di Suplymate. Riprovi tra poco."
+      "offline": "Al momento non riesco a scrivere una risposta completa. Le schede mostrano ciò che ho trovato nei dati di Suplymate. Riprovi tra poco.",
+      "shortlist": "Ho confrontato {total} fornitori presenti e ne ho selezionati {count}. {supplier} è al primo posto. Le schede spiegano ogni scelta e cosa verificare prima di decidere.",
+      "askMore": "Dimmi cosa ti serve: prodotto o materiale, quantità, destinazione e scadenza. Per esempio: «Trova fornitori di tubi in acciaio in India»."
     },
     "known": {
       "ratedReviews": "Valutazione {rating}/5 su {count} recensioni pubbliche",

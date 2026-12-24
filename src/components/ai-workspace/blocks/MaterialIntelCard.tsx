@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Atom, ArrowUpRight } from "lucide-react";
 import type { MaterialIntel } from "@/lib/ai/aiService";
 import { glass } from "@/components/ai-workspace/types";
+import { unitLabel } from "@/lib/unit-label";
 
 function List({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null;
@@ -26,6 +27,7 @@ function List({ title, items }: { title: string; items: string[] }) {
 export default function MaterialIntelCard({ material }: { material: MaterialIntel }) {
   const t = useTranslations("mateWorkspace");
   const labels = useTranslations("priceCharts");
+  const unit = useTranslations("catalog.unit");
   return (
     <article className={`${glass} p-4 sm:p-5`}>
       <div className="flex items-start gap-3">
@@ -42,7 +44,7 @@ export default function MaterialIntelCard({ material }: { material: MaterialInte
               ${material.price.price.toLocaleString(undefined, { maximumFractionDigits: material.price.price < 10 ? 3 : 0 })}
             </p>
             <p className="text-[10px] text-white/45" title={material.price.sourceLabel}>
-              {material.price.unit} · {material.price.isLive ? material.price.source : t("table.reference")}
+              {unitLabel(material.price.unit, unit)} · {material.price.isLive ? material.price.source : t("table.reference")}
             </p>
           </div>
         )}

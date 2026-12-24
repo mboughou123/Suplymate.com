@@ -342,6 +342,19 @@ export function composeDemoReply(req: ParsedRequirement, blocks: AiBlock[]): str
   return parts.join("\n\n");
 }
 
+/** The answer in the visitor's language when no AI model wrote one. */
+function replyWithoutModel(blocks: AiBlock[], { t }: MateCopy): string {
+  const found = blocks.find((b) => b.type === "supplier_matches");
+  if (found?.type === "supplier_matches" && found.matches.length) {
+    return t("reply.shortlist", {
+      total: found.totalConsidered,
+      count: found.matches.length,
+      supplier: found.matches[0].supplier.name,
+    });
+  }
+  return t(blocks.length ? "reply.offline" : "reply.askMore");
+}
+
 export const ENGINE_NOTE_DEMO = "OpenAI key missing — demo narrative, real Suplymate data";
 
 /** Last OpenAI failure seen by this server instance (diagnostics for GET /api/ai). */
@@ -419,7 +432,7 @@ async function answer(input: AssistantInput, copy: MateCopy): Promise<AiResponse
   const base = { state: stateFor(req), stage, requirement, blocks };
 
   if (!isOpenAiConfigured()) {
-    return { reply: composeDemoReply(req, blocks), source: "demo", engineNote: ENGINE_NOTE_DEMO, ...base };
+    return { reply: copy.locale === "en" ? composeDemoReply(req, blocks) : replyWithoutModel(blocks, copy), source: "demo", engineNote: ENGINE_NOTE_DEMO, ...base };
   }
 
   const messages: ChatMessage[] = [{ role: "system", content: SYSTEM_PROMPT }];
@@ -452,7 +465,7 @@ async function answer(input: AssistantInput, copy: MateCopy): Promise<AiResponse
     const note = describeOpenAiError(err);
     lastOpenAiFailure = { note, at: new Date() };
     return {
-      reply: copy.locale !== "en" ? copy.t("reply.offline") : `${composeDemoReply(req, blocks)}\n\n(Live AI narrative unavailable right now — this answer was composed from Suplymate data only.)`,
+      reply: copy.locale !== "en" ? replyWithoutModel(blocks, copy) : `${composeDemoReply(req, blocks)}\n\n(Live AI narrative unavailable right now — this answer was composed from Suplymate data only.)`,
       source: "fallback",
       engineNote: note,
       ...base,

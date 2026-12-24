@@ -925,7 +925,12 @@
     "invoicesEmpty": "Las facturas aparecen aquí después de su primer cargo de Stripe. También puede abrirlas desde Gestionar suscripción.",
     "invoicePaid": "Pagada",
     "invoiceOpen": "Pendiente",
-    "invoiceView": "Ver factura"
+    "invoiceView": "Ver factura",
+    "statusActive": "Activo",
+    "statusPastDue": "Pago vencido",
+    "statusCanceled": "Cancelado",
+    "checkoutReceived": "Datos de pago recibidos. El plan se actualiza aquí en cuanto Stripe lo confirme, normalmente en unos segundos.",
+    "checkoutCancelled": "Se canceló el pago. No se ha realizado ningún cargo."
   },
   "rfqs": {
     "title": "Solicitudes de cotización",
@@ -2140,7 +2145,8 @@
       "waitWindow": "Esperar"
     },
     "unit": {
-      "tonne": "t"
+      "tonne": "t",
+      "index": "puntos de índice"
     }
   },
   "earlyAccess": {
@@ -2275,6 +2281,7 @@
     },
     "compare": {
       "rows": {
+        "price": "Precio mensual",
         "browsing": "Exploración de proveedores y productos",
         "contacts": "Teléfono, correo y sitio web del proveedor",
         "questions": "Preguntas a la IA (Mate)",
@@ -2479,7 +2486,9 @@
       "check": "Compare la lista con su original. Los proveedores no publican aquí medidas, existencias ni precios exactos, así que confírmelos cuando los contacte.",
       "noItems": "Leí su archivo, pero no encontré en él ningún producto que buscar. Mate funciona mejor con un producto por línea, con su material, medidas y cantidad. También puede escribir la lista aquí.",
       "itemCount": "{count, plural, one {# artículo} other {# artículos}}",
-      "offline": "Ahora mismo no puedo redactar una respuesta completa. Las tarjetas muestran lo que encontré en los datos de Suplymate. Inténtelo de nuevo en un momento."
+      "offline": "Ahora mismo no puedo redactar una respuesta completa. Las tarjetas muestran lo que encontré en los datos de Suplymate. Inténtelo de nuevo en un momento.",
+      "shortlist": "He comparado {total} proveedores registrados y he preseleccionado {count}. {supplier} aparece en primer lugar. Las fichas explican cada elección y qué comprobar antes de decidir.",
+      "askMore": "Indique qué necesita: producto o material, cantidad, destino y plazo. Por ejemplo: «Buscar proveedores de tubos de acero en India»."
     },
     "known": {
       "ratedReviews": "Valoración de {rating}/5 según {count} reseñas públicas",

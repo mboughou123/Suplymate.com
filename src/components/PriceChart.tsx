@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import type { Material } from "@/data/materials";
+import { unitLabel } from "@/lib/unit-label";
 
 type PriceChartProps = {
   /**
@@ -62,6 +63,7 @@ function formatPrice(v: number, currency: string): string {
 export default function PriceChart({ material }: PriceChartProps) {
   const t = useTranslations("priceCharts");
   const page = useTranslations("materialsPage");
+  const unit = useTranslations("catalog.unit");
   const locale = useLocale();
   const data = material.history;
   const svgRef = useRef<SVGSVGElement>(null);
@@ -124,7 +126,7 @@ export default function PriceChart({ material }: PriceChartProps) {
             {formatPrice(material.currentPrice, material.currency)}
           </p>
           <div className="mt-1 flex items-center justify-end gap-2">
-            <span className="text-caption text-ink-dim">{material.unit}</span>
+            <span className="text-caption text-ink-dim">{unitLabel(material.unit, unit)}</span>
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption font-semibold tabular-nums ${
                 trendUp ? "bg-up-bg text-up" : "bg-down-bg text-down"
@@ -135,8 +137,10 @@ export default function PriceChart({ material }: PriceChartProps) {
               ) : (
                 <TrendingDown className="h-3 w-3" aria-hidden />
               )}
-              {periodChange >= 0 ? "+" : ""}
-              {t("periodChangeLabel", { change: periodChange.toFixed(1), count: data.length })}
+              {t("periodChangeLabel", {
+                change: `${periodChange >= 0 ? "+" : ""}${periodChange.toFixed(1)}`,
+                count: data.length,
+              })}
             </span>
           </div>
         </div>

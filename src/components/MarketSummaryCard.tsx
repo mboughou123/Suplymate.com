@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import type { Material } from "@/data/materials";
 import { signalKey } from "@/lib/market-intelligence";
+import { unitLabel } from "@/lib/unit-label";
 import { priceSymbol } from "@/lib/pricing/format";
 import type { PriceCadence } from "@/lib/pricing/types";
 
@@ -25,8 +26,10 @@ function ChangeValue({ value }: { value: number }) {
       ) : (
         <TrendingDown className="h-3 w-3" aria-hidden />
       )}
-      {positive ? "+" : ""}
-      {value.toFixed(1)}%
+      <span dir="ltr">
+        {positive ? "+" : ""}
+        {value.toFixed(1)}%
+      </span>
     </span>
   );
 }
@@ -59,6 +62,7 @@ export default function MarketSummaryCard({
 }: MarketSummaryCardProps) {
   const t = useTranslations("priceCharts");
   const table = useTranslations("mateWorkspace.table");
+  const unit = useTranslations("catalog.unit");
   const className = `w-full rounded-xl border p-4 text-start transition-all duration-200 ease-cinema cursor-pointer ${
     selected
       ? "border-cyan/40 bg-cyan-soft shadow-card ring-1 ring-inset ring-cyan/20"
@@ -74,8 +78,8 @@ export default function MarketSummaryCard({
       <p className="mt-2 text-lg font-bold tabular-nums text-ink">
         {priceSymbol(material)}
         {material.currentPrice.toLocaleString("en-US", { maximumFractionDigits: 2 })}
-        <span className="ml-1 text-xs font-normal text-ink-muted">
-          {material.unit.replace("USD/", "")}
+        <span className="ms-1 text-xs font-normal text-ink-muted">
+          {unitLabel(material.unit.replace("USD/", ""), unit)}
         </span>
       </p>
       <div className="mt-3 grid grid-cols-3 gap-2 text-xs">

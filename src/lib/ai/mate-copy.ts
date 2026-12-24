@@ -10,6 +10,8 @@ import { routing } from "@/i18n/routing";
 import { loadMaterialCopy } from "@/lib/load-material-copy";
 import { materialName, type MaterialCopy } from "@/lib/material-copy";
 import { MATERIAL_CATALOG } from "@/data/material-catalog";
+import { CATEGORY_KEYS } from "@/lib/catalog-names";
+import { countryCode } from "@/lib/ai/places";
 import type { AiResponse } from "@/lib/ai/aiService";
 import type { SupplierMatch } from "@/lib/ai/supplier-matching";
 
@@ -21,13 +23,23 @@ export type MateCopy = {
   language: string;
   t: Say;
   materials: MaterialCopy | null;
+  /** A stored country or category name in the visitor's language. */
+  country: (stored: string) => string;
+  category: (stored: string) => string;
 };
 
 export async function loadMateCopy(requested: unknown): Promise<MateCopy> {
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   const [messages, materials] = await Promise.all([loadMessages(locale), loadMaterialCopy(locale)]);
+  const regions = new Intl.DisplayNames([locale], { type: "region" });
+  const catalog = createTranslator({ locale, messages, namespace: "catalog" as never }) as unknown as Say;
   return {
     locale,
+    country: (stored) => {
+      const code = locale === routing.defaultLocale ? null : countryCode(stored);
+      return (code && regions.of(code)) || stored;
+    },
+    category: (stored) => (CATEGORY_KEYS[stored] ? catalog(`category.${CATEGORY_KEYS[stored]}`) : stored),
     language: new Intl.DisplayNames(["en"], { type: "language" }).of(locale) ?? "English",
     t: createTranslator({ locale, messages, namespace: "mateWorkspace" as never }) as unknown as Say,
     materials,
@@ -88,14 +100,21 @@ export function sayKnown(text: string, copy: MateCopy): string {
     for (const list of ["materials", "terms"]) {
       if (values[list]) values[list] = values[list].split(", ").map((x) => nameOf(x, copy)).join(", ");
     }
+    if (values.place) values.place = copy.country(values.place);
     return copy.t(`known.${key}`, values);
   }
   return text;
 }
 
 function localizeMatch(m: SupplierMatch, copy: MateCopy): SupplierMatch {
+  const { supplier } = m;
   return {
     ...m,
+    supplier: {
+      ...supplier,
+      country: supplier.country && copy.country(supplier.country),
+      category: supplier.category && copy.category(supplier.category),
+    },
     listed: m.reasons.filter((r) => r.startsWith("Lists ")).map((r) => sayKnown(r, copy))[0],
     reasons: m.reasons.map((r) => sayKnown(r, copy)),
     gaps: m.gaps.map((g) => sayKnown(g, copy)),
@@ -106,7 +125,11 @@ export function localizeAnswer(answer: AiResponse, copy: MateCopy): AiResponse {
   const { materials } = copy;
   return {
     ...answer,
-    requirement: { ...answer.requirement, materials: answer.requirement.materials.map((m) => nameOf(m, copy)) },
+    requirement: {
+      ...answer.requirement,
+      materials: answer.requirement.materials.map((m) => nameOf(m, copy)),
+      location: answer.requirement.location && copy.country(answer.requirement.location),
+    },
     blocks: answer.blocks.map((b) => {
       switch (b.type) {
         case "supplier_matches":

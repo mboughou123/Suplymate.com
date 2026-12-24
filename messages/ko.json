@@ -908,7 +908,12 @@
     "invoicesEmpty": "Stripe에서 첫 결제가 이루어지면 청구서가 여기에 표시됩니다. 구독 관리에서도 열어 볼 수 있습니다.",
     "invoicePaid": "결제 완료",
     "invoiceOpen": "미결제",
-    "invoiceView": "청구서 보기"
+    "invoiceView": "청구서 보기",
+    "statusActive": "이용 중",
+    "statusPastDue": "결제 연체",
+    "statusCanceled": "해지됨",
+    "checkoutReceived": "결제 정보를 받았습니다. Stripe에서 확인되면 보통 몇 초 안에 요금제가 여기에 반영됩니다.",
+    "checkoutCancelled": "결제가 취소되었습니다. 청구된 금액은 없습니다."
   },
   "rfqs": {
     "title": "견적 요청",
@@ -2117,7 +2122,8 @@
       "waitWindow": "대기"
     },
     "unit": {
-      "tonne": "톤"
+      "tonne": "톤",
+      "index": "지수 포인트"
     }
   },
   "earlyAccess": {
@@ -2252,6 +2258,7 @@
     },
     "compare": {
       "rows": {
+        "price": "월 요금",
         "browsing": "공급업체 및 제품 둘러보기",
         "contacts": "공급업체 전화, 이메일, 웹사이트",
         "questions": "AI 질문(Mate)",
@@ -2456,7 +2463,9 @@
       "check": "목록을 원본과 대조해 주세요. 공급업체는 이곳에 정확한 치수, 재고, 가격을 공개하지 않으므로 문의할 때 확인하세요.",
       "noItems": "파일을 읽었지만 소싱할 제품을 찾지 못했습니다. 한 줄에 제품 하나씩 재질, 크기, 수량을 함께 적으면 Mate가 가장 잘 처리합니다. 목록을 여기에 직접 입력해도 됩니다.",
       "itemCount": "{count, plural, other {품목 #개}}",
-      "offline": "지금은 전체 답변을 작성할 수 없습니다. 카드에는 Suplymate 데이터에서 찾은 내용이 표시됩니다. 잠시 후 다시 시도해 주세요."
+      "offline": "지금은 전체 답변을 작성할 수 없습니다. 카드에는 Suplymate 데이터에서 찾은 내용이 표시됩니다. 잠시 후 다시 시도해 주세요.",
+      "shortlist": "등록된 공급업체 {total}곳을 비교해 {count}곳을 추렸습니다. 1순위는 {supplier}입니다. 카드에서 선정 이유와 결정 전에 확인할 사항을 볼 수 있습니다.",
+      "askMore": "필요한 것을 알려 주세요. 제품이나 자재, 수량, 납품지, 납기를 적어 주시면 됩니다. 예: \"인도의 강관 공급업체 찾기\""
     },
     "known": {
       "ratedReviews": "공개 리뷰 {count}개 기준 평점 {rating}/5",

@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { TrendingDown, TrendingUp, Minus, Info } from "lucide-react";
 import type { PriceRow } from "@/lib/ai/aiService";
 import { signalKey } from "@/lib/market-intelligence";
+import { unitLabel } from "@/lib/unit-label";
 import { glass } from "@/components/ai-workspace/types";
 
 function Change({ value }: { value: number }) {
@@ -13,14 +14,17 @@ function Change({ value }: { value: number }) {
   return (
     <span className={`inline-flex items-center gap-1 tabular-nums ${tone}`}>
       <Icon className="h-3.5 w-3.5" aria-hidden />
-      {value > 0 ? "+" : ""}
-      {value.toFixed(1)}%
+      <span dir="ltr">
+        {value > 0 ? "+" : ""}
+        {value.toFixed(1)}%
+      </span>
     </span>
   );
 }
 
 export default function PriceComparisonTable({ rows }: { rows: PriceRow[] }) {
   const t = useTranslations("mateWorkspace.table");
+  const unit = useTranslations("catalog.unit");
   const signals = useTranslations("materialsPage.signals");
   const anyReference = rows.some((r) => !r.isLive);
   return (
@@ -28,7 +32,7 @@ export default function PriceComparisonTable({ rows }: { rows: PriceRow[] }) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[520px] text-start text-sm">
           <thead className="text-[10px] uppercase tracking-wider text-white/45">
-            <tr className="border-b border-white/10">
+            <tr className="border-b border-white/10 [&>th]:text-start">
               <th className="px-4 py-3 font-semibold">{t("material")}</th>
               <th className="px-4 py-3 font-semibold">{t("price")}</th>
               <th className="px-4 py-3 font-semibold">{t("day")}</th>
@@ -48,7 +52,7 @@ export default function PriceComparisonTable({ rows }: { rows: PriceRow[] }) {
                 <td className="px-4 py-3 tabular-nums text-white/90">
                   {r.currency === "USD" ? "$" : `${r.currency} `}
                   {r.price.toLocaleString(undefined, { maximumFractionDigits: r.price < 10 ? 3 : 0 })}
-                  <span className="text-xs text-white/45"> {r.unit.replace(/^USD\//, "/")}</span>
+                  <span className="text-xs text-white/45"> {unitLabel(r.unit, unit).replace(/^USD\//, "/")}</span>
                 </td>
                 <td className="px-4 py-3">
                   {r.cadence === "monthly" ? (

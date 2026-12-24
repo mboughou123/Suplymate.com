@@ -916,7 +916,12 @@
     "invoicesEmpty": "Faturalar ilk Stripe tahsilatınızdan sonra burada görünür. Bunları Aboneliği yönet bölümünden de açabilirsiniz.",
     "invoicePaid": "Ödendi",
     "invoiceOpen": "Açık",
-    "invoiceView": "Faturayı görüntüle"
+    "invoiceView": "Faturayı görüntüle",
+    "statusActive": "Aktif",
+    "statusPastDue": "Ödeme gecikti",
+    "statusCanceled": "İptal edildi",
+    "checkoutReceived": "Ödeme bilgileri alındı. Planınız, Stripe onayladığında genellikle birkaç saniye içinde burada güncellenir.",
+    "checkoutCancelled": "Ödeme iptal edildi. Sizden ücret alınmadı."
   },
   "rfqs": {
     "title": "Teklif talepleri",
@@ -2130,7 +2135,8 @@
       "waitWindow": "Bekleyin"
     },
     "unit": {
-      "tonne": "t"
+      "tonne": "t",
+      "index": "endeks puanı"
     }
   },
   "earlyAccess": {
@@ -2265,6 +2271,7 @@
     },
     "compare": {
       "rows": {
+        "price": "Aylık fiyat",
         "browsing": "Tedarikçi ve ürünlere göz atma",
         "contacts": "Tedarikçi telefonu, e-postası ve web sitesi",
         "questions": "Yapay zekâ soruları (Mate)",
@@ -2469,7 +2476,9 @@
       "check": "Lütfen listeyi aslıyla karşılaştırın. Tedarikçiler burada kesin ölçü, stok veya fiyat yayımlamaz; iletişime geçtiğinizde bunları teyit edin.",
       "noItems": "Dosyanızı okudum ancak içinde tedarik edilecek bir ürün bulamadım. Mate en iyi, her satırda malzemesi, ölçüsü ve miktarıyla tek bir ürün olduğunda çalışır. Listeyi buraya da yazabilirsiniz.",
       "itemCount": "{count, plural, one {# kalem} other {# kalem}}",
-      "offline": "Şu anda tam bir yanıt yazamıyorum. Kartlar, Suplymate verilerinde bulduklarımı gösteriyor. Lütfen birazdan tekrar deneyin."
+      "offline": "Şu anda tam bir yanıt yazamıyorum. Kartlar, Suplymate verilerinde bulduklarımı gösteriyor. Lütfen birazdan tekrar deneyin.",
+      "shortlist": "Listelenen {total} tedarikçiyi karşılaştırdım ve {count} tanesini kısa listeye aldım. İlk sırada {supplier} var. Kartlarda her seçimin nedeni ve karar vermeden önce kontrol edilecekler yer alır.",
+      "askMore": "Neye ihtiyacınız olduğunu yazın: ürün veya malzeme, miktar, teslimat yeri ve tarih. Örneğin: \"Hindistan'da çelik boru tedarikçileri bul\"."
     },
     "known": {
       "ratedReviews": "{count} herkese açık değerlendirmeye göre puanı {rating}/5",

@@ -923,7 +923,12 @@
     "invoicesEmpty": "As faturas aparecem aqui após a primeira cobrança do Stripe. Também pode abri-las em Gerir subscrição.",
     "invoicePaid": "Paga",
     "invoiceOpen": "Em aberto",
-    "invoiceView": "Ver fatura"
+    "invoiceView": "Ver fatura",
+    "statusActive": "Ativo",
+    "statusPastDue": "Pagamento em atraso",
+    "statusCanceled": "Cancelado",
+    "checkoutReceived": "Dados de pagamento recebidos. O plano é atualizado aqui assim que a Stripe confirmar, normalmente em poucos segundos.",
+    "checkoutCancelled": "O pagamento foi cancelado. Nada foi cobrado."
   },
   "rfqs": {
     "title": "Pedidos de cotação",
@@ -2138,7 +2143,8 @@
       "waitWindow": "Esperar"
     },
     "unit": {
-      "tonne": "t"
+      "tonne": "t",
+      "index": "pontos de índice"
     }
   },
   "earlyAccess": {
@@ -2273,6 +2279,7 @@
     },
     "compare": {
       "rows": {
+        "price": "Preço mensal",
         "browsing": "Consulta de fornecedores e produtos",
         "contacts": "Telefone, e-mail e website dos fornecedores",
         "questions": "Perguntas à IA (Mate)",
@@ -2477,7 +2484,9 @@
       "check": "Confira a lista com o original. Os fornecedores não publicam aqui dimensões exatas, stock nem preços, por isso confirme-os quando os contactar.",
       "noItems": "Li o seu ficheiro, mas não encontrei nele produtos para procurar. O Mate funciona melhor com um produto por linha, com o material, a dimensão e a quantidade. Também pode escrever a lista aqui.",
       "itemCount": "{count, plural, one {# artigo} other {# artigos}}",
-      "offline": "De momento não consigo escrever uma resposta completa. Os cartões mostram o que encontrei nos dados da Suplymate. Tente novamente dentro de momentos."
+      "offline": "De momento não consigo escrever uma resposta completa. Os cartões mostram o que encontrei nos dados da Suplymate. Tente novamente dentro de momentos.",
+      "shortlist": "Comparei {total} fornecedores listados e selecionei {count}. {supplier} está em primeiro lugar. Os cartões explicam cada escolha e o que verificar antes de decidir.",
+      "askMore": "Diga o que precisa: produto ou material, quantidade, destino e prazo. Por exemplo: \"Encontrar fornecedores de tubos de aço na Índia\"."
     },
     "known": {
       "ratedReviews": "Classificação de {rating}/5 com base em {count} avaliações públicas",

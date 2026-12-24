@@ -133,15 +133,28 @@ function sourceCountry(text: string): string | null {
   return from ? detectCountry(from) : null;
 }
 
+// Product words of the other site languages (folded), as the English word that
+// supplier listings use.
+const PRODUCT_WORDS: [RegExp, string][] = [
+  [/أنابيب|أنبوب|مواسير|पाइप|管|パイプ|파이프|강관|rohre?n?\b|\b(?:tuyaux?|tub(?:os?|i)|buis|buizen|boru\p{L}*)(?!\p{L})/u, "pipe"],
+  [/صفائح|ألواح|शीट|प्लेट|板|シート|강판|시트/, "sheet"],
+  [/حديد التسليح|सरिया|钢筋|鉄筋|철근/, "rebar"],
+  [/كابل|केबल|电缆|ケーブル|케이블/, "cable"],
+  [/صمام|वाल्व|阀|バルブ|밸브/, "valve"],
+  [/مضخ|पंप|泵|ポンプ|펌프/, "pump"],
+];
+
 function keywordsOf(text: string, place: string): string[] {
   const placeWords = new Set(fold(place).split(/[^a-z0-9]+/));
+  const products = PRODUCT_WORDS.filter(([re]) => re.test(fold(text))).map(([, word]) => word);
   return Array.from(
-    new Set(
-      fold(text)
+    new Set([
+      ...products,
+      ...fold(text)
         .replace(/[^a-z0-9\s-]/g, " ")
         .split(/\s+/)
         .filter((t) => t.length > 3 && !STOP.has(t) && !placeWords.has(t) && !detectCountry(t) && !/^(tons?|tonnes?|kilograms?|pounds?|pieces?|units?|met(er|re)s?)$/.test(t)),
-    ),
+    ]),
   ).slice(0, 12);
 }
 

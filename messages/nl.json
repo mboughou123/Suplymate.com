@@ -922,7 +922,12 @@
     "invoicesEmpty": "Facturen verschijnen hier na uw eerste afschrijving via Stripe. U kunt ze ook openen via ‘Abonnement beheren’.",
     "invoicePaid": "Betaald",
     "invoiceOpen": "Openstaand",
-    "invoiceView": "Factuur bekijken"
+    "invoiceView": "Factuur bekijken",
+    "statusActive": "Actief",
+    "statusPastDue": "Betaling te laat",
+    "statusCanceled": "Opgezegd",
+    "checkoutReceived": "Betaalgegevens ontvangen. Je abonnement wordt hier bijgewerkt zodra Stripe het bevestigt, meestal binnen enkele seconden.",
+    "checkoutCancelled": "Het afrekenen is geannuleerd. Er is niets afgeschreven."
   },
   "rfqs": {
     "title": "Offerteaanvragen",
@@ -2138,7 +2143,8 @@
       "waitWindow": "Wachten"
     },
     "unit": {
-      "tonne": "t"
+      "tonne": "t",
+      "index": "indexpunten"
     }
   },
   "earlyAccess": {
@@ -2273,6 +2279,7 @@
     },
     "compare": {
       "rows": {
+        "price": "Maandprijs",
         "browsing": "Leveranciers & producten bekijken",
         "contacts": "Telefoon, e-mail & website van leveranciers",
         "questions": "AI-vragen (Mate)",
@@ -2477,7 +2484,9 @@
       "check": "Vergelijk de lijst met uw origineel. Leveranciers publiceren hier geen exacte maten, voorraad of prijzen, dus vraag die na wanneer u contact opneemt.",
       "noItems": "Ik heb uw bestand gelezen, maar er geen producten in gevonden om in te kopen. Mate werkt het best met één product per regel, met materiaal, maat en hoeveelheid. U kunt de lijst ook hier typen.",
       "itemCount": "{count, plural, one {# artikel} other {# artikelen}}",
-      "offline": "Ik kan nu geen volledig antwoord schrijven. De kaarten tonen wat ik in de gegevens van Suplymate heb gevonden. Probeer het zo meteen opnieuw."
+      "offline": "Ik kan nu geen volledig antwoord schrijven. De kaarten tonen wat ik in de gegevens van Suplymate heb gevonden. Probeer het zo meteen opnieuw.",
+      "shortlist": "Ik heb {total} vermelde leveranciers vergeleken en er {count} geselecteerd. {supplier} staat bovenaan. De kaarten laten zien waarom en wat je moet controleren voordat je beslist.",
+      "askMore": "Vertel me wat je nodig hebt: product of materiaal, hoeveelheid, bestemming en deadline. Bijvoorbeeld: \"Zoek leveranciers van stalen buizen in India\"."
     },
     "known": {
       "ratedReviews": "Beoordeeld met {rating}/5 op basis van {count} openbare reviews",

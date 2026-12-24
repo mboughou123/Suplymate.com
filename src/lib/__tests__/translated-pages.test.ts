@@ -1,5 +1,6 @@
 // Pricing, Mate AI and Materials text in every language.
 
+import { gatherBlocks } from "@/lib/ai/aiService";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createTranslator } from "next-intl";
@@ -95,4 +96,34 @@ it("translates an answer without losing links or the product a supplier lists", 
   const [match] = (out.blocks[0] as Extract<AiResponse["blocks"][number], { type: "supplier_matches" }>).matches;
   expect(match.listed).toContain("Rebar");
   expect(match.reasons[0]).toContain(steel);
+});
+
+describe("steel pipe suppliers in India, asked in each language", () => {
+  it.each([
+    ["en", "Find steel pipe suppliers in India"],
+    ["fr", "Trouver des fournisseurs de tubes en acier en Inde"],
+    ["es", "Buscar proveedores de tubos de acero en India"],
+    ["de", "Stahlrohr-Lieferanten in Indien finden"],
+    ["it", "Trova fornitori di tubi in acciaio in India"],
+    ["pt", "Encontrar fornecedores de tubos de aço na Índia"],
+    ["nl", "Zoek leveranciers van stalen buizen in India"],
+    ["tr", "Hindistan'da çelik boru tedarikçileri bul"],
+    ["ar", "ابحث عن موردي أنابيب الصلب في الهند"],
+    ["hi", "भारत में स्टील पाइप सप्लायर खोजें"],
+    ["ja", "インドの鋼管サプライヤーを探して"],
+    ["ko", "인도의 강관 공급업체 찾기"],
+    ["zh", "查找印度的钢管供应商"],
+  ])("%s", async (_, question) => {
+    const req = parseRequirement(question);
+    expect(req.materials.map((m) => m.id)).toEqual(["steel"]);
+    expect(req.country).toBe("India");
+    const { matches } = await gatherBlocks(req, await loadMateCopy("en"));
+    expect(matches.slice(0, 3).map((m) => m.supplier.category)).toEqual(Array(3).fill("Tubes & Pipes"));
+  });
+
+  it("does not read stainless as carbon steel too", () => {
+    for (const q of ["不锈钢管", "ステンレス鋼管", "أنابيب الصلب المقاوم للصدأ", "tubi in acciaio inossidabile", "स्टेनलेस स्टील पाइप"]) {
+      expect(parseRequirement(q).materials.map((m) => m.id), q).toEqual(["stainless-steel"]);
+    }
+  });
 });

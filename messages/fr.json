@@ -994,7 +994,12 @@
     "invoicesEmpty": "Les factures apparaissent ici après votre premier prélèvement Stripe. Vous pouvez aussi les ouvrir depuis Gérer l’abonnement.",
     "invoicePaid": "Payée",
     "invoiceOpen": "À payer",
-    "invoiceView": "Voir la facture"
+    "invoiceView": "Voir la facture",
+    "statusActive": "Active",
+    "statusPastDue": "Paiement en retard",
+    "statusCanceled": "Résiliée",
+    "checkoutReceived": "Informations de paiement reçues. Votre offre se met à jour ici dès que Stripe confirme, généralement en quelques secondes.",
+    "checkoutCancelled": "Le paiement a été annulé. Vous n’avez pas été débité."
   },
   "rfqs": {
     "title": "Demandes de devis",
@@ -2280,7 +2285,8 @@
       "waitWindow": "Attendre"
     },
     "unit": {
-      "tonne": "t"
+      "tonne": "t",
+      "index": "points d’indice"
     }
   },
   "earlyAccess": {
@@ -2415,6 +2421,7 @@
     },
     "compare": {
       "rows": {
+        "price": "Prix mensuel",
         "browsing": "Navigation fournisseurs et produits",
         "contacts": "Téléphone, e-mail et site web des fournisseurs",
         "questions": "Questions à l’IA (Mate)",
@@ -2619,7 +2626,9 @@
       "check": "Veuillez comparer la liste avec votre original. Les fournisseurs ne publient pas ici les dimensions, stocks ou prix exacts : confirmez-les lorsque vous les contactez.",
       "noItems": "J’ai lu votre fichier, mais je n’y ai trouvé aucun produit à sourcer. Mate fonctionne mieux avec un produit par ligne, accompagné de son matériau, de ses dimensions et de sa quantité. Vous pouvez aussi saisir la liste ici.",
       "itemCount": "{count, plural, one {# article} other {# articles}}",
-      "offline": "Je ne peux pas rédiger de réponse complète pour le moment. Les fiches affichent ce que j’ai trouvé dans les données de Suplymate. Veuillez réessayer dans un instant."
+      "offline": "Je ne peux pas rédiger de réponse complète pour le moment. Les fiches affichent ce que j’ai trouvé dans les données de Suplymate. Veuillez réessayer dans un instant.",
+      "shortlist": "J’ai comparé {total} fournisseurs référencés et j’en ai retenu {count}. {supplier} arrive en tête. Les fiches expliquent chaque choix et ce qu’il faut vérifier avant de décider.",
+      "askMore": "Dites-moi ce qu’il vous faut : le produit ou le matériau, la quantité, la destination et le délai. Par exemple : « Trouver des fournisseurs de tubes en acier en Inde »."
     },
     "known": {
       "ratedReviews": "Note de {rating}/5 sur la base de {count} avis publics",

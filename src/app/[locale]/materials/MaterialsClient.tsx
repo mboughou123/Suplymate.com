@@ -13,6 +13,7 @@ import type { PricingStatus } from "@/lib/pricing/types";
 import { getCatalogMaterial } from "@/data/material-catalog";
 import { priceCategoriesFor } from "@/data/price-categories";
 import { priceSymbol } from "@/lib/pricing/format";
+import { unitLabel } from "@/lib/unit-label";
 import MarketSummaryCard from "@/components/MarketSummaryCard";
 import PriceAlertForm from "@/components/PriceAlertForm";
 import { signalKey } from "@/lib/market-intelligence";
@@ -42,6 +43,7 @@ function pct(from: number, to: number): number {
 
 export default function MaterialsClient({ initialMaterials, pricing, copy }: Props) {
   const page = useTranslations("materialsPage");
+  const unit = useTranslations("catalog.unit");
   const locale = useLocale();
   const t = useTranslations("priceCharts");
   const searchParams = useSearchParams();
@@ -177,7 +179,7 @@ export default function MaterialsClient({ initialMaterials, pricing, copy }: Pro
         {selected && ranged && (
           <>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <Stat label={t("currentPrice")} value={`${priceSymbol(selected)}${selected.currentPrice.toLocaleString(locale, { maximumFractionDigits: selected.currentPrice < 10 ? 3 : 0 })}`} sub={selected.unit} />
+              <Stat label={t("currentPrice")} value={`${priceSymbol(selected)}${selected.currentPrice.toLocaleString(locale, { maximumFractionDigits: selected.currentPrice < 10 ? 3 : 0 })}`} sub={unitLabel(selected.unit, unit)} />
               {selected.cadence === "monthly" ? (
                 <>
                   {/* Monthly benchmark series: no 24h figure exists, show month-over-month + yearly instead. */}
@@ -317,7 +319,7 @@ export default function MaterialsClient({ initialMaterials, pricing, copy }: Pro
                 <button
                   type="button"
                   onClick={() => toggleWatch(m.id)}
-                  className="absolute end-2 top-2 cursor-pointer rounded p-1 text-ink-dim hover:text-cyan"
+                  className="absolute end-3 top-11 cursor-pointer rounded p-1 text-ink-dim hover:text-cyan"
                   aria-label={watchlist.includes(m.id) ? t("removeFromWatchlist") : t("addToWatchlist")}
                 >
                   <Star className={`h-4 w-4 ${watchlist.includes(m.id) ? "fill-cyan text-cyan" : ""}`} />
@@ -344,7 +346,9 @@ function Stat({ label, value, sub, tone }: { label: string; value: string; sub?:
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-card">
       <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{label}</p>
-      <p className={`mt-1 font-display text-xl font-bold tabular-nums ${color}`}>{value}</p>
+      <p className={`mt-1 font-display text-xl font-bold tabular-nums ${color}`}>
+        <span dir="ltr">{value}</span>
+      </p>
       {sub && <p className="text-xs text-ink-muted">{sub}</p>}
     </div>
   );

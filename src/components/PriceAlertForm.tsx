@@ -220,7 +220,7 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-mustard py-3 text-sm font-semibold text-ink transition hover:bg-mustard-light disabled:opacity-60"
+          className="w-full rounded-xl bg-mustard py-3 text-sm font-semibold text-white transition hover:bg-mustard-light disabled:opacity-60"
         >
           {loading ? t("saving") : t("create")}
         </button>
