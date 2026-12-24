@@ -36,6 +36,9 @@ const EXAMPLES = [
   "I'm starting a manufacturing company. What suppliers should I look for?",
 ];
 
+/** Same limit as the server; checked here so a big file is refused at once. */
+const ATTACHMENT_LIMIT = 4 * 1024 * 1024;
+
 const CAPABILITIES = [
   { title: "Supplier matches", body: "Real listed suppliers scored on price, delivery, quality, location and trust — with the reasons." },
   { title: "Price comparison", body: "Catalog material prices side by side, every row labelled with its source." },
@@ -48,7 +51,7 @@ function uid(p: string) {
 }
 
 function tabForBlocks(blocks: AiBlock[]): PanelTab {
-  if (blocks.some((b) => b.type === "supplier_matches")) return "matches";
+  if (blocks.some((b) => b.type === "supplier_matches" || b.type === "request_matches")) return "matches";
   if (blocks.some((b) => b.type === "material_intel")) return "materials";
   if (blocks.some((b) => b.type === "price_comparison")) return "prices";
   return "strategy";
@@ -61,6 +64,7 @@ export default function AiWorkspace() {
 
   const [messages, setMessages] = useState<ChatTurn[]>([]);
   const [input, setInput] = useState("");
+  const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [orb, setOrb] = useState<OrbState>("breathing");
   const [stage, setStage] = useState<WorkflowStageId | null>(null);
@@ -76,6 +80,7 @@ export default function AiWorkspace() {
   const abortRef = useRef<AbortController | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const sentInitial = useRef(false);
+  const lastSent = useRef<{ text: string; file: File | null }>({ text: "", file: null });
 
   const latestBlocks = useMemo(() => {
     for (let i = messages.length - 1; i >= 0; i--) {
@@ -118,10 +123,25 @@ export default function AiWorkspace() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, busy]);
 
+  const pickFile = useCallback((next: File | null) => {
+    setError(null);
+    if (next && next.size > ATTACHMENT_LIMIT) {
+      setError("This file is too large. The limit is 4 MB.");
+      return;
+    }
+    setFile(next);
+  }, []);
+
   const send = useCallback(
-    async (text: string) => {
+    async (text: string, attached: File | null = null) => {
       const trimmed = text.trim();
-      if (!trimmed || busy) return;
+      if ((!trimmed && !attached) || busy) return;
+      lastSent.current = { text: trimmed, file: attached };
+      const putBack = () => {
+        setInput(trimmed);
+        setFile(attached);
+      };
+      setFile(null);
       setError(null);
       setNeedsAuth(false);
       setGuestLimitHit(false);
@@ -129,18 +149,23 @@ export default function AiWorkspace() {
       setInput("");
 
       const history = messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
-      const userTurn: ChatTurn = { id: uid("u"), role: "user", content: trimmed };
+      const userTurn: ChatTurn = { id: uid("u"), role: "user", content: [trimmed, attached && `📎 ${attached.name}`].filter(Boolean).join("\n") };
       setMessages((m) => [...m, userTurn]);
       setBusy(true);
-      setOrb(/find|supplier|source|need/i.test(trimmed) ? "searching" : /compare|price|cheap/i.test(trimmed) ? "solving" : "working");
+      setOrb(attached || /find|supplier|source|need/i.test(trimmed) ? "searching" : /compare|price|cheap/i.test(trimmed) ? "solving" : "working");
 
       const controller = new AbortController();
       abortRef.current = controller;
       try {
+        const payload = JSON.stringify({ message: trimmed, history, conversationId: conversationId.current });
+        const form = new FormData();
+        if (attached) {
+          form.set("payload", payload);
+          form.set("file", attached);
+        }
         const res = await fetch("/api/ai", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: trimmed, history, conversationId: conversationId.current }),
+          ...(attached ? { body: form } : { headers: { "Content-Type": "application/json" }, body: payload }),
           signal: controller.signal,
         });
         const data = (await res.json().catch(() => null)) as
@@ -158,14 +183,21 @@ export default function AiWorkspace() {
           setGuestLimitHit(data?.code === "guest_limit");
           if (data?.code === "guest_limit") setGuestRemaining(0);
           setMessages((m) => m.filter((x) => x.id !== userTurn.id));
-          setInput(trimmed);
+          putBack();
           return;
         }
         if (res.status === 403 && data?.code === "ai_quota") {
           setQuotaHit(true);
           if (data.aiQuota) setAiQuota(data.aiQuota);
           setMessages((m) => m.filter((x) => x.id !== userTurn.id));
+          putBack();
+          return;
+        }
+        if (res.status === 400 && data?.code === "attachment") {
+          // Sending the same file again would fail the same way: let them swap it.
+          setMessages((m) => m.filter((x) => x.id !== userTurn.id));
           setInput(trimmed);
+          setError(data.error ?? null);
           return;
         }
         if (!res.ok || !data) throw new Error(data?.error || "The assistant is unavailable. Please try again.");
@@ -190,7 +222,7 @@ export default function AiWorkspace() {
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") {
           setMessages((m) => m.filter((x) => x.id !== userTurn.id));
-          setInput(trimmed);
+          putBack();
         } else {
           setError(err instanceof Error ? err.message : "Something went wrong.");
         }
@@ -215,7 +247,7 @@ export default function AiWorkspace() {
     const lastUser = [...messages].reverse().find((m) => m.role === "user");
     if (!lastUser) return;
     setMessages((m) => m.slice(0, m.lastIndexOf(lastUser)));
-    void send(lastUser.content);
+    void send(lastSent.current.text, lastSent.current.file);
   }
 
   function reset() {
@@ -223,6 +255,7 @@ export default function AiWorkspace() {
     setMessages([]);
     setStage(null);
     setError(null);
+    setFile(null);
     conversationId.current = null;
     setOrb("breathing");
   }
@@ -266,13 +299,18 @@ export default function AiWorkspace() {
                 <Composer
                   value={input}
                   onChange={setInput}
-                  onSend={() => send(input)}
+                  onSend={() => send(input, file)}
+                  file={file}
+                  onFile={pickFile}
                   onStop={() => abortRef.current?.abort()}
                   busy={busy}
-                  placeholder="Describe what you need to source — material, quantity, destination, timeline…"
+                  placeholder="Describe what you need, or attach a parts list…"
                   large
                 />
-                <div className="mt-3 flex flex-wrap justify-center gap-2">
+                <p className="mt-2.5 text-center text-xs text-white/60">
+                  Have a parts list? Attach it as Excel, CSV, PDF, Word or a photo. Suplymate doesn&apos;t keep the file.
+                </p>
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
                   {EXAMPLES.map((ex) => (
                     <button
                       key={ex}
@@ -289,7 +327,7 @@ export default function AiWorkspace() {
 
               {needsAuth && <AuthPrompt limitReached={guestLimitHit} />}
               {quotaHit && <QuotaPrompt limit={aiQuota?.limit ?? null} />}
-              {error && <ErrorBanner error={error} onRetry={retry} />}
+              {error && <ErrorBanner error={error} onRetry={messages.length && messages[messages.length - 1].role === "user" ? retry : undefined} />}
 
               <div className="mt-14">
                 <WorkflowStrip stage={null} />
@@ -325,7 +363,7 @@ export default function AiWorkspace() {
                 </button>
               </div>
 
-              <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
+              <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
                 {/* Conversation */}
                 <div className="flex min-h-[60vh] flex-col">
                   <div className="flex-1 space-y-4">
@@ -366,7 +404,7 @@ export default function AiWorkspace() {
                                     }}
                                     className={mateChip}
                                   >
-                                    View {b.type.replace("_", " ")}
+                                    View {b.type === "request_matches" ? "suppliers by item" : b.type.replace("_", " ")}
                                     <ChevronRight className="h-3 w-3" aria-hidden />
                                   </button>
                                 ))}
@@ -394,7 +432,7 @@ export default function AiWorkspace() {
                     )}
                     {needsAuth && <AuthPrompt limitReached={guestLimitHit} />}
               {quotaHit && <QuotaPrompt limit={aiQuota?.limit ?? null} />}
-                    {error && <ErrorBanner error={error} onRetry={retry} />}
+                    {error && <ErrorBanner error={error} onRetry={messages.length && messages[messages.length - 1].role === "user" ? retry : undefined} />}
                     <div ref={bottomRef} />
                   </div>
 
@@ -402,10 +440,12 @@ export default function AiWorkspace() {
                     <Composer
                       value={input}
                       onChange={setInput}
-                      onSend={() => send(input)}
+                      onSend={() => send(input, file)}
+                  file={file}
+                  onFile={pickFile}
                       onStop={() => abortRef.current?.abort()}
                       busy={busy}
-                      placeholder="Ask a follow-up — refine location, quantity, certifications…"
+                      placeholder="Ask a follow-up…"
                     />
                     {aiQuota?.limit != null && aiQuota.remaining !== null && status === "authenticated" && (
                       <p className="mt-2 text-center text-[11px] text-sky-200/80">
@@ -487,15 +527,17 @@ function QuotaPrompt({ limit }: { limit: number | null }) {
   );
 }
 
-function ErrorBanner({ error, onRetry }: { error: string; onRetry: () => void }) {
+function ErrorBanner({ error, onRetry }: { error: string; onRetry?: () => void }) {
   return (
     <div className="mx-auto mt-4 flex max-w-xl items-start gap-3 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-left">
       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden />
       <div className="flex-1 text-sm text-red-100">
         <p>{error}</p>
+        {onRetry && (
         <button type="button" onClick={onRetry} className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold hover:underline">
           <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Retry
         </button>
+        )}
       </div>
     </div>
   );

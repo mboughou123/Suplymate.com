@@ -7,6 +7,8 @@
 //   no whole-DB dumps.
 
 import { chatCompletion, chatStream, isOpenAiConfigured, type ChatMessage } from "@/lib/openai";
+import { parseRequirement } from "@/lib/ai/requirement-parser";
+import { matchSuppliers } from "@/lib/ai/supplier-matching";
 import { getSuppliersFromDb, getProductsFromDb } from "@/lib/data-service";
 import {
   isCatalogueVerified,
@@ -37,35 +39,16 @@ STRICT RULES:
  */
 export async function buildSupplierContext(message: string): Promise<string> {
   try {
-    const lower = message.toLowerCase();
     const [suppliers, products] = await Promise.all([
       getSuppliersFromDb(),
       getProductsFromDb(),
     ]);
 
-    // Prefer suppliers whose name/category/country/products match the query.
-    const scored = suppliers
-      .map((s) => {
-        const hay = [
-          s.name,
-          s.category,
-          s.country,
-          s.location,
-          ...(s.products ?? []),
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase();
-        const tokens = lower.split(/\s+/).filter((t) => t.length > 3);
-        const matches = tokens.filter((t) => hay.includes(t)).length;
-        return { s, matches };
-      })
-      .sort((a, b) => {
-        if (b.matches !== a.matches) return b.matches - a.matches;
-        return (b.s.score ?? b.s.reliabilityScore ?? 0) - (a.s.score ?? a.s.reliabilityScore ?? 0);
-      })
-      .slice(0, 6)
-      .map(({ s }) => s);
+    // Same matcher as the assistant page, so both name the same suppliers.
+    const byId = new Map(suppliers.map((s) => [s.id, s]));
+    const scored = matchSuppliers(suppliers, parseRequirement(message), 6).flatMap(
+      (m) => byId.get(m.supplier.id) ?? [],
+    );
 
     if (scored.length === 0) return "";
 
@@ -80,6 +63,7 @@ export async function buildSupplierContext(message: string): Promise<string> {
       const parts = [
         `- ${s.name}`,
         s.category ? `category: ${s.category}` : null,
+        s.products?.length ? `products: ${s.products.slice(0, 4).join(", ")}` : null,
         s.country || s.location ? `location: ${s.country ?? s.location}` : null,
         `status: ${verified}`,
         `Suplymate score ${suplymateProfileScore(s)}/100 (listing completeness, not delivery performance)`,

@@ -1,0 +1,124 @@
+// @vitest-environment node
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const model = vi.hoisted(() => ({ on: false, chat: vi.fn(), vision: vi.fn() }));
+vi.mock("@/lib/openai", async (original) => ({
+  ...(await original<typeof import("@/lib/openai")>()),
+  isOpenAiConfigured: () => model.on,
+  chatCompletion: model.chat,
+  chatVision: model.vision,
+  logOpenAiError: () => {},
+}));
+// No database: the directory falls back to the built-in catalogue.
+vi.mock("@/lib/prisma", () => ({ prisma: { supplier: { findMany: async () => Promise.reject(new Error("offline")) } } }));
+
+import { ATTACHMENT_MAX_BYTES, readAttachment } from "@/lib/ai/attachment";
+import { listInMessage, matchRequest, readRequest, requestReply } from "@/lib/ai/request-list";
+import { getSuppliersFromDb } from "@/lib/data-service";
+
+const fixture = (name: string) => new File([readFileSync(join(__dirname, "fixtures", name))], name);
+const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+beforeEach(() => {
+  model.on = false;
+  model.chat.mockReset();
+  model.vision.mockReset();
+});
+
+describe("reading a parts list", () => {
+  it.each(["parts-list.xlsx", "parts-list.docx", "parts-list.pdf"])("%s gives the same items", async (name) => {
+    const r = await readRequest(await readAttachment(fixture(name)), "");
+    expect(r.items.map((i) => [i.item, i.dimensions, i.quantity])).toEqual([
+      ["Galvanized steel sheet", "1200 x 2400 x 2 mm", "500 pcs"],
+      ["Hex bolt", "M10 x 40", "2000 pcs"],
+      ["Ball bearing 6204", null, "300 pcs"],
+      ["Aluminium profile", "40x40", "1200 m"],
+      ["HDPE pipe", "DN110", "800 m"],
+      ["Safety gloves", null, "100 pairs"],
+    ]);
+    expect(r.destination).toMatch(/Casablanca|Dubai/);
+  });
+
+  it("reads a Windows CSV with semicolons and accents", async () => {
+    const csv = Buffer.from("Désignation;Quantité;Unité\n\"Tube inox 316L; Ø 60 mm\";200;m\nRoulement 6204;50;pcs\n", "latin1");
+    const r = await readRequest(await readAttachment(new File([csv], "liste.csv")), "");
+    expect(r.items.map((i) => [i.item, i.dimensions, i.quantity])).toEqual([
+      ["Tube inox 316L", "Ø 60 mm", "200 m"],
+      ["Roulement 6204", null, "50 pcs"],
+    ]);
+  });
+
+  it("explains files it cannot use", async () => {
+    await expect(readAttachment(new File(["MZ\0\0"], "a.exe"))).rejects.toThrow(/can read Excel/);
+    await expect(readAttachment(new File(["%PDF-1.4 x"], "a.pdf"))).rejects.toThrow(/couldn't open/);
+    await expect(readAttachment(new File([], "a.txt"))).rejects.toThrow(/empty/);
+    await expect(readAttachment(new File([new Uint8Array(ATTACHMENT_MAX_BYTES + 1)], "a.txt"))).rejects.toThrow(/too large/);
+  });
+});
+
+describe("with a model", () => {
+  const reply = JSON.stringify({
+    items: [{ item: "Tôle galvanisée", dimensions: "2 mm", quantity: 500, search: "galvanized steel sheet" }, { item: "" }],
+    destination: "Casablanca",
+    source_country: null,
+    deadline: null,
+  });
+
+  it("reads a photo, and flags lines it could not use", async () => {
+    model.on = true;
+    model.vision.mockResolvedValue("```json\n" + reply + "\n```");
+    const r = await readRequest(await readAttachment(new File([PNG], "photo.png")), "only suppliers from Turkey");
+    expect(r.items).toHaveLength(1);
+    expect(r.items[0].quantity).toBe("500");
+    expect(r.incomplete).toBe(true);
+    expect(r.sourceCountry).toMatch(/T(u|ü)rk/);
+  });
+
+  it("falls back to the built-in reader when the model fails", async () => {
+    model.on = true;
+    model.chat.mockRejectedValue(new Error("down"));
+    const r = await readRequest(await readAttachment(fixture("parts-list.xlsx")), "");
+    expect(r.items).toHaveLength(6);
+  });
+
+  it("asks for another format when a photo cannot be read", async () => {
+    const photo = await readAttachment(new File([PNG], "photo.png"));
+    await expect(readRequest(photo, "")).rejects.toThrow(/couldn't read this photo/);
+  });
+});
+
+describe("matching each item", () => {
+  it("offers the right kind of supplier, or none", async () => {
+    const request = await readRequest(await readAttachment(fixture("parts-list.xlsx")), "");
+    const block = matchRequest(await getSuppliersFromDb(), request, "parts-list.xlsx");
+    const names = block.items.map((i) => i.matches.map((m) => m.supplier.name).join(" | "));
+    expect(names[0]).not.toMatch(/Tubes/);
+    expect(names[1]).toMatch(/Bulten/);
+    expect(names[2]).toMatch(/SKF/);
+    expect(names[3]).toMatch(/Alumin/);
+    expect(names[3]).not.toMatch(/Cable/);
+    expect(names[5]).toBe("");
+    const text = requestReply(block);
+    expect(text).toContain("5 of them have a matching supplier");
+    expect(text).toContain("6. Safety gloves, EN388, 100 pairs: no listed supplier yet");
+  });
+});
+
+describe("a list typed in the chat", () => {
+  it("is split into items", () => {
+    const r = listInMessage("I need galvanized steel sheet, M10 bolts and ball bearings delivered to Casablanca");
+    expect(r?.items.map((i) => i.item)).toEqual(["galvanized steel sheet", "bolts", "ball bearings"]);
+    expect(r?.destination).toBe("Casablanca");
+    expect(listInMessage("steel pipes and valves from Turkey")?.items).toHaveLength(2);
+  });
+
+  it.each([
+    "Find aluminum suppliers in California.",
+    "I need 10 tons of steel delivered to San Diego.",
+    "I want to build a house. What materials do I need?",
+    "Compare steel, aluminum and stainless prices.",
+    "Hi, I am Sara, I need steel",
+  ])("leaves an ordinary question alone: %s", (q) => expect(listInMessage(q)).toBeNull());
+});
