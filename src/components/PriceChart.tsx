@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import type { Material } from "@/data/materials";
+import { unitLabel } from "@/lib/unit-label";
 
 type PriceChartProps = {
   /**
@@ -14,19 +15,18 @@ type PriceChartProps = {
   material: Material & { observedAt?: string | null };
 };
 
-const WIDTH = 640;
-const HEIGHT = 300;
 const PAD = { top: 20, right: 16, bottom: 36, left: 56 };
-const CHART_W = WIDTH - PAD.left - PAD.right;
-const CHART_H = HEIGHT - PAD.top - PAD.bottom;
+/** Drawing sizes. The SVG scales to its box, so phones need a smaller canvas
+ *  or the axis labels shrink to about 4px. */
+const CANVAS = { wide: { w: 640, h: 300 }, narrow: { w: 340, h: 230 } };
 
 // Semantic market colors (see tailwind config: up/down)
 const UP = "#047857";
 const DOWN = "#B91C1C";
 
 /** Month labels for `count` points, the last one being the month of `end`. */
-function monthLabels(count: number, end: Date): string[] {
-  const fmt = new Intl.DateTimeFormat("en-US", { month: "short" });
+function monthLabels(count: number, end: Date, locale: string): string[] {
+  const fmt = new Intl.DateTimeFormat(locale, { month: "short" });
   return Array.from({ length: count }, (_, i) => {
     const d = new Date(end.getFullYear(), end.getMonth() - (count - 1 - i), 1);
     return fmt.format(d);
@@ -61,10 +61,24 @@ function formatPrice(v: number, currency: string): string {
  */
 export default function PriceChart({ material }: PriceChartProps) {
   const t = useTranslations("priceCharts");
+  const page = useTranslations("materialsPage");
+  const unit = useTranslations("catalog.unit");
+  const locale = useLocale();
   const data = material.history;
   const svgRef = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<number | null>(null);
   const { observedAt, source, lastUpdatedAt } = material;
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = matchMedia("(max-width: 639px)");
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const { w: WIDTH, h: HEIGHT } = narrow ? CANVAS.narrow : CANVAS.wide;
+  const CHART_W = WIDTH - PAD.left - PAD.right;
+  const CHART_H = HEIGHT - PAD.top - PAD.bottom;
 
   const { min, max, range, points, labels, trendUp, periodChange } = useMemo(() => {
     const lo = Math.min(...data);
@@ -86,11 +100,11 @@ export default function PriceChart({ material }: PriceChartProps) {
       max: maxV,
       range: rangeV,
       points: pts,
-      labels: monthLabels(data.length, seriesEnd(observedAt, source, lastUpdatedAt)),
+      labels: monthLabels(data.length, seriesEnd(observedAt, source, lastUpdatedAt), locale),
       trendUp: last >= first,
       periodChange: first ? ((last - first) / first) * 100 : 0,
     };
-  }, [data, observedAt, source, lastUpdatedAt]);
+  }, [data, observedAt, source, lastUpdatedAt, locale, CHART_W, CHART_H]);
 
   const color = trendUp ? UP : DOWN;
   const line = points.map((p) => `${p.x},${p.y}`).join(" ");
@@ -109,7 +123,7 @@ export default function PriceChart({ material }: PriceChartProps) {
   const active = hover !== null ? points[hover] : null;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-heading-sm text-ink">{material.name}</h2>
@@ -117,12 +131,12 @@ export default function PriceChart({ material }: PriceChartProps) {
             {t("rangeLabel", { symbol: material.symbol, count: data.length })}
           </p>
         </div>
-        <div className="text-right">
+        <div className="text-end">
           <p className="text-heading-lg font-bold tabular-nums text-ink">
             {formatPrice(material.currentPrice, material.currency)}
           </p>
           <div className="mt-1 flex items-center justify-end gap-2">
-            <span className="text-caption text-ink-dim">{material.unit}</span>
+            <span className="text-caption text-ink-dim">{unitLabel(material.unit, unit)}</span>
             <span
               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption font-semibold tabular-nums ${
                 trendUp ? "bg-up-bg text-up" : "bg-down-bg text-down"
@@ -133,8 +147,10 @@ export default function PriceChart({ material }: PriceChartProps) {
               ) : (
                 <TrendingDown className="h-3 w-3" aria-hidden />
               )}
-              {periodChange >= 0 ? "+" : ""}
-              {t("periodChangeLabel", { change: periodChange.toFixed(1), count: data.length })}
+              {t("periodChangeLabel", {
+                change: `${periodChange >= 0 ? "+" : ""}${periodChange.toFixed(1)}`,
+                count: data.length,
+              })}
             </span>
           </div>
         </div>
@@ -144,11 +160,13 @@ export default function PriceChart({ material }: PriceChartProps) {
         <svg
           ref={svgRef}
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          className="w-full h-auto touch-none select-none"
+          className="w-full h-auto touch-pan-y select-none"
           role="img"
-          aria-label={`${material.name} price chart, 12 months, ${
-            trendUp ? "up" : "down"
-          } ${Math.abs(periodChange).toFixed(1)} percent over the period`}
+          aria-label={page("chartLabel", {
+            name: material.name,
+            change: `${periodChange >= 0 ? "+" : ""}${periodChange.toFixed(1)}`,
+            count: data.length,
+          })}
           onMouseMove={(e) => locate(e.clientX)}
           onMouseLeave={() => setHover(null)}
           onTouchStart={(e) => locate(e.touches[0].clientX)}

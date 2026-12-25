@@ -122,7 +122,7 @@ export default function EarlyAccessForm({ locale, variant }: { locale: string; v
 
   return (
     <form onSubmit={onSubmit} noValidate className="relative">
-      <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute h-px w-px overflow-hidden [clip-path:inset(50%)]">
         <label htmlFor={`ea-fax-${variant}`}>Fax</label>
         <input id={`ea-fax-${variant}`} name="fax" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>

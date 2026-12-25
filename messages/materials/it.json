@@ -1,0 +1,809 @@
+{
+  "materials": {
+    "steel": {
+      "name": "Acciaio",
+      "summary": "Acciaio al carbonio: il metallo di riferimento per strutture e carpenteria.",
+      "properties": [
+        "Elevata resistenza e rigidità",
+        "Saldabile e lavorabile alle macchine utensili",
+        "Arrugginisce senza rivestimento",
+        "Magnetico"
+      ],
+      "applications": [
+        "Travi strutturali e tondini per cemento armato",
+        "Telai di carpenteria",
+        "Tubi",
+        "Basamenti di macchinari"
+      ],
+      "grades": [
+        "S235 / S355 (EN)",
+        "A36 / A572 (ASTM)",
+        "Q235 / Q345 (GB)",
+        "Coil laminati a caldo / a freddo (HRC / CRC)"
+      ],
+      "priceDrivers": [
+        "Prezzi del minerale di ferro e dei rottami",
+        "Carbone da coke / energia",
+        "Capacità delle acciaierie e dazi",
+        "Trasporto"
+      ],
+      "manufacturingNotes": [
+        "Specificare grado + norma, non solo “acciaio”",
+        "Richiedere i certificati di collaudo dell’acciaieria (MTC)",
+        "Confermare il rivestimento (zincato / verniciato) contro la corrosione"
+      ]
+    },
+    "stainless-steel": {
+      "name": "Acciaio inossidabile",
+      "summary": "Acciaio legato al cromo con elevata resistenza alla corrosione.",
+      "properties": [
+        "Resistente alla corrosione",
+        "Igienico, facile da pulire",
+        "Costo superiore all’acciaio al carbonio",
+        "Il 304 è amagnetico allo stato ricotto"
+      ],
+      "applications": [
+        "Attrezzature alimentari e farmaceutiche",
+        "Rivestimenti architettonici",
+        "Serbatoi e tubazioni di processo",
+        "Dispositivi medici"
+      ],
+      "grades": [
+        "304 / 1.4301",
+        "316L / 1.4404 (ambienti marini, chimica)",
+        "430 (ferritico, costo inferiore)",
+        "2205 duplex"
+      ],
+      "priceDrivers": [
+        "Prezzi di nichel e cromo",
+        "Extra di lega",
+        "Energia",
+        "Tempi di consegna delle acciaierie"
+      ],
+      "manufacturingNotes": [
+        "316L per cloruri / ambienti marini",
+        "Specificare la finitura superficiale (2B, No.4, BA)",
+        "Evitare la contaminazione da acciaio al carbonio durante la lavorazione"
+      ]
+    },
+    "wear-resistant-steel": {
+      "name": "Acciaio antiusura",
+      "summary": "Lamiera d’acciaio temprata che resiste ad abrasione, urti e usura da strisciamento.",
+      "properties": [
+        "Elevata durezza superficiale (tipicamente 400-600 HBW)",
+        "Lunga durata in condizioni abrasive",
+        "Saldabile con apporto termico controllato",
+        "Più difficile da formare rispetto all’acciaio strutturale"
+      ],
+      "applications": [
+        "Cassoni ribaltabili e benne",
+        "Scivoli, tramogge e frantoi",
+        "Attrezzature per miniere e cave",
+        "Macchinari per il riciclaggio"
+      ],
+      "grades": [
+        "Classe 400 HBW (AR400)",
+        "Classe 450 HBW",
+        "Classe 500 HBW (AR500)"
+      ],
+      "priceDrivers": [
+        "Alligazione e trattamento termico",
+        "Spessore della lamiera e classe di durezza",
+        "Capacità delle acciaierie",
+        "Trasporto"
+      ],
+      "manufacturingNotes": [
+        "Specificare classe di durezza e spessore, non solo “lamiera antiusura”",
+        "Seguire le indicazioni dell’acciaieria su preriscaldo e raggio di piega",
+        "Richiedere i certificati di durezza e di collaudo dell’acciaieria"
+      ]
+    },
+    "aluminum": {
+      "name": "Alluminio",
+      "summary": "Metallo non ferroso leggero e resistente alla corrosione.",
+      "properties": [
+        "Densità pari a circa un terzo di quella dell’acciaio",
+        "Naturalmente resistente alla corrosione",
+        "Eccellente conducibilità",
+        "Rigidità inferiore all’acciaio"
+      ],
+      "applications": [
+        "Estrusi e profili",
+        "Involucri e dissipatori di calore",
+        "Componenti per trasporti e aerospazio",
+        "Fogli e lattine per imballaggio"
+      ],
+      "grades": [
+        "6061-T6 (strutturale generico, saldabile)",
+        "7075-T6 (alta resistenza, aerospazio, non saldabile)",
+        "5052 (lamiera, ambienti marini)",
+        "6063 (estrusi architettonici)"
+      ],
+      "priceDrivers": [
+        "Prezzo LME dell’alluminio",
+        "Costi di allumina ed elettricità",
+        "Premi regionali",
+        "Costi di estrusione / trasformazione"
+      ],
+      "manufacturingNotes": [
+        "6061 o 7075: il 7075 è ~1,5 volte più resistente, ma non è saldabile e costa di più",
+        "Anodizzare o verniciare a polvere per la finitura",
+        "Verificare lo stato metallurgico (T6, T651)"
+      ]
+    },
+    "copper": {
+      "name": "Rame",
+      "summary": "Metallo ad alta conducibilità per applicazioni elettriche e termiche.",
+      "properties": [
+        "Migliore conducibilità dopo l’argento",
+        "Duttile e formabile",
+        "Superficie antimicrobica",
+        "Prezzo volatile"
+      ],
+      "applications": [
+        "Fili e cavi",
+        "Sbarre collettrici",
+        "Scambiatori di calore",
+        "Tubi per impianti idraulici"
+      ],
+      "grades": [
+        "C11000 ETP (elettrico)",
+        "C12200 DHP (tubi)",
+        "OFHC (senza ossigeno)"
+      ],
+      "priceDrivers": [
+        "Rame LME / COMEX",
+        "Offerta mineraria e domanda cinese",
+        "Domanda legata alla transizione energetica",
+        "Disponibilità di rottami"
+      ],
+      "manufacturingNotes": [
+        "I conduttori in alluminio richiedono una sezione ~1,6 volte maggiore a parità di corrente",
+        "Specificare la purezza per usi elettrici",
+        "Valutare l’alluminio rivestito di rame per ridurre i costi"
+      ]
+    },
+    "brass": {
+      "name": "Ottone",
+      "summary": "Lega rame-zinco con un’ottima resa alle macchine utensili.",
+      "properties": [
+        "Eccellente lavorabilità",
+        "Resistente alla corrosione",
+        "Finitura decorativa",
+        "Disponibili gradi senza piombo"
+      ],
+      "applications": [
+        "Raccordi e valvole",
+        "Elementi di fissaggio",
+        "Ferramenta decorativa",
+        "Strumenti musicali"
+      ],
+      "grades": [
+        "C36000 a lavorabilità migliorata",
+        "C27000 ottone giallo",
+        "CW617N (UE)",
+        "C69300 senza piombo"
+      ],
+      "priceDrivers": [
+        "Prezzi di rame e zinco",
+        "Normativa sul senza piombo",
+        "Capacità dei laminatoi per barre"
+      ],
+      "manufacturingNotes": [
+        "Verificare il contenuto di piombo per l’acqua potabile (NSF/61, UE)",
+        "Gradi resistenti alla dezincificazione per l’acqua calda"
+      ]
+    },
+    "titanium": {
+      "name": "Titanio",
+      "summary": "Elevato rapporto resistenza-peso, biocompatibile, a prova di corrosione e costoso.",
+      "properties": [
+        "Resistenza dell’acciaio con ~56% del peso",
+        "Eccezionale resistenza alla corrosione",
+        "Biocompatibile",
+        "Difficile da lavorare alle macchine utensili"
+      ],
+      "applications": [
+        "Strutture aerospaziali",
+        "Impianti medicali",
+        "Apparecchiature per processi chimici",
+        "Articoli di consumo di fascia alta"
+      ],
+      "grades": [
+        "Grado 2 (CP, formabile)",
+        "Grado 5 / Ti-6Al-4V (alta resistenza)",
+        "Grado 23 (ELI, medicale)"
+      ],
+      "priceDrivers": [
+        "Offerta di spugna di titanio (pochi produttori)",
+        "Cicli della domanda aerospaziale",
+        "Lavorazione ad alta intensità energetica"
+      ],
+      "manufacturingNotes": [
+        "Prevedere 5–10 volte il costo dell’inox per la materia prima",
+        "Lavorazione e saldatura specializzate (gas inerte)",
+        "Richiedere i certificati ASTM B348 / AMS"
+      ]
+    },
+    "iron-ore": {
+      "name": "Minerale di ferro",
+      "summary": "Materia prima a monte della siderurgia; indicatore anticipatore dei prezzi dell’acciaio.",
+      "properties": [
+        "Commercializzato come fini, pezzame (lump) e pellet",
+        "Tenore espresso in % di Fe"
+      ],
+      "applications": [
+        "Produzione di acciaio da altoforno",
+        "Impianti DRI / di pellettizzazione"
+      ],
+      "grades": [
+        "Benchmark fini 62% Fe",
+        "Pellet 65% Fe"
+      ],
+      "priceDrivers": [
+        "Produzione cinese di acciaio",
+        "Offerta australiana / brasiliana",
+        "Tariffe di trasporto"
+      ],
+      "manufacturingNotes": [
+        "Utile agli acquirenti come segnale del prezzo dell’acciaio, raramente acquistato direttamente dalle PMI"
+      ]
+    },
+    "zinc": {
+      "name": "Zinco",
+      "summary": "Metallo per zincatura che protegge l’acciaio dalla corrosione.",
+      "properties": [
+        "Protezione sacrificale dalla corrosione",
+        "Basso punto di fusione",
+        "Adatto alla pressofusione"
+      ],
+      "applications": [
+        "Acciaio zincato",
+        "Ferramenta pressofusa",
+        "Lega per ottone"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Zinco LME",
+        "Capacità delle fonderie",
+        "Domanda di acciaio zincato"
+      ],
+      "manufacturingNotes": [
+        "Lo spessore della zincatura (g/m²) determina costo e durata",
+        "Zincatura a caldo o elettrolitica"
+      ]
+    },
+    "nickel": {
+      "name": "Nichel",
+      "summary": "Metallo di lega essenziale per acciaio inossidabile e batterie.",
+      "properties": [
+        "Resistenza alla corrosione",
+        "Resistenza alle alte temperature",
+        "Prezzo volatile"
+      ],
+      "applications": [
+        "Lega per acciaio inossidabile",
+        "Superleghe",
+        "Catodi per batterie",
+        "Nichelatura"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Nichel LME",
+        "Offerta indonesiana",
+        "Domanda di batterie per veicoli elettrici"
+      ],
+      "manufacturingNotes": [
+        "Il nichel influenza gli extra di lega dell’inox: da seguire quando si acquista 304/316"
+      ]
+    },
+    "cement": {
+      "name": "Cemento",
+      "summary": "Legante per calcestruzzo e malta; si acquista a livello regionale.",
+      "properties": [
+        "Mercato regionale (pesante, basso valore)",
+        "Gradi standard per resistenza",
+        "Conservazione limitata nel tempo"
+      ],
+      "applications": [
+        "Calcestruzzo",
+        "Malta e intonaco",
+        "Elementi prefabbricati"
+      ],
+      "grades": [
+        "CEM I 42.5 / 52.5 (EN 197)",
+        "Tipo I / II (ASTM C150)",
+        "OPC 43 / 53 (IS)"
+      ],
+      "priceDrivers": [
+        "Energia (combustibile per forni)",
+        "Costi della CO₂",
+        "Capacità degli impianti locali",
+        "Distanza di trasporto"
+      ],
+      "manufacturingNotes": [
+        "Acquistare localmente: oltre ~300 km il trasporto annulla la convenienza",
+        "Verificare classe di resistenza e tempo di presa per l’applicazione"
+      ]
+    },
+    "lumber": {
+      "name": "Legname",
+      "summary": "Legno di conifera segato per strutture, casseforme e pallet.",
+      "properties": [
+        "Rinnovabile",
+        "Marchiato per classe di resistenza",
+        "Sensibile all’umidità",
+        "Prezzi stagionali"
+      ],
+      "applications": [
+        "Strutture in legno",
+        "Casseforme",
+        "Pallet e casse",
+        "Mobili"
+      ],
+      "grades": [
+        "C24 / C16 (EN 338)",
+        "SPF #2 e superiore",
+        "Essiccato in forno (KD) o fresco"
+      ],
+      "priceDrivers": [
+        "Avvio di nuove costruzioni residenziali",
+        "Capacità delle segherie",
+        "Dazi e imposte doganali",
+        "Shock dell’offerta da incendi boschivi / coleotteri"
+      ],
+      "manufacturingNotes": [
+        "Specificare umidità e trattamento (impregnato in autoclave)",
+        "Verificare la certificazione (FSC / PEFC) se richiesta"
+      ]
+    },
+    "plastics-index": {
+      "name": "Plastica (indice delle resine)",
+      "summary": "Resine polimeriche di largo consumo per imballaggi e pezzi stampati.",
+      "properties": [
+        "Ampia famiglia: PE, PP, PET, PVC, ABS",
+        "Il prezzo segue petrolio e gas",
+        "Disponibili gradi riciclati"
+      ],
+      "applications": [
+        "Bottiglie e film",
+        "Pezzi stampati a iniezione",
+        "Tubi (PVC, HDPE)",
+        "Imballaggi industriali"
+      ],
+      "grades": [
+        "HDPE / LDPE",
+        "PP omopolimero / copolimero",
+        "PET per bottiglie",
+        "ABS"
+      ],
+      "priceDrivers": [
+        "Greggio e nafta",
+        "Fermi degli impianti di cracking",
+        "Offerta / domanda regionale",
+        "Trasporto"
+      ],
+      "manufacturingNotes": [
+        "Specificare polimero E grado (MFI, additivi)",
+        "Richiedere la conformità al contatto con alimenti, ove pertinente",
+        "Il costo dello stampo prevale nei pezzi stampati in piccole serie"
+      ]
+    },
+    "glass": {
+      "name": "Vetro",
+      "summary": "Vetro float e vetrate lavorate per edifici e prodotti.",
+      "properties": [
+        "Trasparente, rigido",
+        "Pesante e fragile durante il trasporto",
+        "Può essere temprato, stratificato, rivestito"
+      ],
+      "applications": [
+        "Finestre e facciate",
+        "Vetrine espositive",
+        "Pannelli per elettrodomestici"
+      ],
+      "grades": [
+        "Float 4–12 mm",
+        "Temprato",
+        "Stratificato (di sicurezza)",
+        "Con rivestimento basso emissivo (Low-E)"
+      ],
+      "priceDrivers": [
+        "Gas naturale (forni)",
+        "Carbonato di sodio",
+        "Capacità regionale di vetro float"
+      ],
+      "manufacturingNotes": [
+        "Le lavorazioni (come il taglio) vanno eseguite prima della tempra",
+        "Per l’esportazione contano imballaggio e casse"
+      ]
+    },
+    "insulation": {
+      "name": "Isolanti",
+      "summary": "Isolamento termico e acustico per edilizia e industria.",
+      "properties": [
+        "Classificati per valore R / λ",
+        "Minerali, in schiuma o in fibra naturale",
+        "La classe di reazione al fuoco è importante"
+      ],
+      "applications": [
+        "Pareti e tetti",
+        "Condotte HVAC",
+        "Isolamento di tubazioni industriali"
+      ],
+      "grades": [
+        "Lana minerale (vetro / roccia)",
+        "EPS / XPS",
+        "Pannelli PIR / PUR"
+      ],
+      "priceDrivers": [
+        "Energia",
+        "Materie prime chimiche (schiume)",
+        "Cicli della normativa edilizia"
+      ],
+      "manufacturingNotes": [
+        "Specificare spessore E λ, oltre alla classe di reazione al fuoco (Euroclasse / ASTM E84)"
+      ]
+    },
+    "tin": {
+      "name": "Stagno",
+      "summary": "Metallo tenero e resistente alla corrosione per saldature e banda stagnata.",
+      "properties": [
+        "Basso punto di fusione",
+        "Resistente alla corrosione e atossico",
+        "Mercato piccolo e concentrato: volatile"
+      ],
+      "applications": [
+        "Saldature per elettronica",
+        "Lattine e chiusure in banda stagnata",
+        "Leghe di bronzo e peltro",
+        "Stabilizzanti chimici (PVC)"
+      ],
+      "grades": [
+        "Sn 99,85% (LME)",
+        "Lega per saldatura senza piombo Sn99.3Cu0.7 / SAC305"
+      ],
+      "priceDrivers": [
+        "Stagno LME",
+        "Offerta mineraria di Myanmar / Indonesia",
+        "Domanda di semiconduttori ed elettronica"
+      ],
+      "manufacturingNotes": [
+        "Il peso del rivestimento della banda stagnata (E2.8/2.8) determina il costo delle lattine",
+        "Specificare leghe per saldatura senza piombo conformi a RoHS"
+      ]
+    },
+    "lead": {
+      "name": "Piombo (metallo)",
+      "summary": "Metallo denso usato in batterie, guaine per cavi e schermatura dalle radiazioni.",
+      "properties": [
+        "Molto denso",
+        "Resistente alla corrosione",
+        "Tossico: rigidamente regolamentato",
+        "Ampiamente riciclato"
+      ],
+      "applications": [
+        "Batterie al piombo-acido",
+        "Guaine per cavi di potenza",
+        "Schermatura dalle radiazioni",
+        "Zavorre e pesi"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Piombo LME",
+        "Tassi di riciclo delle batterie",
+        "Domanda dell’automotive e dell’alimentazione di riserva"
+      ],
+      "manufacturingNotes": [
+        "Verificare le restrizioni REACH / RoHS prima di specificarlo",
+        "Il piombo secondario (riciclato) domina l’offerta"
+      ]
+    },
+    "chromium": {
+      "name": "Cromo",
+      "summary": "Elemento di lega che rende inossidabile l’acciaio inox.",
+      "properties": [
+        "Forma uno strato di ossido passivo",
+        "Duro, alto punto di fusione",
+        "Acquistato principalmente come ferrocromo"
+      ],
+      "applications": [
+        "Acciaio inossidabile (≥10,5% Cr)",
+        "Cromatura",
+        "Superleghe",
+        "Refrattari"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Offerta di ferrocromo (Sudafrica, Kazakistan)",
+        "Produzione di acciaio inossidabile",
+        "Costi dell’elettricità"
+      ],
+      "manufacturingNotes": [
+        "Influenza gli extra di lega dell’inox insieme al nichel",
+        "La cromatura con cromo esavalente è soggetta a restrizioni (REACH)"
+      ]
+    },
+    "molybdenum": {
+      "name": "Molibdeno",
+      "summary": "Metallo di lega per inox 316, tubi in acciaio legato e utensili.",
+      "properties": [
+        "Aumenta la resistenza ad alta temperatura",
+        "Migliora la resistenza alla vaiolatura (pitting)",
+        "Sottoprodotto dell’estrazione del rame"
+      ],
+      "applications": [
+        "Inox 316 / duplex",
+        "Tubi in acciaio legato per condotte (OCTG)",
+        "Acciai per utensili",
+        "Catalizzatori"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Produzione come sottoprodotto delle miniere di rame",
+        "Domanda di tubi per petrolio e gas",
+        "Offerta cinese"
+      ],
+      "manufacturingNotes": [
+        "Il 316 comporta un extra per il molibdeno oltre al prezzo del 304",
+        "Chiedere alle acciaierie il dettaglio degli extra di lega"
+      ]
+    },
+    "cobalt": {
+      "name": "Cobalto",
+      "summary": "Metallo di lega ad alte prestazioni per impianti, superleghe e batterie.",
+      "properties": [
+        "Leghe resistenti a usura e corrosione",
+        "Biocompatibile come CoCr",
+        "Offerta concentrata nella RDC"
+      ],
+      "applications": [
+        "Impianti medicali in cromo-cobalto",
+        "Superleghe (turbine)",
+        "Catodi per batterie",
+        "Riporti duri e utensili in carburo"
+      ],
+      "grades": [
+        "CoCrMo (ASTM F75 / F1537)",
+        "Catodo Co 99,8%"
+      ],
+      "priceDrivers": [
+        "Politica di esportazione della RDC",
+        "Chimica delle batterie per veicoli elettrici",
+        "Domanda aerospaziale"
+      ],
+      "manufacturingNotes": [
+        "Il CoCr medicale richiede tracciabilità ISO 13485",
+        "Due diligence sull’approvvigionamento responsabile (OCSE)"
+      ]
+    },
+    "silver": {
+      "name": "Argento",
+      "summary": "Il metallo più conduttivo; usato in contatti, elettrodi e rivestimenti antimicrobici.",
+      "properties": [
+        "Massima conducibilità elettrica",
+        "Antimicrobico",
+        "Volatilità di prezzo tipica dei metalli preziosi"
+      ],
+      "applications": [
+        "Contatti elettrici e brasatura",
+        "Elettrodi per ECG / sensori (Ag/AgCl)",
+        "Medicazioni e rivestimenti antimicrobici",
+        "Pasta per celle solari"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Flussi di investimento nei metalli preziosi",
+        "Domanda di fotovoltaico",
+        "Offerta come sottoprodotto minerario"
+      ],
+      "manufacturingNotes": [
+        "Acquistare i materiali per contatti in base alla lega (AgNi, AgSnO2)",
+        "Lo spessore dell’argentatura determina il costo"
+      ]
+    },
+    "platinum": {
+      "name": "Platino",
+      "summary": "Metallo prezioso inerte e biocompatibile per dispositivi medici e catalizzatori.",
+      "properties": [
+        "Biocompatibile e radiopaco",
+        "Estremamente resistente alla corrosione",
+        "Proprietà elettriche stabili"
+      ],
+      "applications": [
+        "Elettrocateteri per pacemaker e neurostimolazione",
+        "Bande marker per cateteri e fili guida",
+        "Sensori e termocoppie",
+        "Catalizzatori"
+      ],
+      "grades": [
+        "Pt 99,95%",
+        "Pt-Ir 90/10 (medicale)"
+      ],
+      "priceDrivers": [
+        "Offerta mineraria sudafricana",
+        "Domanda di catalizzatori per auto",
+        "Flussi di investimento"
+      ],
+      "manufacturingNotes": [
+        "Il filo Pt-Ir medicale richiede la tracciabilità dei lotti",
+        "Scarti e ritagli hanno valore: concordare le condizioni di riacquisto"
+      ]
+    },
+    "silicon": {
+      "name": "Silicio metallico",
+      "summary": "Silicio metallurgico per leghe di alluminio, siliconi ed elettronica.",
+      "properties": [
+        "Materia prima per semiconduttori",
+        "Lega per getti di alluminio",
+        "Fusione ad alta intensità energetica"
+      ],
+      "applications": [
+        "Polisilicio per solare e chip",
+        "Leghe di alluminio per getti",
+        "Gomme e sigillanti siliconici",
+        "Acciaio elettrico (magnetico)"
+      ],
+      "grades": [
+        "553 / 441 / 3303 (impurità Fe-Al-Ca)"
+      ],
+      "priceDrivers": [
+        "Produzione delle fonderie cinesi",
+        "Costi dell’elettricità",
+        "Domanda del solare"
+      ],
+      "manufacturingNotes": [
+        "I numeri del grado indicano le impurità massime di Fe/Al/Ca: specificarli in base all’uso finale"
+      ]
+    },
+    "energy-transition-metals": {
+      "name": "Indice dei metalli per la transizione energetica",
+      "summary": "Indice FMI dei metalli usati in cavi, motori, reti elettriche e batterie.",
+      "properties": [
+        "Paniere comprendente rame, alluminio, nichel, cobalto, litio",
+        "Indice, 2016 = 100"
+      ],
+      "applications": [
+        "Benchmark per l’andamento dei costi di cavi, trasformatori e batterie"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Sviluppo di reti e veicoli elettrici",
+        "Prezzi di rame e alluminio",
+        "Offerta di metalli per batterie"
+      ],
+      "manufacturingNotes": [
+        "Da usare come segnale di tendenza; i preventivi si basano sui singoli metalli"
+      ]
+    },
+    "base-metals-index": {
+      "name": "Indice dei metalli di base",
+      "summary": "Indice FMI dei metalli di base: un segnale generale dei costi dei materiali per i costruttori di macchinari.",
+      "properties": [
+        "Paniere comprendente alluminio, rame, minerale di ferro, piombo, nichel, stagno, zinco",
+        "Indice, 2016 = 100"
+      ],
+      "applications": [
+        "Benchmark per l’andamento dei costi di macchinari, involucri e componenti"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Produzione industriale globale",
+        "Domanda cinese",
+        "Costi energetici"
+      ],
+      "manufacturingNotes": [
+        "Da usare come segnale di tendenza per le clausole di revisione prezzi"
+      ]
+    },
+    "rubber": {
+      "name": "Gomma naturale",
+      "summary": "Elastomero per guarnizioni, nastri, tubi flessibili, supporti antivibranti e guanti.",
+      "properties": [
+        "Elevata elasticità e resilienza",
+        "Scarsa resistenza agli oli (rispetto all’NBR)",
+        "Coltura tropicale: offerta legata al clima"
+      ],
+      "applications": [
+        "Tenute, guarnizioni e O-ring",
+        "Nastri trasportatori e tubi flessibili",
+        "Supporti antivibranti",
+        "Guanti e tubi medicali"
+      ],
+      "grades": [
+        "RSS3 (fogli affumicati rigati)",
+        "TSR20 / SVR"
+      ],
+      "priceDrivers": [
+        "Raccolto thailandese / indonesiano",
+        "Domanda di pneumatici",
+        "Greggio (sostituti sintetici)"
+      ],
+      "manufacturingNotes": [
+        "Specificare mescola e durezza Shore, non solo “gomma”",
+        "Norme sull’allergia al lattice per i prodotti medicali"
+      ]
+    },
+    "hardwood": {
+      "name": "Legno duro (segato)",
+      "summary": "Legno duro tropicale segato per falegnameria, pavimenti e casse per carichi pesanti.",
+      "properties": [
+        "Denso e durevole",
+        "Benchmark: meranti rosso scuro",
+        "Soggetto a requisiti di certificazione"
+      ],
+      "applications": [
+        "Porte, finestre e serramenti",
+        "Pavimenti e decking",
+        "Casse e pallet per carichi pesanti"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Offerta di tronchi malese / indonesiana",
+        "Restrizioni all’esportazione",
+        "Trasporto"
+      ],
+      "manufacturingNotes": [
+        "Richiedere i documenti FSC / PEFC e di due diligence EUDR",
+        "Specificare umidità e grado"
+      ]
+    },
+    "coal": {
+      "name": "Carbone termico",
+      "summary": "Combustibile per forni: un fattore di costo per cemento, acciaio e vetro.",
+      "properties": [
+        "Benchmark: carbone termico australiano (Newcastle)",
+        "Segnale dei costi energetici"
+      ],
+      "applications": [
+        "Combustibile per forni da cemento",
+        "Energia elettrica per stabilimenti energivori"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Domanda di energia elettrica in Asia",
+        "Offerta via mare",
+        "Politiche sulla CO₂"
+      ],
+      "manufacturingNotes": [
+        "Da seguire insieme ai preventivi di cemento e acciaio: l’energia incide molto sul loro costo"
+      ]
+    }
+  },
+  "other": {
+    "Blended cements (CEM II/III)": "Cementi di miscela (CEM II/III)",
+    "Geopolymer binders": "Leganti geopolimerici",
+    "Light-gauge steel framing": "Strutture leggere in acciaio",
+    "Engineered timber (LVL, CLT)": "Legno ingegnerizzato (LVL, CLT)",
+    "Recycled resin (rPET, rHDPE)": "Resina riciclata (rPET, rHDPE)",
+    "Paper-based packaging": "Imballaggi a base di carta",
+    "Bioplastics (PLA)": "Bioplastiche (PLA)",
+    "Polycarbonate": "Policarbonato",
+    "Acrylic (PMMA)": "Acrilico (PMMA)",
+    "Cellulose": "Cellulosa",
+    "Wood fibre": "Fibra di legno",
+    "Aerogel (premium)": "Aerogel (fascia alta)",
+    "Lacquered steel (tin-free steel)": "Acciaio verniciato (tin-free steel)",
+    "Lithium-ion (batteries)": "Ioni di litio (batterie)",
+    "Tungsten (shielding)": "Tungsteno (schermatura)",
+    "Palladium": "Palladio",
+    "Gold": "Oro",
+    "Ferrosilicon": "Ferrosilicio",
+    "Synthetic rubber (SBR, NBR, EPDM)": "Gomma sintetica (SBR, NBR, EPDM)",
+    "Silicone": "Silicone",
+    "Nitrile (gloves)": "Nitrile (guanti)",
+    "Natural gas": "Gas naturale",
+    "Alternative fuels (RDF)": "Combustibili alternativi (CDR)"
+  },
+  "categories": {
+    "steel-and-metals": "Acciaio e metalli",
+    "cables-and-electrical": "Cavi e materiale elettrico",
+    "tubes-and-pipes": "Tubi e condotte",
+    "packaging": "Imballaggi",
+    "construction": "Edilizia",
+    "industrial-parts": "Componenti industriali",
+    "machinery": "Macchinari",
+    "hardware-components": "Ferramenta e componenti",
+    "biomedical": "Produzione biomedicale e medicale"
+  }
+}

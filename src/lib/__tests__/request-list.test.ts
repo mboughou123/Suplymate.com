@@ -15,6 +15,7 @@ vi.mock("@/lib/openai", async (original) => ({
 vi.mock("@/lib/prisma", () => ({ prisma: { supplier: { findMany: async () => Promise.reject(new Error("offline")) } } }));
 
 import { ATTACHMENT_MAX_BYTES, readAttachment } from "@/lib/ai/attachment";
+import { loadMateCopy } from "@/lib/ai/mate-copy";
 import { listInMessage, matchRequest, readRequest, requestReply } from "@/lib/ai/request-list";
 import { getSuppliersFromDb } from "@/lib/data-service";
 
@@ -155,7 +156,7 @@ describe("matching each item", () => {
     expect(names[3]).toMatch(/Alumin/);
     expect(names[3]).not.toMatch(/Cable/);
     expect(names[5]).toBe("");
-    const text = requestReply(block);
+    const text = requestReply(block, (await loadMateCopy("en")).t);
     expect(text).toContain("5 of them have a matching supplier");
     expect(text).toContain("6. Safety gloves, EN388, 100 pairs: no listed supplier yet");
   });

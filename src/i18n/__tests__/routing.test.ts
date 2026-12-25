@@ -3,6 +3,7 @@ import {
   defaultLocale,
   isRtlLocale,
   locales,
+  menuLocales,
   stripLocalePrefix,
 } from "@/i18n/routing";
 import { resolveBrowserLocale } from "@/i18n/locale-detection";
@@ -87,5 +88,12 @@ describe("locales configuration", () => {
       "hi",
     ];
     expect([...locales]).toEqual(expected);
+  });
+});
+
+describe("menuLocales", () => {
+  it("offers English, French, Arabic and Chinese, plus the language in use", () => {
+    expect(menuLocales()).toEqual(["en", "fr", "ar", "zh"]);
+    expect(menuLocales("de")).toEqual(["en", "fr", "ar", "de", "zh"]);
   });
 });

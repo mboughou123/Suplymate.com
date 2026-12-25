@@ -8,7 +8,6 @@ import {
   Search,
   Bell,
   Menu,
-  Plus,
   ChevronDown,
   LogOut,
   Settings,
@@ -19,12 +18,16 @@ import type { DashboardUser } from "./types";
 type Props = {
   user: DashboardUser;
   unreadNotifications: number;
+  title: string;
+  subtitle: string;
   onMenuClick: () => void;
 };
 
 export default function DashboardTopbar({
   user,
   unreadNotifications,
+  title,
+  subtitle,
   onMenuClick,
 }: Props) {
   const t = useTranslations("common");
@@ -60,20 +63,27 @@ export default function DashboardTopbar({
   }
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-slate-200/80 bg-white/80 px-4 py-3 backdrop-blur-xl sm:px-6">
+    <header className="relative z-30 mx-auto flex w-full max-w-[1500px] items-center justify-between gap-4 px-3 py-4 sm:px-4 lg:ps-1">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
           type="button"
           onClick={onMenuClick}
-          className="rounded-lg p-2 text-ink-muted transition hover:bg-slate-100 lg:hidden"
+          className="rounded-lg p-2 text-ink-muted transition hover:bg-white/60 lg:hidden"
           aria-label={nav("toggleMenu")}
         >
           <Menu className="h-5 w-5" />
         </button>
 
-        <form onSubmit={submitSearch} className="relative hidden sm:block">
+        <div className="min-w-0">
+          <h1 className="truncate font-display text-xl font-semibold text-ink sm:text-2xl">{title}</h1>
+          <p className="truncate text-sm text-ink-muted">{subtitle}</p>
+        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <form onSubmit={submitSearch} className="relative hidden md:block">
           <Search
-            className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-dim"
+            className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
             aria-hidden
           />
           <input
@@ -81,23 +91,13 @@ export default function DashboardTopbar({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("search")}
-            className="w-56 rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-dim transition focus:border-cyan/50 focus:outline-none focus:ring-2 focus:ring-cyan/15 lg:w-72"
+            className="w-56 rounded-xl border border-transparent bg-white/60 py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted transition focus:border-cyan/50 focus:outline-none focus:ring-2 focus:ring-cyan/15 lg:w-72"
           />
         </form>
-      </div>
-
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <Link
-          href="/ai-assistant"
-          className="hidden items-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-xs font-semibold text-white transition hover:bg-navy-mid sm:inline-flex"
-        >
-          <Plus className="h-3.5 w-3.5" aria-hidden />
-          {nav("aiAssistant")}
-        </Link>
 
         <Link
           href="/notifications"
-          className="relative rounded-lg p-2.5 text-ink-muted transition hover:bg-slate-100 hover:text-ink"
+          className="relative rounded-lg p-2.5 text-ink-muted transition hover:bg-white/60 hover:text-ink"
           aria-label={nav("notifications")}
         >
           <Bell className="h-5 w-5" />
@@ -112,7 +112,7 @@ export default function DashboardTopbar({
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 transition hover:bg-slate-50"
+            className="flex items-center gap-2 rounded-xl bg-white/60 px-2 py-1.5 transition hover:bg-white"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-soft text-xs font-bold text-cyan">
               {initials}

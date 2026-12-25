@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCatalogNames } from "@/lib/use-catalog-names";
 import { useTranslations } from "next-intl";
-import { Search, SlidersHorizontal, Loader2, PackageX } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal, Loader2, PackageX } from "lucide-react";
 import PublicProductCard from "@/components/PublicProductCard";
 import LockedResultsPanel from "@/components/plan/LockedResultsPanel";
 import { useViewerEntitlements } from "@/lib/entitlements-client";
@@ -67,6 +68,7 @@ export default function ProductsClient({
   facets,
 }: Props) {
   const t = useTranslations("products");
+  const names = useCatalogNames();
   const tErrors = useTranslations("errors");
   const [items, setItems] = useState<PublicProduct[]>(initialItems);
   const [total, setTotal] = useState(initialTotal);
@@ -76,6 +78,8 @@ export default function ProductsClient({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [initialLoad, setInitialLoad] = useState(false);
+  /** Phones keep the filters folded so results start on the first screen. */
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Track the "active" filter set we're paginating against to avoid races.
   const activeFiltersRef = useRef<Filters>(EMPTY_FILTERS);
@@ -163,7 +167,7 @@ export default function ProductsClient({
   return (
     <>
       {/* Search */}
-      <div className="mb-8 max-w-2xl">
+      <div className="mb-3 max-w-2xl lg:mb-8">
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-dim" />
           <input
@@ -176,25 +180,45 @@ export default function ProductsClient({
         </div>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
+      <div className="grid gap-4 lg:gap-8 lg:grid-cols-[260px_1fr]">
         {/* Filters */}
-        <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-card lg:self-start">
-          <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink-dim">
+        <aside className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-1 shadow-card lg:self-start lg:p-6">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((o) => !o)}
+            aria-expanded={filtersOpen}
+            aria-controls="product-filters"
+            className="flex min-h-11 w-full items-center gap-2 text-sm font-semibold text-ink lg:hidden"
+          >
+            <SlidersHorizontal className="h-4 w-4 text-ink-dim" aria-hidden />
+            {t("filters")}
+            {activeFilterCount > 0 && (
+              <span className="rounded-full bg-navy px-2 py-0.5 text-xs text-white">{activeFilterCount}</span>
+            )}
+            <ChevronDown
+              className={`ml-auto h-4 w-4 text-ink-dim transition-transform ${filtersOpen ? "rotate-180" : ""}`}
+              aria-hidden
+            />
+          </button>
+          <h2 className="hidden items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink-dim lg:flex">
             <SlidersHorizontal className="h-4 w-4" /> {t("filters")}
           </h2>
 
-          <div className="mt-6 space-y-5">
+          <div
+            id="product-filters"
+            className={`mt-2 space-y-4 pb-4 lg:mt-6 lg:block lg:space-y-5 lg:pb-0 ${filtersOpen ? "" : "hidden"}`}
+          >
             <div>
               <label className="text-xs font-medium text-ink-muted">{t("category")}</label>
               <select
                 value={filters.category}
                 onChange={(e) => update("category", e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-mustard focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm max-lg:bg-white max-lg:py-2.5 focus:border-mustard focus:outline-none"
               >
                 <option value="">{t("allCategories")}</option>
                 {facets.categories.map((c) => (
                   <option key={c} value={c}>
-                    {c}
+                    {names.category(c)}
                   </option>
                 ))}
               </select>
@@ -205,7 +229,7 @@ export default function ProductsClient({
               <select
                 value={filters.supplierId}
                 onChange={(e) => update("supplierId", e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-mustard focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm max-lg:bg-white max-lg:py-2.5 focus:border-mustard focus:outline-none"
               >
                 <option value="">{t("allSuppliers")}</option>
                 {facets.suppliers.map((s) => (
@@ -221,18 +245,18 @@ export default function ProductsClient({
               <select
                 value={filters.country}
                 onChange={(e) => update("country", e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-mustard focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm max-lg:bg-white max-lg:py-2.5 focus:border-mustard focus:outline-none"
               >
                 <option value="">{t("anyCountry")}</option>
                 {facets.countries.map((c) => (
                   <option key={c} value={c}>
-                    {c}
+                    {names.country(c)}
                   </option>
                 ))}
               </select>
             </div>
 
-            <label className="flex items-center gap-2 text-sm text-ink">
+            <label className="flex min-h-10 items-center gap-2 text-sm text-ink lg:min-h-0">
               <input
                 type="checkbox"
                 checked={filters.verifiedOnly}
@@ -242,7 +266,7 @@ export default function ProductsClient({
               {t("verifiedSuppliersOnly")}
             </label>
 
-            <label className="flex items-center gap-2 text-sm text-ink">
+            <label className="flex min-h-10 items-center gap-2 text-sm text-ink lg:min-h-0">
               <input
                 type="checkbox"
                 checked={filters.hasPrice}
@@ -266,7 +290,7 @@ export default function ProductsClient({
 
         {/* Results */}
         <div>
-          <p className="mb-6 text-sm text-ink-muted">
+          <p className="mb-4 text-sm text-ink-muted lg:mb-6">
             {t("productCount", { count: total })}
             {activeFilterCount > 0 ? ` ${t("matchFilters")}` : ""}
           </p>

@@ -4,26 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
-  ArrowRight,
-  Binoculars,
   Boxes,
-  Briefcase,
-  Building2,
   ChevronDown,
-  ChevronRight,
   Cog,
-  Columns3,
   Factory,
   HardHat,
   Layers,
   LineChart,
-  Mail,
-  Newspaper,
   Package,
   Ship,
-  Sparkles,
   Stethoscope,
-  Target,
   Wrench,
   Zap,
   type LucideIcon,
@@ -31,26 +21,16 @@ import {
 import {
   SITE_NAV,
   navHrefPathname,
-  type ColumnsMenu,
   type ListMenu,
   type NavIcon,
   type NavItem,
   type NavLink,
-  type ProductsMenu,
 } from "@/lib/site-nav";
 
 const ICONS: Record<NavIcon, LucideIcon> = {
-  sparkles: Sparkles,
-  binoculars: Binoculars,
-  columns: Columns3,
   lineChart: LineChart,
   factory: Factory,
   boxes: Boxes,
-  target: Target,
-  building: Building2,
-  newspaper: Newspaper,
-  briefcase: Briefcase,
-  mail: Mail,
   layers: Layers,
   hardHat: HardHat,
   package: Package,
@@ -74,20 +54,7 @@ function linkLabel(t: Translate, link: NavLink): string {
 
 /** Hrefs that mark a top-level item as "current" for the active route. */
 function activeHrefs(item: NavItem): string[] {
-  switch (item.kind) {
-    case "link":
-      return [item.href];
-    case "list":
-      return item.links.map((l) => l.href);
-    case "products":
-      return [item.intro.primary.href, item.featured.href];
-    case "columns":
-      return [];
-    default: {
-      const unreachable: never = item;
-      return unreachable;
-    }
-  }
+  return item.kind === "link" ? [item.href] : item.links.map((l) => l.href);
 }
 
 function isCurrent(pathname: string, hrefs: string[]): boolean {
@@ -123,110 +90,6 @@ const PANEL_SURFACE =
 /* Panels                                                              */
 /* ------------------------------------------------------------------ */
 
-function IconBox({ icon, className = "" }: { icon: NavIcon; className?: string }) {
-  const Icon = ICONS[icon];
-  return (
-    <span
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan/20 bg-cyan/5 text-cyan ${className}`}
-    >
-      <Icon className="h-4 w-4" aria-hidden />
-    </span>
-  );
-}
-
-function ProductsPanel({ menu, t }: { menu: ProductsMenu; t: Translate }) {
-  const { intro, featured, modules } = menu;
-  return (
-    <div className="grid gap-6 p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1.05fr)] lg:gap-8">
-      <div className="flex flex-col">
-        <h3 className="font-display text-heading text-ink">{t(intro.headingKey)}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{t(intro.bodyKey)}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-4 pt-6">
-          <Link href={intro.primary.href} className="btn-primary px-4 py-2 text-sm">
-            {linkLabel(t, intro.primary)}
-          </Link>
-          <Link
-            href={intro.secondary.href}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-cyan transition-all hover:gap-2"
-          >
-            {linkLabel(t, intro.secondary)}
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
-      </div>
-
-      <Link
-        href={featured.href}
-        className="group flex flex-col rounded-2xl border border-cyan/15 bg-gradient-to-br from-cyan-soft via-white to-white p-5 transition hover:border-cyan/30 hover:shadow-card"
-      >
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan/20 bg-white text-cyan shadow-sm">
-          <Sparkles className="h-5 w-5" aria-hidden />
-        </span>
-        <p className="mt-5 font-display text-heading-sm text-ink">
-          {t(featured.titlePrefixKey)} <span className="gradient-text">{t(featured.titleAccentKey)}</span>{" "}
-          {t(featured.titleSuffixKey)}
-        </p>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{t(featured.blurbKey)}</p>
-        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-cyan transition-all group-hover:gap-2">
-          {linkLabel(t, featured)}
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </span>
-      </Link>
-
-      <ul className="flex flex-col gap-2.5">
-        {modules.map((mod) => (
-          <li key={mod.href + mod.labelKey}>
-            <Link
-              href={mod.href}
-              className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 transition hover:border-cyan/30 hover:bg-cyan-soft/50"
-            >
-              {mod.icon && <IconBox icon={mod.icon} />}
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-ink">{linkLabel(t, mod)}</span>
-                {mod.descriptionKey && (
-                  <span className="mt-0.5 block text-xs leading-snug text-ink-muted">{t(mod.descriptionKey)}</span>
-                )}
-              </span>
-              <ChevronRight
-                className="h-4 w-4 shrink-0 text-ink-dim transition group-hover:translate-x-0.5 group-hover:text-cyan"
-                aria-hidden
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function ColumnsPanel({ menu, t }: { menu: ColumnsMenu; t: Translate }) {
-  return (
-    <div className={`grid gap-8 p-6 ${menu.columns.length > 3 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
-      {menu.columns.map((col) => (
-        <div key={col.titleKey}>
-          <h3 className="border-b border-slate-200 pb-3 font-display text-heading-sm text-ink">{t(col.titleKey)}</h3>
-          <ul className="divide-y divide-slate-100">
-            {col.links.map((link, i) => (
-              <li key={`${link.href}-${link.labelKey ?? link.label ?? i}`}>
-                <Link
-                  href={link.href}
-                  className="group flex items-center justify-between gap-3 py-2.5 text-sm font-medium text-ink-muted transition hover:text-cyan"
-                >
-                  {linkLabel(t, link)}
-                  <ChevronRight
-                    className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100"
-                    aria-hidden
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function ListPanel({ menu, t }: { menu: ListMenu; t: Translate }) {
   return (
     <ul className="w-64 py-2">
@@ -254,18 +117,12 @@ function ListPanel({ menu, t }: { menu: ListMenu; t: Translate }) {
 
 type MegaMenuProps = {
   tone: NavTone;
-  /**
-   * Positioning for full-width panels (Products / Solutions). The panel is
-   * `absolute`, so the header row that owns this nav must be `relative`.
-   */
-  panelClassName?: string;
   items?: NavItem[];
   className?: string;
 };
 
 export default function MegaMenu({
   tone,
-  panelClassName = "inset-x-0 top-full mt-2",
   items = SITE_NAV,
   className = "",
 }: MegaMenuProps) {
@@ -349,8 +206,7 @@ export default function MegaMenu({
 
         const open = openId === item.id;
         const panelId = `mega-menu-${item.id}`;
-        const anchored = item.kind === "list";
-        const labelHref = item.kind === "list" ? item.href : undefined;
+        const labelHref = item.href;
         const label = t(item.labelKey);
         const chevron = (
           <ChevronDown
@@ -375,7 +231,7 @@ export default function MegaMenu({
         return (
           <div
             key={item.id}
-            className={anchored ? "relative" : undefined}
+            className="relative"
             onMouseEnter={() => openMenu(item.id)}
             onMouseLeave={scheduleClose}
           >
@@ -405,14 +261,12 @@ export default function MegaMenu({
             {open && (
               <div
                 id={panelId}
-                className={`absolute z-50 ${anchored ? "left-0 top-full pt-2" : panelClassName}`}
+                className="absolute left-0 top-full z-50 pt-2"
                 onMouseEnter={cancelClose}
                 onMouseLeave={scheduleClose}
               >
                 <div className={PANEL_SURFACE}>
-                  {item.kind === "products" && <ProductsPanel menu={item} t={t} />}
-                  {item.kind === "columns" && <ColumnsPanel menu={item} t={t} />}
-                  {item.kind === "list" && <ListPanel menu={item} t={t} />}
+                  <ListPanel menu={item} t={t} />
                 </div>
               </div>
             )}
@@ -433,34 +287,6 @@ type MobileProps = {
   items?: NavItem[];
 };
 
-function mobileGroupLinks(item: Exclude<NavItem, { kind: "link" }>, t: Translate): { heading?: string; links: NavLink[] }[] {
-  switch (item.kind) {
-    case "products":
-      return [
-        {
-          links: [
-            item.intro.primary,
-            {
-              href: item.featured.href,
-              label: `${t(item.featured.titlePrefixKey)} ${t(item.featured.titleAccentKey)} ${t(item.featured.titleSuffixKey)}`,
-              icon: item.featured.icon,
-            },
-            ...item.modules,
-            item.intro.secondary,
-          ],
-        },
-      ];
-    case "columns":
-      return item.columns.map((c) => ({ heading: t(c.titleKey), links: c.links }));
-    case "list":
-      return [{ links: item.links }];
-    default: {
-      const unreachable: never = item;
-      return unreachable;
-    }
-  }
-}
-
 export function MegaMenuMobile({ tone, onNavigate, items = SITE_NAV }: MobileProps) {
   const t = useTranslations("megaMenu");
   const pathname = usePathname();
@@ -472,7 +298,6 @@ export function MegaMenuMobile({ tone, onNavigate, items = SITE_NAV }: MobilePro
     : "text-ink hover:bg-slate-50";
   const currentClass = dark ? "text-cyan-glow" : "text-cyan";
   const subClass = dark ? "text-white/75 hover:bg-white/5 hover:text-white" : "text-ink-muted hover:bg-slate-50 hover:text-ink";
-  const headingClass = dark ? "text-white/45" : "text-ink-dim";
   const iconClass = dark ? "text-cyan-glow" : "text-cyan";
 
   return (
@@ -511,29 +336,20 @@ export function MegaMenuMobile({ tone, onNavigate, items = SITE_NAV }: MobilePro
               />
             </button>
             <div id={groupId} hidden={!open} className="pb-2 pl-3">
-              {mobileGroupLinks(item, t).map((group, gi) => (
-                <div key={group.heading ?? gi} className={gi > 0 ? "mt-2" : undefined}>
-                  {group.heading && (
-                    <p className={`px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider ${headingClass}`}>
-                      {group.heading}
-                    </p>
-                  )}
-                  {group.links.map((link, li) => {
-                    const Icon = link.icon ? ICONS[link.icon] : null;
-                    return (
-                      <Link
-                        key={`${link.href}-${link.labelKey ?? link.label ?? li}`}
-                        href={link.href}
-                        onClick={onNavigate}
-                        className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${subClass}`}
-                      >
-                        {Icon && <Icon className={`h-4 w-4 ${iconClass}`} aria-hidden />}
-                        {linkLabel(t, link)}
-                      </Link>
-                    );
-                  })}
-                </div>
-              ))}
+              {item.links.map((link) => {
+                const Icon = link.icon ? ICONS[link.icon] : null;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={onNavigate}
+                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${subClass}`}
+                  >
+                    {Icon && <Icon className={`h-4 w-4 ${iconClass}`} aria-hidden />}
+                    {linkLabel(t, link)}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         );

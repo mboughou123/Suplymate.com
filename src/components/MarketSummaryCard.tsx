@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import type { Material } from "@/data/materials";
+import { signalKey } from "@/lib/market-intelligence";
+import { unitLabel } from "@/lib/unit-label";
 import { priceSymbol } from "@/lib/pricing/format";
 import type { PriceCadence } from "@/lib/pricing/types";
 
@@ -24,13 +26,16 @@ function ChangeValue({ value }: { value: number }) {
       ) : (
         <TrendingDown className="h-3 w-3" aria-hidden />
       )}
-      {positive ? "+" : ""}
-      {value.toFixed(1)}%
+      <span dir="ltr">
+        {positive ? "+" : ""}
+        {value.toFixed(1)}%
+      </span>
     </span>
   );
 }
 
 function SignalBadge({ signal }: { signal: Material["signal"] }) {
+  const t = useTranslations("materialsPage.signals");
   const config = {
     "Buy now": {
       cls: "bg-emerald-100 text-emerald-800 border-emerald-200",
@@ -45,7 +50,7 @@ function SignalBadge({ signal }: { signal: Material["signal"] }) {
       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${cls}`}
     >
       <Icon className="h-3 w-3" aria-hidden />
-      {signal}
+      {t(`${signalKey(signal)}.label`)}
     </span>
   );
 }
@@ -56,7 +61,9 @@ export default function MarketSummaryCard({
   onClick,
 }: MarketSummaryCardProps) {
   const t = useTranslations("priceCharts");
-  const className = `w-full rounded-xl border p-4 text-left transition-all duration-200 ease-cinema cursor-pointer ${
+  const table = useTranslations("mateWorkspace.table");
+  const unit = useTranslations("catalog.unit");
+  const className = `w-full rounded-xl border p-3.5 text-start sm:p-4 transition-all duration-200 ease-cinema cursor-pointer ${
     selected
       ? "border-cyan/40 bg-cyan-soft shadow-card ring-1 ring-inset ring-cyan/20"
       : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-card"
@@ -68,18 +75,18 @@ export default function MarketSummaryCard({
         <span className="font-semibold text-ink">{material.name}</span>
         <SignalBadge signal={material.signal} />
       </div>
-      <p className="mt-2 text-lg font-bold tabular-nums text-ink">
+      <p className="mt-1 text-lg sm:mt-2 font-bold tabular-nums text-ink">
         {priceSymbol(material)}
         {material.currentPrice.toLocaleString("en-US", { maximumFractionDigits: 2 })}
-        <span className="ml-1 text-xs font-normal text-ink-muted">
-          {material.unit.replace("USD/", "")}
+        <span className="ms-1 text-xs font-normal text-ink-muted">
+          {unitLabel(material.unit.replace("USD/", ""), unit)}
         </span>
       </p>
-      <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+      <div className="mt-2 grid grid-cols-3 sm:mt-3 gap-2 text-xs">
         <div>
           <p className="text-ink-muted">{t("daily")}</p>
           {material.cadence === "monthly" ? (
-            <span className="font-semibold text-ink-dim" title="Monthly benchmark — no daily quote">
+            <span className="font-semibold text-ink-dim" title={table("monthlyOnly")}>
               —
             </span>
           ) : (

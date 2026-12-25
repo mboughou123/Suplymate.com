@@ -111,7 +111,9 @@ function useFeedFocus(
         const col = target.closest<HTMLElement>("[data-col]")?.dataset.col ?? "c";
         canvas!.classList.add(hp[`f-${col}`]);
       } else {
-        canvas!.style.transform = "translate(0,0)";
+        // At rest the first column shows: the left one, or the right one in Arabic.
+        const rtl = getComputedStyle(nf!).direction === "rtl";
+        canvas!.style.transform = `translate(${rtl ? Math.min(0, view!.clientWidth - canvas!.offsetWidth) : 0}px,0)`;
         x = tr.left - nr.left;
         y = tr.top - nr.top;
         w = Math.min(w, nf!.clientWidth - x - 8);
@@ -157,6 +159,7 @@ export default function HomeNetworkTeaser() {
   const companies = t.raw("companies") as [string, string, string][];
   const requests = t.raw("requests") as [string, string][];
   const trends = t.raw("trends") as [string, string][];
+  const [beforeName, afterName] = t("eyebrow").split("Suplymate");
   const people = t.raw("peopleList") as [string, string, string][];
   const p1Tags = t.raw("p1.tags") as string[];
 
@@ -236,7 +239,7 @@ export default function HomeNetworkTeaser() {
             <div className={c("nf-top")}>
               <div className={c("nf-bar")}>
                 <b>
-                  Suply<span>mate</span> Network
+                  {beforeName}Suply<span>mate</span>{afterName}
                 </b>
                 <span className={c("s")}>{t("search")}</span>
                 <span className={c("post")}>{t("post")}</span>

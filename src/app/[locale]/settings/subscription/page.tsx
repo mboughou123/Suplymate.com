@@ -1,3 +1,4 @@
+import { planCopy } from "@/lib/plan-copy";
 import { localeRedirect } from "@/i18n/redirect";
 import { getTranslations } from "next-intl/server";
 import { ShieldCheck } from "lucide-react";
@@ -27,7 +28,15 @@ export default async function SubscriptionPage({
 
   const t = await getTranslations("settings");
   const billing = getBillingState(user);
-  const statusLabel = billing.status.charAt(0).toUpperCase() + billing.status.slice(1);
+  const plans = await getTranslations("plans");
+  const statusLabel =
+    billing.status === "active"
+      ? t("statusActive")
+      : ["past_due", "unpaid", "incomplete"].includes(billing.status)
+        ? t("statusPastDue")
+        : billing.status.startsWith("cancel")
+          ? t("statusCanceled")
+          : billing.status;
 
   let invoices: Awaited<ReturnType<typeof listCustomerInvoices>> = [];
   try {
@@ -54,12 +63,12 @@ export default async function SubscriptionPage({
       )}
       {query.checkout === "success" && (
         <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          Payment details received. Your plan updates here as soon as Stripe confirms it — usually within a few seconds.
+          {t("checkoutReceived")}
         </p>
       )}
       {query.checkout === "cancelled" && (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Checkout was cancelled. You have not been charged.
+          {t("checkoutCancelled")}
         </p>
       )}
       <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy p-6 text-white shadow-card">
@@ -68,7 +77,7 @@ export default async function SubscriptionPage({
           <div>
             <p className="eyebrow text-cyan-glow">{t("currentPlan")}</p>
             <p className="mt-2 font-display text-3xl font-bold">{billing.plan.name}</p>
-            <p className="mt-1 max-w-md text-sm text-white/70">{billing.plan.description}</p>
+            <p className="mt-1 max-w-md text-sm text-white/70">{planCopy(plans, billing.plan.id).description}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-semibold ${
