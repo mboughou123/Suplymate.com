@@ -129,4 +129,13 @@ describe("Mate on the two questions reported from the live site", () => {
     if (message === CALIFORNIA) expect(reply).toMatch(/No state or province is listed for .*Kaiser/);
     else expect(reply).not.toContain("California");
   });
+
+  it("keeps English out of an answer on a translated page", async () => {
+    chatCompletion.mockResolvedValue("Kaiser Aluminum Corporation (Franklin, PA) convient.");
+    const { reply, blocks } = await runAssistant({ message: "Fournisseurs d'aluminium en Californie", parseAs: CALIFORNIA, history: [], locale: "fr" });
+    expect(reply).toBe("Kaiser Aluminum Corporation (Franklin, United States) convient.");
+    const found = blocks.find((b) => b.type === "supplier_matches");
+    const kaiserMatch = found?.type === "supplier_matches" ? found.matches.find((m) => m.supplier.id === "kaiser-aluminum") : undefined;
+    expect(kaiserMatch?.gaps[0]).toMatch(/^California : État ou province non indiqué/);
+  });
 });

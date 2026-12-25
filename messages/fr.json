@@ -2644,6 +2644,7 @@
       "shipsTo": "Expédie vers : {place}",
       "sameRegion": "Même région ({region})",
       "notLocated": "{place} : ni implantation ni expédition indiquée sur la fiche",
+      "stateNotListed": "{state} : État ou province non indiqué sur la fiche, à vérifier auprès du fournisseur",
       "noLeadTime": "Délai non publié : à demander dans une demande de devis",
       "noPricing": "Aucun prix public : demandez un devis",
       "notMentioned": "{materials} : non mentionné sur cette fiche, renseignez-vous d’abord",

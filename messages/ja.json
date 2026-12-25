@@ -2480,6 +2480,7 @@
       "shipsTo": "{place} への発送に対応",
       "sameRegion": "同じ地域（{region}）",
       "notLocated": "{place} に所在しておらず、発送対応の記載もありません",
+      "stateNotListed": "{state}：州・省の記載がありません。サプライヤーにご確認ください",
       "noLeadTime": "リードタイムは未公開です。見積依頼でご確認ください",
       "noPricing": "公開価格はありません。見積もりを依頼してください",
       "notMentioned": "この掲載情報に {materials} の記載はありません。先にご確認ください",

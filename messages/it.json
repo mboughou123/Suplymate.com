@@ -2502,6 +2502,7 @@
       "shipsTo": "Spedisce verso {place}",
       "sameRegion": "Stessa regione ({region})",
       "notLocated": "Non risulta avere sede in questa destinazione né spedirvi: {place}",
+      "stateNotListed": "{state}: stato o provincia non indicati nella scheda, chiedere al fornitore",
       "noLeadTime": "Tempi di consegna non pubblicati — li chieda in una richiesta di preventivo",
       "noPricing": "Prezzi non pubblici — richieda un preventivo",
       "notMentioned": "{materials}: non indicato in questa scheda — chieda prima",

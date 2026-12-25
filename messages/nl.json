@@ -2502,6 +2502,7 @@
       "shipsTo": "Levert aan {place}",
       "sameRegion": "Zelfde regio ({region})",
       "notLocated": "Volgens de vermelding niet gevestigd in en geen levering aan {place}",
+      "stateNotListed": "{state}: staat of provincie niet vermeld, vraag het de leverancier",
       "noLeadTime": "Levertijd niet gepubliceerd; vraag ernaar in een offerteaanvraag",
       "noPricing": "Geen openbare prijzen; vraag een offerte aan",
       "notMentioned": "{materials} niet genoemd in deze vermelding; vraag het eerst na",

@@ -462,7 +462,8 @@ async function answer(input: AssistantInput, copy: MateCopy): Promise<AiResponse
     // The prompt forbids guessing a state; this makes sure none gets through.
     const shown = matches.map((m) => m.supplier);
     const checked = removeInventedRegions(plain, shown, await getSuppliersFromDb().catch(() => []));
-    const reply = noteUnconfirmedRegion(checked, shown, req.text);
+    // The note is English; on other pages the translated supplier card says it.
+    const reply = copy.locale === "en" ? noteUnconfirmedRegion(checked, shown, req.text) : checked;
     return { reply, source: "openai", engineNote: `OpenAI ${openAiModel()} + Suplymate data`, ...base };
   } catch (err) {
     // Log status / code so a misconfigured deployment (401 bad key, 429 quota,
