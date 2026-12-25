@@ -53,7 +53,7 @@ export async function lookupPromotionCode(stripe: Stripe, code: string): Promise
   };
 }
 
-/** The early-bird coupon, while it still has redemptions left (Pro and Enterprise monthly only). */
+/** The early-bird coupon, while it still has redemptions left (Pro monthly only). */
 export async function earlyBirdDiscount(
   stripe: Stripe,
   plan: PlanId,
@@ -70,7 +70,7 @@ export async function earlyBirdDiscount(
 
 /**
  * The first-month coupon, only if Stripe holds exactly what the site advertises:
- * $20 off, once, limited to a product. Throws otherwise, so a misconfigured
+ * $15.95 off, once, limited to a product. Throws otherwise, so a misconfigured
  * coupon stops checkout instead of charging a price the customer never saw.
  */
 export async function introDiscount(stripe: Stripe): Promise<CheckoutDiscount> {

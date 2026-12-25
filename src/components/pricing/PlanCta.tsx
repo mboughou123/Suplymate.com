@@ -15,8 +15,8 @@ type Props = {
 
 const BASE_CLASS =
   "flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition active:translate-y-px";
-const SOLID_CLASS = `${BASE_CLASS} bg-neutral-900 text-white hover:bg-neutral-700`;
-const OUTLINE_CLASS = `${BASE_CLASS} border border-neutral-300 text-neutral-900 hover:border-neutral-400 hover:bg-white`;
+const SOLID_CLASS = `${BASE_CLASS} bg-cyan text-white hover:bg-navy`;
+const OUTLINE_CLASS = `${BASE_CLASS} border border-cyan/40 text-cyan hover:border-cyan hover:bg-white`;
 
 /**
  * Public pricing CTA. Signed-out users go to signup (plan remembered in the

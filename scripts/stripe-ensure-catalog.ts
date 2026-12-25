@@ -1,8 +1,11 @@
 /**
  * Idempotently create Stripe Products + monthly and annual Prices for the site
  * catalogue, the early-bird coupon, and the webhook endpoint for
- * /api/billing/webhook, the $20-off-once coupon for Basic's first month, and the
+ * /api/billing/webhook, the $15.95-off-once coupon for Basic's first month, and the
  * customer portal configuration (plan changes prorated now, cancel at period end).
+ *
+ * Enterprise is sold by contacting us: no price is created, but its existing
+ * prices are kept as legacy so current subscribers keep their plan.
  *
  * Lookup keys include the amount, so replaced prices are not touched at all;
  * their ids are written to the STRIPE_PRICE_*_LEGACY variables.
@@ -31,12 +34,14 @@ import {
   EARLY_BIRD,
   INTRO_OFFER,
   planPriceCents,
-  SITE_PLAN_PRICES_CENTS,
+  isPricedPlanId,
   type BillingInterval,
+  type PaidPlanId,
+  type PricedPlanId,
 } from "../src/lib/billing";
 import { STRIPE_API_VERSION } from "../src/lib/stripe";
 
-type PlanKey = keyof typeof SITE_PLAN_PRICES_CENTS;
+type PlanKey = PaidPlanId;
 
 const PRODUCTS: Record<
   PlanKey,
@@ -61,7 +66,7 @@ const PRODUCTS: Record<
 
 const LOOKUP_SUFFIX: Record<BillingInterval, string> = { month: "monthly", year: "annual" };
 
-function lookupKeyFor(plan: PlanKey, interval: BillingInterval): string {
+function lookupKeyFor(plan: PricedPlanId, interval: BillingInterval): string {
   return `suplymate_${plan}_${LOOKUP_SUFFIX[interval]}_${planPriceCents(plan, interval)}`;
 }
 
@@ -162,7 +167,7 @@ async function ensureProduct(stripe: Stripe, plan: PlanKey): Promise<string> {
 
 async function ensurePrice(
   stripe: Stripe,
-  plan: PlanKey,
+  plan: PricedPlanId,
   interval: BillingInterval,
   productId: string,
 ): Promise<string> {
@@ -245,7 +250,7 @@ async function legacyPrices(
   stripe: Stripe,
   productId: string,
   interval: BillingInterval,
-  currentPriceId: string,
+  currentPriceId: string | null,
 ): Promise<string[]> {
   const ids: string[] = [];
   for await (const price of stripe.prices.list({ product: productId, limit: 100 })) {
@@ -351,20 +356,23 @@ async function main() {
     if (plan === "basic") basicProductId = productId;
     const portalPrices: string[] = [];
     for (const interval of BILLING_INTERVALS) {
-      const priceId = await ensurePrice(stripe, plan, interval, productId);
-      priceEnv[ENV_PRICE[plan][interval]] = priceId;
-      portalPrices.push(priceId);
+      const priceId = isPricedPlanId(plan) ? await ensurePrice(stripe, plan, interval, productId) : null;
+      if (priceId) {
+        priceEnv[ENV_PRICE[plan][interval]] = priceId;
+        portalPrices.push(priceId);
+      }
       const legacy = await legacyPrices(stripe, productId, interval, priceId);
       if (legacy.length) {
         const legacyEnv = `${ENV_PRICE[plan][interval]}_LEGACY`;
         priceEnv[legacyEnv] = legacy.join(",");
         console.info(`stripe:catalog ${legacyEnv}=${legacy.join(",")}`);
       }
+      if (!priceId || !isPricedPlanId(plan)) continue;
       console.info(
         `stripe:catalog ${plan} ${interval} amount=${planPriceCents(plan, interval)} product=${productId} ${ENV_PRICE[plan][interval]}=${priceId}`,
       );
     }
-    portalProducts.push({ product: productId, prices: portalPrices });
+    if (portalPrices.length) portalProducts.push({ product: productId, prices: portalPrices });
   }
 
   console.info(`stripe:catalog intro coupon=${await ensureIntroCoupon(stripe, basicProductId)}`);

@@ -44,7 +44,7 @@ export default function SubscriptionPlansPicker({
   const t = useTranslations("settings");
   const tp = useTranslations("pricing");
   const [introEligible, setIntroEligible] = useState(initialIntroEligible);
-  // Wanted Basic monthly but doesn't qualify: show the $29 price before paying.
+  // Wanted Basic monthly but doesn't qualify: show the $24.95 price before paying.
   const wantsIntroPlan = requestedPlan !== null && isIntroOfferPlan(requestedPlan, initialInterval);
   const [introRefused, setIntroRefused] = useState(
     wantsIntroPlan && !initialIntroEligible && !subscribed,

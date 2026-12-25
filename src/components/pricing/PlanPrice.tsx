@@ -7,10 +7,10 @@ import {
   introPriceCents,
   isEarlyBirdPlan,
   isIntroOfferPlan,
+  isPricedPlanId,
   planPriceCents,
   type BillingInterval,
   type Plan,
-  type PaidPlanId,
 } from "@/lib/billing";
 
 type Props = {
@@ -23,10 +23,6 @@ type Props = {
   showEarlyBird?: boolean;
 };
 
-function isPaid(id: Plan["id"]): id is PaidPlanId {
-  return id !== "free";
-}
-
 export default function PlanPrice({
   plan,
   interval,
@@ -37,12 +33,22 @@ export default function PlanPrice({
   const t = useTranslations("pricing");
   const amountClass =
     size === "lg"
-      ? "text-[2.75rem] font-medium leading-none tracking-tight text-neutral-900"
+      ? "text-[2.75rem] font-medium leading-none tracking-tight text-navy"
       : "font-display text-2xl font-bold tabular-nums text-ink";
-  const accentClass = size === "lg" ? "text-neutral-600" : "text-cyan";
   const noteClass = "mt-2 min-h-8 text-xs leading-snug";
 
-  if (!isPaid(plan.id)) {
+  if (plan.id === "enterprise") {
+    return (
+      <div>
+        <p className={size === "lg" ? "flex min-h-11 items-center text-3xl font-medium leading-none tracking-tight text-navy" : amountClass}>
+          {t("contactUs")}
+        </p>
+        <p className={noteClass} />
+      </div>
+    );
+  }
+
+  if (!isPricedPlanId(plan.id)) {
     return (
       <div>
         <p>
@@ -63,7 +69,7 @@ export default function PlanPrice({
           <span className={amountClass}>{formatUsdCents(Math.round(yearly / 12))}</span>
           <span className="text-sm text-ink-dim">{t("perMonth")}</span>
         </p>
-        <p className={`${noteClass} font-semibold ${size === "lg" ? "text-neutral-600" : "text-emerald-700"}`}>
+        <p className={`${noteClass} font-semibold ${size === "lg" ? "text-cyan" : "text-emerald-700"}`}>
           <span className="mr-1.5 font-normal text-ink-dim line-through">{formatUsdCents(monthly)}</span>
           {t("billedYearly", { amount: formatUsdCents(yearly) })}
         </p>
@@ -94,7 +100,7 @@ export default function PlanPrice({
         <span className={amountClass}>{formatUsdCents(monthly)}</span>
         <span className="text-sm text-ink-dim"> {t("perMonth")}</span>
       </p>
-      <p className={`${noteClass} font-semibold ${accentClass}`}>
+      <p className={`${noteClass} font-semibold text-cyan`}>
         {showEarlyBird && isEarlyBirdPlan(plan.id, interval)
           ? t("earlyBirdPrice", {
               amount: formatUsdCents(Math.round((monthly * (100 - EARLY_BIRD.percentOff)) / 100)),

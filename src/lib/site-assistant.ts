@@ -26,7 +26,8 @@ export function siteFaqs(): SiteFaq[] {
 
   const plans = PLANS.map((p) => {
     if (p.monthlyPrice === 0) return `${p.name} (free)`;
-    const price = `${formatUsdCents(Math.round((p.monthlyPrice ?? 0) * 100))}/month`;
+    if (p.monthlyPrice === null) return `${p.name} (contact us at /contact for a price)`;
+    const price = `${formatUsdCents(Math.round(p.monthlyPrice * 100))}/month`;
     if (p.id === "basic") {
       return `${p.name} (${formatUsdCents(introPriceCents())} for the first month for new customers, then ${price}; renews automatically, cancel any time)`;
     }

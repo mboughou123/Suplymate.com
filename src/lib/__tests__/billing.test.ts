@@ -21,10 +21,10 @@ import {
 } from "@/lib/billing";
 
 describe("site plan catalogue", () => {
-  it("prices Basic at $29, with the 3-day trial on annual billing only", () => {
+  it("prices Basic at $24.95, with the 3-day trial on annual billing only", () => {
     const basic = getPlanById("basic");
-    expect(basic.monthlyPrice).toBe(29);
-    expect(basic.priceLabel).toBe("$29");
+    expect(basic.monthlyPrice).toBe(24.95);
+    expect(basic.priceLabel).toBe("$24.95");
     expect(trialDaysFor("basic", "month")).toBe(0);
     expect(trialDaysFor("basic", "year")).toBe(TRIAL_DAYS);
     expect(trialDaysFor("premium", "month")).toBe(TRIAL_DAYS);
@@ -42,29 +42,27 @@ describe("site plan catalogue", () => {
     expect(premium.name).toBe("Pro");
   });
 
-  it("prices Enterprise at $94.95 as self-serve", () => {
+  it("sells Enterprise by contact only, without a price", () => {
     const enterprise = getPlanById("enterprise");
-    expect(enterprise.monthlyPrice).toBe(94.95);
-    expect(enterprise.priceLabel).toBe("$94.95");
+    expect(enterprise.monthlyPrice).toBeNull();
+    expect(enterprise.priceLabel).toBe("Contact us");
     expect(enterprise.trialDays).toBe(0);
-    expect(enterprise.cta).toBe("subscribe");
+    expect(enterprise.cta).toBe("sales");
   });
 
   it("uses matching Stripe unit amounts in cents", () => {
     expect(SITE_PLAN_PRICES_CENTS).toEqual({
-      basic: 2900,
+      basic: 2495,
       premium: 3495,
-      enterprise: 9495,
     });
   });
 
   it("prices annual plans at twelve months less 10%", () => {
     expect(ANNUAL_DISCOUNT_PERCENT).toBe(10);
-    expect(annualPriceCents("basic")).toBe(31320);
+    expect(annualPriceCents("basic")).toBe(26946);
     expect(annualPriceCents("premium")).toBe(37746);
-    expect(annualPriceCents("enterprise")).toBe(102546);
-    expect(planPriceCents("basic", "month")).toBe(2900);
-    expect(planPriceCents("basic", "year")).toBe(31320);
+    expect(planPriceCents("basic", "month")).toBe(2495);
+    expect(planPriceCents("basic", "year")).toBe(26946);
   });
 
   it("formats cents as dollars", () => {
@@ -97,6 +95,7 @@ describe("offers", () => {
     }
     expect(isEarlyBirdPlan("premium", "month")).toBe(true);
     expect(isEarlyBirdPlan("basic", "month")).toBe(false);
+    expect(isEarlyBirdPlan("enterprise", "month")).toBe(false);
   });
 });
 

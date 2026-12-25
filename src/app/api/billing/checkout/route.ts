@@ -18,7 +18,7 @@ import {
   formatUsdCents,
   introPriceCents,
   isIntroOfferPlan,
-  isPaidPlanId,
+  isPricedPlanId,
   isStripeConfigured,
   normalizeBillingInterval,
   planPriceCents,
@@ -50,6 +50,10 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({}));
   const plan = String(body.plan || "") as PlanId;
   const interval = normalizeBillingInterval(body.interval);
+  // Enterprise is arranged with us, even if a Stripe price for it still exists.
+  if (plan === "enterprise") {
+    return NextResponse.json({ error: "Please contact us about the Enterprise plan." }, { status: 400 });
+  }
   const priceId = stripePriceIdFor(plan, interval);
   if (!priceId) {
     return NextResponse.json(
@@ -90,8 +94,8 @@ export async function POST(request: Request) {
 
   try {
     // Never sell a plan at a price other than the one on the page (e.g. the site
-    // deployed before STRIPE_PRICE_BASIC points at the $29 price).
-    if (!isPaidPlanId(plan)) throw new Error(`Not a paid plan: ${plan}`);
+    // deployed before STRIPE_PRICE_BASIC points at the $24.95 price).
+    if (!isPricedPlanId(plan)) throw new Error(`Not a plan sold on the site: ${plan}`);
     const { unit_amount } = await stripe.prices.retrieve(priceId);
     if (unit_amount !== planPriceCents(plan, interval)) {
       throw new Error(`Stripe price ${priceId} is ${unit_amount}, the site shows ${planPriceCents(plan, interval)}`);
@@ -135,7 +139,7 @@ export async function POST(request: Request) {
     if (!discount && isIntroOfferPlan(plan, interval)) {
       introApplied = await isIntroEligible(stripe, user);
       if (!introApplied && body.intro === true) {
-        // The page showed $9 (stale tab, or paid meanwhile): show $29 first.
+        // The page showed $9 (stale tab, or paid meanwhile): show $24.95 first.
         return NextResponse.json(
           { error: "The first-month offer is for new customers only.", code: "intro_unavailable" },
           { status: 409 },

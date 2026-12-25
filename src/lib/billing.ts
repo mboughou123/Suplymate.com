@@ -24,19 +24,24 @@ export const ANNUAL_DISCOUNT_PERCENT = 10;
 
 /** Canonical monthly USD prices honoured by the site and by Stripe Price objects. */
 export const SITE_PLAN_PRICES_CENTS = {
-  basic: 2900,
+  basic: 2495,
   premium: 3495,
-  enterprise: 9495,
 } as const;
 
-export type PaidPlanId = keyof typeof SITE_PLAN_PRICES_CENTS;
+/** Plans sold on the site. Enterprise has no published price: buyers contact us. */
+export type PricedPlanId = keyof typeof SITE_PLAN_PRICES_CENTS;
+export type PaidPlanId = PricedPlanId | "enterprise";
+
+export function isPricedPlanId(id: unknown): id is PricedPlanId {
+  return typeof id === "string" && Object.hasOwn(SITE_PLAN_PRICES_CENTS, id);
+}
 
 /** Yearly price: twelve months less the annual discount, rounded to the cent. */
-export function annualPriceCents(plan: PaidPlanId): number {
+export function annualPriceCents(plan: PricedPlanId): number {
   return Math.round((SITE_PLAN_PRICES_CENTS[plan] * 12 * (100 - ANNUAL_DISCOUNT_PERCENT)) / 100);
 }
 
-export function planPriceCents(plan: PaidPlanId, interval: BillingInterval): number {
+export function planPriceCents(plan: PricedPlanId, interval: BillingInterval): number {
   switch (interval) {
     case "month":
       return SITE_PLAN_PRICES_CENTS[plan];
@@ -55,15 +60,16 @@ export function formatUsdCents(cents: number): string {
 }
 
 /**
- * First-month offer: $20 off the first invoice of Basic monthly, for customers
+ * First-month offer: $15.95 off the first invoice of Basic monthly, for customers
  * who have never paid for a Suplymate subscription. Eligibility is decided on
  * the server (see `@/lib/intro-offer`); the coupon is limited to Basic in Stripe.
  */
 export const INTRO_OFFER = {
   plan: "basic",
   interval: "month",
-  couponId: "suplymate-basic-first-month-9",
-  amountOffCents: 2000,
+  // A coupon's amount can't be edited in Stripe, so a new amount needs a new id.
+  couponId: "suplymate-basic-9-then-2495",
+  amountOffCents: 1595,
 } as const;
 
 export function introCouponId(): string {
@@ -81,8 +87,8 @@ export function isIntroOfferPlan(plan: PlanId, interval: BillingInterval): boole
 }
 
 /**
- * Early-bird launch offer, applied automatically at Checkout to Pro and
- * Enterprise monthly while the Stripe coupon still has redemptions left (Stripe
+ * Early-bird launch offer, applied automatically at Checkout to Pro monthly
+ * while the Stripe coupon still has redemptions left (Stripe
  * enforces the cap). Never on Basic, so it can't combine with the intro offer.
  */
 export const EARLY_BIRD = {
@@ -93,7 +99,7 @@ export const EARLY_BIRD = {
 } as const;
 
 export function isEarlyBirdPlan(plan: PlanId, interval: BillingInterval): boolean {
-  return interval === "month" && (plan === "premium" || plan === "enterprise");
+  return interval === "month" && plan === "premium";
 }
 
 export function earlyBirdCouponId(): string {
@@ -232,9 +238,9 @@ export const PLANS: Plan[] = [
   {
     id: "enterprise",
     name: "Enterprise",
-    monthlyPrice: SITE_PLAN_PRICES_CENTS.enterprise / 100,
-    priceLabel: formatUsdCents(SITE_PLAN_PRICES_CENTS.enterprise),
-    period: "/month",
+    monthlyPrice: null,
+    priceLabel: "Contact us",
+    period: "",
     audience: "For procurement organisations.",
     description: "Multi-user procurement workflows, API access and custom AI knowledge.",
     features: [
@@ -248,7 +254,7 @@ export const PLANS: Plan[] = [
       "Dedicated support",
     ],
     trialDays: 0,
-    cta: "subscribe",
+    cta: "sales",
   },
 ];
 

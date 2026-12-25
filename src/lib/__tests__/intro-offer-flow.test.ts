@@ -43,7 +43,7 @@ vi.mock("@/lib/stripe", () => {
         list: ({ customer }: Row) => (async function* () { yield* by(S.invoices, customer).filter((i) => i.status === "paid"); })(),
       },
       prices: {
-        retrieve: async (id: string) => ({ id, unit_amount: ({ price_29: 2900, price_31320: 31320, price_4995: 4995, price_pro: 3495, price_ent: 9495, price_7495: 7495 } as Row)[id] }),
+        retrieve: async (id: string) => ({ id, unit_amount: ({ price_2495: 2495, price_26946: 26946, price_4995: 4995, price_pro: 3495, price_ent: 9495, price_7495: 7495 } as Row)[id] }),
       },
       coupons: {
         retrieve: async (id: string) => {
@@ -69,7 +69,7 @@ vi.mock("@/lib/stripe", () => {
 import { POST as checkoutRoute } from "@/app/api/billing/checkout/route";
 import { POST as webhookRoute } from "@/app/api/billing/webhook/route";
 
-const INTRO_COUPON = "suplymate-basic-first-month-9";
+const INTRO_COUPON = "suplymate-basic-9-then-2495";
 
 async function checkout(body: Row) {
   const res = await checkoutRoute(new Request("https://x/api", { method: "POST", body: JSON.stringify(body) }));
@@ -81,7 +81,7 @@ async function event(type: string, object: Row) {
   );
   expect(res.status).toBe(200);
 }
-function subscribe(over: Row = {}, price = "price_29", metadata: Row = { plan: "basic" }) {
+function subscribe(over: Row = {}, price = "price_2495", metadata: Row = { plan: "basic" }) {
   const sub = {
     id: `sub_${s.subs.length + 1}`,
     customer: "cus_1",
@@ -104,26 +104,26 @@ beforeEach(() => {
   Object.assign(db, { id: "u1", email: "buyer@example.com", plan: "free", planStatus: "active", stripeCustomerId: null, stripeSubscriptionId: null, firstPaidAt: null });
   Object.assign(s, {
     customers: [], subs: [], invoices: [], sessions: [], portal: [],
-    coupon: { id: INTRO_COUPON, valid: true, amount_off: 2000, currency: "usd", duration: "once", applies_to: { products: ["prod_basic"] } },
+    coupon: { id: INTRO_COUPON, valid: true, amount_off: 1595, currency: "usd", duration: "once", applies_to: { products: ["prod_basic"] } },
     early: { id: "suplymate-early-bird", valid: true, percent_off: 20 },
   });
   Object.assign(process.env, {
     STRIPE_SECRET_KEY: "x", STRIPE_WEBHOOK_SECRET: "x",
-    STRIPE_PRICE_BASIC: "price_29", STRIPE_PRICE_BASIC_ANNUAL: "price_31320", STRIPE_PRICE_BASIC_LEGACY: "price_4995",
+    STRIPE_PRICE_BASIC: "price_2495", STRIPE_PRICE_BASIC_ANNUAL: "price_26946", STRIPE_PRICE_BASIC_LEGACY: "price_4995",
     STRIPE_PRICE_PREMIUM: "price_pro", STRIPE_PRICE_PREMIUM_LEGACY: "price_7495", STRIPE_PRICE_PREMIUM_ANNUAL: "price_pro_y", STRIPE_PRICE_ENTERPRISE: "price_ent",
   });
 });
 
 describe("checkout", () => {
-  it("gives a new customer $20 off the $29 price, no trial, with the terms before payment", async () => {
+  it("gives a new customer $15.95 off the $24.95 price, no trial, with the terms before payment", async () => {
     const { session } = await checkout({ plan: "basic", interval: "month", intro: true });
-    expect(session!.line_items).toEqual([{ price: "price_29", quantity: 1 }]);
+    expect(session!.line_items).toEqual([{ price: "price_2495", quantity: 1 }]);
     expect(session!.discounts).toEqual([{ coupon: INTRO_COUPON }]);
     expect(session!.subscription_data).not.toHaveProperty("trial_period_days");
-    expect(session!.custom_text).toEqual({ submit: { message: "introTerms:$9:$29" } });
+    expect(session!.custom_text).toEqual({ submit: { message: "introTerms:$9:$24.95" } });
   });
 
-  it("refuses a returning customer who was shown $9, then charges $29 with no way to add a code", async () => {
+  it("refuses a returning customer who was shown $9, then charges $24.95 with no way to add a code", async () => {
     db.firstPaidAt = new Date();
     const refused = await checkout({ plan: "basic", interval: "month", intro: true });
     expect(refused.status).toBe(409);
@@ -132,7 +132,7 @@ describe("checkout", () => {
     const { session } = await checkout({ plan: "basic", interval: "month", intro: false });
     expect(session).not.toHaveProperty("discounts");
     expect(session).not.toHaveProperty("allow_promotion_codes");
-    expect(session!.custom_text).toEqual({ submit: { message: "regularTerms::$29" } });
+    expect(session!.custom_text).toEqual({ submit: { message: "regularTerms::$24.95" } });
   });
 
   it("finds an earlier paid subscription in Stripe, even from a deleted account with the same email", async () => {
@@ -147,14 +147,17 @@ describe("checkout", () => {
     expect((await checkout({ plan: "basic", interval: "month", intro: true })).session!.discounts).toBeDefined();
   });
 
-  it("keeps the offer off Basic annual, Pro and Enterprise", async () => {
+  it("keeps the offer off Basic annual and Pro", async () => {
     const annual = (await checkout({ plan: "basic", interval: "year" })).session!;
     expect(annual).not.toHaveProperty("discounts");
     expect((annual.subscription_data as Row).trial_period_days).toBe(3);
-    for (const plan of ["premium", "enterprise"]) {
-      const { session } = await checkout({ plan, interval: "month", intro: true });
-      expect(session!.discounts).toEqual([{ coupon: "suplymate-early-bird" }]);
-    }
+    const { session } = await checkout({ plan: "premium", interval: "month", intro: true });
+    expect(session!.discounts).toEqual([{ coupon: "suplymate-early-bird" }]);
+  });
+
+  it("never sells Enterprise at checkout, even with a Stripe price configured", async () => {
+    expect((await checkout({ plan: "enterprise", interval: "month" })).status).toBe(400);
+    expect(s.sessions).toHaveLength(0);
   });
 
   it("rejects an early-bird code on Basic", async () => {

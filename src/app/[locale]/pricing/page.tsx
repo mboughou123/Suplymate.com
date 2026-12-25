@@ -48,7 +48,7 @@ const COMPARE_ROWS: { row: string; free: Cell; basic: Cell; premium: Cell; enter
     free: "$0",
     basic: BASIC_MONTHLY,
     premium: formatUsdCents(SITE_PLAN_PRICES_CENTS.premium),
-    enterprise: formatUsdCents(SITE_PLAN_PRICES_CENTS.enterprise),
+    enterprise: "—",
   },
   { row: "browsing", free: each("perCategory", FREE.suppliersPerCategory), basic: "unlimited", premium: "unlimited", enterprise: "unlimited" },
   { row: "contacts", free: "locked", basic: "unlocked", premium: "unlocked", enterprise: "unlocked" },
@@ -83,10 +83,10 @@ export default async function PricingPage() {
 
   return (
     <div className="bg-white">
-      {/* Dark hero */}
-      <section className="relative overflow-hidden bg-[#050B12] pb-24 pt-10 text-white sm:pb-28 sm:pt-24">
+      {/* Blue hero */}
+      <section className="relative overflow-hidden bg-navy pb-24 pt-10 text-white sm:pb-28 sm:pt-24">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-[-30%] h-[50vh] w-[70vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
+          <div className="absolute left-1/2 top-[-30%] h-[50vh] w-[70vw] -translate-x-1/2 rounded-full bg-cyan/50 blur-[140px]" />
         </div>
         <div className="container-page relative text-center">
           <p className="eyebrow text-cyan-glow">{t("pageEyebrow")}</p>
@@ -108,7 +108,6 @@ export default async function PricingPage() {
           {t("billingNoteV2", {
             days: TRIAL_DAYS,
             percent: ANNUAL_DISCOUNT_PERCENT,
-            enterprise: formatUsdCents(SITE_PLAN_PRICES_CENTS.enterprise),
           })}
         </p>
       </section>
@@ -139,7 +138,7 @@ export default async function PricingPage() {
                       : cell(row.basic)}
                   </td>
                   <td className="px-4 py-3 font-medium text-ink">{cell(row.premium)}</td>
-                  <td className="px-4 py-3 text-ink-muted">{cell(row.enterprise)}</td>
+                  <td className="px-4 py-3 text-ink-muted">{row.row === "price" ? t("contactUs") : cell(row.enterprise)}</td>
                 </tr>
               ))}
             </tbody>
