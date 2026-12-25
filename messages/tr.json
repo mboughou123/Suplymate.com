@@ -64,7 +64,9 @@
       "materials": "Malzemeler",
       "pricing": "Fiyatlandırma",
       "company": "Şirket",
-      "network": "Ağ"
+      "network": "Ağ",
+      "contact": "Bize ulaşın",
+      "suppliersProducts": "Tedarikçiler & Ürünler"
     },
     "products": {
       "heading": "Suplymate sourcing platform",

@@ -64,7 +64,9 @@
       "materials": "المواد",
       "pricing": "الأسعار",
       "company": "الشركة",
-      "network": "الشبكة"
+      "network": "الشبكة",
+      "contact": "اتصل بنا",
+      "suppliersProducts": "الموردون والمنتجات"
     },
     "products": {
       "heading": "Suplymate sourcing platform",

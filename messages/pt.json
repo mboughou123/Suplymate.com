@@ -65,7 +65,9 @@
       "materials": "Materiais",
       "pricing": "Preços",
       "company": "Empresa",
-      "network": "Rede"
+      "network": "Rede",
+      "contact": "Contacte-nos",
+      "suppliersProducts": "Fornecedores & Produtos"
     },
     "products": {
       "heading": "Suplymate sourcing platform",

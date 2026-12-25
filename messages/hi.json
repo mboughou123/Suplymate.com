@@ -63,7 +63,9 @@
       "materials": "सामग्री",
       "pricing": "मूल्य निर्धारण",
       "company": "कंपनी",
-      "network": "नेटवर्क"
+      "network": "नेटवर्क",
+      "contact": "हमसे संपर्क करें",
+      "suppliersProducts": "आपूर्तिकर्ता और उत्पाद"
     },
     "products": {
       "heading": "Suplymate sourcing platform",

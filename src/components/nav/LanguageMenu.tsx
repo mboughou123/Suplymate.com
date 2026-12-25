@@ -30,7 +30,8 @@ export default function LanguageMenu({ dark = false, className = "" }: { dark?: 
           const { search, hash } = window.location;
           startTransition(() => router.replace(`${pathname}${search}${hash}`, { locale: next, scroll: false }));
         }}
-        className="w-full cursor-pointer appearance-none rounded-xl bg-transparent py-2 pe-7 ps-8 text-sm font-medium focus:outline-none"
+        // Icon only on small laptops, where longer languages would push the header off screen.
+        className="w-full cursor-pointer appearance-none rounded-xl bg-transparent py-2 pe-7 ps-8 text-sm font-medium lg:max-xl:w-14 lg:max-xl:pe-0 lg:max-xl:text-transparent focus:outline-none"
       >
         {menuLocales(locale).map((l) => (
           <option key={l} value={l} lang={l} className="bg-white text-ink">

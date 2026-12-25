@@ -27,7 +27,7 @@ function collectKeys(): string[] {
 
 describe("site navigation model", () => {
   it("keeps only the essentials at the top level", () => {
-    expect(SITE_NAV.map((i) => i.id)).toEqual(["suppliers", "products", "mate", "network", "pricing"]);
+    expect(SITE_NAV.map((i) => i.id)).toEqual(["suppliers-products", "mate", "network", "pricing", "contact"]);
   });
 
   it("still reaches the pages that left the menu from the footer", () => {
@@ -69,13 +69,15 @@ describe("site navigation model", () => {
     }
   });
 
-  it("lists every industry plus logistics under the Suppliers dropdown", () => {
-    const suppliers = SITE_NAV.find((i) => i.id === "suppliers");
+  it("groups suppliers, products, materials, industries and logistics in one section", () => {
+    const suppliers = SITE_NAV.find((i) => i.id === "suppliers-products");
     expect(suppliers?.kind).toBe("list");
     if (suppliers?.kind !== "list") return;
     expect(suppliers.href).toBe("/suppliers");
     expect(suppliers.links.map((l) => l.href)).toEqual([
       "/suppliers",
+      "/products",
+      "/materials",
       ...INDUSTRIES.map((i) => supplierIndustryHref(i.id)),
       logisticsDirectoryHref(),
     ]);

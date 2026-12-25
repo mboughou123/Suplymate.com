@@ -64,7 +64,9 @@
       "materials": "材料",
       "pricing": "定价",
       "company": "公司",
-      "network": "社区"
+      "network": "社区",
+      "contact": "联系我们",
+      "suppliersProducts": "供应商与产品"
     },
     "products": {
       "heading": "Suplymate sourcing platform",

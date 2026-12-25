@@ -96,7 +96,7 @@ function ListPanel({ menu, t }: { menu: ListMenu; t: Translate }) {
       {menu.links.map((link) => {
         const Icon = link.icon ? ICONS[link.icon] : null;
         return (
-          <li key={link.href}>
+          <li key={link.href} className={link.startsGroup ? "mt-2 border-t border-slate-100 pt-2" : undefined}>
             <Link
               href={link.href}
               className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-ink-muted transition hover:bg-slate-50 hover:text-ink"
@@ -343,7 +343,9 @@ export function MegaMenuMobile({ tone, onNavigate, items = SITE_NAV }: MobilePro
                     key={link.href}
                     href={link.href}
                     onClick={onNavigate}
-                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${subClass}`}
+                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${subClass} ${
+                      link.startsGroup ? `mt-2 border-t pt-3 ${dark ? "border-white/10" : "border-slate-100"}` : ""
+                    }`}
                   >
                     {Icon && <Icon className={`h-4 w-4 ${iconClass}`} aria-hidden />}
                     {linkLabel(t, link)}

@@ -64,7 +64,9 @@
       "materials": "자재",
       "pricing": "요금",
       "company": "회사",
-      "network": "네트워크"
+      "network": "네트워크",
+      "contact": "문의하기",
+      "suppliersProducts": "공급업체 및 제품"
     },
     "products": {
       "heading": "Suplymate sourcing platform",

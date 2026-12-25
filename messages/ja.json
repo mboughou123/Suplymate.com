@@ -64,7 +64,9 @@
       "materials": "材料",
       "pricing": "料金",
       "company": "会社",
-      "network": "ネットワーク"
+      "network": "ネットワーク",
+      "contact": "お問い合わせ",
+      "suppliersProducts": "サプライヤーと製品"
     },
     "products": {
       "heading": "Suplymate sourcing platform",

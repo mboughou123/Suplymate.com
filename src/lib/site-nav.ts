@@ -28,6 +28,8 @@ export type NavLink = {
   /** Literal label for data-driven entries (industry names). */
   label?: string;
   icon?: NavIcon;
+  /** Draws a rule above this entry to start a new group. */
+  startsGroup?: boolean;
 };
 
 export type ListMenu = {
@@ -53,17 +55,6 @@ export function supplierIndustryHref(industryId: string): string {
   return `/suppliers?industry=${encodeURIComponent(industryId)}`;
 }
 
-export const PRODUCTS_MENU: ListMenu = {
-  kind: "list",
-  id: "products",
-  labelKey: "top.products",
-  href: "/products",
-  links: [
-    { href: "/products", labelKey: "products.catalogue", icon: "boxes" },
-    { href: "/materials", labelKey: "top.materials", icon: "lineChart" },
-  ],
-};
-
 const INDUSTRY_NAV: Record<IndustryId, { labelKey: string; icon: NavIcon }> = {
   metals: { labelKey: "suppliers.industries.metals", icon: "layers" },
   construction: { labelKey: "suppliers.industries.construction", icon: "hardHat" },
@@ -74,28 +65,35 @@ const INDUSTRY_NAV: Record<IndustryId, { labelKey: string; icon: NavIcon }> = {
   "electrical-industrial": { labelKey: "suppliers.industries.electricalIndustrial", icon: "zap" },
 };
 
-export const SUPPLIERS_MENU: ListMenu = {
+/** Suppliers and products share one section: the main pages first, then industries. */
+export const SUPPLIERS_PRODUCTS_MENU: ListMenu = {
   kind: "list",
-  id: "suppliers",
-  labelKey: "top.suppliers",
+  id: "suppliers-products",
+  labelKey: "top.suppliersProducts",
   href: "/suppliers",
   links: [
     { href: "/suppliers", labelKey: "suppliers.all", icon: "factory" },
-    ...INDUSTRIES.map((industry) => ({ href: supplierIndustryHref(industry.id), ...INDUSTRY_NAV[industry.id] })),
+    { href: "/products", labelKey: "products.catalogue", icon: "boxes" },
+    { href: "/materials", labelKey: "top.materials", icon: "lineChart" },
+    ...INDUSTRIES.map((industry, i) => ({
+      href: supplierIndustryHref(industry.id),
+      ...INDUSTRY_NAV[industry.id],
+      startsGroup: i === 0,
+    })),
     { href: logisticsDirectoryHref(), labelKey: "suppliers.logistics", icon: "ship" },
   ],
 };
 
 /**
- * Top-level navigation, in display order. Essentials only: About, Blog, Careers
- * and Contact live in the footer, and industries sit under Suppliers.
+ * Top-level navigation, in display order. Essentials only: About, Blog and
+ * Careers live in the footer, and industries sit under Suppliers & Products.
  */
 export const SITE_NAV: NavItem[] = [
-  SUPPLIERS_MENU,
-  PRODUCTS_MENU,
+  SUPPLIERS_PRODUCTS_MENU,
   { kind: "link", id: "mate", labelKey: "solutions.goals.askMate", href: "/ai-assistant" },
   { kind: "link", id: "network", labelKey: "top.network", href: "/network" },
   { kind: "link", id: "pricing", labelKey: "top.pricing", href: "/pricing" },
+  { kind: "link", id: "contact", labelKey: "top.contact", href: "/contact" },
 ];
 
 /** Every link inside a nav item (used for active-state detection and tests). */
