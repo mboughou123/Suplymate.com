@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSuppliersFromDb } from "@/lib/data-service";
 import { getPublishedProviderLogos, getPublishedProviderPhotos } from "@/lib/media-store";
+import { withCardPhoto } from "@/lib/card-photo";
 import { toListingSupplier } from "@/lib/supplier-listing";
 
 // Same slim listing the Suppliers page renders, so the homepage directory
@@ -14,7 +15,7 @@ export async function GET() {
     getPublishedProviderPhotos(),
   ]);
   return NextResponse.json({
-    suppliers: suppliers.map(toListingSupplier),
+    suppliers: suppliers.map(toListingSupplier).map(withCardPhoto),
     providerLogos,
     providerPhotos,
   });

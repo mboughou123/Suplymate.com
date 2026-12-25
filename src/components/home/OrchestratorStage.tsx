@@ -243,15 +243,16 @@ export default function OrchestratorStage() {
       <GhostPanel label={t("ghostRight")} className="right-0 top-16 w-56 rotate-1" />
 
       <div ref={cardRef} className="relative mx-auto max-w-2xl text-center">
-        <h3 className="font-display text-heading-lg text-ink sm:text-[2rem] sm:leading-tight">
+        <h2 className="font-display text-heading-lg text-ink sm:text-[2rem] sm:leading-tight">
           {t("cardTitlePrefix")} <span className="gradient-text">{t("cardTitleAccent")}</span> {t("cardTitleSuffix")}
-        </h3>
+        </h2>
         <Link
           id="ai-demo-run"
           href="/ai-assistant"
           className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-cyan px-4 py-1.5 text-xs font-semibold text-white shadow-glow transition hover:bg-[#075985]"
         >
           {t("learnMore")}
+          <span className="sr-only">Mate AI</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
 
@@ -375,6 +376,7 @@ export default function OrchestratorStage() {
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan transition hover:gap-2.5"
                 >
                   {m("readMore")}
+                  <span className="sr-only">{m(`${key}Title`)}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>

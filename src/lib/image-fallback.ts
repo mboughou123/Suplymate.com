@@ -150,7 +150,7 @@ export function isGoogleMapsImageUrl(url?: string | null): boolean {
 /** Curated mill/product stills checked into `public/images/{suppliers,products}/`. */
 export function isLocalStillUrl(url?: string | null): boolean {
   if (typeof url !== "string") return false;
-  return /^\/images\/(suppliers|products)\/.+\.(jpe?g|png|webp)$/i.test(url.trim());
+  return /^\/images\/(?:cards\/)?(suppliers|products)\/.+\.(jpe?g|png|webp)$/i.test(url.trim());
 }
 
 /** First-party hosted product photo (local still or Vercel Blob). */

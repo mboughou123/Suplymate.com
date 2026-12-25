@@ -7,7 +7,7 @@ export const SITE_MASCOT = {
 } as const;
 
 export const SITE_ABOUT_BANNER = {
-  src: "/brand/suplymate-about-banner.png",
+  src: "/brand/suplymate-about-banner.webp",
   width: 2056,
   height: 765,
 } as const;

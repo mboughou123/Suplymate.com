@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useSession } from "next-auth/react";
@@ -58,12 +58,25 @@ function tabForBlocks(blocks: AiBlock[]): PanelTab {
   return "strategy";
 }
 
+type LinkedQuestion = { q: string | null; as?: string };
+const NO_QUESTION: LinkedQuestion = { q: null };
+
+/**
+ * Reads the question a link carries (?q=…). Kept apart, inside its own Suspense,
+ * so the rest of the page is in the HTML that search engines receive.
+ */
+function LinkedQuestionReader({ onRead }: { onRead: (question: LinkedQuestion) => void }) {
+  const params = useSearchParams();
+  const q = params.get("q");
+  const as = params.get("as") ?? undefined;
+  useEffect(() => onRead({ q, as }), [q, as, onRead]);
+  return null;
+}
+
 export default function AiWorkspace() {
   const t = useTranslations("mateWorkspace");
   const locale = useLocale();
-  const searchParams = useSearchParams();
-  const initialQuery = searchParams.get("q");
-  const initialParseAs = searchParams.get("as") ?? undefined;
+  const [{ q: initialQuery, as: initialParseAs }, setLinked] = useState<LinkedQuestion>(NO_QUESTION);
   const { status } = useSession();
 
   const [messages, setMessages] = useState<ChatTurn[]>([]);
@@ -268,10 +281,14 @@ export default function AiWorkspace() {
     <div className="relative min-h-screen bg-[#060E1F] text-white">
       <div aria-hidden className="pointer-events-none fixed inset-0" style={{ background: MATE_BACKGROUND }} />
 
+      <Suspense fallback={null}>
+        <LinkedQuestionReader onRead={setLinked} />
+      </Suspense>
+
       <WorkspaceTopBar engine={engine} />
 
       <div className="relative mx-auto max-w-[1400px] px-4 pb-24 sm:px-6">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {!hasConversation ? (
             <motion.section
               key="hero"

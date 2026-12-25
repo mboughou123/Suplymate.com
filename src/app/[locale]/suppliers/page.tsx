@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSuppliersFromDb } from "@/lib/data-service";
 import { getPublishedProviderLogos, getPublishedProviderPhotos } from "@/lib/media-store";
 import { publicSupplierStats } from "@/lib/sourced-facts";
+import { withCardPhoto } from "@/lib/card-photo";
 import { toListingSupplier } from "@/lib/supplier-listing";
 import SuppliersClient from "./SuppliersClient";
 
@@ -39,7 +40,7 @@ export default async function SuppliersPage({
     getPublishedProviderLogos(),
     getPublishedProviderPhotos(),
   ]);
-  const suppliers = allSuppliers.map(toListingSupplier);
+  const suppliers = allSuppliers.map(toListingSupplier).map(withCardPhoto);
   // Same helper the homepage hero uses, over the same listed directory.
   const network = publicSupplierStats(allSuppliers);
   const countryCount = network.countryCount;
