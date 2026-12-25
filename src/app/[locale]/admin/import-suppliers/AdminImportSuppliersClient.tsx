@@ -323,6 +323,9 @@ export default function AdminImportSuppliersClient({ initialSuppliers }: Props) 
         setCsvName(null);
         if (fileRef.current) fileRef.current.value = "";
         await refresh();
+        if (data.failed?.length) {
+          setError(`Not saved: ${data.failed.map((f: { name: string }) => f.name).join(", ")}.`);
+        }
         setTab("review");
       } else setError(data?.error ?? "Save failed.");
     } catch {
@@ -390,6 +393,9 @@ export default function AdminImportSuppliersClient({ initialSuppliers }: Props) 
         setScrapeSelected(new Set());
         setUrlsText("");
         await refresh();
+        if (data.failed?.length) {
+          setError(`Not saved: ${data.failed.map((f: { name: string }) => f.name).join(", ")}.`);
+        }
         setTab("review");
       } else setError(data?.error ?? "Save failed.");
     } catch {

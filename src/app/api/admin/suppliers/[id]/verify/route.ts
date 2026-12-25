@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { adminGuard } from "@/lib/admin";
 import {
   setVerification,
+  SupplierSaveError,
+  type AdminSupplier,
   VERIFICATION_STATUSES,
   type VerificationStatus,
 } from "@/lib/suppliers-store";
@@ -27,7 +29,13 @@ export async function POST(request: Request, { params }: Params) {
     );
   }
 
-  const updated = await setVerification(id, status);
+  let updated: AdminSupplier | null;
+  try {
+    updated = await setVerification(id, status);
+  } catch (err) {
+    if (!(err instanceof SupplierSaveError)) throw err;
+    return NextResponse.json({ error: "The change was not saved. Try again." }, { status: 500 });
+  }
   if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ supplier: updated });
 }

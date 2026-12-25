@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminGuard } from "@/lib/admin";
-import { listAdminSuppliers, saveSuppliers, type SupplierInput } from "@/lib/suppliers-store";
+import { listAdminSuppliers, saveSuppliers, type SaveResult, type SupplierInput } from "@/lib/suppliers-store";
 
 export const dynamic = "force-dynamic";
 
@@ -29,13 +29,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Provide a non-empty 'suppliers' array." }, { status: 400 });
   }
 
-  const result = await saveSuppliers(body.suppliers, {
-    skipDuplicates: body.skipDuplicates ?? true,
-  });
+  let result: SaveResult;
+  try {
+    result = await saveSuppliers(body.suppliers, { skipDuplicates: body.skipDuplicates ?? true });
+  } catch (err) {
+    console.error("[admin/suppliers] save failed:", (err as Error).message);
+    return NextResponse.json({ error: "The database is not responding, so nothing was saved. Try again." }, { status: 503 });
+  }
+  if (result.failed.length && !result.saved.length) {
+    return NextResponse.json({ error: `None of the ${result.failed.length} supplier(s) could be saved.` }, { status: 500 });
+  }
 
   return NextResponse.json({
     saved: result.saved,
     savedCount: result.saved.length,
+    failed: result.failed.map((s) => ({ id: s.id, name: s.name })),
     skippedDuplicates: result.skippedDuplicates.map((d) => ({
       name: d.candidate.name,
       existingId: d.existingId,

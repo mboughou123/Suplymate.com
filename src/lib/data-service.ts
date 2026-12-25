@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
+import { readAllSupplierRows, readSupplierRow } from "@/lib/supplier-rows";
 import { mapSupplier, mapProduct, mapMaterial } from "@/lib/db-mappers";
 import { products as staticProducts, type Product } from "@/data/products";
 import { materials as staticMaterials } from "@/data/materials";
@@ -165,9 +166,7 @@ export function invalidateCatalogCache(): void {
 
 async function loadSuppliers(): Promise<Supplier[]> {
   try {
-    const rows = await prisma.supplier.findMany({
-      orderBy: [{ score: "desc" }, { name: "asc" }],
-    });
+    const rows = await readAllSupplierRows();
     // Fall back to the verified directory if the DB hasn't been imported yet
     // (or only has the legacy seed rows).
     if (rows.length < 50) return fallbackDirectory(rows);
@@ -175,7 +174,11 @@ async function loadSuppliers(): Promise<Supplier[]> {
     // Pack mills missing from the DB (not yet seeded) are appended; DB rows
     // that lack local media receive the pack photos. Rows an admin has
     // moderated away keep their DB state — the pack never re-adds them.
-    return mergePackSuppliers(rows.map((row) => publicRow(mapSupplier(row))))
+    // Built-in suppliers without a DB row stay listed: their profile pages and
+    // sitemap entries exist either way.
+    const inDb = new Set(rows.map((row) => row.id));
+    const builtIn = directoryFallback.filter((s) => !inDb.has(s.id));
+    return mergePackSuppliers([...rows.map((row) => publicRow(mapSupplier(row))), ...builtIn])
       .filter(isPubliclyVisible)
       .sort(compareForDirectory);
   } catch {
@@ -208,7 +211,7 @@ export const getSupplierById = cache(
     const slug = (id ?? "").trim().toLowerCase();
     if (!slug) return null;
     try {
-      const row = await prisma.supplier.findUnique({ where: { id: slug } });
+      const row = await readSupplierRow(slug);
       if (row) {
         const mapped = publicRow(mapSupplier(row));
         // Unreviewed or rejected imports must not be reachable by slug.
