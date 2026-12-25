@@ -1,8 +1,16 @@
 /**
  * Idempotently create Stripe Products + monthly and annual Prices for the site
  * catalogue, the early-bird coupon, and the webhook endpoint for
- * /api/billing/webhook. Replaced prices are left active (never archived) so
- * existing subscriptions keep billing; the lookup key moves to the new price.
+ * /api/billing/webhook, the $15.95-off-once coupon for Basic's first month, and the
+ * customer portal configuration (plan changes prorated now, cancel at period end).
+ *
+ * Enterprise is sold by contacting us: no price is created, but its existing
+ * prices are kept as legacy so current subscribers keep their plan.
+ *
+ * Lookup keys include the amount, so replaced prices are not touched at all;
+ * their ids are written to the STRIPE_PRICE_*_LEGACY variables.
+ *
+ * Refuses to run with a live key unless `--live` is passed.
  *
  * `--test-coupon` also creates a private 100%-off-forever promotion code for
  * testing each paid plan end to end (limited redemptions, 30-day expiry).
@@ -24,13 +32,16 @@ import { HANDLED_BILLING_EVENTS } from "../src/lib/stripe-webhooks";
 import {
   BILLING_INTERVALS,
   EARLY_BIRD,
+  INTRO_OFFER,
   planPriceCents,
-  SITE_PLAN_PRICES_CENTS,
+  isPricedPlanId,
   type BillingInterval,
+  type PaidPlanId,
+  type PricedPlanId,
 } from "../src/lib/billing";
 import { STRIPE_API_VERSION } from "../src/lib/stripe";
 
-type PlanKey = keyof typeof SITE_PLAN_PRICES_CENTS;
+type PlanKey = PaidPlanId;
 
 const PRODUCTS: Record<
   PlanKey,
@@ -55,8 +66,8 @@ const PRODUCTS: Record<
 
 const LOOKUP_SUFFIX: Record<BillingInterval, string> = { month: "monthly", year: "annual" };
 
-function lookupKeyFor(plan: PlanKey, interval: BillingInterval): string {
-  return `suplymate_${plan}_${LOOKUP_SUFFIX[interval]}`;
+function lookupKeyFor(plan: PricedPlanId, interval: BillingInterval): string {
+  return `suplymate_${plan}_${LOOKUP_SUFFIX[interval]}_${planPriceCents(plan, interval)}`;
 }
 
 const ENV_PRICE: Record<PlanKey, Record<BillingInterval, string>> = {
@@ -156,7 +167,7 @@ async function ensureProduct(stripe: Stripe, plan: PlanKey): Promise<string> {
 
 async function ensurePrice(
   stripe: Stripe,
-  plan: PlanKey,
+  plan: PricedPlanId,
   interval: BillingInterval,
   productId: string,
 ): Promise<string> {
@@ -215,6 +226,68 @@ async function ensureEarlyBirdCoupon(stripe: Stripe): Promise<string> {
   }
 }
 
+async function ensureIntroCoupon(stripe: Stripe, basicProductId: string): Promise<string> {
+  try {
+    const existing = await stripe.coupons.retrieve(INTRO_OFFER.couponId);
+    return existing.id;
+  } catch (err) {
+    if (!(err instanceof Stripe.errors.StripeInvalidRequestError)) throw err;
+  }
+  const created = await stripe.coupons.create({
+    id: INTRO_OFFER.couponId,
+    name: "First month of Basic for $9",
+    amount_off: INTRO_OFFER.amountOffCents,
+    currency: "usd",
+    duration: "once",
+    applies_to: { products: [basicProductId] },
+    metadata: { purpose: "intro_offer" },
+  });
+  return created.id;
+}
+
+/** Every other recurring price of a plan, i.e. what existing subscribers may be on. */
+async function legacyPrices(
+  stripe: Stripe,
+  productId: string,
+  interval: BillingInterval,
+  currentPriceId: string | null,
+): Promise<string[]> {
+  const ids: string[] = [];
+  for await (const price of stripe.prices.list({ product: productId, limit: 100 })) {
+    if (price.id !== currentPriceId && price.recurring?.interval === interval) ids.push(price.id);
+  }
+  return ids;
+}
+
+async function ensurePortalConfiguration(
+  stripe: Stripe,
+  products: Stripe.BillingPortal.ConfigurationCreateParams.Features.SubscriptionUpdate.Product[],
+): Promise<string> {
+  const features: Stripe.BillingPortal.ConfigurationCreateParams.Features = {
+    customer_update: { enabled: true, allowed_updates: ["address", "email", "name", "tax_id"] },
+    invoice_history: { enabled: true },
+    payment_method_update: { enabled: true },
+    subscription_cancel: { enabled: true, mode: "at_period_end" },
+    subscription_update: {
+      enabled: true,
+      default_allowed_updates: ["price"],
+      proration_behavior: "always_invoice",
+      products,
+    },
+  };
+  const existing = await stripe.billingPortal.configurations.list({ active: true, limit: 100 });
+  const match = existing.data.find((c) => c.metadata?.purpose === "suplymate_plans");
+  if (match) {
+    await stripe.billingPortal.configurations.update(match.id, { features });
+    return match.id;
+  }
+  const created = await stripe.billingPortal.configurations.create({
+    features,
+    metadata: { purpose: "suplymate_plans" },
+  });
+  return created.id;
+}
+
 const TEST_COUPON_ID = "suplymate-test-free";
 
 async function createTestPromotionCode(stripe: Stripe): Promise<string> {
@@ -265,20 +338,46 @@ async function main() {
     process.exit(1);
   }
   const stripe = new Stripe(secret, { apiVersion: STRIPE_API_VERSION });
+  // Ask Stripe rather than trust the key's prefix: a proxy may supply the real key.
+  const { livemode } = await stripe.balance.retrieve();
+  if (livemode && !process.argv.includes("--live")) {
+    console.error("stripe:catalog this is a LIVE key. Nothing was changed. Pass --live to change live Stripe.");
+    process.exit(1);
+  }
+  console.info(`stripe:catalog mode=${livemode ? "LIVE" : "test"}`);
   const site = (env.NEXT_PUBLIC_SITE_URL || "https://suplymate.com").replace(/\/$/, "");
   const webhookUrl = env.STRIPE_WEBHOOK_URL || `${site}/api/billing/webhook`;
 
   const priceEnv: Record<string, string> = {};
+  const portalProducts: Parameters<typeof ensurePortalConfiguration>[1] = [];
+  let basicProductId = "";
   for (const plan of Object.keys(PRODUCTS) as PlanKey[]) {
     const productId = await ensureProduct(stripe, plan);
+    if (plan === "basic") basicProductId = productId;
+    const portalPrices: string[] = [];
     for (const interval of BILLING_INTERVALS) {
-      const priceId = await ensurePrice(stripe, plan, interval, productId);
-      priceEnv[ENV_PRICE[plan][interval]] = priceId;
+      const priceId = isPricedPlanId(plan) ? await ensurePrice(stripe, plan, interval, productId) : null;
+      if (priceId) {
+        priceEnv[ENV_PRICE[plan][interval]] = priceId;
+        portalPrices.push(priceId);
+      }
+      const legacy = await legacyPrices(stripe, productId, interval, priceId);
+      if (legacy.length) {
+        const legacyEnv = `${ENV_PRICE[plan][interval]}_LEGACY`;
+        priceEnv[legacyEnv] = legacy.join(",");
+        console.info(`stripe:catalog ${legacyEnv}=${legacy.join(",")}`);
+      }
+      if (!priceId || !isPricedPlanId(plan)) continue;
       console.info(
         `stripe:catalog ${plan} ${interval} amount=${planPriceCents(plan, interval)} product=${productId} ${ENV_PRICE[plan][interval]}=${priceId}`,
       );
     }
+    if (portalPrices.length) portalProducts.push({ product: productId, prices: portalPrices });
   }
+
+  console.info(`stripe:catalog intro coupon=${await ensureIntroCoupon(stripe, basicProductId)}`);
+  priceEnv.STRIPE_PORTAL_CONFIGURATION = await ensurePortalConfiguration(stripe, portalProducts);
+  console.info(`stripe:catalog STRIPE_PORTAL_CONFIGURATION=${priceEnv.STRIPE_PORTAL_CONFIGURATION}`);
 
   try {
     const coupon = await ensureEarlyBirdCoupon(stripe);

@@ -8,27 +8,33 @@ type Props = {
   cta: PlanCta;
   signedIn: boolean;
   interval?: BillingInterval;
+  /** Solid button for the plan we lead with; outlined for the others. */
+  featured?: boolean;
   labels: { free: string; trial: string; sales: string; subscribe: string };
 };
 
-const BUTTON_CLASS = "btn-primary w-full";
+const BASE_CLASS =
+  "flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition active:translate-y-px";
+const SOLID_CLASS = `${BASE_CLASS} bg-cyan text-white hover:bg-navy`;
+const OUTLINE_CLASS = `${BASE_CLASS} border border-cyan/40 text-cyan hover:border-cyan hover:bg-white`;
 
 /**
  * Public pricing CTA. Signed-out users go to signup (plan remembered in the
  * query); signed-in users go to Settings → Subscription where Stripe checkout
- * (with the 3-day trial on Basic/Pro) is initiated. No payment is ever faked here.
+ * is initiated. No payment is ever faked here.
  */
-export default function PlanCta({ plan, cta, signedIn, interval = "month", labels }: Props) {
+export default function PlanCta({ plan, cta, signedIn, interval = "month", featured = false, labels }: Props) {
+  const buttonClass = featured ? SOLID_CLASS : OUTLINE_CLASS;
   switch (cta) {
     case "sales":
       return (
-        <Link href="/contact" className={BUTTON_CLASS}>
+        <Link href="/contact" className={buttonClass}>
           {labels.sales}
         </Link>
       );
     case "free":
       return (
-        <Link href={signedIn ? "/dashboard" : "/signup"} className={BUTTON_CLASS}>
+        <Link href={signedIn ? "/dashboard" : "/signup"} className={buttonClass}>
           {labels.free}
         </Link>
       );
@@ -37,7 +43,7 @@ export default function PlanCta({ plan, cta, signedIn, interval = "month", label
       const query = `plan=${plan}${interval === "year" ? "&interval=year" : ""}`;
       const href = signedIn ? `/settings/subscription?${query}` : `/signup?${query}`;
       return (
-        <Link href={href} className={BUTTON_CLASS}>
+        <Link href={href} className={buttonClass}>
           {cta === "subscribe" ? labels.subscribe : labels.trial}
         </Link>
       );
