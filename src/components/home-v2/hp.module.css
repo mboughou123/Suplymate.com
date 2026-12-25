@@ -52,7 +52,7 @@
 .hp .rot.out{opacity:0;transform:translateY(-.35em)}
 .hp .rot.pre{opacity:0;transform:translateY(.35em);transition:none}
 .hp .hero .lead{margin:22px auto 0;font-size:19px;max-width:56ch}
-.hp .pform{display:flex;align-items:center;max-width:480px;margin:34px auto 0;border:1px solid #D4D4D4;border-radius:9999px;padding:5px 5px 5px 22px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:border-color .2s,box-shadow .2s}
+.hp .pform{display:flex;align-items:center;max-width:480px;margin:34px auto 0;border:1px solid #D4D4D4;border-radius:9999px;padding-block:5px;padding-inline:22px 5px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:border-color .2s,box-shadow .2s}
 .hp .pform:focus-within{border-color:var(--acc);box-shadow:0 0 0 4px var(--tint)}
 .hp .pform input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;color:var(--ink)}
 .hp .pform input::placeholder{color:var(--cap)}
@@ -321,7 +321,7 @@
 .hp .hero{padding-top:112px;padding-bottom:64px}
 .hp .hero h1{font-size:40px;letter-spacing:-1.4px;line-height:1.07}
 .hp .hero .lead{font-size:16.5px}
-.hp .pform{padding-left:16px}
+.hp .pform{padding-inline-start:16px}
 .hp .pform .pillbtn{padding:11px 18px}
 .hp .alt{flex-direction:column;max-width:480px;margin-left:auto;margin-right:auto}
 .hp .stagebox{margin-top:36px;padding:12px 12px 0;border-radius:16px 16px 0 0}
@@ -546,3 +546,12 @@
 /* Arabic letters are joined, so any letter spacing pulls words apart; none of these scripts have true italics. */
 .hp:lang(ar) *{letter-spacing:0!important}
 .hp .edit h2 i:is(:lang(ar),:lang(zh),:lang(ja),:lang(ko),:lang(hi)){font-family:inherit;font-style:normal;color:var(--acc)}
+
+/* Phones: shorter scroll story, and the small stats two by two. */
+@media (max-width:640px){
+.hp .nw{height:280vh}
+.hp .globe-sec .metrics .wrap{grid-template-columns:1fr 1fr;gap:12px}
+.hp .globe-sec .metrics .big,.hp .globe-sec .metrics .mw:nth-child(2){grid-column:1/-1}
+.hp .mw{padding:16px}
+.hp .globe-sec .metrics .mw+.mw{padding-left:16px}
+}

@@ -33,7 +33,7 @@ export default async function MaterialsPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="relative overflow-hidden bg-[#050B12] py-16 text-white">
+      <div className="relative overflow-hidden bg-[#050B12] py-8 text-white sm:py-16">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/3 top-[-40%] h-[50vh] w-[60vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
         </div>

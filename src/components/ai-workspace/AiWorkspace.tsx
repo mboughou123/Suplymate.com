@@ -279,9 +279,9 @@ export default function AiWorkspace() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto max-w-4xl pt-14 text-center sm:pt-20"
+              className="mx-auto max-w-4xl pt-5 text-center sm:pt-20"
             >
-              <div className="mx-auto mb-4 flex justify-center">
+              <div className="mx-auto mb-3 flex justify-center max-sm:[zoom:0.62] sm:mb-4">
                 <MateSphere size={168} />
               </div>
               <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs">
@@ -292,14 +292,14 @@ export default function AiWorkspace() {
                 </span>
               </p>
               <p className="eyebrow text-sky-300">{t("eyebrow")}</p>
-              <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mx-auto mt-2 max-w-3xl font-display sm:mt-4 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                 {t("titleStart")} <span className="whitespace-nowrap text-sky-400">{t("titleAccent")}</span>
               </h1>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+              <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/70 sm:mt-5 sm:text-lg">
                 {t("subtitle")}
               </p>
 
-              <div className="mx-auto mt-10 max-w-3xl text-start">
+              <div className="mx-auto mt-6 max-w-3xl text-start sm:mt-10">
                 <Composer
                   value={input}
                   onChange={setInput}
@@ -321,7 +321,7 @@ export default function AiWorkspace() {
                       type="button"
                       onClick={() => send(t(`examples.${ex}`), null, EXAMPLES[ex])}
                       disabled={busy}
-                      className="cursor-pointer rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-white/75 transition hover:border-sky-300/40 hover:bg-sky-400/10 hover:text-sky-100 disabled:opacity-50"
+                      className="cursor-pointer rounded-full border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-white/75 sm:py-1.5 transition hover:border-sky-300/40 hover:bg-sky-400/10 hover:text-sky-100 disabled:opacity-50"
                     >
                       {t(`examples.${ex}`)}
                     </button>

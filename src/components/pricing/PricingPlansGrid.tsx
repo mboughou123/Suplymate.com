@@ -38,7 +38,7 @@ export default function PricingPlansGrid({ signedIn }: { signedIn: boolean }) {
           const copy = planCopy(plans, plan.id);
           const card = (
             <article
-              className={`flex h-full flex-col rounded-2xl border bg-white p-6 shadow-card ${
+              className={`flex h-full flex-col rounded-2xl border bg-white p-5 shadow-card sm:p-6 ${
                 plan.highlighted ? "border-navy/40" : "border-slate-200"
               }`}
             >
@@ -50,14 +50,14 @@ export default function PricingPlansGrid({ signedIn }: { signedIn: boolean }) {
                   </span>
                 )}
               </div>
-              <p className="mt-1 min-h-10 text-sm text-ink-muted">{copy.audience}</p>
+              <p className="mt-1 md:min-h-10 text-sm text-ink-muted">{copy.audience}</p>
               <div className="mt-4">
                 <PlanPrice plan={plan} interval={interval} />
               </div>
-              <p className="mt-2 h-4 text-xs font-semibold text-cyan">
+              <p className="mt-2 text-xs md:h-4 font-semibold text-cyan">
                 {plan.trialDays > 0 ? t("trialLine", { days: TRIAL_DAYS }) : ""}
               </p>
-              <p className="mt-3 min-h-12 text-sm leading-relaxed text-ink-muted">{copy.description}</p>
+              <p className="mt-3 md:min-h-12 text-sm leading-relaxed text-ink-muted">{copy.description}</p>
               <ul className="mt-5 flex-1 space-y-2 border-t border-slate-100 pt-5">
                 {copy.features.map((f) => (
                   <li key={f.key} className="flex items-start gap-2 text-sm text-ink-muted">

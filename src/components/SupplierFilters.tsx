@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 
 export type SupplierFilterState = {
   search: string;
@@ -26,7 +26,7 @@ type Props = {
   resultLabel?: string;
   /** Hide country / rating / review / verified controls (e.g. for non-supplier listings). */
   hideSupplierFilters?: boolean;
-  /** Phone layout for embeds: one swipeable chip row, dropdowns behind a toggle. */
+  /** Phone layout: one swipeable chip row, dropdowns behind a toggle. */
   compact?: boolean;
 };
 
@@ -107,7 +107,7 @@ export default function SupplierFilters({
             type="button"
             onClick={() => onChange({ category: chip.value })}
             aria-pressed={state.category === chip.value}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`min-h-10 rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
               state.category === chip.value
                 ? "bg-navy text-white shadow-sm"
                 : "border border-slate-200 bg-white text-ink-muted hover:border-navy/30 hover:text-ink"
@@ -124,10 +124,11 @@ export default function SupplierFilters({
           type="button"
           onClick={() => setMoreOpen((o) => !o)}
           aria-expanded={moreOpen}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-ink-muted sm:hidden"
+          className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-ink-muted sm:hidden"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
           {t("moreFilters")}
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`} aria-hidden />
         </button>
       )}
       <div
@@ -195,7 +196,7 @@ export default function SupplierFilters({
       </div>
 
       {/* Footer row */}
-      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+      <div className="mt-3 flex items-center justify-between border-t sm:mt-4 border-slate-100 pt-3">
         <p className="flex items-center gap-1.5 text-xs text-ink-dim">
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
           {resultLabel ?? t("suppliersFound", { count: resultCount })}
