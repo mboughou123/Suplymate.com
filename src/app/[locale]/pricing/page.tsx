@@ -11,7 +11,10 @@ import {
   SITE_PLAN_PRICES_CENTS,
   TRIAL_DAYS,
   formatUsdCents,
+  introPriceCents,
+  planPriceCents,
 } from "@/lib/billing";
+import { introOfferForDisplay } from "@/lib/intro-offer";
 import PricingPlansGrid from "@/components/pricing/PricingPlansGrid";
 
 export async function generateMetadata({
@@ -31,12 +34,22 @@ export async function generateMetadata({
 const FREE = PLAN_LIMITS.free;
 const BASIC = PLAN_LIMITS.basic;
 
+const BASIC_MONTHLY = formatUsdCents(SITE_PLAN_PRICES_CENTS.basic);
+const INTRO = formatUsdCents(introPriceCents());
+
 type Cell = string | { key: string; count: number };
 
 const each = (key: string, count: number): Cell => ({ key, count });
 
 /** `plans.compare.rows.<row>`, then a `plans.compare.<cell>` per plan ("—" and digits are shown as is). */
 const COMPARE_ROWS: { row: string; free: Cell; basic: Cell; premium: Cell; enterprise: Cell }[] = [
+  {
+    row: "price",
+    free: "$0",
+    basic: BASIC_MONTHLY,
+    premium: formatUsdCents(SITE_PLAN_PRICES_CENTS.premium),
+    enterprise: formatUsdCents(SITE_PLAN_PRICES_CENTS.enterprise),
+  },
   { row: "browsing", free: each("perCategory", FREE.suppliersPerCategory), basic: "unlimited", premium: "unlimited", enterprise: "unlimited" },
   { row: "contacts", free: "locked", basic: "unlocked", premium: "unlocked", enterprise: "unlocked" },
   { row: "questions", free: each("perMonth", FREE.aiQuestionsPerMonth), basic: each("perMonth", BASIC.aiQuestionsPerMonth), premium: "unlimited", enterprise: "unlimitedKnowledge" },
@@ -60,6 +73,13 @@ export default async function PricingPage() {
       : compare(c.key as never, { count: c.count } as never);
   const session = await auth();
   const signedIn = Boolean(session?.user?.id);
+  const introEligible = await introOfferForDisplay(session?.user?.id);
+  const faqValues = {
+    days: TRIAL_DAYS,
+    intro: INTRO,
+    price: BASIC_MONTHLY,
+    yearly: formatUsdCents(planPriceCents("basic", "year")),
+  };
 
   return (
     <div className="bg-white">
@@ -73,7 +93,7 @@ export default async function PricingPage() {
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
             {t("pageTitle")}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-white/65 sm:text-lg">{t("pageSubtitle")}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-base text-white/65 sm:text-lg">{t("pageSubtitle", { intro: INTRO })}</p>
           <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-cyan-glow/40 bg-cyan/15 px-4 py-1.5 text-sm font-semibold text-cyan-glow">
             <Sparkles className="h-4 w-4" aria-hidden />
             {t("trialBadge")}
@@ -83,7 +103,7 @@ export default async function PricingPage() {
 
       {/* Plans — z-10 keeps the cards above the hero they overlap. */}
       <section className="container-page relative z-10 -mt-16 pb-16">
-        <PricingPlansGrid signedIn={signedIn} />
+        <PricingPlansGrid signedIn={signedIn} introEligible={introEligible} />
         <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-ink-dim">
           {t("billingNoteV2", {
             days: TRIAL_DAYS,
@@ -113,7 +133,11 @@ export default async function PricingPage() {
                 <tr key={row.row}>
                   <td className="sticky start-0 z-10 border-e border-slate-200 bg-white px-3 py-3 font-medium text-ink sm:static sm:border-e-0 sm:px-4">{compare(`rows.${row.row}` as never)}</td>
                   <td className="px-4 py-3 text-ink-muted">{cell(row.free)}</td>
-                  <td className="px-4 py-3 text-ink-muted">{cell(row.basic)}</td>
+                  <td className="px-4 py-3 text-ink-muted">
+                    {row.row === "price" && introEligible
+                      ? `${INTRO} ${t("introFirstMonth")}, ${t("introThen", { price: BASIC_MONTHLY })}`
+                      : cell(row.basic)}
+                  </td>
                   <td className="px-4 py-3 font-medium text-ink">{cell(row.premium)}</td>
                   <td className="px-4 py-3 text-ink-muted">{cell(row.enterprise)}</td>
                 </tr>
@@ -127,10 +151,10 @@ export default async function PricingPage() {
       <section className="container-page pb-24">
         <h2 className="text-heading-lg text-ink">{t("faqTitle")}</h2>
         <dl className="mt-6 grid gap-4 md:grid-cols-2">
-          {(["faq1", "faq2", "faq3", "faq4"] as const).map((k) => (
+          {(["faq5", "faq1", "faq2", "faq3", "faq4"] as const).map((k) => (
             <div key={k} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
-              <dt className="text-sm font-semibold text-ink">{t(`${k}q`)}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-ink-muted">{t(`${k}a`)}</dd>
+              <dt className="text-sm font-semibold text-ink">{t(`${k}q`, faqValues)}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-ink-muted">{t(`${k}a`, faqValues)}</dd>
             </div>
           ))}
         </dl>

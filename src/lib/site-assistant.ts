@@ -7,7 +7,7 @@
  * answer from that knowledge; without one it returns the closest FAQ answer.
  */
 import en from "../../messages/en.json";
-import { PLANS, PLAN_LIMITS, formatUsdCents } from "@/lib/billing";
+import { PLANS, PLAN_LIMITS, formatUsdCents, introPriceCents, trialDaysFor } from "@/lib/billing";
 
 export const SITE_ASSISTANT_MAX_MESSAGE = 500;
 export const SITE_ASSISTANT_MAX_HISTORY = 6;
@@ -24,11 +24,15 @@ export function siteFaqs(): SiteFaq[] {
   const pricing = en.pricing as Record<string, string>;
   const billing = [1, 2, 3, 4].map((n) => ({ q: pricing[`faq${n}q`], a: pricing[`faq${n}a`], link: "/pricing" }));
 
-  const plans = PLANS.map((p) =>
-    p.monthlyPrice === 0
-      ? `${p.name} (free)`
-      : `${p.name} (${formatUsdCents(Math.round((p.monthlyPrice ?? 0) * 100))}/month${p.trialDays ? `, ${p.trialDays}-day free trial` : ""})`,
-  ).join(", ");
+  const plans = PLANS.map((p) => {
+    if (p.monthlyPrice === 0) return `${p.name} (free)`;
+    const price = `${formatUsdCents(Math.round((p.monthlyPrice ?? 0) * 100))}/month`;
+    if (p.id === "basic") {
+      return `${p.name} (${formatUsdCents(introPriceCents())} for the first month for new customers, then ${price}; renews automatically, cancel any time)`;
+    }
+    const trialDays = trialDaysFor(p.id, "month");
+    return `${p.name} (${price}${trialDays ? `, ${trialDays}-day free trial` : ""})`;
+  }).join(", ");
   const planFaq: SiteFaq = {
     q: "What plans are there and what do they cost?",
     a: `Plans: ${plans}. The Free plan includes ${PLAN_LIMITS.free.suppliersPerCategory} suppliers per category, ${PLAN_LIMITS.free.priceHistoryMonths} months of price charts and ${PLAN_LIMITS.free.aiQuestionsPerMonth} questions to Mate a month. Prices are in USD.`,
