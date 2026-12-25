@@ -4,9 +4,7 @@ import type { Session } from "next-auth";
 
 /**
  * Admin access is controlled by the ADMIN_EMAILS env var (comma-separated).
- * If no allowlist is configured, any authenticated user is treated as an admin
- * (MVP convenience so the review queue is reachable out of the box). Set
- * ADMIN_EMAILS in production to lock it down.
+ * If it is empty or missing, nobody is an admin.
  */
 export function adminEmails(): string[] {
   return (process.env.ADMIN_EMAILS ?? "")
@@ -16,10 +14,8 @@ export function adminEmails(): string[] {
 }
 
 export function isAdminEmail(email?: string | null): boolean {
-  const list = adminEmails();
-  if (list.length === 0) return true; // no allowlist => any signed-in user
   if (!email) return false;
-  return list.includes(email.toLowerCase());
+  return adminEmails().includes(email.trim().toLowerCase());
 }
 
 export type AdminCheck = {
@@ -37,13 +33,13 @@ export async function checkAdmin(): Promise<AdminCheck> {
 }
 
 /**
- * Like checkAdmin, but for personal data (job applications, CVs): requires an
- * explicit ADMIN_EMAILS allowlist instead of letting any signed-in user in.
+ * Like checkAdmin, but also says whether ADMIN_EMAILS is configured, so pages
+ * holding personal data (job applications, CVs) can explain how to set it.
  */
 export async function checkStrictAdmin(): Promise<AdminCheck & { allowlistConfigured: boolean }> {
   const check = await checkAdmin();
   const allowlistConfigured = adminEmails().length > 0;
-  return { ...check, ok: check.ok && allowlistConfigured, allowlistConfigured };
+  return { ...check, allowlistConfigured };
 }
 
 /**
