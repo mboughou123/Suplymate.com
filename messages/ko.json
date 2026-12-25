@@ -2492,6 +2492,7 @@
       "shipsTo": "배송 가능 지역: {place}",
       "sameRegion": "같은 지역({region})",
       "notLocated": "소재지나 배송 가능 지역에 {place} 없음",
+      "stateNotListed": "{state}: 주 또는 성 정보가 없습니다. 공급업체에 문의하세요",
       "noLeadTime": "리드타임 비공개 — 견적 요청 시 문의하세요",
       "noPricing": "공개 가격 없음 — 견적을 요청하세요",
       "notMentioned": "이 등재 정보에 {materials} 언급 없음 — 먼저 문의하세요",

@@ -2505,6 +2505,7 @@
       "shipsTo": "Sevkiyat yaptığı yer: {place}",
       "sameRegion": "Aynı bölge ({region})",
       "notLocated": "Kayıtta bu yerde bulunduğu veya buraya sevkiyat yaptığı belirtilmiyor: {place}",
+      "stateNotListed": "{state}: kayıtta eyalet belirtilmiyor, tedarikçiye sorun",
       "noLeadTime": "Teslim süresi yayımlanmamış; teklif talebinde sorun",
       "noPricing": "Herkese açık fiyat yok; teklif isteyin",
       "notMentioned": "Bu kayıtta {materials} geçmiyor; önce sorun",

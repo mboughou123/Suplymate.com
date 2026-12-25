@@ -2513,6 +2513,7 @@
       "shipsTo": "Envia para {place}",
       "sameRegion": "Mesma região ({region})",
       "notLocated": "Não consta que esteja localizado neste destino nem que envie para lá: {place}",
+      "stateNotListed": "{state}: estado ou província não indicado na ficha; pergunte ao fornecedor",
       "noLeadTime": "Prazo de entrega não publicado — pergunte num pedido de cotação",
       "noPricing": "Sem preços públicos — peça uma cotação",
       "notMentioned": "{materials}: não mencionado nesta ficha — pergunte primeiro",

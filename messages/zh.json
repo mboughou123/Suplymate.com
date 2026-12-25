@@ -2495,6 +2495,7 @@
       "shipsTo": "可发货至 {place}",
       "sameRegion": "同一地区（{region}）",
       "notLocated": "不在 {place}，收录信息也未注明可发货至该地",
+      "stateNotListed": "{state}：收录信息未注明所在州或省，请向供应商确认",
       "noLeadTime": "未公布交期，请在询价时确认",
       "noPricing": "无公开价格，请询价",
       "notMentioned": "此收录信息未提及{materials}，请先询问",

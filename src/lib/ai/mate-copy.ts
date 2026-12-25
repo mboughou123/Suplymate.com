@@ -61,6 +61,7 @@ export const KNOWN_TEXT: Record<string, string> = {
   shipsTo: "Ships to {place}",
   sameRegion: "Same region ({region})",
   notLocated: "Not located in or listed as shipping to {place}",
+  stateNotListed: "State not listed: ask whether they are in {state}",
   noLeadTime: "Lead time not published — ask in an RFQ",
   noPricing: "No public pricing — request a quote",
   notMentioned: "{materials} not mentioned on this listing — ask first",

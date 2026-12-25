@@ -8,6 +8,7 @@
 
 import { chatCompletion, chatStream, isOpenAiConfigured, type ChatMessage } from "@/lib/openai";
 import { parseRequirement } from "@/lib/ai/requirement-parser";
+import { LOCATION_RULE, locationForModel } from "@/lib/ai/supplier-location";
 import { matchSuppliers } from "@/lib/ai/supplier-matching";
 import { getSuppliersFromDb, getProductsFromDb } from "@/lib/data-service";
 import {
@@ -27,6 +28,7 @@ You help buyers with: finding and comparing suppliers, pricing and cost ranges, 
 
 STRICT RULES:
 - Only describe a supplier as "verified" if the provided Suplymate data explicitly marks it verified. Otherwise say it is "listed" or "not yet verified".
+- ${LOCATION_RULE}
 - Clearly distinguish facts that come from the provided Suplymate data versus your own general guidance. Prefix general advice with phrasing like "Generally," or "As a rule of thumb,".
 - Never invent specific prices, certifications, delivery times, ratings, MOQs, or supplier details. If you don't have the data, say so and explain how the buyer can find it (e.g. send an RFQ, check the supplier profile).
 - Do not give guaranteed legal, financial, compliance, or safety conclusions. Recommend the buyer independently verify important decisions and consult the relevant professionals.
@@ -64,7 +66,7 @@ export async function buildSupplierContext(message: string): Promise<string> {
         `- ${s.name}`,
         s.category ? `category: ${s.category}` : null,
         s.products?.length ? `products: ${s.products.slice(0, 4).join(", ")}` : null,
-        s.country || s.location ? `location: ${s.country ?? s.location}` : null,
+        s.country || s.location ? `location: ${locationForModel(s)}` : null,
         `status: ${verified}`,
         `Suplymate score ${suplymateProfileScore(s)}/100 (listing completeness, not delivery performance)`,
         googleRating != null
