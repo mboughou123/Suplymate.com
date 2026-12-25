@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { BillingInterval, PlanCta } from "@/lib/billing";
 
@@ -68,8 +67,6 @@ export function UpgradeButton({
   current,
   configured,
   autoStart = false,
-  intro = false,
-  onIntroUnavailable,
   interval = "month",
   coupon = null,
   labels,
@@ -79,16 +76,12 @@ export function UpgradeButton({
   current: boolean;
   configured: boolean;
   interval?: BillingInterval;
-  /** The first-month price is on screen; the server refuses rather than charge more. */
-  intro?: boolean;
-  onIntroUnavailable?: () => void;
-  /** Coupon / promotion code applied at Checkout instead of any automatic offer. */
+  /** Coupon / promotion code applied at Checkout instead of the early-bird offer. */
   coupon?: string | null;
   /** Start checkout on mount (plan picked on /pricing before signing up). */
   autoStart?: boolean;
   labels: Labels;
 }) {
-  const locale = useLocale();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const go = async () => {
@@ -98,11 +91,10 @@ export function UpgradeButton({
       const res = await fetch("/api/billing/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan, interval, locale, intro, ...(coupon ? { coupon } : {}) }),
+        body: JSON.stringify({ plan, interval, ...(coupon ? { coupon } : {}) }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.url) window.location.href = data.url;
-      else if (data.code === "intro_unavailable" && onIntroUnavailable) onIntroUnavailable();
       else setError(data.error || "Unable to start checkout.");
     } catch {
       setError("Network error. Please try again.");

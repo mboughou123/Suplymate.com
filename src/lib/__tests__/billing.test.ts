@@ -14,57 +14,50 @@ import {
   normalizePlanId,
   planForStripePriceId,
   stripePriceIdFor,
-  introPriceCents,
-  isEarlyBirdPlan,
-  isIntroOfferPlan,
-  trialDaysFor,
 } from "@/lib/billing";
 
 describe("site plan catalogue", () => {
-  it("prices Basic at $29, with the 3-day trial on annual billing only", () => {
+  it("prices Basic at $49.95 with a 3-day trial", () => {
     const basic = getPlanById("basic");
-    expect(basic.monthlyPrice).toBe(29);
-    expect(basic.priceLabel).toBe("$29");
-    expect(trialDaysFor("basic", "month")).toBe(0);
-    expect(trialDaysFor("basic", "year")).toBe(TRIAL_DAYS);
-    expect(trialDaysFor("premium", "month")).toBe(TRIAL_DAYS);
-    expect(trialDaysFor("enterprise", "month")).toBe(0);
+    expect(basic.monthlyPrice).toBe(49.95);
+    expect(basic.priceLabel).toBe("$49.95");
+    expect(basic.trialDays).toBe(TRIAL_DAYS);
     expect(TRIAL_DAYS).toBe(3);
     expect(basic.cta).toBe("trial");
   });
 
-  it("prices Pro (premium id) at $34.95", () => {
+  it("prices Pro (premium id) at $74.95", () => {
     const premium = getPlanById("premium");
-    expect(premium.monthlyPrice).toBe(34.95);
-    expect(premium.priceLabel).toBe("$34.95");
+    expect(premium.monthlyPrice).toBe(74.95);
+    expect(premium.priceLabel).toBe("$74.95");
     expect(premium.trialDays).toBe(3);
     expect(premium.highlighted).toBe(true);
     expect(premium.name).toBe("Pro");
   });
 
-  it("prices Enterprise at $94.95 as self-serve", () => {
+  it("prices Enterprise at $199.95 as self-serve", () => {
     const enterprise = getPlanById("enterprise");
-    expect(enterprise.monthlyPrice).toBe(94.95);
-    expect(enterprise.priceLabel).toBe("$94.95");
+    expect(enterprise.monthlyPrice).toBe(199.95);
+    expect(enterprise.priceLabel).toBe("$199.95");
     expect(enterprise.trialDays).toBe(0);
     expect(enterprise.cta).toBe("subscribe");
   });
 
   it("uses matching Stripe unit amounts in cents", () => {
     expect(SITE_PLAN_PRICES_CENTS).toEqual({
-      basic: 2900,
-      premium: 3495,
-      enterprise: 9495,
+      basic: 4995,
+      premium: 7495,
+      enterprise: 19995,
     });
   });
 
   it("prices annual plans at twelve months less 10%", () => {
     expect(ANNUAL_DISCOUNT_PERCENT).toBe(10);
-    expect(annualPriceCents("basic")).toBe(31320);
-    expect(annualPriceCents("premium")).toBe(37746);
-    expect(annualPriceCents("enterprise")).toBe(102546);
-    expect(planPriceCents("basic", "month")).toBe(2900);
-    expect(planPriceCents("basic", "year")).toBe(31320);
+    expect(annualPriceCents("basic")).toBe(53946);
+    expect(annualPriceCents("premium")).toBe(80946);
+    expect(annualPriceCents("enterprise")).toBe(215946);
+    expect(planPriceCents("basic", "month")).toBe(4995);
+    expect(planPriceCents("basic", "year")).toBe(53946);
   });
 
   it("formats cents as dollars", () => {
@@ -83,20 +76,6 @@ describe("site plan catalogue", () => {
   it("keeps one catalogue entry per plan id", () => {
     const ids = PLANS.map((p) => p.id);
     expect(ids).toEqual(["free", "basic", "premium", "enterprise"]);
-  });
-});
-
-describe("offers", () => {
-  it("charges $9 on Basic monthly only, and never together with the early bird", () => {
-    expect(introPriceCents()).toBe(900);
-    for (const plan of ["free", "basic", "premium", "enterprise"] as const) {
-      for (const interval of ["month", "year"] as const) {
-        expect(isIntroOfferPlan(plan, interval)).toBe(plan === "basic" && interval === "month");
-        expect(isIntroOfferPlan(plan, interval) && isEarlyBirdPlan(plan, interval)).toBe(false);
-      }
-    }
-    expect(isEarlyBirdPlan("premium", "month")).toBe(true);
-    expect(isEarlyBirdPlan("basic", "month")).toBe(false);
   });
 });
 
@@ -143,15 +122,6 @@ describe("Stripe price env mapping", () => {
     expect(planForStripePriceId("price_basic")).toBe("basic");
     expect(planForStripePriceId("price_ent")).toBe("enterprise");
     expect(planForStripePriceId("price_unknown")).toBe("free");
-  });
-
-  it("recognises replaced prices as well as the current one", () => {
-    process.env.STRIPE_PRICE_BASIC = "price_29";
-    process.env.STRIPE_PRICE_BASIC_LEGACY = "price_4995, price_4500";
-    for (const id of ["price_29", "price_4995", "price_4500"]) {
-      expect(stripePriceMatch(id)).toEqual({ plan: "basic", interval: "month" });
-    }
-    expect(stripePriceIdFor("basic")).toBe("price_29");
   });
 
   it("maps annual price ids to their plan and interval", () => {

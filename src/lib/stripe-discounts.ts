@@ -1,12 +1,5 @@
 import type Stripe from "stripe";
-import {
-  INTRO_OFFER,
-  earlyBirdCouponId,
-  introCouponId,
-  isEarlyBirdPlan,
-  type BillingInterval,
-  type PlanId,
-} from "@/lib/billing";
+import { earlyBirdCouponId, type BillingInterval } from "@/lib/billing";
 import type { CheckoutDiscount } from "@/lib/stripe-checkout";
 
 const CODE_PATTERN = /^[A-Za-z0-9-]{3,40}$/;
@@ -28,7 +21,7 @@ export function couponWaivesPayment(coupon: Stripe.Coupon | null): boolean {
 }
 
 export type PromotionLookup =
-  | { ok: true; discount: CheckoutDiscount; couponId: string | null; percentOff: number | null; amountOff: number | null }
+  | { ok: true; discount: CheckoutDiscount; percentOff: number | null; amountOff: number | null }
   | { ok: false; error: string };
 
 /** Resolve a customer-typed code to an active Stripe promotion code. */
@@ -47,40 +40,21 @@ export async function lookupPromotionCode(stripe: Stripe, code: string): Promise
   return {
     ok: true,
     discount: { kind: "promotion_code", id: promo.id, waivesPayment: couponWaivesPayment(coupon) },
-    couponId: coupon?.id ?? null,
     percentOff: coupon?.percent_off ?? null,
     amountOff: coupon?.amount_off ?? null,
   };
 }
 
-/** The early-bird coupon, while it still has redemptions left (Pro and Enterprise monthly only). */
+/** The early-bird coupon, while it still has redemptions left (monthly plans only). */
 export async function earlyBirdDiscount(
   stripe: Stripe,
-  plan: PlanId,
   interval: BillingInterval,
 ): Promise<CheckoutDiscount | null> {
-  if (!isEarlyBirdPlan(plan, interval)) return null;
+  if (interval !== "month") return null;
   try {
     const coupon = await stripe.coupons.retrieve(earlyBirdCouponId());
     return coupon.valid ? { kind: "coupon", id: coupon.id, waivesPayment: false } : null;
   } catch {
     return null;
   }
-}
-
-/**
- * The first-month coupon, only if Stripe holds exactly what the site advertises:
- * $20 off, once, limited to a product. Throws otherwise, so a misconfigured
- * coupon stops checkout instead of charging a price the customer never saw.
- */
-export async function introDiscount(stripe: Stripe): Promise<CheckoutDiscount> {
-  const coupon = await stripe.coupons.retrieve(introCouponId(), { expand: ["applies_to"] });
-  const matches =
-    coupon.valid &&
-    coupon.amount_off === INTRO_OFFER.amountOffCents &&
-    coupon.currency === "usd" &&
-    coupon.duration === "once" &&
-    (coupon.applies_to?.products.length ?? 0) > 0;
-  if (!matches) throw new Error(`Intro coupon ${coupon.id} does not match the advertised offer`);
-  return { kind: "coupon", id: coupon.id, waivesPayment: false };
 }

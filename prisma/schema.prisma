@@ -49,8 +49,6 @@ model User {
   stripeSubscriptionId String?
   stripePriceId        String?
   currentPeriodEnd     DateTime?
-  // First real subscription payment; ends eligibility for the first-month offer.
-  firstPaidAt          DateTime?
   updatedAt  DateTime @default(now()) @updatedAt
 
   priceAlerts     PriceAlert[]

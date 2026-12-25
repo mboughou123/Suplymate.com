@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl";
 import { Lock } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { upgradeHref } from "@/lib/plan-gating";
-import { formatUsdCents, introPriceCents } from "@/lib/billing";
 
 type Props = {
   kind: "suppliers" | "products";
@@ -48,7 +47,7 @@ export default function LockedResultsPanel({ kind, lockedCount, limit, signedIn 
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             <Link href={upgradeHref(signedIn)} className="btn-primary text-sm">
-              {signedIn ? t("upgradeCta") : t("trialCta", { intro: formatUsdCents(introPriceCents()) })}
+              {signedIn ? t("upgradeCta") : t("trialCta")}
             </Link>
             <Link href="/pricing" className="btn-secondary text-sm">
               {t("comparePlans")}

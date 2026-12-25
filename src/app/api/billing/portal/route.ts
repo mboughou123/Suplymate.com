@@ -29,9 +29,6 @@ export async function POST() {
 
   const portal = await stripe.billingPortal.sessions.create({
     customer: user.stripeCustomerId,
-    ...(process.env.STRIPE_PORTAL_CONFIGURATION
-      ? { configuration: process.env.STRIPE_PORTAL_CONFIGURATION }
-      : {}),
     return_url: `${siteUrl()}/settings/subscription`,
   });
 

@@ -3,16 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Loader2, Sparkles, Ticket, X } from "lucide-react";
-import {
-  PLANS,
-  formatUsdCents,
-  introPriceCents,
-  isIntroOfferPlan,
-  planPriceCents,
-  trialDaysFor,
-  type BillingInterval,
-  type PlanId,
-} from "@/lib/billing";
+import { PLANS, type BillingInterval, type PlanId } from "@/lib/billing";
 import { planCopy } from "@/lib/plan-copy";
 import { UpgradeButton } from "@/components/settings/BillingActions";
 import BillingIntervalToggle from "@/components/pricing/BillingIntervalToggle";
@@ -24,10 +15,6 @@ type Props = {
   requestedPlan: PlanId | null;
   initialInterval: BillingInterval;
   autoStart: boolean;
-  /** Server's answer to whether this customer may pay the first-month price. */
-  introEligible: boolean;
-  /** Has a running subscription, so picking a plan changes it. */
-  subscribed: boolean;
 };
 
 type AppliedCoupon = { code: string; percentOff: number | null; amountOff: number | null; free: boolean };
@@ -38,19 +25,8 @@ export default function SubscriptionPlansPicker({
   requestedPlan,
   initialInterval,
   autoStart,
-  introEligible: initialIntroEligible,
-  subscribed,
 }: Props) {
   const t = useTranslations("settings");
-  const tp = useTranslations("pricing");
-  const [introEligible, setIntroEligible] = useState(initialIntroEligible);
-  // Wanted Basic monthly but doesn't qualify: show the $29 price before paying.
-  const wantsIntroPlan = requestedPlan !== null && isIntroOfferPlan(requestedPlan, initialInterval);
-  const [introRefused, setIntroRefused] = useState(
-    wantsIntroPlan && !initialIntroEligible && !subscribed,
-  );
-  const intro = formatUsdCents(introPriceCents());
-  const basicPrice = formatUsdCents(planPriceCents("basic", "month"));
   const plans = useTranslations("plans");
   const [interval, setBillingInterval] = useState<BillingInterval>(initialInterval);
   const [code, setCode] = useState("");
@@ -160,21 +136,10 @@ export default function SubscriptionPlansPicker({
         {!coupon && !couponError && <p className="mt-2 text-xs text-ink-dim">{t("couponHint")}</p>}
       </div>
 
-      {introRefused && (
-        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
-          {t("introUnavailable", { price: basicPrice })}
-        </p>
-      )}
-
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((plan) => {
           const copy = planCopy(plans, plan.id);
           const current = plan.id === currentPlan;
-          const basicMonthly = isIntroOfferPlan(plan.id, interval);
-          // A typed coupon replaces the offer; the two never combine.
-          const offer = basicMonthly && introEligible && !coupon;
-          const trial = !subscribed && trialDaysFor(plan.id, interval) > 0;
-          const showTerms = basicMonthly && !current && !subscribed && !coupon;
           return (
             <div
               key={plan.id}
@@ -191,13 +156,7 @@ export default function SubscriptionPlansPicker({
                 )}
               </div>
               <div className="mt-2">
-                <PlanPrice
-                  plan={plan}
-                  interval={interval}
-                  size="md"
-                  introEligible={offer}
-                  showEarlyBird={!subscribed && !coupon}
-                />
+                <PlanPrice plan={plan} interval={interval} size="md" />
               </div>
               <p className="mt-2 text-xs text-ink-muted">{copy.audience}</p>
               <ul className="mt-4 flex-1 space-y-1.5">
@@ -215,26 +174,14 @@ export default function SubscriptionPlansPicker({
                 configured={configured}
                 interval={interval}
                 coupon={coupon?.code ?? null}
-                autoStart={autoStart && plan.id === requestedPlan && !(wantsIntroPlan && introRefused)}
-                intro={offer}
-                onIntroUnavailable={() => {
-                  setIntroEligible(false);
-                  setIntroRefused(true);
-                }}
+                autoStart={autoStart && plan.id === requestedPlan}
                 labels={{
                   current: t("yourPlan"),
-                  trial: offer ? tp("introCta", { intro }) : trial ? t("startTrial") : subscribed ? t("upgrade") : tp("ctaSubscribe"),
+                  trial: t("startTrial"),
                   upgrade: t("upgrade"),
                   sales: t("talkToSales"),
                 }}
               />
-              {showTerms && (
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                  {offer
-                    ? tp("introTerms", { intro, price: basicPrice })
-                    : tp("regularTerms", { price: basicPrice })}
-                </p>
-              )}
             </div>
           );
         })}

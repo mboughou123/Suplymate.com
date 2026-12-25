@@ -6,9 +6,7 @@ import { recordAudit } from "@/lib/audit";
 import {
   checkoutSubscriptionId,
   invoiceSubscriptionId,
-  isPaidSubscriptionInvoice,
   isHandledBillingEvent,
-  shouldApplyEntitlement,
   subscriptionEntitlement,
   type HandledBillingEvent,
 } from "@/lib/stripe-webhooks";
@@ -17,15 +15,12 @@ export const dynamic = "force-dynamic";
 // Stripe needs the raw, unparsed body to verify the signature.
 export const runtime = "nodejs";
 
-// Always re-read the subscription: Stripe does not guarantee event order, so the
-// copy inside an event can be older than what we already stored.
-async function applySubscription(subscriptionId: string, stripe: Stripe) {
-  const sub = await stripe.subscriptions.retrieve(subscriptionId, { expand: ["latest_invoice"] });
+async function applySubscription(sub: Stripe.Subscription) {
   const entitlement = subscriptionEntitlement(sub);
   const user = await prisma.user.findFirst({
     where: { stripeCustomerId: entitlement.customerId },
   });
-  if (!user || !shouldApplyEntitlement(user, entitlement)) return;
+  if (!user) return;
 
   await prisma.user.update({
     where: { id: user.id },
@@ -49,14 +44,8 @@ async function applySubscription(subscriptionId: string, stripe: Stripe) {
 async function applyInvoice(invoice: Stripe.Invoice, stripe: Stripe) {
   const subId = invoiceSubscriptionId(invoice);
   if (!subId) return;
-  const customerId = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
-  if (customerId && isPaidSubscriptionInvoice(invoice)) {
-    await prisma.user.updateMany({
-      where: { stripeCustomerId: customerId, firstPaidAt: null },
-      data: { firstPaidAt: new Date(invoice.created * 1000) },
-    });
-  }
-  await applySubscription(subId, stripe);
+  const sub = await stripe.subscriptions.retrieve(subId);
+  await applySubscription(sub);
 }
 
 async function handleEvent(event: Stripe.Event, stripe: Stripe): Promise<void> {
@@ -67,13 +56,16 @@ async function handleEvent(event: Stripe.Event, stripe: Stripe): Promise<void> {
     case "checkout.session.async_payment_succeeded": {
       const sessionObj = event.data.object as Stripe.Checkout.Session;
       const subId = checkoutSubscriptionId(sessionObj);
-      if (subId) await applySubscription(subId, stripe);
+      if (subId) {
+        const sub = await stripe.subscriptions.retrieve(subId);
+        await applySubscription(sub);
+      }
       break;
     }
     case "customer.subscription.created":
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
-      await applySubscription((event.data.object as Stripe.Subscription).id, stripe);
+      await applySubscription(event.data.object as Stripe.Subscription);
       break;
     }
     case "invoice.paid":

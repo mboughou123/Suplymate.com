@@ -12,10 +12,6 @@ export type CheckoutPlanInput = {
   cancelUrl: string;
   interval?: BillingInterval;
   discount?: CheckoutDiscount | null;
-  /** Let the payer type a code on Stripe's page when no discount is applied. */
-  allowPromotionCodes?: boolean;
-  /** Terms shown next to the pay button. */
-  terms?: string | null;
 };
 
 /**
@@ -69,12 +65,7 @@ export function buildSubscriptionCheckoutParams(
     mode: "subscription",
     customer: input.customerId,
     line_items: [{ price: input.priceId, quantity: 1 }],
-    ...(input.discount
-      ? discountParams(input.discount)
-      : input.allowPromotionCodes === false
-        ? {}
-        : { allow_promotion_codes: true }),
-    ...(input.terms ? { custom_text: { submit: { message: input.terms } } } : {}),
+    ...(input.discount ? discountParams(input.discount) : { allow_promotion_codes: true }),
     tax_id_collection: { enabled: true },
     customer_update: { address: "auto", name: "auto" },
     integration_identifier: checkoutIntegrationIdentifier(options?.integrationSuffix),

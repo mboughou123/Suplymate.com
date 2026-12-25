@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Globe, Lock, Mail, MessageCircle, Phone } from "lucide-react";
-import { formatUsdCents, introPriceCents } from "@/lib/billing";
 import { useSupplierContact } from "@/lib/supplier-contact-client";
 import { telHref } from "@/lib/scraper/contactExtractor";
 import type { ContactSource, SupplierContact } from "@/lib/supplier-contact";
@@ -67,13 +66,13 @@ export default function SupplierContactDetails({
           {contact.hasEmail && <LockedRow icon={Mail} label={t("email")} hidden={t("hiddenValue")} />}
           {contact.hasWebsite && <LockedRow icon={Globe} label={t("website")} hidden={t("hiddenValue")} />}
         </ul>
-        <p className="mt-3 text-xs text-ink-muted">{t("lockedBody", { intro: formatUsdCents(introPriceCents()) })}</p>
+        <p className="mt-3 text-xs text-ink-muted">{t("lockedBody")}</p>
         <Link
           href={contact.reason === "guest" ? "/signup?plan=basic" : "/settings/subscription?plan=basic"}
           className="btn-primary mt-2 w-full justify-center text-xs"
         >
           <Lock className="h-3.5 w-3.5" aria-hidden />
-          {contact.reason === "guest" ? t("startTrial", { intro: formatUsdCents(introPriceCents()) }) : t("upgrade")}
+          {contact.reason === "guest" ? t("startTrial") : t("upgrade")}
         </Link>
         {contact.reason === "guest" && (
           <Link
