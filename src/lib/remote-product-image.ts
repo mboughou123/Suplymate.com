@@ -7,6 +7,10 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 const ROUTE = "/api/product-image";
 
+/** Cards ask for one small size only, so a link cannot request endless variants. */
+export const CARD_WIDTH = 720;
+export const CARD_WIDTH_QUERY = `w=${CARD_WIDTH}`;
+
 function secret(): string | null {
   return (
     process.env.IMAGE_PROXY_SECRET || process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || null

@@ -49,9 +49,9 @@ export default function PublicProductCard({ data: d, priority = false }: Props) 
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <Link href={`/products/${d.id}`}>
-          <h3 className="line-clamp-2 text-base font-semibold text-ink transition-colors group-hover:text-cyan">
+          <h2 className="line-clamp-2 text-base font-semibold text-ink transition-colors group-hover:text-cyan">
             {d.name}
-          </h3>
+          </h2>
         </Link>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">

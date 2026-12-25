@@ -43,9 +43,9 @@ export default function AuthFormLayout({
             <MateSphere size={56} />
           </div>
           <p className="eyebrow text-sky-300">{t("sideEyebrow")}</p>
-          <h2 className="mt-3 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white xl:text-5xl">
+          <p className="mt-3 font-display text-4xl font-bold leading-[1.05] tracking-tight text-white xl:text-5xl">
             {t("sideTitle")}
-          </h2>
+          </p>
           <p className="mt-5 max-w-md text-base leading-relaxed text-white/65">{t("sideBody")}</p>
           <ul className="mt-8 space-y-3">
             {[t("sidePoint1"), t("sidePoint2"), t("sidePoint3"), t("sidePoint4"), t("sidePoint5")].map((point) => (

@@ -18,7 +18,7 @@ export async function generateMetadata({
   const meta = await getTranslations({ locale, namespace: "metadata" });
   return {
     title: meta("titleTemplate", { title: t("pageEyebrow") }),
-    description: t("pageSubtitle"),
+    description: meta("materialsDescription"),
     alternates: buildPageAlternates(locale as Locale, "/materials"),
   };
 }

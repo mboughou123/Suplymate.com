@@ -1,7 +1,10 @@
 // @vitest-environment node
+import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isNavigationTitle } from "@/lib/catalog-junk";
 import {
+  CARD_WIDTH,
+  CARD_WIDTH_QUERY,
   fullSizeCandidates,
   proxiedProductImageUrl,
   verifyProxiedImage,
@@ -74,6 +77,21 @@ describe("signed product image proxy", () => {
     expect(res.headers.get("content-type")).toBe("image/jpeg");
     expect(res.headers.get("cache-control")).toMatch(/s-maxage=/);
     expect(fetchRemoteImage).toHaveBeenLastCalledWith(NYLON);
+  });
+
+  it("sends cards a small copy and everyone else the original", async () => {
+    const photo = await sharp({ create: { width: 1600, height: 900, channels: 3, background: "#888", noise: { type: "gaussian", mean: 128, sigma: 40 } } }).jpeg({ quality: 95 }).toBuffer();
+    fetchRemoteImage.mockResolvedValue({ ok: true, buffer: photo, contentType: "image/jpeg", finalUrl: NYLON });
+    const path = proxiedProductImageUrl(NYLON)!;
+    const [, , , sig, encoded] = path.split("/");
+    const get = (query: string) => GET(new Request(`http://x${path}${query}`), { params: Promise.resolve({ sig, encoded }) });
+    const card = await get(`?${CARD_WIDTH_QUERY}`);
+    expect(card.headers.get("content-type")).toBe("image/webp");
+    const { width } = await sharp(Buffer.from(await card.arrayBuffer())).metadata();
+    expect(width).toBe(CARD_WIDTH);
+    for (const query of ["", "?w=5000"]) {
+      expect((await get(query)).headers.get("content-type")).toBe("image/jpeg");
+    }
   });
 
   it("404s on a bad signature without fetching", async () => {

@@ -11,9 +11,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "help" });
+  const meta = await getTranslations({ locale, namespace: "metadata" });
   return {
-    title: t("title"),
-    description: t("subtitle"),
+    title: meta("titleTemplate", { title: t("title") }),
+    description: meta("helpDescription"),
     alternates: buildPageAlternates(locale as Locale, "/help"),
   };
 }

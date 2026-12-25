@@ -28,6 +28,7 @@
     "products:import": "tsx scripts/import-products.ts --source=cache",
     "products:import:sample": "tsx scripts/import-products.ts --source=sample",
     "import:bundle": "tsx scripts/import-supplier-bundle.ts",
+    "images:cards": "node scripts/build-card-photos.mjs",
     "catalog:build": "node scripts/build-catalog-from-packs.mjs",
     "db:seed:packs": "tsx scripts/seed-pack-media.ts",
     "db:seed:packs:dry": "tsx scripts/seed-pack-media.ts --dry",

@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
 import { buildPageAlternates } from "@/lib/locale-metadata";
@@ -19,10 +18,8 @@ export async function generateMetadata({
   };
 }
 
-export default function AiAssistantPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-[#0B1E3D]" />}>
-      <AiWorkspace />
-    </Suspense>
-  );
+export default async function AiAssistantPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <AiWorkspace />;
 }

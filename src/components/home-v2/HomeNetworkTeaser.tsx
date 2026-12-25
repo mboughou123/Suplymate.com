@@ -262,7 +262,7 @@ export default function HomeNetworkTeaser() {
               <div className={c("nf-canvas")} ref={canvas}>
                 <div className={c("nf-col l")} data-col="l">
                   <div className={c("box prof")} data-t="5">
-                    <img className={c("av brand")} src="/icon.png" alt="" width={52} height={52} />
+                    <img className={c("av brand")} src="/brand/suplymate-icon-104.webp" alt="" width={52} height={52} />
                     <b>{t("you")}</b>
                     <small>{t("youSub")}</small>
                     <dl>
@@ -277,7 +277,7 @@ export default function HomeNetworkTeaser() {
                     </dl>
                   </div>
                   <div className={c("box")}>
-                    <h5>{t("toFollow")}</h5>
+                    <p className={c("box-t")}>{t("toFollow")}</p>
                     {companies.map(([logo, name, where]) => (
                       <div key={name} className={c("row")}>
                         <ExampleLogo id={logo} />
@@ -290,7 +290,7 @@ export default function HomeNetworkTeaser() {
                     ))}
                   </div>
                   <div className={c("box")}>
-                    <h5>{t("openRequests")}</h5>
+                    <p className={c("box-t")}>{t("openRequests")}</p>
                     {requests.map(([what, who]) => (
                       <div key={what} className={c("row")}>
                         <div>
@@ -314,7 +314,7 @@ export default function HomeNetworkTeaser() {
                       </div>
                       <Follow cursorTarget pulse={step === 1 ? clickTick : undefined} />
                     </div>
-                    <h4>{t("p1.title")}</h4>
+                    <p className={c("post-t")}>{t("p1.title")}</p>
                     <p>{t("p1.body")}</p>
                     <div className={c("tags")}>
                       {p1Tags.map((tag, i) => (
@@ -349,7 +349,7 @@ export default function HomeNetworkTeaser() {
                       </div>
                       <Follow />
                     </div>
-                    <h4>{t("p2.title")}</h4>
+                    <p className={c("post-t")}>{t("p2.title")}</p>
                     <p>{t("p2.body")}</p>
                     <div className={c("offer")}>
                       <div>
@@ -378,7 +378,7 @@ export default function HomeNetworkTeaser() {
                       </div>
                       <Follow initial />
                     </div>
-                    <h4>{t("p3.title")}</h4>
+                    <p className={c("post-t")}>{t("p3.title")}</p>
                     <div className={c("sum")}>
                       <b>{t("p3.sumTitle")}</b>
                       {t("p3.sum")}
@@ -403,7 +403,7 @@ export default function HomeNetworkTeaser() {
                       </div>
                       <Follow />
                     </div>
-                    <h4>{t("p4.title")}</h4>
+                    <p className={c("post-t")}>{t("p4.title")}</p>
                     <p>{t("p4.body")}</p>
                     <div className={c("pc-f")}>
                       <Like count={15} />
@@ -416,7 +416,7 @@ export default function HomeNetworkTeaser() {
                 </div>
                 <div className={c("nf-col r")} data-col="r">
                   <div className={c("box")} data-t="4">
-                    <h5>{t("today")}</h5>
+                    <p className={c("box-t")}>{t("today")}</p>
                     {trends.map(([what, note], i) => (
                       <div key={what} className={c("trend")}>
                         <b {...(i === 0 ? { "data-cursor-at": "" } : {})}>{what}</b>
@@ -425,7 +425,7 @@ export default function HomeNetworkTeaser() {
                     ))}
                   </div>
                   <div className={c("box")}>
-                    <h5>{t("people")}</h5>
+                    <p className={c("box-t")}>{t("people")}</p>
                     {people.map(([av, role, org], i) => (
                       <div key={role} className={c("row")}>
                         <span className={c(`av r ${["b", "t", "v"][i]}`)}>{av}</span>

@@ -29,7 +29,7 @@ import {
   type ProductImageInput,
 } from "@/lib/image-fallback";
 import { isNavigationTitle, NAVIGATION_TITLES } from "@/lib/catalog-junk";
-import { proxiedProductImageUrl } from "@/lib/remote-product-image";
+import { CARD_WIDTH_QUERY, proxiedProductImageUrl } from "@/lib/remote-product-image";
 import { resolveCatalogSupplier, supplierIdCandidates } from "@/lib/catalog-supplier";
 import { getFallbackSupplierNames } from "@/lib/data-service";
 import { approvedPackProducts, getPackProduct, getPackSupplier } from "@/data/pack-catalog";
@@ -123,7 +123,7 @@ export function resolveCardImage(input: ProductImageInput): { imageUrl: string; 
   if (real && realUrls.includes(real)) return { imageUrl: real, hasRealPhoto: true, aiGenerated: false };
   const remote = getRemoteProductImage(realInput);
   const proxied = remote ? proxiedProductImageUrl(remote) : null;
-  if (proxied) return { imageUrl: proxied, hasRealPhoto: true, aiGenerated: false };
+  if (proxied) return { imageUrl: `${proxied}?${CARD_WIDTH_QUERY}`, hasRealPhoto: true, aiGenerated: false };
   if (real) return { imageUrl: real, hasRealPhoto: true, aiGenerated: false };
   if (aiUrls[0]) return { imageUrl: displayImageUrl(aiUrls[0]), hasRealPhoto: false, aiGenerated: true };
   return {

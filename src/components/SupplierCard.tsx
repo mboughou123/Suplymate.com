@@ -83,7 +83,7 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
       <div className="flex flex-1 flex-col gap-3.5 px-4 pb-4 pt-9 sm:gap-4 sm:px-5 sm:pb-5">
         {/* Identity — takes the spare height so products and buttons line up across a row */}
         <div className="flex-1">
-          <h3 className="text-base font-bold leading-tight text-ink">{s.name}</h3>
+          <h2 className="text-base font-bold leading-tight text-ink">{s.name}</h2>
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span className="inline-flex items-center gap-1 text-ink-muted">
               <span aria-hidden>{s.flag}</span>

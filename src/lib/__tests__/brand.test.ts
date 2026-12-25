@@ -26,7 +26,7 @@ function walkSourceFiles(dir: string, acc: string[] = []): string[] {
 describe("site brand assets", () => {
   it("ships the About banner and App Router icons without the mascot as favicon", () => {
     const files = [
-      "public/brand/suplymate-about-banner.png",
+      "public/brand/suplymate-about-banner.webp",
       "src/app/icon.png",
       "src/app/apple-icon.png",
       "src/app/favicon.ico",
@@ -41,7 +41,7 @@ describe("site brand assets", () => {
 
   it("points public URLs at the committed brand files", () => {
     expect(SITE_MASCOT.src).toBe("/brand/suplymate-mascot.png");
-    expect(SITE_ABOUT_BANNER.src).toBe("/brand/suplymate-about-banner.png");
+    expect(SITE_ABOUT_BANNER.src).toBe("/brand/suplymate-about-banner.webp");
     expect(SITE_ABOUT_BANNER.width).toBeGreaterThan(SITE_ABOUT_BANNER.height);
   });
 
