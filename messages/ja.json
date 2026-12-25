@@ -631,7 +631,14 @@
     "testimonial1Name": "Karim Alaoui",
     "testimonial2Name": "Élodie Martin",
     "testimonial3Name": "David Okonkwo",
-    "moreFilters": "その他のフィルター"
+    "moreFilters": "その他のフィルター",
+    "googleReviews": "Google クチコミ {count} 件",
+    "completeness": "掲載情報の充実度 {score}",
+    "completenessHint": "この公開掲載情報の充実度です（ウェブサイト、連絡先、写真、証明書、説明、出典）。納期や品質の評価ではありません。",
+    "yearsShort": "{count} 年",
+    "staff": "従業員 {count} 名",
+    "featuredProducts": "注目の製品",
+    "publicSource": "出典：公開企業情報"
   },
   "products": {
     "pageTitle": "製品を見る",

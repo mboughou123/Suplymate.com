@@ -631,7 +631,14 @@
     "testimonial1Name": "Karim Alaoui",
     "testimonial2Name": "Élodie Martin",
     "testimonial3Name": "David Okonkwo",
-    "moreFilters": "필터 더 보기"
+    "moreFilters": "필터 더 보기",
+    "googleReviews": "Google 리뷰 {count}개",
+    "completeness": "정보 완성도 {score}",
+    "completenessHint": "이 공개 등록 정보의 완성도입니다(웹사이트, 연락처, 사진, 인증서, 설명, 출처). 납기나 품질 평가가 아닙니다.",
+    "yearsShort": "{count}년",
+    "staff": "직원 {count}명",
+    "featuredProducts": "주요 제품",
+    "publicSource": "출처: 공개 기업 정보"
   },
   "products": {
     "pageTitle": "제품 둘러보기",

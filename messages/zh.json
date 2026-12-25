@@ -634,7 +634,14 @@
     "testimonial1Name": "Karim Alaoui",
     "testimonial2Name": "Élodie Martin",
     "testimonial3Name": "David Okonkwo",
-    "moreFilters": "更多筛选"
+    "moreFilters": "更多筛选",
+    "googleReviews": "{count} 条 Google 评价",
+    "completeness": "信息完整度 {score}",
+    "completenessHint": "表示该公开收录信息的完整程度（网站、联系方式、照片、证书、简介、来源），不代表交付或质量评分。",
+    "yearsShort": "{count} 年",
+    "staff": "{count} 名员工",
+    "featuredProducts": "主打产品",
+    "publicSource": "来源：公开企业信息"
   },
   "products": {
     "pageTitle": "浏览产品",

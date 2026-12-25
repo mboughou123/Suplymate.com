@@ -630,7 +630,14 @@
     "testimonial1Name": "Karim Alaoui",
     "testimonial2Name": "Élodie Martin",
     "testimonial3Name": "David Okonkwo",
-    "moreFilters": "और फ़िल्टर"
+    "moreFilters": "और फ़िल्टर",
+    "googleReviews": "{count} Google समीक्षाएँ",
+    "completeness": "पूर्णता {score}",
+    "completenessHint": "यह सार्वजनिक लिस्टिंग कितनी पूरी है (वेबसाइट, संपर्क, फ़ोटो, प्रमाणपत्र, विवरण, स्रोत)। यह डिलीवरी या गुणवत्ता की रेटिंग नहीं है।",
+    "yearsShort": "{count} वर्ष",
+    "staff": "{count} कर्मचारी",
+    "featuredProducts": "प्रमुख उत्पाद",
+    "publicSource": "स्रोत: सार्वजनिक व्यवसाय लिस्टिंग"
   },
   "products": {
     "pageTitle": "उत्पाद ब्राउज़ करें",

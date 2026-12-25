@@ -639,7 +639,14 @@
     "testimonial2Name": "Élodie Martin",
     "testimonial2Role": "Responsable supply chain, BuildPro",
     "testimonial3Name": "David Okonkwo",
-    "moreFilters": "Daha fazla filtre"
+    "moreFilters": "Daha fazla filtre",
+    "googleReviews": "{count} Google yorumu",
+    "completeness": "Tamlık {score}",
+    "completenessHint": "Bu herkese açık kaydın ne kadar eksiksiz olduğunu gösterir (web sitesi, iletişim, fotoğraflar, sertifikalar, açıklama, kaynak). Teslimat veya kalite puanı değildir.",
+    "yearsShort": "{count} yıl",
+    "staff": "{count} çalışan",
+    "featuredProducts": "Öne çıkan ürünler",
+    "publicSource": "Kaynak: herkese açık işletme kaydı"
   },
   "products": {
     "pageTitle": "Ürünlere göz atın",

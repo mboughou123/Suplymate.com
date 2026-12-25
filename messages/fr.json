@@ -714,7 +714,14 @@
     "testimonial3Quote": "Le suivi des prix de l'acier nous a permis d'économiser 8 %. C'est devenu un rituel d'achat hebdomadaire.",
     "testimonial3Name": "David Okonkwo",
     "testimonial3Role": "Directeur des opérations, VoltLine",
-    "moreFilters": "Plus de filtres"
+    "moreFilters": "Plus de filtres",
+    "googleReviews": "{count} avis Google",
+    "completeness": "Complétude {score}",
+    "completenessHint": "Mesure si la fiche publique est complète (site web, contact, photos, certificats, description, source). Ce n’est pas une note de livraison ou de qualité.",
+    "yearsShort": "{count} ans",
+    "staff": "{count} employés",
+    "featuredProducts": "Produits phares",
+    "publicSource": "Source : fiche d’entreprise publique"
   },
   "products": {
     "pageTitle": "Parcourir les produits",

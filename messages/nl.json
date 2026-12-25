@@ -645,7 +645,14 @@
     "testimonial2Name": "Élodie Martin",
     "testimonial2Role": "Responsable supply chain, BuildPro",
     "testimonial3Name": "David Okonkwo",
-    "moreFilters": "Meer filters"
+    "moreFilters": "Meer filters",
+    "googleReviews": "{count} Google-reviews",
+    "completeness": "Volledigheid {score}",
+    "completenessHint": "Geeft aan hoe volledig deze openbare vermelding is (website, contact, foto’s, certificaten, beschrijving, bron). Geen beoordeling van levering of kwaliteit.",
+    "yearsShort": "{count} jaar",
+    "staff": "{count} medewerkers",
+    "featuredProducts": "Uitgelichte producten",
+    "publicSource": "Bron: openbare bedrijfsvermelding"
   },
   "products": {
     "pageTitle": "Producten bekijken",

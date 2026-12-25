@@ -11,6 +11,7 @@ import {
   Building2,
   Award,
 } from "lucide-react";
+import { useCatalogNames } from "@/lib/use-catalog-names";
 import type { ListingSupplier } from "@/lib/supplier-listing";
 import { toDisplaySupplier } from "@/lib/supplier-display";
 import ContactSupplierButton from "@/components/chat/ContactSupplierButton";
@@ -33,6 +34,7 @@ type SupplierCardProps = {
 export default function SupplierCard({ supplier, priority = false }: SupplierCardProps) {
   const t = useTranslations("suppliers");
   const tCommon = useTranslations("common");
+  const names = useCatalogNames();
   const s = toDisplaySupplier(supplier);
 
   return (
@@ -53,13 +55,13 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
           className="absolute inset-0 h-full w-full object-cover"
         />
         {s.verified && (
-          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-emerald-700 shadow-sm">
+          <span className="absolute end-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-emerald-700 shadow-sm">
             <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
             {tCommon("verified")}
           </span>
         )}
         {!s.verified && supplier.businessType === "Distributor" && (
-          <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-ink-muted shadow-sm">
+          <span className="absolute end-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-ink-muted shadow-sm">
             <Building2 className="h-3.5 w-3.5" aria-hidden />
             {t("distributor")}
           </span>
@@ -67,14 +69,14 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
         <FavoriteButton
           supplierId={s.id}
           supplierName={s.name}
-          className="absolute left-[5.5rem] top-3"
+          className="absolute start-[5.5rem] top-3"
         />
         <SupplierLogo
           logoUrl={s.logoUrl}
           initials={s.logoText}
           gradient={s.logoGradient}
           name={s.name}
-          className="absolute -bottom-7 left-5 h-16 w-16 rounded-2xl shadow-cardHover ring-4 ring-white"
+          className="absolute -bottom-7 start-5 h-16 w-16 rounded-2xl shadow-cardHover ring-4 ring-white"
         />
       </div>
 
@@ -85,7 +87,7 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <span className="inline-flex items-center gap-1 text-ink-muted">
               <span aria-hidden>{s.flag}</span>
-              {s.country}
+              {names.country(s.country)}
             </span>
             {s.googleRating != null && (
               <span
@@ -98,37 +100,37 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
               </span>
             )}
             {s.googleReviews != null && (
-              <span className="text-ink-dim">({s.googleReviews} Google reviews)</span>
+              <span className="text-ink-dim">({t("googleReviews", { count: s.googleReviews })})</span>
             )}
           </div>
 
           {/* Tags */}
           <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
             <span className="rounded-md bg-cyan/10 px-2 py-0.5 font-semibold text-cyan">
-              {s.categoryLabel}
+              {names.category(s.categoryLabel)}
             </span>
             <span
               className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-ink-muted"
-              title="Suplymate score: how complete this public listing is (website, contact, photos, certificates, description, source). Not a delivery or quality rating."
+              title={t("completenessHint")}
             >
               <Award className="h-3 w-3" aria-hidden />
-              Completeness {s.profileScore}
+              {t("completeness", { score: s.profileScore })}
             </span>
             {s.yearsInBusiness != null && (
               <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-ink-muted">
                 <Building2 className="h-3 w-3" aria-hidden />
-                {s.yearsInBusiness} yrs
+                {t("yearsShort", { count: s.yearsInBusiness })}
               </span>
             )}
             {s.employees && (
               <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-ink-muted">
                 <Users className="h-3 w-3" aria-hidden />
-                {s.employees} staff
+                {t("staff", { count: s.employees })}
               </span>
             )}
             <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-ink-muted">
               <MapPin className="h-3 w-3" aria-hidden />
-              {s.location}
+              {names.location(s.location)}
             </span>
           </div>
         </div>
@@ -137,7 +139,7 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
         {s.products.length > 0 && (
         <div>
           <p className="mb-1.5 text-xs font-semibold text-ink-dim">
-            Featured products
+            {t("featuredProducts")}
           </p>
           <div className="grid grid-cols-3 gap-2">
             {s.products.map((p, i) => {
@@ -205,7 +207,7 @@ export default function SupplierCard({ supplier, priority = false }: SupplierCar
             rel="noopener noreferrer nofollow"
             className="text-center text-[10px] text-ink-dim hover:text-cyan"
           >
-            Source: public business listing
+            {t("publicSource")}
           </a>
         )}
       </div>

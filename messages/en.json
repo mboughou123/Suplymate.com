@@ -693,7 +693,14 @@
     "testimonial2Role": "Supply Chain Lead, BuildPro",
     "testimonial3Quote": "Material price tracking helped us time a steel order and save 8%. It's now part of our weekly buying ritual.",
     "testimonial3Name": "David Okonkwo",
-    "testimonial3Role": "Operations Director, VoltLine"
+    "testimonial3Role": "Operations Director, VoltLine",
+    "googleReviews": "{count} Google reviews",
+    "completeness": "Completeness {score}",
+    "completenessHint": "How complete this public listing is (website, contact, photos, certificates, description, source). Not a delivery or quality rating.",
+    "yearsShort": "{count} yrs",
+    "staff": "{count} staff",
+    "featuredProducts": "Featured products",
+    "publicSource": "Source: public business listing"
   },
   "products": {
     "pageTitle": "Browse products",

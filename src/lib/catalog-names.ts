@@ -2,16 +2,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { FINDER_NAMES } from "@/data/finder-names";
 import { MATERIAL_CATALOG } from "@/data/material-catalog";
 import { countryCode } from "@/lib/ai/places";
+import { CATEGORY_KEYS } from "@/lib/category-keys";
 
-/** Directory categories and their key in `catalog.category`. */
-export const CATEGORY_KEYS: Record<string, string> = {
-  "Cables & Electrical": "cables",
-  "Steel & Metals": "steelMetals",
-  "Tubes & Pipes": "tubes",
-  Construction: "construction",
-  "Industrial Parts": "parts",
-  Packaging: "packaging",
-};
+export { CATEGORY_KEYS };
 
 /**
  * Names that come from supplier and material data, in the visitor's language.

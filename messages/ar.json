@@ -631,7 +631,14 @@
     "testimonial1Name": "Karim Alaoui",
     "testimonial2Name": "Élodie Martin",
     "testimonial3Name": "David Okonkwo",
-    "moreFilters": "المزيد من عوامل التصفية"
+    "moreFilters": "المزيد من عوامل التصفية",
+    "googleReviews": "تقييمات Google: {count}",
+    "completeness": "اكتمال الإدراج {score}",
+    "completenessHint": "يوضح مدى اكتمال هذا الإدراج العام (الموقع، جهات الاتصال، الصور، الشهادات، الوصف، المصدر). وليس تقييمًا للتسليم أو الجودة.",
+    "yearsShort": "سنوات الخبرة: {count}",
+    "staff": "عدد الموظفين: {count}",
+    "featuredProducts": "منتجات مميزة",
+    "publicSource": "المصدر: إدراج تجاري عام"
   },
   "products": {
     "pageTitle": "تصفّح المنتجات",

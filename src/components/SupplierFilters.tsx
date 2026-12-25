@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useCatalogNames } from "@/lib/use-catalog-names";
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 
 export type SupplierFilterState = {
@@ -48,6 +49,7 @@ export default function SupplierFilters({
   const [moreOpen, setMoreOpen] = useState(false);
   const t = useTranslations("suppliers");
   const tCommon = useTranslations("common");
+  const names = useCatalogNames();
 
   const ratingOptions = [
     { label: t("anyRating"), value: 0 },
@@ -77,7 +79,7 @@ export default function SupplierFilters({
       {/* Search */}
       <div className="relative">
         <Search
-          className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-dim"
+          className="absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-dim"
           aria-hidden
         />
         <input
@@ -85,7 +87,7 @@ export default function SupplierFilters({
           placeholder={t("searchPlaceholder")}
           value={state.search}
           onChange={(e) => onChange({ search: e.target.value })}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-3 text-sm text-ink placeholder:text-ink-dim focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/20"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pe-3 ps-10 text-sm text-ink placeholder:text-ink-dim focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/20"
         />
       </div>
 
@@ -99,7 +101,7 @@ export default function SupplierFilters({
       >
         {[
           { value: "All", label: tCommon("all") },
-          ...categories.map((c) => ({ value: c, label: c })),
+          ...categories.map((c) => ({ value: c, label: names.category(c) })),
           ...sectorChips,
         ].map((chip) => (
           <button
@@ -146,7 +148,7 @@ export default function SupplierFilters({
             <option value="All">{t("allCountries")}</option>
             {countries.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {names.country(c)}
               </option>
             ))}
           </select>

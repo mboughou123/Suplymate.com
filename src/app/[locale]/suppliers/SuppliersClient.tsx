@@ -90,6 +90,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
   const rootRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("suppliers");
   const tCommon = useTranslations("common");
+  const industry = useTranslations("catalog.industry");
   const tLogistics = useTranslations("logistics");
   const [providerGroupFilter, setProviderGroupFilter] = useState<ProviderGroupFilter>("all");
   const [filters, setFilters] = useState<SupplierFilterState>(DEFAULT_FILTERS);
@@ -287,7 +288,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
         state={filters}
         categories={categories}
         sectorChips={[
-          ...SECTOR_CHIPS.map((i) => ({ value: `${SECTOR_PREFIX}${i.id}`, label: i.name })),
+          ...SECTOR_CHIPS.map((i) => ({ value: `${SECTOR_PREFIX}${i.id}`, label: industry.has(i.id as never) ? industry(i.id as never) : i.name })),
           { value: LOGISTICS_VALUE, label: tLogistics("chipLabel") },
         ]}
         countries={countries}

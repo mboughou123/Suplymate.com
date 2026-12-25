@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCatalogNames } from "@/lib/use-catalog-names";
 import { useTranslations } from "next-intl";
 import { ChevronDown, Search, SlidersHorizontal, Loader2, PackageX } from "lucide-react";
 import PublicProductCard from "@/components/PublicProductCard";
@@ -67,6 +68,7 @@ export default function ProductsClient({
   facets,
 }: Props) {
   const t = useTranslations("products");
+  const names = useCatalogNames();
   const tErrors = useTranslations("errors");
   const [items, setItems] = useState<PublicProduct[]>(initialItems);
   const [total, setTotal] = useState(initialTotal);
@@ -216,7 +218,7 @@ export default function ProductsClient({
                 <option value="">{t("allCategories")}</option>
                 {facets.categories.map((c) => (
                   <option key={c} value={c}>
-                    {c}
+                    {names.category(c)}
                   </option>
                 ))}
               </select>
@@ -248,7 +250,7 @@ export default function ProductsClient({
                 <option value="">{t("anyCountry")}</option>
                 {facets.countries.map((c) => (
                   <option key={c} value={c}>
-                    {c}
+                    {names.country(c)}
                   </option>
                 ))}
               </select>
