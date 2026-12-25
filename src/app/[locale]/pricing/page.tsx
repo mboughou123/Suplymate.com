@@ -31,28 +31,40 @@ export async function generateMetadata({
 const FREE = PLAN_LIMITS.free;
 const BASIC = PLAN_LIMITS.basic;
 
-const COMPARE_ROWS: { label: string; free: string; basic: string; premium: string; enterprise: string }[] = [
-  { label: "Supplier & product browsing", free: `${FREE.suppliersPerCategory} per category`, basic: "Unlimited", premium: "Unlimited", enterprise: "Unlimited" },
-  { label: "Supplier phone, email & website", free: "Locked", basic: "Unlocked", premium: "Unlocked", enterprise: "Unlocked" },
-  { label: "AI questions (Mate)", free: `${FREE.aiQuestionsPerMonth} / month`, basic: `${BASIC.aiQuestionsPerMonth} / month`, premium: "Unlimited", enterprise: "Unlimited + custom knowledge" },
-  { label: "Saved suppliers", free: `Up to ${FREE.savedSuppliers}`, basic: "Unlimited", premium: "Unlimited", enterprise: "Unlimited" },
-  { label: "Price chart history", free: `${FREE.priceHistoryMonths} months`, basic: `${BASIC.priceHistoryMonths} months`, premium: "Full history", enterprise: "Full history" },
-  { label: "Price alerts", free: "—", basic: "Included", premium: "Included", enterprise: "Included" },
-  { label: "Supplier messaging & RFQs", free: "Included", basic: "Included", premium: "Included", enterprise: "Workflows" },
-  { label: "Quote comparison & reports", free: "—", basic: "—", premium: "Included", enterprise: "Included + API" },
-  { label: "Users", free: "1", basic: "1", premium: "Team workspaces", enterprise: "Multiple + team management" },
-  { label: "Support", free: "Community", basic: "Email", premium: "Priority", enterprise: "Dedicated" },
+type Cell = string | { key: string; count: number };
+
+const each = (key: string, count: number): Cell => ({ key, count });
+
+/** `plans.compare.rows.<row>`, then a `plans.compare.<cell>` per plan ("—" and digits are shown as is). */
+const COMPARE_ROWS: { row: string; free: Cell; basic: Cell; premium: Cell; enterprise: Cell }[] = [
+  { row: "browsing", free: each("perCategory", FREE.suppliersPerCategory), basic: "unlimited", premium: "unlimited", enterprise: "unlimited" },
+  { row: "contacts", free: "locked", basic: "unlocked", premium: "unlocked", enterprise: "unlocked" },
+  { row: "questions", free: each("perMonth", FREE.aiQuestionsPerMonth), basic: each("perMonth", BASIC.aiQuestionsPerMonth), premium: "unlimited", enterprise: "unlimitedKnowledge" },
+  { row: "saved", free: each("upTo", FREE.savedSuppliers), basic: "unlimited", premium: "unlimited", enterprise: "unlimited" },
+  { row: "history", free: each("months", FREE.priceHistoryMonths), basic: each("months", BASIC.priceHistoryMonths), premium: "fullHistory", enterprise: "fullHistory" },
+  { row: "alerts", free: "—", basic: "included", premium: "included", enterprise: "included" },
+  { row: "messaging", free: "included", basic: "included", premium: "included", enterprise: "workflows" },
+  { row: "quotes", free: "—", basic: "—", premium: "included", enterprise: "includedApi" },
+  { row: "users", free: "1", basic: "1", premium: "teamWorkspaces", enterprise: "multipleUsers" },
+  { row: "support", free: "community", basic: "email", premium: "priority", enterprise: "dedicated" },
 ];
 
 export default async function PricingPage() {
   const t = await getTranslations("pricing");
+  const compare = await getTranslations("plans.compare");
+  const cell = (c: Cell) =>
+    typeof c === "string"
+      ? /^[a-z]/.test(c)
+        ? compare(c as never)
+        : c
+      : compare(c.key as never, { count: c.count } as never);
   const session = await auth();
   const signedIn = Boolean(session?.user?.id);
 
   return (
     <div className="bg-white">
       {/* Dark hero */}
-      <section className="relative overflow-hidden bg-[#050B12] pb-28 pt-20 text-white sm:pt-24">
+      <section className="relative overflow-hidden bg-[#050B12] pb-24 pt-10 text-white sm:pb-28 sm:pt-24">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[-30%] h-[50vh] w-[70vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
         </div>
@@ -85,10 +97,10 @@ export default async function PricingPage() {
       <section className="container-page pb-16">
         <h2 className="text-heading-lg text-ink">{t("compareTitle")}</h2>
         <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 shadow-card">
-          <table className="w-full min-w-[720px] text-left text-sm">
+          <table className="w-full min-w-[640px] sm:min-w-[720px] text-start text-sm">
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-ink-dim">
-              <tr>
-                <th className="px-4 py-3 font-semibold">&nbsp;</th>
+              <tr className="[&>th]:text-start">
+                <th className="sticky start-0 z-10 w-32 border-e border-slate-200 bg-slate-50 px-3 py-3 font-semibold sm:static sm:w-auto sm:border-e-0 sm:px-4">&nbsp;</th>
                 {PLANS.map((p) => (
                   <th key={p.id} className={`px-4 py-3 font-semibold ${p.highlighted ? "text-navy" : ""}`}>
                     {p.name}
@@ -98,12 +110,12 @@ export default async function PricingPage() {
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
               {COMPARE_ROWS.map((row) => (
-                <tr key={row.label}>
-                  <td className="px-4 py-3 font-medium text-ink">{row.label}</td>
-                  <td className="px-4 py-3 text-ink-muted">{row.free}</td>
-                  <td className="px-4 py-3 text-ink-muted">{row.basic}</td>
-                  <td className="px-4 py-3 font-medium text-ink">{row.premium}</td>
-                  <td className="px-4 py-3 text-ink-muted">{row.enterprise}</td>
+                <tr key={row.row}>
+                  <td className="sticky start-0 z-10 border-e border-slate-200 bg-white px-3 py-3 font-medium text-ink sm:static sm:border-e-0 sm:px-4">{compare(`rows.${row.row}` as never)}</td>
+                  <td className="px-4 py-3 text-ink-muted">{cell(row.free)}</td>
+                  <td className="px-4 py-3 text-ink-muted">{cell(row.basic)}</td>
+                  <td className="px-4 py-3 font-medium text-ink">{cell(row.premium)}</td>
+                  <td className="px-4 py-3 text-ink-muted">{cell(row.enterprise)}</td>
                 </tr>
               ))}
             </tbody>

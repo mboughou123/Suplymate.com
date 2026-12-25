@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Loader2, Sparkles, Ticket, X } from "lucide-react";
 import { PLANS, type BillingInterval, type PlanId } from "@/lib/billing";
+import { planCopy } from "@/lib/plan-copy";
 import { UpgradeButton } from "@/components/settings/BillingActions";
 import BillingIntervalToggle from "@/components/pricing/BillingIntervalToggle";
 import PlanPrice from "@/components/pricing/PlanPrice";
@@ -26,6 +27,7 @@ export default function SubscriptionPlansPicker({
   autoStart,
 }: Props) {
   const t = useTranslations("settings");
+  const plans = useTranslations("plans");
   const [interval, setBillingInterval] = useState<BillingInterval>(initialInterval);
   const [code, setCode] = useState("");
   const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
@@ -136,6 +138,7 @@ export default function SubscriptionPlansPicker({
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {PLANS.map((plan) => {
+          const copy = planCopy(plans, plan.id);
           const current = plan.id === currentPlan;
           return (
             <div
@@ -155,12 +158,12 @@ export default function SubscriptionPlansPicker({
               <div className="mt-2">
                 <PlanPrice plan={plan} interval={interval} size="md" />
               </div>
-              <p className="mt-2 text-xs text-ink-muted">{plan.audience}</p>
+              <p className="mt-2 text-xs text-ink-muted">{copy.audience}</p>
               <ul className="mt-4 flex-1 space-y-1.5">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-xs text-ink-muted">
+                {copy.features.map((f) => (
+                  <li key={f.key} className="flex items-start gap-2 text-xs text-ink-muted">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan" aria-hidden />
-                    {f}
+                    {f.text}
                   </li>
                 ))}
               </ul>

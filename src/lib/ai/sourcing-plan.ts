@@ -2,6 +2,8 @@
 // detail text adapts to the parsed requirement so beginners get a concrete plan.
 
 import type { ParsedRequirement } from "@/lib/ai/requirement-parser";
+import type { MateCopy } from "@/lib/ai/mate-copy";
+import { localizeMaterial, materialName } from "@/lib/material-copy";
 
 export type WorkflowStageId =
   | "requirement"
@@ -12,14 +14,15 @@ export type WorkflowStageId =
   | "matching"
   | "contact";
 
-export const WORKFLOW_STAGES: { id: WorkflowStageId; label: string }[] = [
-  { id: "requirement", label: "Requirement" },
-  { id: "material", label: "Material identification" },
-  { id: "discovery", label: "Supplier discovery" },
-  { id: "price", label: "Price comparison" },
-  { id: "delivery", label: "Delivery comparison" },
-  { id: "matching", label: "Supplier matching" },
-  { id: "contact", label: "Contact supplier" },
+/** In order; labels are `mateWorkspace.workflow.<id>`. */
+export const WORKFLOW_STAGES: readonly WorkflowStageId[] = [
+  "requirement",
+  "material",
+  "discovery",
+  "price",
+  "delivery",
+  "matching",
+  "contact",
 ];
 
 export type PlanStep = {
@@ -51,63 +54,51 @@ export function stageForIntent(req: ParsedRequirement, hasMatches: boolean): Wor
   }
 }
 
-export function buildSourcingPlan(req: ParsedRequirement, matchCount: number): PlanStep[] {
-  const mats = req.materials.map((m) => m.name);
-  const matText = mats.length ? mats.slice(0, 3).join(", ") : "the material or component you need";
-  const qty = req.quantity ? `${req.quantity.raw}` : "your quantity and how often you reorder";
-  const where = req.location ? ` to ${req.location}` : "";
-  const firstMaterial = req.materials[0];
+/** `copy` supplies the wording (see mate-copy.ts). */
+export function buildSourcingPlan(req: ParsedRequirement, matchCount: number, copy: MateCopy): PlanStep[] {
+  const { t } = copy;
+  const name = (id: string) => materialName(id, copy.materials);
+  const materials = req.materials.length
+    ? req.materials.slice(0, 3).map((m) => name(m.id)).join(", ")
+    : t("plan.anyMaterial");
+  const quantity = req.quantity?.raw ?? t("plan.yourQuantity");
+  const where = req.location ? t("plan.whereTo", { place: req.location }) : "";
+  const first = req.materials[0] && localizeMaterial(req.materials[0], copy.materials);
 
-  return [
+  const steps: Omit<PlanStep, "n">[] = [
+    { title: t("plan.requirements.title"), detail: t("plan.requirements.detail", { quantity, where }) },
     {
-      n: 1,
-      title: "Define requirements",
-      detail: `Write down what the part or material must do, ${qty}, target delivery date${where}, and any certifications you must have (e.g. ISO 9001, CE, food-contact). Vague requirements produce vague quotes.`,
+      title: t("plan.materials.title"),
+      detail: first
+        ? t("plan.materials.detail", {
+            materials,
+            grades: (first.grades ?? []).slice(0, 3).join("; ") || t("plan.materials.askGrade"),
+            alternatives: first.alternatives.slice(0, 2).map(name).join(", "),
+          })
+        : t("plan.materials.detailUnknown"),
+      action: { label: t("plan.materials.action"), href: "/materials" },
     },
     {
-      n: 2,
-      title: "Identify materials",
-      detail: firstMaterial
-        ? `You mentioned ${matText}. Common grades: ${(firstMaterial.grades ?? []).slice(0, 3).join("; ") || "ask the supplier for the standard grade"}. Alternatives worth pricing: ${firstMaterial.alternatives.slice(0, 2).join(", ")}.`
-        : "Pick the material family first (metals, construction, packaging, components…) and then the exact grade or spec. Use Material intelligence to compare properties and typical uses.",
-      action: { label: "Open materials", href: "/materials" },
-    },
-    {
-      n: 3,
-      title: "Find suppliers",
+      title: t("plan.suppliers.title"),
       detail:
         matchCount > 0
-          ? `Suplymate found ${matchCount} listed supplier${matchCount === 1 ? "" : "s"} relevant to ${matText}. Shortlist 3–5 and read their profiles, certifications and reviews.`
-          : `Search the directory for ${matText}${where} and shortlist 3–5 suppliers. Prefer verified profiles and those with real photos and certifications.`,
-      action: { label: "Browse suppliers", href: "/suppliers" },
+          ? t("plan.suppliers.detail", { count: matchCount, materials })
+          : t("plan.suppliers.detailNone", { materials, where }),
+      action: { label: t("plan.suppliers.action"), href: "/suppliers" },
     },
     {
-      n: 4,
-      title: "Compare prices",
-      detail:
-        "Ask every shortlisted supplier for the same specification and Incoterm (e.g. FOB vs CIF) so quotes are comparable. Watch the material price chart to understand whether the market is rising or falling.",
-      action: { label: "Price charts", href: "/materials" },
+      title: t("plan.prices.title"),
+      detail: t("plan.prices.detail"),
+      action: { label: t("plan.prices.action"), href: "/materials" },
     },
+    { title: t("plan.delivery.title"), detail: t("plan.delivery.detail", { where }) },
+    { title: t("plan.contact.title"), detail: t("plan.contact.detail") },
     {
-      n: 5,
-      title: "Compare delivery",
-      detail: `Compare stated lead times, shipping route${where} and MOQ. A cheaper unit price with a 12-week lead time is often more expensive once you count stock-outs.`,
+      title: t("plan.quotes.title"),
+      detail: t("plan.quotes.detail"),
+      action: { label: t("plan.quotes.action"), href: "/rfqs" },
     },
-    {
-      n: 6,
-      title: "Contact suppliers",
-      detail: "Open a conversation from the supplier profile. Ask about MOQ flexibility, samples, payment terms and who owns quality inspection.",
-    },
-    {
-      n: 7,
-      title: "Request quotes",
-      detail: "Send one structured RFQ to your shortlist with quantity, spec, destination and deadline. Suplymate keeps every quote in one place for comparison.",
-      action: { label: "My RFQs", href: "/rfqs" },
-    },
-    {
-      n: 8,
-      title: "Select supplier",
-      detail: "Weigh price, lead time, quality evidence and trust — not price alone. Order a paid sample before the first bulk order and agree written terms.",
-    },
+    { title: t("plan.select.title"), detail: t("plan.select.detail") },
   ];
+  return steps.map((step, i) => ({ n: i + 1, ...step }));
 }

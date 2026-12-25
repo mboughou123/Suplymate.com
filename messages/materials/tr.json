@@ -1,0 +1,809 @@
+{
+  "materials": {
+    "steel": {
+      "name": "Çelik",
+      "summary": "Karbon çeliği: yapısal işlerin ve imalatın temel metali.",
+      "properties": [
+        "Yüksek mukavemet ve rijitlik",
+        "Kaynaklanabilir ve talaşlı işlenebilir",
+        "Kaplamasız paslanır",
+        "Manyetik"
+      ],
+      "applications": [
+        "Yapı kirişleri ve nervürlü inşaat demiri",
+        "İmal edilmiş çerçeveler",
+        "Borular ve profiller",
+        "Makine şaseleri"
+      ],
+      "grades": [
+        "S235 / S355 (EN)",
+        "A36 / A572 (ASTM)",
+        "Q235 / Q345 (GB)",
+        "HRC / CRC rulo"
+      ],
+      "priceDrivers": [
+        "Demir cevheri ve hurda fiyatları",
+        "Koklaşabilir kömür / enerji",
+        "Çelikhane kapasitesi ve gümrük tarifeleri",
+        "Navlun"
+      ],
+      "manufacturingNotes": [
+        "Yalnızca “çelik” demeyin, kalite + standart belirtin",
+        "Malzeme test sertifikası (MTC) isteyin",
+        "Korozyona karşı kaplamayı (galvanizli / boyalı) teyit edin"
+      ]
+    },
+    "stainless-steel": {
+      "name": "Paslanmaz çelik",
+      "summary": "Korozyon direnci yüksek, krom alaşımlı çelik.",
+      "properties": [
+        "Korozyona dayanıklı",
+        "Hijyenik, kolay temizlenir",
+        "Karbon çeliğinden daha pahalı",
+        "304, tavlanmış halde manyetik değildir"
+      ],
+      "applications": [
+        "Gıda ve ilaç ekipmanları",
+        "Mimari cephe kaplaması",
+        "Tanklar ve proses boruları",
+        "Tıbbi cihazlar"
+      ],
+      "grades": [
+        "304 / 1.4301",
+        "316L / 1.4404 (denizcilik, kimya)",
+        "430 (ferritik, daha düşük maliyetli)",
+        "2205 dubleks"
+      ],
+      "priceDrivers": [
+        "Nikel ve krom fiyatları",
+        "Alaşım ek ücretleri",
+        "Enerji",
+        "Çelikhane teslim süreleri"
+      ],
+      "manufacturingNotes": [
+        "Klorürlü ortam / denizcilik için 316L",
+        "Yüzey kalitesini belirtin (2B, No.4, BA)",
+        "İmalat sırasında karbon çeliği bulaşmasını önleyin"
+      ]
+    },
+    "wear-resistant-steel": {
+      "name": "Aşınmaya dayanıklı çelik",
+      "summary": "Abrazyona, darbeye ve kayma aşınmasına dayanan sertleştirilmiş çelik levha.",
+      "properties": [
+        "Yüksek yüzey sertliği (genellikle 400-600 HBW)",
+        "Aşındırıcı ortamda uzun ömür",
+        "Kontrollü ısı girdisiyle kaynaklanabilir",
+        "Yapı çeliğine göre şekillendirilmesi daha zor"
+      ],
+      "applications": [
+        "Damper kasaları ve kepçeler",
+        "Oluklar, bunkerler ve kırıcılar",
+        "Maden ve taş ocağı ekipmanları",
+        "Geri dönüşüm makineleri"
+      ],
+      "grades": [
+        "400 HBW sınıfı (AR400)",
+        "450 HBW sınıfı",
+        "500 HBW sınıfı (AR500)"
+      ],
+      "priceDrivers": [
+        "Alaşımlama ve ısıl işlem",
+        "Levha kalınlığı ve sertlik sınıfı",
+        "Çelikhane kapasitesi",
+        "Navlun"
+      ],
+      "manufacturingNotes": [
+        "Yalnızca “aşınma levhası” demeyin, sertlik sınıfı ve kalınlık belirtin",
+        "Üreticinin ön ısıtma ve büküm yarıçapı talimatlarına uyun",
+        "Sertlik ve malzeme test sertifikalarını isteyin"
+      ]
+    },
+    "aluminum": {
+      "name": "Alüminyum",
+      "summary": "Hafif, korozyona dayanıklı demir dışı metal.",
+      "properties": [
+        "Yoğunluğu çeliğin yaklaşık üçte biri",
+        "Doğal olarak korozyona dayanıklı",
+        "Mükemmel iletkenlik",
+        "Çelikten daha düşük rijitlik"
+      ],
+      "applications": [
+        "Ekstrüzyonlar ve profiller",
+        "Muhafazalar ve soğutucular",
+        "Taşıt ve havacılık parçaları",
+        "Ambalaj folyosu ve kutular"
+      ],
+      "grades": [
+        "6061-T6 (genel yapısal, kaynaklanabilir)",
+        "7075-T6 (yüksek mukavemet, havacılık, kaynaklanamaz)",
+        "5052 (sac, denizcilik)",
+        "6063 (mimari ekstrüzyonlar)"
+      ],
+      "priceDrivers": [
+        "LME alüminyum fiyatı",
+        "Alümina ve elektrik maliyetleri",
+        "Bölgesel primler",
+        "Ekstrüzyon / işleme ücretleri"
+      ],
+      "manufacturingNotes": [
+        "6061 ve 7075: 7075 yaklaşık 1,5 kat daha mukavemetlidir ancak kaynaklanamaz ve daha pahalıdır",
+        "Yüzey için eloksal veya toz boya uygulatın",
+        "Temper durumunu kontrol edin (T6, T651)"
+      ]
+    },
+    "copper": {
+      "name": "Bakır",
+      "summary": "Elektrik ve ısı uygulamaları için iletkenliği yüksek metal.",
+      "properties": [
+        "Gümüşten sonra en iyi iletkenlik",
+        "Sünek ve şekillendirilebilir",
+        "Antimikrobiyal yüzey",
+        "Fiyatı oynak"
+      ],
+      "applications": [
+        "Tel ve kablo",
+        "Baralar",
+        "Isı eşanjörleri",
+        "Tesisat borusu"
+      ],
+      "grades": [
+        "C11000 ETP (elektrik)",
+        "C12200 DHP (boru)",
+        "OFHC (oksijensiz)"
+      ],
+      "priceDrivers": [
+        "LME / COMEX bakır",
+        "Maden arzı ve Çin talebi",
+        "Enerji dönüşümü talebi",
+        "Hurda bulunabilirliği"
+      ],
+      "manufacturingNotes": [
+        "Alüminyum iletkenler aynı akım için yaklaşık 1,6 kat kesit gerektirir",
+        "Elektrik kullanımı için saflığı belirtin",
+        "Maliyet için bakır kaplı alüminyumu değerlendirin"
+      ]
+    },
+    "brass": {
+      "name": "Pirinç",
+      "summary": "Talaşlı işlemeye çok uygun bakır-çinko alaşımı.",
+      "properties": [
+        "Mükemmel talaşlı işlenebilirlik",
+        "Korozyona dayanıklı",
+        "Dekoratif yüzey",
+        "Kurşunsuz kaliteleri mevcut"
+      ],
+      "applications": [
+        "Bağlantı parçaları ve vanalar",
+        "Bağlantı elemanları",
+        "Dekoratif hırdavat",
+        "Müzik aletleri"
+      ],
+      "grades": [
+        "C36000 otomat pirinci",
+        "C27000 sarı pirinç",
+        "CW617N (AB)",
+        "Kurşunsuz C69300"
+      ],
+      "priceDrivers": [
+        "Bakır ve çinko fiyatları",
+        "Kurşunsuz ürün mevzuatı",
+        "Çubuk haddehanesi kapasitesi"
+      ],
+      "manufacturingNotes": [
+        "İçme suyu için kurşun içeriğini kontrol edin (NSF/61, AB)",
+        "Sıcak su için çinkosuzlaşmaya dayanıklı kaliteler"
+      ]
+    },
+    "titanium": {
+      "name": "Titanyum",
+      "summary": "Mukavemet/ağırlık oranı yüksek, biyouyumlu, korozyona dirençli ve pahalı.",
+      "properties": [
+        "Yaklaşık %56 ağırlıkla çeliğin mukavemeti",
+        "Üstün korozyon direnci",
+        "Biyouyumlu",
+        "Talaşlı işlenmesi zor"
+      ],
+      "applications": [
+        "Havacılık ve uzay yapıları",
+        "Tıbbi implantlar",
+        "Kimyasal proses ekipmanları",
+        "Üst sınıf tüketici ürünü parçaları"
+      ],
+      "grades": [
+        "Grade 2 (CP, şekillendirilebilir)",
+        "Grade 5 / Ti-6Al-4V (yüksek mukavemet)",
+        "Grade 23 (ELI, tıbbi)"
+      ],
+      "priceDrivers": [
+        "Titanyum süngeri arzı (az sayıda üretici)",
+        "Havacılık talep döngüleri",
+        "Enerji yoğun işleme"
+      ],
+      "manufacturingNotes": [
+        "Hammadde için paslanmaz çeliğin 5–10 katı bütçe ayırın",
+        "Özel talaşlı işleme ve kaynak (soy gaz)",
+        "ASTM B348 / AMS sertifikalarını isteyin"
+      ]
+    },
+    "iron-ore": {
+      "name": "Demir cevheri",
+      "summary": "Çelik üretiminin temel girdisi; çelik fiyatları için öncü gösterge.",
+      "properties": [
+        "İnce cevher, parça cevher ve pelet olarak işlem görür",
+        "Tenör Fe % olarak belirtilir"
+      ],
+      "applications": [
+        "Yüksek fırında çelik üretimi",
+        "DRI / pelet tesisleri"
+      ],
+      "grades": [
+        "%62 Fe ince cevher göstergesi",
+        "%65 Fe pelet"
+      ],
+      "priceDrivers": [
+        "Çin çelik üretimi",
+        "Avustralya / Brezilya arzı",
+        "Navlun fiyatları"
+      ],
+      "manufacturingNotes": [
+        "Alıcılar için çelik fiyat sinyali olarak önemlidir, KOBİ’ler nadiren doğrudan satın alır"
+      ]
+    },
+    "zinc": {
+      "name": "Çinko",
+      "summary": "Çeliği korozyondan koruyan galvaniz metali.",
+      "properties": [
+        "Kurban anot etkisiyle korozyon koruması",
+        "Düşük erime noktası",
+        "Basınçlı döküme uygun"
+      ],
+      "applications": [
+        "Galvanizli çelik",
+        "Basınçlı döküm hırdavat",
+        "Pirinç alaşımlama"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME çinko",
+        "İzabe tesisi kapasitesi",
+        "Galvanizli çelik talebi"
+      ],
+      "manufacturingNotes": [
+        "Galvaniz kalınlığı (g/m²) maliyeti ve ömrü belirler",
+        "Sıcak daldırma veya elektro galvaniz"
+      ]
+    },
+    "nickel": {
+      "name": "Nikel",
+      "summary": "Paslanmaz çelik ve bataryalar için temel alaşım metali.",
+      "properties": [
+        "Korozyon direnci",
+        "Yüksek sıcaklıkta mukavemet",
+        "Fiyatı oynak"
+      ],
+      "applications": [
+        "Paslanmaz çelik alaşımlama",
+        "Süper alaşımlar",
+        "Batarya katotları",
+        "Kaplama"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME nikel",
+        "Endonezya arzı",
+        "Elektrikli araç bataryası talebi"
+      ],
+      "manufacturingNotes": [
+        "Nikel, paslanmaz çelik alaşım ek ücretlerini değiştirir; 304/316 alırken takip edin"
+      ]
+    },
+    "cement": {
+      "name": "Çimento",
+      "summary": "Beton ve harç bağlayıcısı; bölgesel olarak satın alınır.",
+      "properties": [
+        "Bölgesel pazar (ağır, düşük değerli)",
+        "Dayanıma göre standart sınıflar",
+        "Raf ömrü sınırlı"
+      ],
+      "applications": [
+        "Beton",
+        "Harç ve sıva",
+        "Prefabrik elemanlar"
+      ],
+      "grades": [
+        "CEM I 42.5 / 52.5 (EN 197)",
+        "Tip I / II (ASTM C150)",
+        "OPC 43 / 53 (IS)"
+      ],
+      "priceDrivers": [
+        "Enerji (fırın yakıtı)",
+        "Karbon maliyetleri",
+        "Yerel tesis kapasitesi",
+        "Nakliye mesafesi"
+      ],
+      "manufacturingNotes": [
+        "Yerelden alın; yaklaşık 300 km’nin ötesinde nakliye ekonomik olmaktan çıkar",
+        "Uygulama için dayanım sınıfını ve priz süresini kontrol edin"
+      ]
+    },
+    "lumber": {
+      "name": "Kereste",
+      "summary": "Ahşap karkas, kalıp ve palet için biçilmiş yumuşak ağaç.",
+      "properties": [
+        "Yenilenebilir",
+        "Dayanım sınıfı damgalı",
+        "Neme duyarlı",
+        "Mevsimsel fiyat"
+      ],
+      "applications": [
+        "Ahşap karkas",
+        "Beton kalıbı",
+        "Paletler ve sandıklar",
+        "Mobilya"
+      ],
+      "grades": [
+        "C24 / C16 (EN 338)",
+        "#2 ve üstü SPF",
+        "Fırınlanmış (KD) veya yaş"
+      ],
+      "priceDrivers": [
+        "Yeni konut başlangıçları",
+        "Kereste fabrikası kapasitesi",
+        "Tarifeler ve gümrük vergileri",
+        "Orman yangını / kabuk böceği kaynaklı arz şokları"
+      ],
+      "manufacturingNotes": [
+        "Nem oranını ve işlemi (basınçlı emprenye) belirtin",
+        "Gerekiyorsa sertifikayı (FSC / PEFC) kontrol edin"
+      ]
+    },
+    "plastics-index": {
+      "name": "Plastikler (reçine endeksi)",
+      "summary": "Ambalajda ve kalıplanmış parçalarda kullanılan standart polimer reçineler.",
+      "properties": [
+        "Geniş aile: PE, PP, PET, PVC, ABS",
+        "Fiyatı petrol ve gazı izler",
+        "Geri dönüştürülmüş kaliteleri mevcut"
+      ],
+      "applications": [
+        "Şişeler ve filmler",
+        "Enjeksiyon kalıplı parçalar",
+        "Borular (PVC, HDPE)",
+        "Endüstriyel ambalaj"
+      ],
+      "grades": [
+        "HDPE / LDPE",
+        "PP homopolimer / kopolimer",
+        "PET şişe kalitesi",
+        "ABS"
+      ],
+      "priceDrivers": [
+        "Ham petrol ve nafta",
+        "Kraker tesisi duruşları",
+        "Bölgesel arz / talep",
+        "Navlun"
+      ],
+      "manufacturingNotes": [
+        "Polimeri VE kaliteyi belirtin (MFI, katkılar)",
+        "Gerekli olduğunda gıdayla temas uygunluğunu sorun",
+        "Küçük serili kalıplı parçalarda maliyetin çoğu kalıptır"
+      ]
+    },
+    "glass": {
+      "name": "Cam",
+      "summary": "Binalar ve ürünler için float cam ve işlenmiş cam.",
+      "properties": [
+        "Saydam, rijit",
+        "Ağır ve nakliyede kırılgan",
+        "Temperlenebilir, lamine edilebilir, kaplanabilir"
+      ],
+      "applications": [
+        "Pencereler ve cepheler",
+        "Vitrinler",
+        "Beyaz eşya panelleri"
+      ],
+      "grades": [
+        "Float 4–12 mm",
+        "Temperli",
+        "Lamine (emniyet camı)",
+        "Low-E kaplamalı"
+      ],
+      "priceDrivers": [
+        "Doğal gaz (fırınlar)",
+        "Soda külü",
+        "Bölgesel float kapasitesi"
+      ],
+      "manufacturingNotes": [
+        "Kesim ve diğer işlemler temperlemeden önce yapılmalıdır",
+        "İhracatta ambalaj ve sandıklama önemlidir"
+      ]
+    },
+    "insulation": {
+      "name": "Yalıtım",
+      "summary": "Binalar ve sanayi için ısı ve ses yalıtımı.",
+      "properties": [
+        "R değeri / λ ile derecelendirilir",
+        "Mineral, köpük veya doğal lif",
+        "Yangın sınıfı önemlidir"
+      ],
+      "applications": [
+        "Duvarlar ve çatılar",
+        "HVAC kanalları",
+        "Endüstriyel boru yalıtımı"
+      ],
+      "grades": [
+        "Mineral yün (cam / taş)",
+        "EPS / XPS",
+        "PIR / PUR levhalar"
+      ],
+      "priceDrivers": [
+        "Enerji",
+        "Kimyasal hammaddeler (köpük)",
+        "Yapı yönetmeliği döngüleri"
+      ],
+      "manufacturingNotes": [
+        "Kalınlığı VE λ değerini, ayrıca yangın sınıfını (Euroclass / ASTM E84) belirtin"
+      ]
+    },
+    "tin": {
+      "name": "Kalay",
+      "summary": "Lehim ve teneke için yumuşak, korozyona dayanıklı metal.",
+      "properties": [
+        "Düşük erime noktası",
+        "Korozyona dayanıklı ve toksik değil",
+        "Küçük, yoğunlaşmış pazar; oynak"
+      ],
+      "applications": [
+        "Elektronik lehimi",
+        "Teneke kutular ve kapaklar",
+        "Bronz ve kalay (pewter) alaşımları",
+        "Kimyasal stabilizatörler (PVC)"
+      ],
+      "grades": [
+        "Sn %99,85 (LME)",
+        "Sn99.3Cu0.7 / SAC305 kurşunsuz lehim"
+      ],
+      "priceDrivers": [
+        "LME kalay",
+        "Myanmar / Endonezya maden arzı",
+        "Yarı iletken ve elektronik talebi"
+      ],
+      "manufacturingNotes": [
+        "Teneke kaplama ağırlığı (E2.8/2.8) kutu maliyetini belirler",
+        "RoHS uyumlu kurşunsuz lehim alaşımları belirtin"
+      ]
+    },
+    "lead": {
+      "name": "Kurşun (metal)",
+      "summary": "Akülerde, kablo kılıflarında ve radyasyon zırhlamasında kullanılan yoğun metal.",
+      "properties": [
+        "Çok yoğun",
+        "Korozyona dayanıklı",
+        "Toksik; sıkı şekilde düzenlenir",
+        "Yüksek oranda geri dönüştürülür"
+      ],
+      "applications": [
+        "Kurşun-asit aküler",
+        "Güç kablosu kılıfı",
+        "Radyasyon zırhlaması",
+        "Balast ve ağırlıklar"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME kurşun",
+        "Akü geri dönüşüm oranları",
+        "Otomotiv ve yedek güç talebi"
+      ],
+      "manufacturingNotes": [
+        "Şartnameye yazmadan önce REACH / RoHS kısıtlamalarını kontrol edin",
+        "Arzın çoğu ikincil (geri dönüştürülmüş) kurşundur"
+      ]
+    },
+    "chromium": {
+      "name": "Krom",
+      "summary": "Paslanmaz çeliği paslanmaz yapan alaşım elementi.",
+      "properties": [
+        "Pasif oksit tabakası oluşturur",
+        "Sert, yüksek erime noktalı",
+        "Çoğunlukla ferrokrom olarak satın alınır"
+      ],
+      "applications": [
+        "Paslanmaz çelik (≥%10,5 Cr)",
+        "Krom kaplama",
+        "Süper alaşımlar",
+        "Refrakterler"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Ferrokrom arzı (Güney Afrika, Kazakistan)",
+        "Paslanmaz çelik üretimi",
+        "Elektrik maliyetleri"
+      ],
+      "manufacturingNotes": [
+        "Nikelle birlikte paslanmaz çelik alaşım ek ücretlerini değiştirir",
+        "Altı değerlikli krom kaplama kısıtlanmıştır (REACH)"
+      ]
+    },
+    "molybdenum": {
+      "name": "Molibden",
+      "summary": "316 paslanmaz, alaşımlı çelik boru ve takımlar için alaşım metali.",
+      "properties": [
+        "Yüksek sıcaklıkta mukavemeti artırır",
+        "Çukurcuk korozyonuna direnci artırır",
+        "Bakır madenciliğinin yan ürünü"
+      ],
+      "applications": [
+        "316 / dubleks paslanmaz",
+        "Alaşımlı çelik hat borusu (OCTG)",
+        "Takım çelikleri",
+        "Katalizörler"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Bakır madenlerinin yan ürün üretimi",
+        "Petrol ve gaz borusu talebi",
+        "Çin arzı"
+      ],
+      "manufacturingNotes": [
+        "316, 304 fiyatının üzerine molibden ek ücreti taşır",
+        "Çelikhanelerden alaşım ek ücretinin dökümünü isteyin"
+      ]
+    },
+    "cobalt": {
+      "name": "Kobalt",
+      "summary": "İmplantlar, süper alaşımlar ve bataryalar için yüksek performanslı alaşım metali.",
+      "properties": [
+        "Aşınmaya ve korozyona dayanıklı alaşımlar",
+        "CoCr olarak biyouyumlu",
+        "Arz, Demokratik Kongo Cumhuriyeti’nde yoğunlaşmış"
+      ],
+      "applications": [
+        "Kobalt-krom tıbbi implantlar",
+        "Süper alaşımlar (türbinler)",
+        "Batarya katotları",
+        "Sert dolgu ve karbür takımlar"
+      ],
+      "grades": [
+        "CoCrMo (ASTM F75 / F1537)",
+        "Co %99,8 katot"
+      ],
+      "priceDrivers": [
+        "Demokratik Kongo Cumhuriyeti ihracat politikası",
+        "Elektrikli araç bataryası kimyası",
+        "Havacılık talebi"
+      ],
+      "manufacturingNotes": [
+        "Tıbbi CoCr, ISO 13485 izlenebilirliği gerektirir",
+        "Sorumlu tedarik için durum tespiti (OECD)"
+      ]
+    },
+    "silver": {
+      "name": "Gümüş",
+      "summary": "En iletken metal; kontaklarda, elektrotlarda ve antimikrobiyal kaplamalarda kullanılır.",
+      "properties": [
+        "En yüksek elektrik iletkenliği",
+        "Antimikrobiyal",
+        "Değerli metal fiyat oynaklığı"
+      ],
+      "applications": [
+        "Elektrik kontakları ve sert lehim",
+        "EKG / algılama elektrotları (Ag/AgCl)",
+        "Antimikrobiyal yara örtüleri ve kaplamalar",
+        "Güneş hücresi pastası"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Değerli metal yatırım akışları",
+        "Güneş paneli (PV) talebi",
+        "Maden yan ürünü arzı"
+      ],
+      "manufacturingNotes": [
+        "Kontak malzemelerini alaşıma göre alın (AgNi, AgSnO2)",
+        "Kaplama kalınlığı maliyeti belirler"
+      ]
+    },
+    "platinum": {
+      "name": "Platin",
+      "summary": "Tıbbi cihazlar ve katalizörler için inert, biyouyumlu değerli metal.",
+      "properties": [
+        "Biyouyumlu ve radyoopak",
+        "Korozyona son derece dayanıklı",
+        "Kararlı elektriksel özellikler"
+      ],
+      "applications": [
+        "Kalp pili ve nörostimülasyon elektrot kabloları",
+        "Kateter işaret bantları ve kılavuz teller",
+        "Sensörler ve termokupllar",
+        "Katalizörler"
+      ],
+      "grades": [
+        "Pt %99,95",
+        "Pt-Ir 90/10 (tıbbi)"
+      ],
+      "priceDrivers": [
+        "Güney Afrika maden arzı",
+        "Otomotiv katalizörü talebi",
+        "Yatırım akışları"
+      ],
+      "manufacturingNotes": [
+        "Tıbbi Pt-Ir tel, parti izlenebilirliği gerektirir",
+        "Hurda / kesim artıkları değerlidir; geri alım koşullarında anlaşın"
+      ]
+    },
+    "silicon": {
+      "name": "Silisyum metali",
+      "summary": "Alüminyum alaşımları, silikonlar ve elektronik için metalurjik silisyum.",
+      "properties": [
+        "Yarı iletken hammaddesi",
+        "Döküm için alüminyumla alaşımlanır",
+        "Enerji yoğun izabe"
+      ],
+      "applications": [
+        "Güneş enerjisi ve çipler için polisilisyum",
+        "Alüminyum döküm alaşımları",
+        "Silikon kauçuklar ve dolgu macunları",
+        "Elektrik çeliği"
+      ],
+      "grades": [
+        "553 / 441 / 3303 (Fe-Al-Ca safsızlıkları)"
+      ],
+      "priceDrivers": [
+        "Çin izabe üretimi",
+        "Elektrik maliyetleri",
+        "Güneş enerjisi talebi"
+      ],
+      "manufacturingNotes": [
+        "Kalite numaraları azami Fe/Al/Ca safsızlığını belirtir; son kullanıma göre belirleyin"
+      ]
+    },
+    "energy-transition-metals": {
+      "name": "Enerji dönüşümü metalleri endeksi",
+      "summary": "Kablo, motor, şebeke ve batarya ekipmanlarında kullanılan metallerin IMF endeksi.",
+      "properties": [
+        "Bakır, alüminyum, nikel, kobalt ve lityum içeren sepet",
+        "Endeks, 2016 = 100"
+      ],
+      "applications": [
+        "Kablo, transformatör ve batarya maliyet eğilimleri için gösterge"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Şebeke ve elektrikli araç yatırımları",
+        "Bakır ve alüminyum fiyatları",
+        "Batarya metali arzı"
+      ],
+      "manufacturingNotes": [
+        "Eğilim sinyali olarak kullanın; teklifler tek tek metallere göre fiyatlandırılır"
+      ]
+    },
+    "base-metals-index": {
+      "name": "Baz metaller endeksi",
+      "summary": "IMF baz metaller endeksi: ekipman üreticileri için geniş kapsamlı bir girdi maliyeti sinyali.",
+      "properties": [
+        "Alüminyum, bakır, demir cevheri, kurşun, nikel, kalay ve çinko içeren sepet",
+        "Endeks, 2016 = 100"
+      ],
+      "applications": [
+        "Makine, muhafaza ve bileşen maliyet eğilimleri için gösterge"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Küresel sanayi üretimi",
+        "Çin talebi",
+        "Enerji maliyetleri"
+      ],
+      "manufacturingNotes": [
+        "Fiyat uyarlama maddeleri için eğilim sinyali olarak kullanın"
+      ]
+    },
+    "rubber": {
+      "name": "Doğal kauçuk",
+      "summary": "Contalar, kayışlar, hortumlar, titreşim takozları ve eldivenler için elastomer.",
+      "properties": [
+        "Yüksek elastikiyet ve geri esneme",
+        "Yağa dayanımı zayıf (NBR’ye göre)",
+        "Tropikal ürün; arzı hava koşullarına bağlı"
+      ],
+      "applications": [
+        "Sızdırmazlık elemanları, contalar ve O-ringler",
+        "Konveyör bantları ve hortumlar",
+        "Titreşim takozları",
+        "Tıbbi eldivenler ve hortumlar"
+      ],
+      "grades": [
+        "RSS3 (nervürlü füme levha)",
+        "TSR20 / SVR"
+      ],
+      "priceDrivers": [
+        "Tayland / Endonezya hasadı",
+        "Lastik talebi",
+        "Ham petrol (sentetik ikameler)"
+      ],
+      "manufacturingNotes": [
+        "Yalnızca “kauçuk” demeyin, karışımı ve Shore sertliğini belirtin",
+        "Tıbbi ürünlerde lateks alerjisi kuralları"
+      ]
+    },
+    "hardwood": {
+      "name": "Sert ağaç (biçilmiş)",
+      "summary": "Doğrama, döşeme ve ağır hizmet sandıkları için biçilmiş tropikal sert ağaç.",
+      "properties": [
+        "Yoğun ve dayanıklı",
+        "Gösterge: koyu kırmızı meranti",
+        "Sertifikasyon açısından hassas"
+      ],
+      "applications": [
+        "Kapılar, pencereler ve doğrama",
+        "Zemin ve teras döşemesi",
+        "Ağır hizmet sandıkları ve paletleri"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Malezya / Endonezya tomruk arzı",
+        "İhracat kısıtlamaları",
+        "Navlun"
+      ],
+      "manufacturingNotes": [
+        "FSC / PEFC ve EUDR durum tespiti belgelerini isteyin",
+        "Nem oranını ve kaliteyi belirtin"
+      ]
+    },
+    "coal": {
+      "name": "Termal kömür",
+      "summary": "Fırın ve ocak yakıtı; çimento, çelik ve cam için bir maliyet faktörü.",
+      "properties": [
+        "Gösterge: Avustralya termal kömürü (Newcastle)",
+        "Enerji maliyeti sinyali"
+      ],
+      "applications": [
+        "Çimento fırını yakıtı",
+        "Enerji yoğun tesisler için elektrik"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Asya elektrik talebi",
+        "Deniz yoluyla taşınan arz",
+        "Karbon politikası"
+      ],
+      "manufacturingNotes": [
+        "Çimento ve çelik teklifleriyle birlikte izleyin; enerji, maliyetlerinin büyük bir bölümüdür"
+      ]
+    }
+  },
+  "other": {
+    "Blended cements (CEM II/III)": "Katkılı çimentolar (CEM II/III)",
+    "Geopolymer binders": "Geopolimer bağlayıcılar",
+    "Light-gauge steel framing": "Hafif çelik karkas",
+    "Engineered timber (LVL, CLT)": "Mühendislik ürünü ahşap (LVL, CLT)",
+    "Recycled resin (rPET, rHDPE)": "Geri dönüştürülmüş reçine (rPET, rHDPE)",
+    "Paper-based packaging": "Kâğıt bazlı ambalaj",
+    "Bioplastics (PLA)": "Biyoplastikler (PLA)",
+    "Polycarbonate": "Polikarbonat",
+    "Acrylic (PMMA)": "Akrilik (PMMA)",
+    "Cellulose": "Selüloz",
+    "Wood fibre": "Ahşap lifi",
+    "Aerogel (premium)": "Aerojel (üst sınıf)",
+    "Lacquered steel (tin-free steel)": "Laklı çelik (kalaysız çelik)",
+    "Lithium-ion (batteries)": "Lityum iyon (bataryalar)",
+    "Tungsten (shielding)": "Tungsten (zırhlama)",
+    "Palladium": "Paladyum",
+    "Gold": "Altın",
+    "Ferrosilicon": "Ferrosilisyum",
+    "Synthetic rubber (SBR, NBR, EPDM)": "Sentetik kauçuk (SBR, NBR, EPDM)",
+    "Silicone": "Silikon",
+    "Nitrile (gloves)": "Nitril (eldivenler)",
+    "Natural gas": "Doğal gaz",
+    "Alternative fuels (RDF)": "Alternatif yakıtlar (RDF)"
+  },
+  "categories": {
+    "steel-and-metals": "Çelik ve metaller",
+    "cables-and-electrical": "Kablo ve elektrik",
+    "tubes-and-pipes": "Boru ve tüpler",
+    "packaging": "Ambalaj",
+    "construction": "İnşaat",
+    "industrial-parts": "Endüstriyel parçalar",
+    "machinery": "Makineler",
+    "hardware-components": "Hırdavat bileşenleri",
+    "biomedical": "Biyomedikal ve tıbbi üretim"
+  }
+}

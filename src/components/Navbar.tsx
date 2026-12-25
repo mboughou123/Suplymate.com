@@ -20,6 +20,7 @@ import {
   FileText,
   type LucideIcon,
 } from "lucide-react";
+import LanguageMenu from "@/components/nav/LanguageMenu";
 import MegaMenu, { MegaMenuMobile } from "@/components/nav/MegaMenu";
 import { isSupplierRole } from "@/lib/roles";
 
@@ -122,10 +123,10 @@ export default function Navbar() {
         <MegaMenu
           tone="dark"
           className="hidden lg:flex"
-          panelClassName="inset-x-4 top-full mt-1.5 sm:inset-x-6 lg:inset-x-8"
         />
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <LanguageMenu dark className="hidden lg:inline-flex" />
           {status === "loading" ? (
             <span className="hidden h-9 w-24 sm:block" />
           ) : session?.user ? (
@@ -206,7 +207,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="rounded-lg p-2 text-white lg:hidden"
+            className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-lg text-white lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={t("toggleMenu")}
             aria-expanded={mobileOpen}
@@ -217,10 +218,11 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-[#071521] px-4 py-4 lg:hidden" aria-label="Mobile">
+        <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-[#071521] px-4 py-4 lg:hidden" aria-label="Mobile">
           <MegaMenuMobile tone="dark" onNavigate={() => setMobileOpen(false)} />
 
           <div className="mt-3 border-t border-white/10 pt-3">
+            <LanguageMenu dark className="mb-3 w-full border border-white/20" />
             {session?.user ? (
               <>
                 {accountItems.map((item) => (

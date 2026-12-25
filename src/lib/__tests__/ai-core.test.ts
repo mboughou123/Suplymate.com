@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseRequirement } from "@/lib/ai/requirement-parser";
 import { composeDemoReply } from "@/lib/ai/aiService";
 import { matchSuppliers } from "@/lib/ai/supplier-matching";
+import { loadMateCopy } from "@/lib/ai/mate-copy";
 import { buildSourcingPlan, stageForIntent } from "@/lib/ai/sourcing-plan";
 import { detectMaterials, MATERIAL_CATALOG } from "@/data/material-catalog";
 import { materials } from "@/data/materials";
@@ -194,9 +195,9 @@ describe("supplier matching", () => {
 });
 
 describe("sourcing plan", () => {
-  it("produces the 8-step workflow with actions", () => {
+  it("produces the 8-step workflow with actions", async () => {
     const req = parseRequirement("I'm starting a manufacturing company. What suppliers should I look for?");
-    const steps = buildSourcingPlan(req, 0);
+    const steps = buildSourcingPlan(req, 0, await loadMateCopy("en"));
     expect(steps).toHaveLength(8);
     expect(steps[0].title).toBe("Define requirements");
     expect(steps.some((s) => s.action?.href === "/suppliers")).toBe(true);

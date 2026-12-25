@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowUp, FileText, Paperclip, Square, X } from "lucide-react";
 
 type Props = {
@@ -19,6 +20,7 @@ type Props = {
 const ACCEPT = ".xlsx,.csv,.pdf,.docx,.txt,image/jpeg,image/png,image/webp";
 
 export default function Composer({ value, onChange, onSend, onStop, busy, disabled, placeholder, large, file, onFile }: Props) {
+  const t = useTranslations("mateWorkspace");
   const ref = useRef<HTMLTextAreaElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -61,7 +63,7 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
             onClick={() => onFile(null)}
             disabled={busy}
             className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition hover:bg-white/10"
-            aria-label={`Remove ${file.name}`}
+            aria-label={t("removeFile", { name: file.name })}
           >
             <X className="h-3.5 w-3.5" aria-hidden />
           </button>
@@ -87,8 +89,8 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
         onClick={() => picker.current?.click()}
         disabled={busy || disabled}
         className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/75 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
-        aria-label="Attach a parts list"
-        title="Attach a parts list"
+        aria-label={t("attach")}
+        title={t("attach")}
       >
         <Paperclip className="h-5 w-5" aria-hidden />
       </button>
@@ -103,14 +105,14 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
         className={`max-h-48 min-w-0 flex-1 resize-none bg-transparent py-2 text-white placeholder:text-white/45 focus:outline-none disabled:opacity-50 ${
           large ? "min-h-[56px] text-sm sm:text-base" : "min-h-[40px] text-sm"
         }`}
-        aria-label="Ask Mate"
+        aria-label={t("ask")}
       />
       {busy && onStop ? (
         <button
           type="button"
           onClick={onStop}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20"
-          aria-label="Stop"
+          aria-label={t("stop")}
         >
           <Square className="h-4 w-4" aria-hidden />
         </button>
@@ -122,8 +124,8 @@ export default function Composer({ value, onChange, onSend, onStop, busy, disabl
           className={`flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition disabled:cursor-not-allowed ${
             ready ? "bg-sky-400 text-[#06213F] hover:bg-sky-300" : "bg-white/10 text-white/70"
           }`}
-          aria-label="Ask AI"
-          title="Ask AI"
+          aria-label={t("ask")}
+          title={t("ask")}
         >
           <ArrowUp className="h-4 w-4" aria-hidden />
         </button>

@@ -1,0 +1,809 @@
+{
+  "materials": {
+    "steel": {
+      "name": "Staal",
+      "summary": "Koolstofstaal: het werkpaard voor constructies en metaalbewerking.",
+      "properties": [
+        "Hoge sterkte en stijfheid",
+        "Lasbaar en verspaanbaar",
+        "Roest zonder coating",
+        "Magnetisch"
+      ],
+      "applications": [
+        "Constructiebalken en betonstaal",
+        "Gelaste frames",
+        "Pijpen en buizen",
+        "Machineframes"
+      ],
+      "grades": [
+        "S235 / S355 (EN)",
+        "A36 / A572 (ASTM)",
+        "Q235 / Q345 (GB)",
+        "HRC / CRC op rol (warm- / koudgewalst)"
+      ],
+      "priceDrivers": [
+        "Prijzen van ijzererts en schroot",
+        "Cokeskolen / energie",
+        "Fabriekscapaciteit en invoerheffingen",
+        "Vracht"
+      ],
+      "manufacturingNotes": [
+        "Vermeld kwaliteit + norm, niet alleen ‘staal’",
+        "Vraag om materiaalcertificaten (MTC)",
+        "Controleer de coating (verzinkt / gelakt) tegen corrosie"
+      ]
+    },
+    "stainless-steel": {
+      "name": "Roestvrij staal",
+      "summary": "Met chroom gelegeerd staal met een hoge corrosiebestendigheid.",
+      "properties": [
+        "Corrosiebestendig",
+        "Hygiënisch, gemakkelijk te reinigen",
+        "Duurder dan koolstofstaal",
+        "304 is niet-magnetisch in gegloeide toestand"
+      ],
+      "applications": [
+        "Apparatuur voor voeding en farma",
+        "Gevelbekleding",
+        "Tanks en procesleidingen",
+        "Medische hulpmiddelen"
+      ],
+      "grades": [
+        "304 / 1.4301",
+        "316L / 1.4404 (maritiem, chemie)",
+        "430 (ferritisch, goedkoper)",
+        "2205 (duplex)"
+      ],
+      "priceDrivers": [
+        "Prijzen van nikkel en chroom",
+        "Legeringstoeslagen",
+        "Energie",
+        "Levertijden van fabrieken"
+      ],
+      "manufacturingNotes": [
+        "316L voor chloriden / maritiem gebruik",
+        "Vermeld de oppervlakteafwerking (2B, No.4, BA)",
+        "Voorkom verontreiniging met koolstofstaal tijdens de bewerking"
+      ]
+    },
+    "wear-resistant-steel": {
+      "name": "Slijtvast staal",
+      "summary": "Geharde staalplaat die bestand is tegen abrasie, stoten en glijdende slijtage.",
+      "properties": [
+        "Hoge oppervlaktehardheid (doorgaans 400–600 HBW)",
+        "Lange levensduur bij abrasief gebruik",
+        "Lasbaar met gecontroleerde warmte-inbreng",
+        "Moeilijker te vervormen dan constructiestaal"
+      ],
+      "applications": [
+        "Kipperbakken en graafbakken",
+        "Stortgoten, trechters en brekers",
+        "Apparatuur voor mijnbouw en steengroeven",
+        "Recyclingmachines"
+      ],
+      "grades": [
+        "Klasse 400 HBW (AR400)",
+        "Klasse 450 HBW",
+        "Klasse 500 HBW (AR500)"
+      ],
+      "priceDrivers": [
+        "Legering en warmtebehandeling",
+        "Plaatdikte en hardheidsklasse",
+        "Fabriekscapaciteit",
+        "Vracht"
+      ],
+      "manufacturingNotes": [
+        "Vermeld hardheidsklasse en dikte, niet alleen ‘slijtplaat’",
+        "Volg de richtlijnen van de fabriek voor voorwarmen en buigradius",
+        "Vraag om hardheids- en materiaalcertificaten"
+      ]
+    },
+    "aluminum": {
+      "name": "Aluminium",
+      "summary": "Licht, corrosiebestendig non-ferrometaal.",
+      "properties": [
+        "Ongeveer een derde van de dichtheid van staal",
+        "Van nature corrosiebestendig",
+        "Uitstekende geleidbaarheid",
+        "Minder stijf dan staal"
+      ],
+      "applications": [
+        "Extrusies en profielen",
+        "Behuizingen en koellichamen",
+        "Onderdelen voor transport en lucht- en ruimtevaart",
+        "Verpakkingsfolie en blikjes"
+      ],
+      "grades": [
+        "6061-T6 (algemene constructie, lasbaar)",
+        "7075-T6 (hoge sterkte, lucht- en ruimtevaart, niet lasbaar)",
+        "5052 (plaat, maritiem)",
+        "6063 (architectonische extrusies)"
+      ],
+      "priceDrivers": [
+        "LME-aluminiumprijs",
+        "Kosten van aluinaarde en elektriciteit",
+        "Regionale premies",
+        "Extrusie- / verwerkingskosten"
+      ],
+      "manufacturingNotes": [
+        "6061 of 7075: 7075 is ~1,5x sterker, maar niet lasbaar en duurder",
+        "Anodiseren of poedercoaten voor de afwerking",
+        "Controleer de hardingstoestand (T6, T651)"
+      ]
+    },
+    "copper": {
+      "name": "Koper",
+      "summary": "Zeer goed geleidend metaal voor elektrische en thermische toepassingen.",
+      "properties": [
+        "Beste geleidbaarheid na zilver",
+        "Ductiel en goed vervormbaar",
+        "Antimicrobieel oppervlak",
+        "Volatiele prijs"
+      ],
+      "applications": [
+        "Draad en kabel",
+        "Stroomrails",
+        "Warmtewisselaars",
+        "Waterleidingbuis"
+      ],
+      "grades": [
+        "C11000 ETP (elektrisch)",
+        "C12200 DHP (buis)",
+        "OFHC (zuurstofvrij)"
+      ],
+      "priceDrivers": [
+        "Koperprijs op LME / COMEX",
+        "Mijnaanbod en vraag uit China",
+        "Vraag door de energietransitie",
+        "Beschikbaarheid van schroot"
+      ],
+      "manufacturingNotes": [
+        "Aluminium geleiders hebben bij gelijke stroom een ~1,6x grotere doorsnede nodig",
+        "Vermeld de zuiverheid bij elektrisch gebruik",
+        "Overweeg met koper bekleed aluminium om kosten te besparen"
+      ]
+    },
+    "brass": {
+      "name": "Messing",
+      "summary": "Koper-zinklegering die zich uitstekend laat verspanen.",
+      "properties": [
+        "Uitstekend verspaanbaar",
+        "Corrosiebestendig",
+        "Decoratieve afwerking",
+        "Loodvrije kwaliteiten verkrijgbaar"
+      ],
+      "applications": [
+        "Fittingen en kleppen",
+        "Bevestigingsmaterialen",
+        "Decoratief beslag",
+        "Muziekinstrumenten"
+      ],
+      "grades": [
+        "C36000 (automatenmessing)",
+        "C27000 (geel messing)",
+        "CW617N (EU)",
+        "Loodvrij C69300"
+      ],
+      "priceDrivers": [
+        "Prijzen van koper en zink",
+        "Regelgeving voor loodvrij messing",
+        "Capaciteit van staffabrieken"
+      ],
+      "manufacturingNotes": [
+        "Controleer het loodgehalte voor drinkwater (NSF/61, EU)",
+        "Ontzinkingsbestendige kwaliteiten voor warm water"
+      ]
+    },
+    "titanium": {
+      "name": "Titanium",
+      "summary": "Hoge sterkte bij een laag gewicht, biocompatibel, corrosievast en duur.",
+      "properties": [
+        "Sterkte van staal bij ~56% van het gewicht",
+        "Uitmuntende corrosiebestendigheid",
+        "Biocompatibel",
+        "Moeilijk te verspanen"
+      ],
+      "applications": [
+        "Constructies voor lucht- en ruimtevaart",
+        "Medische implantaten",
+        "Chemische procesapparatuur",
+        "Hoogwaardige consumentenproducten"
+      ],
+      "grades": [
+        "Grade 2 (CP, vervormbaar)",
+        "Grade 5 / Ti-6Al-4V (hoge sterkte)",
+        "Grade 23 (ELI, medisch)"
+      ],
+      "priceDrivers": [
+        "Aanbod van titaanspons (weinig producenten)",
+        "Vraagcycli in de lucht- en ruimtevaart",
+        "Energie-intensieve verwerking"
+      ],
+      "manufacturingNotes": [
+        "Reken voor de grondstof op 5–10x de prijs van roestvrij staal",
+        "Gespecialiseerd verspanen en lassen (inert gas)",
+        "Vraag om ASTM B348- / AMS-certificaten"
+      ]
+    },
+    "iron-ore": {
+      "name": "IJzererts",
+      "summary": "Grondstof voor de staalproductie; een voorlopende indicator voor staalprijzen.",
+      "properties": [
+        "Verhandeld als fijnerts, stukerts en pellets",
+        "Gehalte uitgedrukt in % Fe"
+      ],
+      "applications": [
+        "Staalproductie via hoogovens",
+        "DRI- / pelletfabrieken"
+      ],
+      "grades": [
+        "Benchmark fijnerts 62% Fe",
+        "Pellets 65% Fe"
+      ],
+      "priceDrivers": [
+        "Chinese staalproductie",
+        "Aanbod uit Australië / Brazilië",
+        "Vrachttarieven"
+      ],
+      "manufacturingNotes": [
+        "Voor inkopers relevant als signaal voor de staalprijs, zelden direct gekocht door mkb-bedrijven"
+      ]
+    },
+    "zinc": {
+      "name": "Zink",
+      "summary": "Metaal voor verzinken dat staal tegen corrosie beschermt.",
+      "properties": [
+        "Kathodische corrosiebescherming (opofferend)",
+        "Laag smeltpunt",
+        "Geschikt voor drukgieten"
+      ],
+      "applications": [
+        "Verzinkt staal",
+        "Beslag van drukgietwerk",
+        "Legeren van messing"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME-zinkprijs",
+        "Capaciteit van smelterijen",
+        "Vraag naar verzinkt staal"
+      ],
+      "manufacturingNotes": [
+        "De zinklaag (g/m²) bepaalt kosten en levensduur",
+        "Thermisch of elektrolytisch verzinkt"
+      ]
+    },
+    "nickel": {
+      "name": "Nikkel",
+      "summary": "Belangrijk legeringsmetaal voor roestvrij staal en batterijen.",
+      "properties": [
+        "Corrosiebestendigheid",
+        "Sterkte bij hoge temperaturen",
+        "Volatiele prijs"
+      ],
+      "applications": [
+        "Legeren van roestvrij staal",
+        "Superlegeringen",
+        "Batterijkathodes",
+        "Galvanische bekleding"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME-nikkelprijs",
+        "Aanbod uit Indonesië",
+        "Vraag naar EV-batterijen"
+      ],
+      "manufacturingNotes": [
+        "Nikkel bepaalt mee de legeringstoeslagen voor roestvrij staal; volg de prijs als u 304/316 koopt"
+      ]
+    },
+    "cement": {
+      "name": "Cement",
+      "summary": "Bindmiddel voor beton en mortel; wordt regionaal ingekocht.",
+      "properties": [
+        "Regionale markt (zwaar, lage waarde)",
+        "Standaardklassen op basis van sterkte",
+        "Beperkt houdbaar"
+      ],
+      "applications": [
+        "Beton",
+        "Mortel en pleisterwerk",
+        "Prefab betonelementen"
+      ],
+      "grades": [
+        "CEM I 42.5 / 52.5 (EN 197)",
+        "Type I / II (ASTM C150)",
+        "OPC 43 / 53 (IS)"
+      ],
+      "priceDrivers": [
+        "Energie (ovenbrandstof)",
+        "CO₂-kosten",
+        "Lokale fabriekscapaciteit",
+        "Transportafstand"
+      ],
+      "manufacturingNotes": [
+        "Koop lokaal: boven ~300 km maken vrachtkosten het onrendabel",
+        "Controleer sterkteklasse en bindtijd voor de toepassing"
+      ]
+    },
+    "lumber": {
+      "name": "Gezaagd hout",
+      "summary": "Gezaagd naaldhout voor houtskeletbouw, bekisting en pallets.",
+      "properties": [
+        "Hernieuwbaar",
+        "Gestempeld met sterkteklasse",
+        "Vochtgevoelig",
+        "Seizoensgebonden prijzen"
+      ],
+      "applications": [
+        "Houtskeletbouw",
+        "Bekisting",
+        "Pallets en kratten",
+        "Meubels"
+      ],
+      "grades": [
+        "C24 / C16 (EN 338)",
+        "#2 & Better SPF",
+        "Ovengedroogd (KD) of vers"
+      ],
+      "priceDrivers": [
+        "Gestarte woningbouw",
+        "Zagerijcapaciteit",
+        "Invoerrechten en heffingen",
+        "Aanbodschokken door bosbranden / keverplagen"
+      ],
+      "manufacturingNotes": [
+        "Vermeld vochtgehalte en behandeling (onder druk geïmpregneerd)",
+        "Controleer zo nodig de certificering (FSC / PEFC)"
+      ]
+    },
+    "plastics-index": {
+      "name": "Kunststoffen (harsindex)",
+      "summary": "Standaardpolymeren voor verpakkingen en gevormde onderdelen.",
+      "properties": [
+        "Brede familie: PE, PP, PET, PVC, ABS",
+        "Prijs volgt olie en gas",
+        "Gerecyclede kwaliteiten verkrijgbaar"
+      ],
+      "applications": [
+        "Flessen en folies",
+        "Spuitgietdelen",
+        "Buizen (PVC, HDPE)",
+        "Industriële verpakkingen"
+      ],
+      "grades": [
+        "HDPE / LDPE",
+        "PP-homopolymeer / -copolymeer",
+        "PET-flessenkwaliteit",
+        "ABS"
+      ],
+      "priceDrivers": [
+        "Ruwe olie en nafta",
+        "Uitval van krakers",
+        "Regionaal aanbod / regionale vraag",
+        "Vracht"
+      ],
+      "manufacturingNotes": [
+        "Vermeld polymeer ÉN kwaliteit (MFI, additieven)",
+        "Vraag waar nodig om conformiteit voor voedselcontact",
+        "Bij kleine series gevormde onderdelen wegen de matrijskosten het zwaarst"
+      ]
+    },
+    "glass": {
+      "name": "Glas",
+      "summary": "Floatglas en bewerkt glas voor gebouwen en producten.",
+      "properties": [
+        "Transparant, stijf",
+        "Zwaar en breekbaar tijdens transport",
+        "Kan worden gehard, gelaagd en gecoat"
+      ],
+      "applications": [
+        "Ramen en gevels",
+        "Vitrines",
+        "Panelen voor huishoudelijke apparaten"
+      ],
+      "grades": [
+        "Float 4–12 mm",
+        "Gehard (veiligheidsglas)",
+        "Gelaagd (veiligheidsglas)",
+        "Met low-E-coating"
+      ],
+      "priceDrivers": [
+        "Aardgas (ovens)",
+        "Natriumcarbonaat (soda)",
+        "Regionale floatcapaciteit"
+      ],
+      "manufacturingNotes": [
+        "Snijden en bewerken moet vóór het harden gebeuren",
+        "Verpakking en kratten zijn belangrijk bij export"
+      ]
+    },
+    "insulation": {
+      "name": "Isolatie",
+      "summary": "Thermische en akoestische isolatie voor gebouwen en industrie.",
+      "properties": [
+        "Beoordeeld op R-waarde / λ",
+        "Minerale wol, schuim of natuurvezel",
+        "Brandklasse is belangrijk"
+      ],
+      "applications": [
+        "Wanden en daken",
+        "HVAC-kanalen",
+        "Industriële leidingisolatie"
+      ],
+      "grades": [
+        "Minerale wol (glas / steen)",
+        "EPS / XPS",
+        "PIR- / PUR-platen"
+      ],
+      "priceDrivers": [
+        "Energie",
+        "Chemische grondstoffen (schuim)",
+        "Cycli in bouwregelgeving"
+      ],
+      "manufacturingNotes": [
+        "Vermeld dikte ÉN λ, plus de brandklasse (Euroklasse / ASTM E84)"
+      ]
+    },
+    "tin": {
+      "name": "Tin",
+      "summary": "Zacht, corrosiebestendig metaal voor soldeer en vertind blik.",
+      "properties": [
+        "Laag smeltpunt",
+        "Corrosiebestendig en niet giftig",
+        "Kleine, geconcentreerde markt, dus volatiel"
+      ],
+      "applications": [
+        "Soldeer voor elektronica",
+        "Blikken en sluitingen van vertind staal",
+        "Brons- en tinlegeringen (pewter)",
+        "Chemische stabilisatoren (PVC)"
+      ],
+      "grades": [
+        "Sn 99,85% (LME)",
+        "Loodvrij soldeer Sn99.3Cu0.7 / SAC305"
+      ],
+      "priceDrivers": [
+        "LME-tinprijs",
+        "Mijnaanbod uit Myanmar / Indonesië",
+        "Vraag uit de halfgeleider- en elektronica-industrie"
+      ],
+      "manufacturingNotes": [
+        "Het tinlaaggewicht van blik (E2.8/2.8) bepaalt de kosten per blik",
+        "Vermeld loodvrije soldeerlegeringen die aan RoHS voldoen"
+      ]
+    },
+    "lead": {
+      "name": "Lood (metaal)",
+      "summary": "Metaal met hoge dichtheid voor batterijen, kabelmantels en stralingsafscherming.",
+      "properties": [
+        "Zeer hoge dichtheid",
+        "Corrosiebestendig",
+        "Giftig, streng gereguleerd",
+        "Wordt veel gerecycled"
+      ],
+      "applications": [
+        "Loodzuurbatterijen",
+        "Mantels voor stroomkabels",
+        "Stralingsafscherming",
+        "Ballast en gewichten"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "LME-loodprijs",
+        "Recyclingpercentages van batterijen",
+        "Vraag uit de auto-industrie en voor noodstroom"
+      ],
+      "manufacturingNotes": [
+        "Controleer REACH- / RoHS-beperkingen voordat u lood voorschrijft",
+        "Secundair (gerecycled) lood domineert het aanbod"
+      ]
+    },
+    "chromium": {
+      "name": "Chroom",
+      "summary": "Legeringselement dat roestvrij staal roestvrij maakt.",
+      "properties": [
+        "Vormt een passieve oxidelaag",
+        "Hard, hoog smeltpunt",
+        "Vooral ingekocht als ferrochroom"
+      ],
+      "applications": [
+        "Roestvrij staal (≥10,5% Cr)",
+        "Verchromen",
+        "Superlegeringen",
+        "Vuurvaste materialen"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Aanbod van ferrochroom (Zuid-Afrika, Kazachstan)",
+        "Productie van roestvrij staal",
+        "Elektriciteitskosten"
+      ],
+      "manufacturingNotes": [
+        "Bepaalt samen met nikkel de legeringstoeslagen voor roestvrij staal",
+        "Verchromen met zeswaardig chroom is aan beperkingen gebonden (REACH)"
+      ]
+    },
+    "molybdenum": {
+      "name": "Molybdeen",
+      "summary": "Legeringsmetaal voor roestvrij staal 316, buizen van gelegeerd staal en gereedschap.",
+      "properties": [
+        "Verhoogt de sterkte bij hoge temperatuur",
+        "Verbetert de weerstand tegen putcorrosie",
+        "Bijproduct van de koperwinning"
+      ],
+      "applications": [
+        "Roestvrij staal 316 / duplex",
+        "Leidingbuizen van gelegeerd staal (OCTG)",
+        "Gereedschapsstaal",
+        "Katalysatoren"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Bijproductie van kopermijnen",
+        "Vraag naar buizen voor olie & gas",
+        "Aanbod uit China"
+      ],
+      "manufacturingNotes": [
+        "Bij 316 komt er een molybdeentoeslag boven op de prijs van 304",
+        "Vraag fabrieken om een uitsplitsing van de legeringstoeslag"
+      ]
+    },
+    "cobalt": {
+      "name": "Kobalt",
+      "summary": "Hoogwaardig legeringsmetaal voor implantaten, superlegeringen en batterijen.",
+      "properties": [
+        "Slijtvaste en corrosiebestendige legeringen",
+        "Biocompatibel als CoCr",
+        "Aanbod geconcentreerd in de DR Congo"
+      ],
+      "applications": [
+        "Medische implantaten van kobalt-chroom",
+        "Superlegeringen (turbines)",
+        "Batterijkathodes",
+        "Oplassen (hardfacing) en hardmetalen gereedschap"
+      ],
+      "grades": [
+        "CoCrMo (ASTM F75 / F1537)",
+        "Kathode Co 99,8%"
+      ],
+      "priceDrivers": [
+        "Exportbeleid van de DR Congo",
+        "Chemie van EV-batterijen",
+        "Vraag uit de lucht- en ruimtevaart"
+      ],
+      "manufacturingNotes": [
+        "Medisch CoCr vereist traceerbaarheid volgens ISO 13485",
+        "Zorgvuldigheidsonderzoek naar verantwoorde inkoop (OESO)"
+      ]
+    },
+    "silver": {
+      "name": "Zilver",
+      "summary": "Best geleidende metaal; gebruikt in contacten, elektroden en antimicrobiële coatings.",
+      "properties": [
+        "Hoogste elektrische geleidbaarheid",
+        "Antimicrobieel",
+        "Prijsvolatiliteit van een edelmetaal"
+      ],
+      "applications": [
+        "Elektrische contacten en hardsolderen",
+        "ECG- / meetelektroden (Ag/AgCl)",
+        "Antimicrobiële wondverbanden en coatings",
+        "Zilverpasta voor zonnecellen"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Investeringsstromen in edelmetalen",
+        "Vraag naar zonnepanelen",
+        "Aanbod als bijproduct van mijnbouw"
+      ],
+      "manufacturingNotes": [
+        "Koop contactmaterialen op legering (AgNi, AgSnO2)",
+        "De laagdikte bepaalt de kosten"
+      ]
+    },
+    "platinum": {
+      "name": "Platina",
+      "summary": "Inert, biocompatibel edelmetaal voor medische hulpmiddelen en katalysatoren.",
+      "properties": [
+        "Biocompatibel en radiopaak",
+        "Extreem corrosiebestendig",
+        "Stabiele elektrische eigenschappen"
+      ],
+      "applications": [
+        "Geleidingsdraden voor pacemakers en neurostimulatie",
+        "Markerbandjes voor katheters en voerdraden",
+        "Sensoren en thermokoppels",
+        "Katalysatoren"
+      ],
+      "grades": [
+        "Pt 99,95%",
+        "Pt-Ir 90/10 (medisch)"
+      ],
+      "priceDrivers": [
+        "Mijnaanbod uit Zuid-Afrika",
+        "Vraag naar autokatalysatoren",
+        "Investeringsstromen"
+      ],
+      "manufacturingNotes": [
+        "Medische Pt-Ir-draad vereist traceerbaarheid per partij",
+        "Schroot / snijresten zijn waardevol; spreek terugkoopvoorwaarden af"
+      ]
+    },
+    "silicon": {
+      "name": "Siliciummetaal",
+      "summary": "Metallurgisch silicium voor aluminiumlegeringen, siliconen en elektronica.",
+      "properties": [
+        "Grondstof voor halfgeleiders",
+        "Legeringselement voor aluminium gietstukken",
+        "Energie-intensief smeltproces"
+      ],
+      "applications": [
+        "Polysilicium voor zonnecellen en chips",
+        "Aluminium gietlegeringen",
+        "Siliconenrubber en -kitten",
+        "Elektrostaal"
+      ],
+      "grades": [
+        "553 / 441 / 3303 (onzuiverheden Fe-Al-Ca)"
+      ],
+      "priceDrivers": [
+        "Productie van Chinese smelterijen",
+        "Elektriciteitskosten",
+        "Vraag uit de zonne-energiesector"
+      ],
+      "manufacturingNotes": [
+        "De kwaliteitsnummers geven de maximale Fe/Al/Ca-onzuiverheid aan; stem ze af op het eindgebruik"
+      ]
+    },
+    "energy-transition-metals": {
+      "name": "Index van energietransitiemetalen",
+      "summary": "IMF-index van metalen voor kabels, motoren, elektriciteitsnetten en batterijsystemen.",
+      "properties": [
+        "Mandje met o.a. koper, aluminium, nikkel, kobalt, lithium",
+        "Index, 2016 = 100"
+      ],
+      "applications": [
+        "Benchmark voor kostentrends van kabels, transformatoren en batterijen"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Uitbreiding van elektriciteitsnetten en EV’s",
+        "Prijzen van koper en aluminium",
+        "Aanbod van batterijmetalen"
+      ],
+      "manufacturingNotes": [
+        "Gebruik als trendsignaal; offertes worden berekend op basis van de afzonderlijke metalen"
+      ]
+    },
+    "base-metals-index": {
+      "name": "Index van basismetalen",
+      "summary": "IMF-index van basismetalen: een breed signaal voor inputkosten voor machine- en apparatenbouwers.",
+      "properties": [
+        "Mandje met o.a. aluminium, koper, ijzererts, lood, nikkel, tin, zink",
+        "Index, 2016 = 100"
+      ],
+      "applications": [
+        "Benchmark voor kostentrends van machines, behuizingen en componenten"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Wereldwijde industriële productie",
+        "Vraag uit China",
+        "Energiekosten"
+      ],
+      "manufacturingNotes": [
+        "Gebruik als trendsignaal voor prijsaanpassingsclausules"
+      ]
+    },
+    "rubber": {
+      "name": "Natuurrubber",
+      "summary": "Elastomeer voor afdichtingen, riemen, slangen, trillingsdempers en handschoenen.",
+      "properties": [
+        "Hoge elasticiteit en veerkracht",
+        "Slechte oliebestendigheid (vergeleken met NBR)",
+        "Tropisch gewas, aanbod afhankelijk van het weer"
+      ],
+      "applications": [
+        "Afdichtingen, pakkingen en O-ringen",
+        "Transportbanden en slangen",
+        "Trillingsdempers",
+        "Medische handschoenen en slangen"
+      ],
+      "grades": [
+        "RSS3 (ribbed smoked sheet, gerookte vellen)",
+        "TSR20 / SVR"
+      ],
+      "priceDrivers": [
+        "Oogst in Thailand / Indonesië",
+        "Vraag naar banden",
+        "Ruwe olie (synthetische alternatieven)"
+      ],
+      "manufacturingNotes": [
+        "Vermeld compound en Shore-hardheid, niet alleen ‘rubber’",
+        "Let op regels rond latexallergie bij medische producten"
+      ]
+    },
+    "hardwood": {
+      "name": "Hardhout (gezaagd)",
+      "summary": "Tropisch gezaagd hardhout voor timmerwerk, vloeren en zware kratten.",
+      "properties": [
+        "Dicht en duurzaam",
+        "Benchmark: dark red meranti",
+        "Certificering is een aandachtspunt"
+      ],
+      "applications": [
+        "Deuren, ramen en timmerwerk",
+        "Vloeren en vlonders",
+        "Zware kratten en pallets"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Aanbod van rondhout uit Maleisië / Indonesië",
+        "Exportbeperkingen",
+        "Vracht"
+      ],
+      "manufacturingNotes": [
+        "Vraag om FSC- / PEFC- en EUDR-zorgvuldigheidsdocumenten",
+        "Vermeld vochtgehalte en kwaliteitsklasse"
+      ]
+    },
+    "coal": {
+      "name": "Ketelkolen",
+      "summary": "Brandstof voor ovens, een kostenfactor voor cement, staal en glas.",
+      "properties": [
+        "Benchmark: Australische ketelkolen (Newcastle)",
+        "Signaal voor energiekosten"
+      ],
+      "applications": [
+        "Brandstof voor cementovens",
+        "Stroom voor energie-intensieve fabrieken"
+      ],
+      "grades": [],
+      "priceDrivers": [
+        "Stroomvraag in Azië",
+        "Aanbod over zee",
+        "CO₂-beleid"
+      ],
+      "manufacturingNotes": [
+        "Volg de prijs naast offertes voor cement en staal; energie is een groot deel van hun kosten"
+      ]
+    }
+  },
+  "other": {
+    "Blended cements (CEM II/III)": "Gemengde cementen (CEM II/III)",
+    "Geopolymer binders": "Geopolymeerbindmiddelen",
+    "Light-gauge steel framing": "Lichtgewicht staalframebouw",
+    "Engineered timber (LVL, CLT)": "Samengesteld constructiehout (LVL, CLT)",
+    "Recycled resin (rPET, rHDPE)": "Gerecyclede kunststof (rPET, rHDPE)",
+    "Paper-based packaging": "Verpakkingen op papierbasis",
+    "Bioplastics (PLA)": "Bioplastics (PLA)",
+    "Polycarbonate": "Polycarbonaat",
+    "Acrylic (PMMA)": "Acrylaat (PMMA)",
+    "Cellulose": "Cellulose",
+    "Wood fibre": "Houtvezel",
+    "Aerogel (premium)": "Aerogel (premium)",
+    "Lacquered steel (tin-free steel)": "Gelakt staal (tinvrij staal, TFS)",
+    "Lithium-ion (batteries)": "Lithium-ion (batterijen)",
+    "Tungsten (shielding)": "Wolfraam (afscherming)",
+    "Palladium": "Palladium",
+    "Gold": "Goud",
+    "Ferrosilicon": "Ferrosilicium",
+    "Synthetic rubber (SBR, NBR, EPDM)": "Synthetisch rubber (SBR, NBR, EPDM)",
+    "Silicone": "Siliconen",
+    "Nitrile (gloves)": "Nitril (handschoenen)",
+    "Natural gas": "Aardgas",
+    "Alternative fuels (RDF)": "Alternatieve brandstoffen (RDF)"
+  },
+  "categories": {
+    "steel-and-metals": "Staal & metalen",
+    "cables-and-electrical": "Kabels & elektrotechniek",
+    "tubes-and-pipes": "Buizen & leidingen",
+    "packaging": "Verpakking",
+    "construction": "Bouw",
+    "industrial-parts": "Industriële onderdelen",
+    "machinery": "Machines",
+    "hardware-components": "Hardwarecomponenten",
+    "biomedical": "Biomedische & medische productie"
+  }
+}

@@ -109,6 +109,8 @@ export function normalizeEmail(raw: string | null | undefined): string | null {
   e = e.replace(/^mailto:/i, "").split("?")[0].trim().toLowerCase();
   const m = e.match(new RegExp(`^${EMAIL_RE.source}$`, "i"));
   if (!m) return null;
+  // Page text without spaces glues the next word on: "sales@acme.comaftersales".
+  e = e.replace(/\.com(?!munity$|pany$|puter$|pare$)[a-z]{2,}$/, ".com");
   if (PLACEHOLDER_EMAIL.test(e)) return null;
   const domain = e.split("@")[1];
   if (VENDOR_EMAIL_DOMAINS.some((d) => domain === d || domain.endsWith(`.${d}`))) return null;

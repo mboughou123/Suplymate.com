@@ -2,6 +2,7 @@
 // suppliers for each item. The model (when configured) only turns text or a
 // photo into the list; suppliers always come from the directory.
 
+import type { Say } from "@/lib/ai/mate-copy";
 import { z } from "zod";
 import type { Supplier } from "@/data/suppliers";
 import { chatCompletion, chatVision, isOpenAiConfigured, logOpenAiError } from "@/lib/openai";
@@ -359,22 +360,28 @@ export const describeItem = (i: RequestItem): string =>
   [i.item, i.grade && !fold(i.item).includes(fold(i.grade)) ? i.grade : null, i.dimensions, i.quantity].filter(Boolean).join(", ");
 
 /** Mate's answer. Built from the data, so it cannot name an unlisted supplier. */
-export function requestReply(b: RequestBlock): string {
+export function requestReply(b: RequestBlock, t: Say): string {
+  const count = b.items.length;
   const found = b.items.filter((i) => i.matches.length).length;
-  const source = b.fileName ? `in ${b.fileName}` : "in your request";
+  const intro = b.fileName ? t("reply.foundInFile", { count, file: b.fileName }) : t("reply.foundInRequest", { count });
+  const matched =
+    found === count ? t(found === 1 ? "reply.oneMatched" : "reply.allMatched") : t("reply.someMatched", { count: found });
   const parts = [
-    `I found ${b.items.length} ${b.items.length === 1 ? "item" : "items"} ${source}. ${
-      found === b.items.length ? (found === 1 ? "It has" : "All of them have") : `${found} of them ${found === 1 ? "has" : "have"}`
-    } a matching supplier on Suplymate.`,
+    `${intro} ${matched}`,
     b.items
-      .map(({ item, matches }, i) => `${i + 1}. ${describeItem(item)}: ${matches.length ? matches.map((m) => m.supplier.name).join(", ") : "no listed supplier yet"}`)
+      .map(({ item, matches }, i) => `${i + 1}. ${describeItem(item)}: ${matches.length ? matches.map((m) => m.supplier.name).join(", ") : t("reply.noSupplier")}`)
       .join("\n"),
   ];
   const best = b.combined[0];
-  if (best) parts.push(`${best.match.supplier.name} looks able to quote ${best.items.length} of the items (${best.items.map((i) => i + 1).join(", ")}), which could save you separate orders.`);
-  const terms = [b.destination && `delivery to ${b.destination}`, b.deadline && `deadline ${b.deadline}`].filter(Boolean);
-  if (terms.length) parts.push(`I also noted: ${terms.join("; ")}.`);
-  if (b.incomplete) parts.push(`The list is longer than I can handle in one go, or some lines were unclear, so check for missing items and send them separately.`);
-  parts.push("Please check the list against your original. Suppliers don't publish exact sizes, stock or prices here, so confirm those when you contact them.");
+  if (best) {
+    parts.push(t("reply.best", { supplier: best.match.supplier.name, count: best.items.length, list: best.items.map((i) => i + 1).join(", ") }));
+  }
+  const terms = [
+    b.destination && t("reply.deliveryTo", { place: b.destination }),
+    b.deadline && t("reply.deadline", { date: b.deadline }),
+  ].filter(Boolean);
+  if (terms.length) parts.push(t("reply.noted", { terms: terms.join("; ") }));
+  if (b.incomplete) parts.push(t("reply.incomplete"));
+  parts.push(t("reply.check"));
   return parts.join("\n\n");
 }

@@ -38,6 +38,8 @@ describe("contact extractor", () => {
 
   it("drops placeholder and vendor emails", () => {
     expect(normalizeEmail("mailto:Sales@Acme-Steel.com?subject=Hi")).toBe("sales@acme-steel.com");
+    expect(normalizeEmail("sales@acme-steel.comaftersales")).toBe("sales@acme-steel.com");
+    expect(normalizeEmail("sales@acme.company")).toBe("sales@acme.company");
     expect(normalizeEmail("you@example.com")).toBeNull();
     expect(normalizeEmail("abc123@sentry.wixpress.com")).toBeNull();
     expect(normalizeEmail("logo@2x.png")).toBeNull();

@@ -51,15 +51,15 @@ export function loadSupplierContact(id: string, viewerKey: string): Promise<Cont
   return promise;
 }
 
-/** Phone / email for one supplier as the current viewer is allowed to see it (null while loading). */
-export function useSupplierContact(supplierId: string): ContactState {
+/** Phone / email for one supplier as the current viewer is allowed to see it (null while loading, or without an id). */
+export function useSupplierContact(supplierId: string | null): ContactState {
   const { data, status } = useSession();
   const viewerKey = status === "authenticated" ? (data?.user?.id ?? "user") : "guest";
   const [state, setState] = useState<{ key: string; value: ContactState }>({ key: "", value: null });
   const key = `${viewerKey}:${supplierId}`;
 
   useEffect(() => {
-    if (status === "loading") return;
+    if (!supplierId || status === "loading") return;
     let alive = true;
     loadSupplierContact(supplierId, viewerKey).then((value) => {
       if (alive) setState({ key, value });

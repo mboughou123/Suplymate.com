@@ -46,6 +46,8 @@ export type SupplierMatch = {
   overall: number;
   breakdown: MatchBreakdown;
   reasons: string[];
+  /** The "Lists <product>" reason in the visitor's language, when there is one. */
+  listed?: string;
   gaps: string[];
 };
 
@@ -385,7 +387,7 @@ export function matchSuppliers(
 /** Product shapes. A tube mill does not answer a request for sheet. */
 const FORMS: string[][] = [
   ["sheet", "plate", "coil", "strip", "flat steel", "flat rolled", "tole", "chapa", "blech"],
-  ["pipe", "tube", "tubing", "tubular", "hollow section", "tuyau", "tubo", "rohr"],
+  ["pipe", "tube", "tubing", "tubular", "hollow section", "tuyau", "tubo", "rohr", "tubi", "buis", "buizen", "boru", "أنابيب", "مواسير", "पाइप", "管", "パイプ", "파이프", "강관"],
   ["profile", "extrusion", "extruded", "section", "profil", "perfil"],
   ["bar", "rod", "rebar", "billet", "barre", "barra"],
   ["wire", "cable", "conductor", "fil", "alambre", "kabel"],
