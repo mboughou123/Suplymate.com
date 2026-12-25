@@ -1,6 +1,6 @@
 /**
  * Owner accounts that bypass every plan lock and limit. Kept separate from the
- * ADMIN_EMAILS moderation allowlist, which falls open when unset and must never
+ * ADMIN_EMAILS moderation allowlist, which must never
  * hand out paid features.
  */
 const OWNER_EMAILS = ["info@suplymate.com"];
