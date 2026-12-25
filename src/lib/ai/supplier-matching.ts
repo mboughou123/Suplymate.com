@@ -9,6 +9,7 @@ import type { Supplier } from "@/data/suppliers";
 import { industryForLegacyCategory, textInIndustry } from "@/data/industries";
 import type { MaterialCatalogEntry } from "@/data/material-catalog";
 import type { ParsedRequirement } from "@/lib/ai/requirement-parser";
+import { unconfirmedRegion } from "@/lib/ai/supplier-location";
 import { fold, hasTerm, termSpans } from "@/lib/ai/text-match";
 import {
   isCatalogueVerified,
@@ -234,6 +235,9 @@ export function scoreSupplierMatch(
   // Location — only when the buyer stated one.
   let location: number | null = null;
   if (req.location) {
+    // The listing names no state: that is unknown, not "elsewhere".
+    const unconfirmed = unconfirmedRegion(s, req.text);
+    if (unconfirmed) gaps.unshift(`State not listed: ask whether they are in ${unconfirmed}`);
     const want = req.location.toLowerCase();
     const where = [s.country, s.city, s.location].filter(Boolean).join(" ").toLowerCase();
     if (inPlace(s, req)) {
@@ -254,7 +258,7 @@ export function scoreSupplierMatch(
         reasons.push(`Same region (${wr})`);
       } else {
         location = 30;
-        gaps.unshift(`Not located in or listed as shipping to ${req.location}`);
+        if (!unconfirmed) gaps.unshift(`Not located in or listed as shipping to ${req.location}`);
       }
     }
   }

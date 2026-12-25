@@ -17,6 +17,7 @@ import { getMaterialsWithPricing, type MaterialWithProvenance } from "@/lib/pric
 import { getCatalogMaterial, type MaterialCatalogEntry } from "@/data/material-catalog";
 import { parseRequirement, type ParsedRequirement } from "@/lib/ai/requirement-parser";
 import { matchSuppliers, type SupplierMatch } from "@/lib/ai/supplier-matching";
+import { LOCATION_RULE, locationForModel, noteUnconfirmedRegion, removeInventedRegions } from "@/lib/ai/supplier-location";
 import type { Attachment } from "@/lib/ai/attachment";
 import { listInMessage, matchRequest, readRequest, requestReply, type ClientRequest, type RequestBlock } from "@/lib/ai/request-list";
 import { buildSourcingPlan, stageForIntent, type PlanStep, type WorkflowStageId } from "@/lib/ai/sourcing-plan";
@@ -231,7 +232,7 @@ function describeBlocksForModel(blocks: AiBlock[]): string {
       for (const m of b.matches) {
         const s = m.supplier;
         lines.push(
-          `- ${s.name} | ${s.country ?? s.location} | ${s.verified ? "VERIFIED" : "listed, not verified"} | ${m.reasons.join("; ")}${m.gaps.length ? ` | gaps: ${m.gaps.join("; ")}` : ""}`,
+          `- ${s.name} | location: ${locationForModel(s)} | ${s.verified ? "VERIFIED" : "listed, not verified"} | ${m.reasons.join("; ")}${m.gaps.length ? ` | gaps: ${m.gaps.join("; ")}` : ""}`,
         );
       }
     }
@@ -261,6 +262,7 @@ export const SYSTEM_PROMPT = `You are Mate, Suplymate's AI industrial sourcing e
 
 RULES
 - Supplier facts come ONLY from the SUPLYMATE DATA block. Never name a supplier that is not in it. If none are relevant, say so and explain how to proceed (directory search, RFQ).
+- ${LOCATION_RULE}
 - Only call a supplier "verified" if the data says VERIFIED.
 - Never invent prices, lead times, MOQs, certifications or ratings. Reference values marked "REFERENCE seed value" must be described as indicative reference series, not live market prices.
 - The user interface already renders cards/tables for the data. Do not repeat every field — interpret it: what stands out, trade-offs, what to ask next.
@@ -430,7 +432,11 @@ export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
     const raw = await chatCompletion({ messages, temperature: 0.35, max_tokens: 600 });
     lastOpenAiFailure = null;
     // The UI renders plain text; drop markdown emphasis the model still emits.
-    const reply = raw.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,3}\s+/gm, "");
+    const plain = raw.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,3}\s+/gm, "");
+    // The prompt forbids guessing a state; this makes sure none gets through.
+    const shown = matches.map((m) => m.supplier);
+    const checked = removeInventedRegions(plain, shown, await getSuppliersFromDb().catch(() => []));
+    const reply = noteUnconfirmedRegion(checked, shown, req.text);
     return { reply, source: "openai", engineNote: `OpenAI ${openAiModel()} + Suplymate data`, ...base };
   } catch (err) {
     // Log status / code so a misconfigured deployment (401 bad key, 429 quota,
