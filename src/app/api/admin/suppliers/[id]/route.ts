@@ -4,6 +4,8 @@ import {
   getAdminSupplier,
   updateSupplier,
   deleteSupplier,
+  SupplierSaveError,
+  type AdminSupplier,
   type SupplierPatch,
   type CertificationDetail,
 } from "@/lib/suppliers-store";
@@ -92,7 +94,13 @@ export async function PATCH(request: Request, { params }: Params) {
     patch.verificationStatus = body.verificationStatus;
   }
 
-  const updated = await updateSupplier(id, patch);
+  let updated: AdminSupplier | null;
+  try {
+    updated = await updateSupplier(id, patch);
+  } catch (err) {
+    if (!(err instanceof SupplierSaveError)) throw err;
+    return NextResponse.json({ error: "The change was not saved. Try again." }, { status: 500 });
+  }
   if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ supplier: updated });
 }
