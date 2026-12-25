@@ -722,6 +722,11 @@ export async function runDailyImport(opts: DailyImportOptions): Promise<DailyImp
             processedSuppliers.push(s);
             summary.suppliers.created++;
           } else {
+            if (res.failed.some((f) => f.id === n.id)) {
+              summary.suppliers.failed++;
+              summary.errors.push(`supplier ${s.externalId}: the database did not accept it`);
+              continue;
+            }
             const dup = res.skippedDuplicates.find((d) => d.candidate.id === n.id);
             if (dup) idMap.set(s.externalId, dup.existingId);
             summary.suppliers.skipped++;
