@@ -26,7 +26,7 @@ import {
 } from "@/data/logistics-providers";
 import LogisticsProviderCard from "@/components/logistics/LogisticsProviderCard";
 import LockedResultsPanel from "@/components/plan/LockedResultsPanel";
-import { useViewerEntitlements } from "@/lib/entitlements-client";
+import { GUEST, useViewerEntitlements } from "@/lib/entitlements-client";
 import { splitByCategoryAllowance } from "@/lib/plan-gating";
 
 type Props = {
@@ -90,6 +90,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
   const rootRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("suppliers");
   const tCommon = useTranslations("common");
+  const industry = useTranslations("catalog.industry");
   const tLogistics = useTranslations("logistics");
   const [providerGroupFilter, setProviderGroupFilter] = useState<ProviderGroupFilter>("all");
   const [filters, setFilters] = useState<SupplierFilterState>(DEFAULT_FILTERS);
@@ -138,7 +139,8 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
         const score =
           (b.score ?? b.reliabilityScore) - (a.score ?? a.reliabilityScore);
         if (score) return score;
-        return a.name.localeCompare(b.name);
+        // Fixed locale: server and browser must agree on the order.
+        return a.name.localeCompare(b.name, "en");
       });
   }, [filters, initialSuppliers]);
 
@@ -156,12 +158,23 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
     [filters.search, providerGroupFilter, providerLogos],
   );
 
-  // Deep link from the Solutions menu: `/suppliers?industry=<id>` pre-selects
+  // Deep links: `/suppliers?q=<text>` from the search boxes,
+  // `/suppliers?category=<name>` from the homepage finder. From the Solutions menu: `/suppliers?industry=<id>` pre-selects
   // the matching directory category (or falls back to a text search). Read from
   // window.location so this statically rendered page needs no Suspense boundary.
   useEffect(() => {
     if (embedded) return;
     const query = new URLSearchParams(window.location.search);
+    const text = query.get("q")?.trim();
+    if (text) {
+      setFilters((f) => ({ ...f, search: text }));
+      return;
+    }
+    const wanted = query.get("category");
+    if (wanted && categories.includes(wanted)) {
+      setFilters((f) => ({ ...f, category: wanted }));
+      return;
+    }
     const industryId = query.get("industry");
     if (!industryId) return;
     if (industryId === LOGISTICS_CATEGORY_ID) {
@@ -181,15 +194,23 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Reset to page 1 and show a brief loading state whenever filters change.
+  // Reset to page 1 and show a brief loading state whenever filters change
+  // (not on first load: the server already rendered the first page).
+  const lastFilters = useRef(filters);
   useEffect(() => {
+    if (lastFilters.current === filters) return;
+    lastFilters.current = filters;
     setPage(1);
     setLoading(true);
     const t = setTimeout(() => setLoading(false), 280);
     return () => clearTimeout(t);
   }, [filters]);
 
-  const entitlements = useViewerEntitlements();
+  // The page is static HTML, so it starts from the guest view; that puts real
+  // supplier links in the page for search engines. A signed-in viewer's plan
+  // replaces it once known.
+  const viewer = useViewerEntitlements();
+  const entitlements = viewer ?? (embedded ? null : GUEST);
   const supplierLimit = entitlements?.suppliersPerCategory ?? null;
   const { open: visible, locked } = useMemo(
     () => splitByCategoryAllowance(filtered, supplierLimit, categoryOf),
@@ -234,7 +255,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
   return (
     <div ref={rootRef}>
       <div
-        className={`mt-4 flex-wrap items-center gap-3 ${showingProviders ? "hidden" : embedded ? "hidden sm:flex" : "flex"}`}
+        className={`mb-3 flex-wrap items-center gap-3 sm:mb-0 sm:mt-4 ${showingProviders ? "hidden" : embedded ? "hidden sm:flex" : "flex"}`}
       >
         <button
           type="button"
@@ -242,7 +263,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
             setCompareMode((m) => !m);
             if (compareMode) setCompareIds([]);
           }}
-          className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
+          className={`min-h-10 rounded-lg border px-3 py-1.5 text-sm font-medium sm:min-h-0 ${
             compareMode
               ? "border-cyan bg-cyan/10 text-cyan"
               : "border-slate-200 text-ink-muted hover:border-cyan/40"
@@ -267,7 +288,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
         state={filters}
         categories={categories}
         sectorChips={[
-          ...SECTOR_CHIPS.map((i) => ({ value: `${SECTOR_PREFIX}${i.id}`, label: i.name })),
+          ...SECTOR_CHIPS.map((i) => ({ value: `${SECTOR_PREFIX}${i.id}`, label: industry.has(i.id as never) ? industry(i.id as never) : i.name })),
           { value: LOGISTICS_VALUE, label: tLogistics("chipLabel") },
         ]}
         countries={countries}
@@ -279,7 +300,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
         resultCount={showingProviders ? filteredProviders.length : filtered.length}
         resultLabel={showingProviders ? tLogistics("providersFound", { count: filteredProviders.length }) : undefined}
         hideSupplierFilters={showingProviders}
-        compact={embedded}
+        compact
       />
 
       {showingProviders ? (
@@ -356,12 +377,12 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
           </div>
 
           {totalPages > 1 && (
-            <div className="mt-10 flex items-center justify-center gap-2">
+            <div className="mt-8 flex items-center justify-center gap-1.5 sm:mt-10 sm:gap-2">
               <button
                 type="button"
                 disabled={safePage === 1}
                 onClick={() => goToPage(safePage - 1)}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-ink-muted transition hover:border-cyan/40 hover:text-ink disabled:opacity-40"
+                className="inline-flex h-11 items-center gap-1 sm:h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-ink-muted transition hover:border-cyan/40 hover:text-ink disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden />
                 {tCommon("prev")}
@@ -388,7 +409,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
                     key={n}
                     type="button"
                     onClick={() => goToPage(n)}
-                    className={`h-9 w-9 rounded-lg text-sm font-semibold transition ${
+                    className={`h-11 w-11 rounded-lg sm:h-9 sm:w-9 text-sm font-semibold transition ${
                       n === safePage
                         ? "bg-navy text-white"
                         : "border border-slate-200 bg-white text-ink-muted hover:border-cyan/40 hover:text-ink"
@@ -403,7 +424,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
                 type="button"
                 disabled={safePage === totalPages}
                 onClick={() => goToPage(safePage + 1)}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-ink-muted transition hover:border-cyan/40 hover:text-ink disabled:opacity-40"
+                className="inline-flex h-11 items-center gap-1 sm:h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-ink-muted transition hover:border-cyan/40 hover:text-ink disabled:opacity-40"
               >
                 {tCommon("next")}
                 <ChevronRight className="h-4 w-4" aria-hidden />

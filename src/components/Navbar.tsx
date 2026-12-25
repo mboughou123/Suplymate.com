@@ -20,7 +20,8 @@ import {
   FileText,
   type LucideIcon,
 } from "lucide-react";
-import SiteNavLinks from "@/components/nav/SiteNavLinks";
+import LanguageMenu from "@/components/nav/LanguageMenu";
+import MegaMenu, { MegaMenuMobile } from "@/components/nav/MegaMenu";
 import { isSupplierRole } from "@/lib/roles";
 
 type MenuItem = { href: string; label: string; icon: LucideIcon };
@@ -119,11 +120,13 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <SiteNavLinks tone="dark" />
-        </nav>
+        <MegaMenu
+          tone="dark"
+          className="hidden lg:flex"
+        />
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <LanguageMenu dark className="hidden lg:inline-flex" />
           {status === "loading" ? (
             <span className="hidden h-9 w-24 sm:block" />
           ) : session?.user ? (
@@ -204,7 +207,7 @@ export default function Navbar() {
           )}
           <button
             type="button"
-            className="rounded-lg p-2 text-white lg:hidden"
+            className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-lg text-white lg:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={t("toggleMenu")}
             aria-expanded={mobileOpen}
@@ -215,10 +218,11 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <nav className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 bg-[#071521] px-4 py-4 lg:hidden" aria-label="Mobile">
-          <SiteNavLinks tone="dark" layout="stack" onNavigate={() => setMobileOpen(false)} />
+        <nav className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-[#071521] px-4 py-4 lg:hidden" aria-label="Mobile">
+          <MegaMenuMobile tone="dark" onNavigate={() => setMobileOpen(false)} />
 
           <div className="mt-3 border-t border-white/10 pt-3">
+            <LanguageMenu dark className="mb-3 w-full border border-white/20" />
             {session?.user ? (
               <>
                 {accountItems.map((item) => (

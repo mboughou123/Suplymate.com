@@ -34,6 +34,7 @@ describe("messages/en.json", () => {
       "homeProducts",
       "homeFaq",
       "homeBenefits",
+      "megaMenu",
       "authentication",
       "errors",
       "suppliers",

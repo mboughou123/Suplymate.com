@@ -37,6 +37,17 @@ export const localeNames: Record<Locale, string> = {
   hi: "हिन्दी",
 };
 
+/**
+ * Languages offered in the language menus. The others still work at their own
+ * address; add one here to offer it.
+ */
+const MENU_LOCALES: readonly Locale[] = ["en", "fr", "ar", "zh"];
+
+/** The offered languages, plus the one in use so a menu never shows the wrong one. */
+export function menuLocales(current?: Locale): Locale[] {
+  return locales.filter((l) => MENU_LOCALES.includes(l) || l === current);
+}
+
 export const routing = defineRouting({
   locales,
   defaultLocale,

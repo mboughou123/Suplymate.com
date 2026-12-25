@@ -1,9 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Atom, ArrowUpRight } from "lucide-react";
 import type { MaterialIntel } from "@/lib/ai/aiService";
 import { glass } from "@/components/ai-workspace/types";
+import { unitLabel } from "@/lib/unit-label";
 
 function List({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null;
@@ -23,6 +25,9 @@ function List({ title, items }: { title: string; items: string[] }) {
 }
 
 export default function MaterialIntelCard({ material }: { material: MaterialIntel }) {
+  const t = useTranslations("mateWorkspace");
+  const labels = useTranslations("priceCharts");
+  const unit = useTranslations("catalog.unit");
   return (
     <article className={`${glass} p-4 sm:p-5`}>
       <div className="flex items-start gap-3">
@@ -34,30 +39,30 @@ export default function MaterialIntelCard({ material }: { material: MaterialInte
           <p className="mt-0.5 text-xs leading-relaxed text-white/60">{material.summary}</p>
         </div>
         {material.price && (
-          <div className="text-right">
+          <div className="text-end">
             <p className="text-sm font-semibold tabular-nums text-white">
               ${material.price.price.toLocaleString(undefined, { maximumFractionDigits: material.price.price < 10 ? 3 : 0 })}
             </p>
             <p className="text-[10px] text-white/45" title={material.price.sourceLabel}>
-              {material.price.unit} · {material.price.isLive ? material.price.source : "reference"}
+              {unitLabel(material.price.unit, unit)} · {material.price.isLive ? material.price.source : t("table.reference")}
             </p>
           </div>
         )}
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <List title="Properties" items={material.properties} />
-        <List title="Typical applications" items={material.applications} />
-        <List title="Common grades" items={material.grades} />
-        <List title="Price drivers" items={material.priceDrivers} />
+        <List title={labels("properties")} items={material.properties} />
+        <List title={labels("applications")} items={material.applications} />
+        <List title={labels("grades")} items={material.grades} />
+        <List title={labels("priceDrivers")} items={material.priceDrivers} />
         <div className="sm:col-span-2">
-          <List title="Manufacturing considerations" items={material.manufacturingNotes} />
+          <List title={labels("manufacturing")} items={material.manufacturingNotes} />
         </div>
       </div>
 
       {material.alternatives.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3 text-xs">
-          <span className="text-white/45">Alternatives:</span>
+          <span className="text-white/45">{labels("alternatives")}:</span>
           {material.alternatives.map((a) =>
             a.id ? (
               <Link

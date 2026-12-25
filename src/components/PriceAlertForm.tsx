@@ -2,14 +2,26 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import type { Material } from "@/data/materials";
+
+/** Server refusals, by `materialsPage.alert.<key>`. */
+const SERVER_ERRORS: Record<string, "needsPlan" | "badPhone" | "badEmail" | "unreachable" | "smsUnavailable" | "emailUnavailable"> = {
+  "Price alerts require a Basic, Pro or Enterprise plan.": "needsPlan",
+  "Enter a mobile number with country code, e.g. +212 6 12 34 56 78.": "badPhone",
+  "Enter a valid email address.": "badEmail",
+  "That phone number could not receive messages. Check the country code.": "unreachable",
+  "SMS alerts are not available yet. Try email instead.": "smsUnavailable",
+  "Email alerts are not available yet. Try SMS instead.": "emailUnavailable",
+};
 
 type PriceAlertFormProps = {
   materials: Material[];
 };
 
 export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
+  const t = useTranslations("materialsPage.alert");
   const { data: session } = useSession();
   const [material, setMaterial] = useState(materials[0]?.id ?? "");
   const [targetPrice, setTargetPrice] = useState("");
@@ -25,7 +37,7 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
     setError("");
 
     if (!session) {
-      setError("Sign in to save price alerts to your account.");
+      setError(t("signInFirst"));
       return;
     }
 
@@ -46,11 +58,11 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
     setLoading(false);
 
     if (res.status === 401) {
-      setError("Please sign in to create alerts.");
+      setError(t("signInFirst"));
       return;
     }
     if (!res.ok) {
-      setError(data.error ?? "Could not create alert. Try again.");
+      setError(t(SERVER_ERRORS[data.error ?? ""] ?? "failed"));
       return;
     }
 
@@ -58,28 +70,29 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
   }
 
   if (submitted) {
-    const materialName = materials.find((m) => m.id === material)?.name;
-    const channel = notifyType === "SMS" ? "a text message" : "an email";
+    const materialName = materials.find((m) => m.id === material)?.name ?? "";
+    const values = { material: materialName, contact: submitted.contact };
+    const sms = notifyType === "SMS";
     return (
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-        <p className="text-lg font-semibold text-emerald-800">Alert saved</p>
+        <p className="text-lg font-semibold text-emerald-800">{t("saved")}</p>
         <p className="mt-2 text-sm text-emerald-700">
           {submitted.reached
-            ? `${materialName} is already at your target — we just sent ${channel} to ${submitted.contact}.`
-            : `We sent ${channel} to ${submitted.contact} to confirm. You'll get another when ${materialName} reaches your target.`}
+            ? t(sms ? "reachedSms" : "reachedEmail", values)
+            : t(sms ? "confirmSms" : "confirmEmail", values)}
         </p>
         <Link
           href="/dashboard"
           className="mt-4 inline-block text-sm font-medium text-emerald-800 underline"
         >
-          View dashboard
+          {t("dashboard")}
         </Link>
         <button
           type="button"
           onClick={() => setSubmitted(null)}
           className="mt-2 block w-full text-sm text-emerald-700"
         >
-          Create another alert
+          {t("another")}
         </button>
       </div>
     );
@@ -90,11 +103,10 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
       onSubmit={handleSubmit}
       className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-card"
     >
-      <h3 className="text-lg font-semibold text-ink">Price alert</h3>
+      <h3 className="text-lg font-semibold text-ink">{t("title")}</h3>
       <p className="mt-1 text-sm text-ink-dim">
         {session
-          ? "Saved to your account when created."
-          : "Sign in to save alerts to your account."}
+          ? t("savedNote") : t("signInNote")}
       </p>
 
       {error && (
@@ -102,7 +114,7 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
           {error}{" "}
           {!session && (
             <Link href="/login" className="font-semibold underline">
-              Sign in
+              {t("signIn")}
             </Link>
           )}
         </p>
@@ -111,7 +123,7 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
       <div className="mt-5 space-y-4">
         <div>
           <label htmlFor="alert-material" className="text-xs font-medium text-ink-muted">
-            Material
+            {t("material")}
           </label>
           <select
             id="alert-material"
@@ -129,14 +141,14 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
 
         <div>
           <label htmlFor="target-price" className="text-xs font-medium text-ink-muted">
-            Target price
+            {t("target")}
           </label>
           <input
             id="target-price"
             type="number"
             step="any"
             required
-            placeholder="e.g. 600"
+            placeholder={t("targetExample")}
             value={targetPrice}
             onChange={(e) => setTargetPrice(e.target.value)}
             className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:border-mustard focus:outline-none focus:ring-2 focus:ring-mustard/20"
@@ -144,7 +156,7 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
         </div>
 
         <div>
-          <span className="text-xs font-medium text-ink-muted">Notification</span>
+          <span className="text-xs font-medium text-ink-muted">{t("notification")}</span>
           <div className="mt-2 flex gap-3">
             {(["Email", "SMS"] as const).map((type) => (
               <label
@@ -163,7 +175,7 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
                   onChange={() => setNotifyType(type)}
                   className="sr-only"
                 />
-                {type}
+                {t(type === "Email" ? "email" : "sms")}
               </label>
             ))}
           </div>
@@ -172,7 +184,7 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
         {notifyType === "Email" ? (
           <div>
             <label htmlFor="alert-email" className="text-xs font-medium text-ink-muted">
-              Email
+              {t("email")}
             </label>
             <input
               id="alert-email"
@@ -188,7 +200,7 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
         ) : (
           <div>
             <label htmlFor="alert-phone" className="text-xs font-medium text-ink-muted">
-              Mobile number
+              {t("mobile")}
             </label>
             <input
               id="alert-phone"
@@ -201,16 +213,16 @@ export default function PriceAlertForm({ materials }: PriceAlertFormProps) {
               onChange={(e) => setPhone(e.target.value)}
               className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm focus:border-mustard focus:outline-none focus:ring-2 focus:ring-mustard/20"
             />
-            <p className="mt-1 text-xs text-ink-muted">Include the country code.</p>
+            <p className="mt-1 text-xs text-ink-muted">{t("countryCode")}</p>
           </div>
         )}
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-mustard py-3 text-sm font-semibold text-ink transition hover:bg-mustard-light disabled:opacity-60"
+          className="w-full rounded-xl bg-mustard py-3 text-sm font-semibold text-white transition hover:bg-mustard-light disabled:opacity-60"
         >
-          {loading ? "Saving…" : "Create alert"}
+          {loading ? t("saving") : t("create")}
         </button>
       </div>
     </form>

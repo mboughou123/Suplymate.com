@@ -42,7 +42,8 @@ export default function SiteAssistantWidget() {
 
   useEffect(() => {
     if (!open) return;
-    inputRef.current?.focus();
+    // On phones focusing would open the keyboard over the suggestions.
+    if (matchMedia("(pointer: fine)").matches) inputRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -80,12 +81,12 @@ export default function SiteAssistantWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {open && (
         <div
           role="dialog"
           aria-label={t("title")}
-          className="flex h-[min(560px,calc(100dvh-7rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-[#CFE2F2] bg-[#F6FAFD] shadow-[0_30px_80px_-24px_rgba(13,51,73,0.45)] motion-safe:animate-fade-up"
+          className="flex h-[min(560px,calc(100dvh-7rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-[#CFE2F2] bg-[#F6FAFD] shadow-[0_30px_80px_-24px_rgba(13,51,73,0.45)] motion-safe:animate-fade-up"
         >
           <div className="flex items-center gap-3 bg-[radial-gradient(140%_160%_at_0%_0%,#164B6B_0%,#0D3349_70%)] px-4 py-3.5 text-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -98,7 +99,7 @@ export default function SiteAssistantWidget() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label={t("close")}
-              className="rounded-full p-1.5 text-white/70 transition hover:bg-white/10 hover:text-white"
+              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" aria-hidden />
             </button>
@@ -113,7 +114,7 @@ export default function SiteAssistantWidget() {
                     key={s}
                     type="button"
                     onClick={() => ask(s)}
-                    className="rounded-full border border-[#BFDDF0] bg-white px-3 py-1.5 text-xs font-medium text-cyan transition hover:border-cyan hover:bg-[#EBF3FB]"
+                    className="rounded-full border border-[#BFDDF0] bg-white px-3 py-2.5 text-xs font-medium text-cyan transition sm:py-1.5 hover:border-cyan hover:bg-[#EBF3FB]"
                   >
                     {s}
                   </button>
@@ -155,13 +156,13 @@ export default function SiteAssistantWidget() {
                 maxLength={500}
                 placeholder={t("placeholder")}
                 aria-label={t("placeholder")}
-                className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
+                className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-ink-muted"
               />
               <button
                 type="submit"
                 disabled={!draft.trim() || busy}
                 aria-label={t("send")}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan text-white transition enabled:hover:bg-[#075985] disabled:opacity-40"
+                className="flex h-10 w-10 shrink-0 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-cyan text-white transition enabled:hover:bg-[#075985] disabled:opacity-40"
               >
                 <ArrowUp className="h-4 w-4" aria-hidden />
               </button>

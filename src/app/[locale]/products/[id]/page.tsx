@@ -1,10 +1,13 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Star, ChevronRight, Layers, Wrench, Tag, ArrowUpRight } from "lucide-react";
-import { products } from "@/data/products";
-import { getProductByIdAsync } from "@/lib/data-service";
-import { getProductDetail } from "@/lib/product-detail";
+import { setRequestLocale } from "next-intl/server";
+import { products, type Product } from "@/data/products";
+import { supplierIdCandidates } from "@/lib/catalog-supplier";
+import { getProductByIdAsync, getSupplierById } from "@/lib/data-service";
+import { buildEnglishOnlyAlternates } from "@/lib/locale-metadata";
+import { getProductDetail, linkedSupplier } from "@/lib/product-detail";
 import { getPublishedProductImageUrls } from "@/lib/media-public";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductPurchasePanel from "@/components/product/ProductPurchasePanel";
@@ -16,8 +19,20 @@ import SaveProductButton from "@/components/SaveProductButton";
 import ReportButton from "@/components/ReportButton";
 
 type Props = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ locale: string; id: string }>;
 };
+
+/** The product's own supplier, including suppliers that exist only in the DB. */
+async function productDetail(product: Product) {
+  let supplier = linkedSupplier(product);
+  if (!supplier && product.supplierId) {
+    for (const id of supplierIdCandidates(product.supplierId)) {
+      supplier = await getSupplierById(id);
+      if (supplier) break;
+    }
+  }
+  return getProductDetail(product, supplier);
+}
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: p.id }));
@@ -27,11 +42,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const product = await getProductByIdAsync(id);
   if (!product) return { title: "Product not found · Suplymate" };
-  const detail = getProductDetail(product);
+  const detail = await productDetail(product);
+  const supplier = detail.supplier.known ? detail.supplier.name : null;
   return {
-    title: `${product.name} · ${detail.supplier.name} | Suplymate`,
+    title: supplier ? `${product.name} · ${supplier} | Suplymate` : `${product.name} | Suplymate`,
+    alternates: buildEnglishOnlyAlternates(`/products/${product.id}`),
     description: [
-      `${product.name} by ${detail.supplier.name}.`,
+      supplier ? `${product.name} by ${supplier}.` : `${product.name}.`,
       detail.displayFromLabel,
       detail.moq ? `MOQ ${detail.moq}.` : null,
       detail.leadTime ? detail.leadTime : null,
@@ -43,7 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductDetailPage({ params }: Props) {
-  const { id } = await params;
+  const { locale, id } = await params;
+  setRequestLocale(locale);
   const product = await getProductByIdAsync(id);
   if (!product) notFound();
 
@@ -52,7 +70,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const publishedImages = await getPublishedProductImageUrls(product.id).catch(() => []);
   if (publishedImages.length) product.images = publishedImages;
 
-  const detail = getProductDetail(product);
+  const detail = await productDetail(product);
 
   // Honest pricing gate: only show indicative tiers when a real supplier-listed
   // price exists. Scraped products with no public price fall back to a
@@ -112,9 +130,15 @@ export default async function ProductDetailPage({ params }: Props) {
               ) : (
                 <span className="text-xs text-ink-dim">No ratings yet</span>
               )}
-              <Link href={detail.supplier.href} className="text-ink-muted hover:text-cyan">
-                {detail.supplier.flag} {detail.supplier.name}
-              </Link>
+              {detail.supplier.href ? (
+                <Link href={detail.supplier.href} className="text-ink-muted hover:text-cyan">
+                  {detail.supplier.flag} {detail.supplier.name}
+                </Link>
+              ) : (
+                <span className="text-ink-muted">
+                  {detail.supplier.flag} {detail.supplier.name}
+                </span>
+              )}
             </div>
 
             {/* Pricing */}
@@ -134,9 +158,10 @@ export default async function ProductDetailPage({ params }: Props) {
                   ))}
                 </div>
                 <p className="mt-3 text-xs text-ink-dim">
-                  Estimated from the supplier-listed price (incl. Suplymate service fee). Final
-                  pricing is confirmed by the supplier in a quote. MOQ:{" "}
-                  <span className="font-semibold text-ink">{detail.moq}</span>
+                  {detail.supplier.known
+                    ? "Estimated from the supplier-listed price (incl. Suplymate service fee). Final pricing is confirmed by the supplier in a quote."
+                    : "Reference price only. No supplier has confirmed it."}
+                  {detail.moq ? <> MOQ: <span className="font-semibold text-ink">{detail.moq}</span></> : null}
                 </p>
               </div>
             ) : (
@@ -151,6 +176,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
             {/* Procurement actions */}
             <div className="mt-4 flex flex-wrap gap-2">
+              {detail.supplier.known && (
               <ContactSupplierButton
                 supplierId={product.supplierId ?? detail.supplier.id}
                 supplierName={product.supplierName ?? detail.supplier.name}
@@ -160,11 +186,12 @@ export default async function ProductDetailPage({ params }: Props) {
                 quote
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-cyan px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan/90"
               />
+              )}
               <Link
-                href={detail.supplier.href}
+                href={detail.supplier.href || "/suppliers"}
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-cyan/50 hover:text-cyan"
               >
-                View supplier
+                {detail.supplier.href ? "View supplier" : "Browse suppliers"}
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </Link>
               <SaveProductButton

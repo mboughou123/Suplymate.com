@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { BLOG_POSTS, getBlogPost, relatedPosts } from "@/data/blog";
 import { routing } from "@/i18n/routing";
+import { buildEnglishOnlyAlternates } from "@/lib/locale-metadata";
+import InlineLinks from "@/components/blog/InlineLinks";
 import BlogCard from "@/components/blog/BlogCard";
 
 type Params = { locale: string; slug: string };
@@ -21,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: meta("titleTemplate", { title: post.title }),
     description: post.excerpt,
+    alternates: buildEnglishOnlyAlternates(`/blog/${slug}`),
     openGraph: { title: post.title, description: post.excerpt, type: "article", publishedTime: post.publishedAt },
   };
 }
@@ -34,7 +37,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
 
   return (
     <article className="bg-white">
-      <header className="relative overflow-hidden bg-[#050B12] py-20 text-white">
+      <header className="relative overflow-hidden bg-[#050B12] py-10 text-white sm:py-20">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[-40%] h-[50vh] w-[70vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
         </div>
@@ -57,7 +60,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
         </div>
       </header>
 
-      <div className="container-page max-w-3xl py-14">
+      <div className="container-page max-w-3xl py-8 sm:py-14">
         <div className="space-y-10">
           {post.sections.map((section, i) => (
             <section key={i}>
@@ -66,7 +69,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
               )}
               {section.paragraphs.map((p, j) => (
                 <p key={j} className="mt-4 text-[17px] leading-[1.8] text-ink-muted">
-                  {p}
+                  <InlineLinks text={p} />
                 </p>
               ))}
               {section.bullets && (
@@ -74,7 +77,9 @@ export default async function BlogArticlePage({ params }: { params: Promise<Para
                   {section.bullets.map((b) => (
                     <li key={b} className="flex gap-3 text-[16px] leading-relaxed text-ink-muted">
                       <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
-                      {b}
+                      <span>
+                        <InlineLinks text={b} />
+                      </span>
                     </li>
                   ))}
                 </ul>

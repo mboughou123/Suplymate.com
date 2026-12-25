@@ -1,3 +1,4 @@
+import { detectCountry } from "@/lib/ai/places";
 import type { Supplier, SupplierCategory, Industry } from "@/data/suppliers";
 import { textInIndustry, type Industry as Sector } from "@/data/industries";
 import { isCatalogueVerified, suplymateProfileScore } from "@/lib/sourced-facts";
@@ -121,11 +122,23 @@ export function toListingSupplier(s: Supplier): ListingSupplier {
   return listing;
 }
 
+const SEARCH_FILLER = new Set(["i", "need", "a", "an", "find", "en", "au", "in", "from", "for", "the", "and", "of", "near", "supplier", "suppliers", "manufacturer", "manufacturers"]);
+
 export function listingSupplierMatches(s: ListingSupplier, query: string): boolean {
   const needle = query.toLowerCase().trim();
   if (!needle) return true;
+  if (s.name.toLowerCase().includes(needle)) return true;
   const hay = `${fieldHaystack(s)} ${s.searchExtra ?? ""}`;
-  if (hay.includes(needle)) return true;
-  const compact = needle.replace(/[^a-z0-9]+/g, " ").trim();
-  return compact.length > 0 && hay.includes(compact);
+  const compact = needle.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const words = compact.split(" ").filter((w) => w && !SEARCH_FILLER.has(w));
+
+  // "steel india", "Stahl in Deutschland": the place filters by country, so
+  // "india" cannot match Indiana or a company that only exports there.
+  const country = words.length > 1 ? detectCountry(query) : null;
+  if (country && s.country) {
+    return s.country === country && words.filter((w) => !detectCountry(w)).every((w) => hay.includes(w));
+  }
+
+  if (hay.includes(needle) || (compact.length > 0 && hay.includes(compact))) return true;
+  return words.length > 0 && words.every((w) => hay.includes(w));
 }

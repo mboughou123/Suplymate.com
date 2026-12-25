@@ -6,15 +6,16 @@ import { prisma } from "@/lib/prisma";
 import { getMaterialsFromDb, getSuppliersFromDb } from "@/lib/data-service";
 import { isSupplierRole } from "@/lib/roles";
 import DashboardShell from "@/components/dashboard/DashboardShell";
-import DashboardHeader from "@/components/dashboard/DashboardHeader";
-import KpiRow from "@/components/dashboard/KpiRow";
-import RecentRfqs from "@/components/dashboard/RecentRfqs";
-import RecentConversations from "@/components/dashboard/RecentConversations";
+import LatestRequests from "@/components/dashboard/LatestRequests";
 import MarketTrendsSection from "@/components/dashboard/MarketTrendsSection";
-import MateQuickAsk from "@/components/dashboard/MateQuickAsk";
-import PriceMovers from "@/components/dashboard/PriceMovers";
-import QuickLinks from "@/components/dashboard/QuickLinks";
-import TopSuppliersCard from "@/components/dashboard/TopSuppliersCard";
+import MatePanel from "@/components/dashboard/MatePanel";
+import QuoteValueCard from "@/components/dashboard/QuoteValueCard";
+import RecentConversations from "@/components/dashboard/RecentConversations";
+import StatStrip from "@/components/dashboard/StatStrip";
+import SupplierMap from "@/components/dashboard/SupplierMap";
+import SuppliersPanel, { type SupplierRow } from "@/components/dashboard/SuppliersPanel";
+import { getCatalogNames } from "@/lib/catalog-names";
+import { nextInsight, quoteValue, supplierShares } from "@/lib/dashboard";
 import type {
   ConversationStatus,
   RecentConversation,
@@ -72,12 +73,10 @@ export default async function DashboardPage() {
   if (!session?.user?.id) return await localeRedirect("/login");
 
   const userId = session.user.id;
-  const locale = await getLocale();
+  const [locale, t, names] = await Promise.all([getLocale(), getTranslations("dashboard"), getCatalogNames()]);
 
   const [
     alertCount,
-    conversationCount,
-    rfqCount,
     openRfqCount,
     favoriteCount,
     unreadNotifications,
@@ -86,10 +85,11 @@ export default async function DashboardPage() {
     suppliers,
     materials,
     dbUser,
+    quotes,
+    requestSuppliers,
+    savedSuppliers,
   ] = await Promise.all([
     safe(() => prisma.priceAlert.count({ where: { userId } })),
-    safe(() => prisma.conversation.count({ where: { buyerId: userId } })),
-    safe(() => prisma.rfq.count({ where: { buyerId: userId } })),
     safe(() =>
       prisma.rfq.count({ where: { buyerId: userId, status: { in: OPEN_RFQ_STATUSES } } }),
     ),
@@ -99,12 +99,13 @@ export default async function DashboardPage() {
       prisma.rfq.findMany({
         where: { buyerId: userId },
         orderBy: { createdAt: "desc" },
-        take: 5,
+        take: 2,
         select: {
           id: true,
           publicRef: true,
           productName: true,
           quantity: true,
+          destination: true,
           supplierName: true,
           status: true,
           createdAt: true,
@@ -135,6 +136,22 @@ export default async function DashboardPage() {
         select: { company: true, firstName: true, role: true },
       }),
     ),
+    safe(() =>
+      prisma.supplierQuote.findMany({
+        where: { rfq: { buyerId: userId }, status: { in: ["submitted", "accepted"] } },
+        select: { rfqId: true, supplierName: true, status: true, currency: true, subtotal: true, validUntil: true },
+      }),
+    ),
+    safe(() =>
+      prisma.rfq.findMany({ where: { buyerId: userId }, select: { supplierId: true, supplierName: true } }),
+    ),
+    safe(() =>
+      prisma.favoriteSupplier.findMany({
+        where: { userId },
+        orderBy: { createdAt: "desc" },
+        select: { supplierId: true, supplierName: true },
+      }),
+    ),
   ]);
 
   // Suppliers have their own workspace.
@@ -142,15 +159,12 @@ export default async function DashboardPage() {
     return await localeRedirect("/supplier-dashboard");
   }
 
-  const verifiedSuppliers = suppliers.filter(
-    (s) => s.verificationStatus === "verified",
-  ).length;
-
   const recentRfqs: RecentRfq[] = (recentRfqRows ?? []).map((r) => ({
     id: r.id,
     publicRef: r.publicRef,
     productName: r.productName,
     quantity: r.quantity,
+    destination: r.destination,
     supplierName: r.supplierName,
     status: asRfqStatus(r.status),
     quoteCount: r._count.quotes,
@@ -176,18 +190,14 @@ export default async function DashboardPage() {
 
   const stats = {
     alertCount,
-    conversationCount,
-    rfqCount,
     openRfqCount,
     favoriteCount,
     unreadNotifications,
-    supplierCount: suppliers.length,
-    verifiedSuppliers,
   };
 
   const materialSummaries = materials.map((m) => ({
     id: m.id,
-    name: m.name,
+    name: names.material(m.name),
     symbol: m.symbol,
     currentPrice: m.currentPrice,
     unit: m.unit,
@@ -196,39 +206,64 @@ export default async function DashboardPage() {
     history: m.history,
   }));
 
-  const topSuppliers = suppliers.slice(0, 4).map((s) => ({
-    id: s.id,
-    name: s.name,
-    location: s.country ?? s.location ?? "",
-    score: s.score ?? s.reliabilityScore ?? null,
-    verified: s.verified === true || s.verificationStatus === "verified",
-  }));
+  // The buyer's own suppliers, or the best of the directory until they have any.
+  const byId = new Map(suppliers.map((s) => [s.id, s]));
+  const everyOwn = supplierShares(requestSuppliers ?? [], savedSuppliers ?? [], Infinity);
+  const own = everyOwn.length > 0;
+  const toRow = (
+    row: { id: string | null; name: string },
+    requests: number | null,
+    share: number,
+  ): SupplierRow => {
+    const s = row.id ? byId.get(row.id) : undefined;
+    return {
+      // Suppliers that left the directory have no page to open.
+      id: s?.id ?? null,
+      name: row.name,
+      detail: [s && names.category(s.category ?? s.industry), s?.country && names.country(s.country)].filter(Boolean).join(" · "),
+      logoUrl: s?.logoUrl ?? null,
+      initials: row.name.slice(0, 2).toUpperCase(),
+      requests,
+      share,
+    };
+  };
+  const supplierRows = own
+    ? everyOwn.slice(0, 5).map((r) => toRow(r, r.requests, r.share))
+    : suppliers.slice(0, 5).map((s) => toRow(s, null, 0));
+
+  const countryCounts = new Map<string, number>();
+  for (const s of own ? everyOwn.flatMap((r) => (r.id && byId.get(r.id)) || []) : suppliers) {
+    if (s.country) countryCounts.set(s.country, (countryCounts.get(s.country) ?? 0) + 1);
+  }
+  const countries = [...countryCounts].map(([name, count]) => ({ name, count }));
 
   return (
-    <DashboardShell user={user} unreadNotifications={unreadNotifications ?? 0}>
-      <div className="mx-auto min-w-0 max-w-[1440px] space-y-8">
-        <DashboardHeader
-          firstName={firstName}
-          company={user.company}
-          locale={locale}
-          rfqsAwaitingReview={recentRfqs.filter((r) => r.status === "quoted").length}
-          supplierCount={stats.supplierCount}
-        />
-
-        <KpiRow stats={stats} />
-
-        <div className="grid min-w-0 gap-6 xl:grid-cols-12">
-          <div className="min-w-0 space-y-6 xl:col-span-8">
-            <RecentRfqs rfqs={recentRfqs} totalCount={rfqCount} locale={locale} />
-            <RecentConversations conversations={recentConversations} locale={locale} />
+    <DashboardShell
+      user={user}
+      unreadNotifications={unreadNotifications ?? 0}
+      title={t("title")}
+      subtitle={t("welcome", { name: firstName })}
+    >
+      <div className="mx-auto min-w-0 max-w-[1500px] space-y-3 sm:space-y-4">
+        <StatStrip stats={stats} />
+        <div className="grid min-w-0 gap-3 sm:gap-4 lg:grid-cols-2 xl:grid-cols-3">
+          <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
+            <LatestRequests rfqs={recentRfqs} locale={locale} />
+            <SupplierMap countries={countries.map((c) => ({ ...c, label: names.country(c.name) }))} own={own} />
+          </div>
+          <div className="flex min-w-0 flex-col gap-3 sm:gap-4">
+            <QuoteValueCard value={quoteValue(quotes ?? [])} locale={locale} />
+            <SuppliersPanel rows={supplierRows} own={own} insight={nextInsight(quotes ?? [], materialSummaries)} />
+          </div>
+          <div className="min-w-0 lg:col-span-2 xl:col-span-1">
+            <MatePanel firstName={firstName} />
+          </div>
+        </div>
+        <div className="grid min-w-0 gap-3 sm:gap-4 xl:grid-cols-3">
+          <div className="min-w-0 xl:col-span-2">
             <MarketTrendsSection materials={materialSummaries} />
           </div>
-          <div className="min-w-0 space-y-6 xl:col-span-4">
-            <MateQuickAsk />
-            <PriceMovers materials={materialSummaries} />
-            <QuickLinks />
-            <TopSuppliersCard suppliers={topSuppliers} />
-          </div>
+          <RecentConversations conversations={recentConversations} locale={locale} />
         </div>
       </div>
     </DashboardShell>

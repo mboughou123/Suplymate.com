@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { buildEnglishOnlyAlternates } from "@/lib/locale-metadata";
 import { sortedPosts, BLOG_CATEGORIES } from "@/data/blog";
 import BlogCard from "@/components/blog/BlogCard";
 
@@ -14,6 +15,7 @@ export async function generateMetadata({
     title: meta("titleTemplate", { title: "Blog" }),
     description:
       "Essays on industrial sourcing, supplier selection and AI-assisted procurement from the Suplymate team.",
+    alternates: buildEnglishOnlyAlternates("/blog"),
   };
 }
 
@@ -29,7 +31,7 @@ export default async function BlogIndexPage({
 
   return (
     <div className="bg-white">
-      <section className="relative overflow-hidden bg-[#050B12] py-20 text-white">
+      <section className="relative overflow-hidden bg-[#050B12] pb-20 pt-10 text-white sm:py-20">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/2 top-[-40%] h-[50vh] w-[70vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
         </div>
@@ -51,7 +53,7 @@ export default async function BlogIndexPage({
         </div>
       </section>
 
-      <section className="container-page -mt-10 pb-24">
+      <section className="container-page relative z-10 -mt-10 pb-16 sm:pb-24">
         <div className="grid gap-5 lg:grid-cols-3">
           <div className="lg:col-span-3">
             <BlogCard post={featured} featured />

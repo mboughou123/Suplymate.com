@@ -246,6 +246,25 @@ const KNOWN_FORMATS = new Set([
   "list",
 ]);
 
+const PLURAL_CATEGORIES = new Set(["zero", "one", "two", "few", "many", "other"]);
+
+/**
+ * A plural may use the categories its language needs (Chinese only `other`,
+ * Arabic all six) but must keep `other` and exact cases such as `=0`.
+ * Select values are data, so they must be the same.
+ */
+function selectorsMatch(source, translated) {
+  const from = source.selectors;
+  const to = translated.selectors ?? [];
+  if (source.format === "select") return [...from].sort().join("|") === [...to].sort().join("|");
+  const exact = (list) => list.filter((x) => x.startsWith("=")).sort().join("|");
+  return (
+    to.includes("other") &&
+    exact(from) === exact(to) &&
+    to.every((x) => x.startsWith("=") || PLURAL_CATEGORIES.has(x))
+  );
+}
+
 /**
  * Compare a translated message's ICU arguments to the English source. Returns
  * a list of human-readable problems (empty when the message is sound).
@@ -257,22 +276,28 @@ export function findIcuProblems(source, translated) {
   const problems = [];
   const src = collectIcuArguments(parseIcu(source));
   const tr = collectIcuArguments(parseIcu(translated));
-  if (src.length !== tr.length) {
-    problems.push(`expected ${src.length} placeholder(s), found ${tr.length}`);
-    return problems;
-  }
-  src.forEach((s, i) => {
-    const t = tr[i];
+  const names = (list) => new Set(list.map((a) => a.name));
+  const wanted = names(src);
+  const found = names(tr);
+  for (const name of wanted) if (!found.has(name)) problems.push(`argument "{${name}}" is missing`);
+  for (const t of tr) {
     if (!ARG_NAME_RE.test(t.name)) problems.push(`invalid argument name "{${t.name}}"`);
-    else if (t.name !== s.name) problems.push(`argument "{${s.name}}" became "{${t.name}}"`);
-    if ((s.format ?? null) !== (t.format ?? null)) {
-      problems.push(`format "${s.format}" became "${t.format}" for {${s.name}}`);
-    } else if (t.format && !KNOWN_FORMATS.has(t.format)) {
-      problems.push(`unknown format "${t.format}" for {${s.name}}`);
-    }
-    if (s.selectors && (!t.selectors || s.selectors.join("|") !== t.selectors.join("|"))) {
+    else if (!wanted.has(t.name)) problems.push(`unexpected argument "{${t.name}}"`);
+  }
+  for (const s of src) {
+    const same = tr.filter((t) => t.name === s.name);
+    // A plain number may become a plural where the language needs one, and the
+    // number is then repeated inside its branches.
+    const t = same.find((x) => (x.format ?? null) === (s.format ?? null)) ?? (s.format ? undefined : same.find((x) => x.format === "plural"));
+    if (!same.length) continue;
+    if (!t) problems.push(`format "${s.format}" became "${same[0].format}" for {${s.name}}`);
+    else if (s.selectors && !selectorsMatch(s, t)) {
       problems.push(`selectors for {${s.name}} changed to ${JSON.stringify(t.selectors)}`);
     }
-  });
+  }
+  for (const t of tr) {
+    if (t.format && !KNOWN_FORMATS.has(t.format)) problems.push(`unknown format "${t.format}" for {${t.name}}`);
+    if (t.format === "plural" && !t.selectors?.includes("other")) problems.push(`plural for {${t.name}} has no "other"`);
+  }
   return problems;
 }

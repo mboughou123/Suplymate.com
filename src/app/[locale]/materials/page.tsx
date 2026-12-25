@@ -1,7 +1,11 @@
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { buildPageAlternates } from "@/lib/locale-metadata";
 import { getMaterialsWithPricing, pricingStatus } from "@/lib/pricing/pricingService";
+import { loadMaterialCopy } from "@/lib/load-material-copy";
+import { materialName } from "@/lib/material-copy";
 import MaterialsClient from "./MaterialsClient";
 
 export async function generateMetadata({
@@ -15,6 +19,7 @@ export async function generateMetadata({
   return {
     title: meta("titleTemplate", { title: t("pageEyebrow") }),
     description: t("pageSubtitle"),
+    alternates: buildPageAlternates(locale as Locale, "/materials"),
   };
 }
 
@@ -22,12 +27,13 @@ export const dynamic = "force-dynamic";
 
 export default async function MaterialsPage() {
   const t = await getTranslations("priceCharts");
-  const materials = await getMaterialsWithPricing();
+  const copy = await loadMaterialCopy(await getLocale());
+  const materials = (await getMaterialsWithPricing()).map((m) => ({ ...m, name: materialName(m.id, copy) }));
   const pricing = pricingStatus();
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="relative overflow-hidden bg-[#050B12] py-16 text-white">
+      <div className="relative overflow-hidden bg-[#050B12] py-8 text-white sm:py-16">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute left-1/3 top-[-40%] h-[50vh] w-[60vw] -translate-x-1/2 rounded-full bg-cyan/20 blur-[140px]" />
         </div>
@@ -42,7 +48,7 @@ export default async function MaterialsPage() {
 
       <div className="container-page py-10">
         <Suspense fallback={null}>
-          <MaterialsClient initialMaterials={materials} pricing={pricing} />
+          <MaterialsClient initialMaterials={materials} pricing={pricing} copy={copy} />
         </Suspense>
       </div>
     </div>

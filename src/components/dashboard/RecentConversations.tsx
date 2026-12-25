@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ChevronRight, MessageSquare } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import DashboardCard from "./DashboardCard";
 import StatusPill, { type StatusTone } from "./StatusPill";
 import type { ConversationStatus, RecentConversation } from "./types";
@@ -54,18 +54,17 @@ export default async function RecentConversations({ conversations, locale }: Pro
     <DashboardCard
       title={t("recentConversationsTitle")}
       description={t("recentConversationsDescription")}
-      icon={MessageSquare}
       action={
         conversations.length > 0 ? { label: t("openInbox"), href: "/messages" } : undefined
       }
     >
       {conversations.length > 0 ? (
-        <ul className="-mx-2 divide-y divide-slate-100">
+        <ul className="space-y-2">
           {conversations.map((c) => (
             <li key={c.id}>
               <Link
                 href={`/messages?c=${c.id}`}
-                className="group flex items-center gap-4 rounded-xl px-2 py-3 transition hover:bg-slate-50/80"
+                className="group flex items-center gap-3 rounded-2xl bg-white px-3.5 py-3 transition hover:bg-white/70"
               >
                 <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-xs font-bold text-white">
                   {initials(c.supplierName)}
@@ -105,7 +104,7 @@ export default async function RecentConversations({ conversations, locale }: Pro
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-5 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-start gap-3 rounded-2xl bg-white px-5 py-6">
           <div>
             <p className="text-sm font-semibold text-ink">{t("noConversationsTitle")}</p>
             <p className="mt-1 text-xs text-ink-muted">{t("noConversationsBody")}</p>

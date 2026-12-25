@@ -1,15 +1,13 @@
+import type { AiSignal } from "@/data/materials";
+
 /** `null` means the underlying query failed (e.g. DB unavailable) — render "—". */
 export type Count = number | null;
 
 export type DashboardStats = {
   alertCount: Count;
-  conversationCount: Count;
-  rfqCount: Count;
   openRfqCount: Count;
   favoriteCount: Count;
   unreadNotifications: Count;
-  supplierCount: number;
-  verifiedSuppliers: number;
 };
 
 export type MaterialSummary = {
@@ -19,7 +17,7 @@ export type MaterialSummary = {
   currentPrice: number;
   unit: string;
   dailyChange: number;
-  signal: string;
+  signal: AiSignal;
   history: number[];
 };
 
@@ -30,14 +28,6 @@ export type DashboardUser = {
   firstName?: string | null;
 };
 
-export type TopSupplier = {
-  id: string;
-  name: string;
-  location: string;
-  score: number | null;
-  verified: boolean;
-};
-
 export type RfqStatus = "open" | "submitted" | "quoted" | "closed" | "expired" | "cancelled";
 
 export type RecentRfq = {
@@ -45,6 +35,7 @@ export type RecentRfq = {
   publicRef: string | null;
   productName: string;
   quantity: string;
+  destination: string | null;
   supplierName: string | null;
   status: RfqStatus;
   quoteCount: number;

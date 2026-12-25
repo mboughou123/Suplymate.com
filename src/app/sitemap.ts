@@ -3,19 +3,24 @@ import { getFallbackSupplierIds } from "@/lib/data-service";
 import { locales } from "@/i18n/routing";
 import { LOGISTICS_PROVIDERS } from "@/data/logistics-providers";
 import { BLOG_POSTS } from "@/data/blog";
+import { approvedPackProducts } from "@/data/pack-catalog";
+import { isNavigationTitle } from "@/lib/catalog-junk";
+import { listApprovedScrapedProducts } from "@/lib/scraped-products-store";
+
+// Product rows come from the database; once a day is enough for crawlers.
+export const revalidate = 86400;
 
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://suplymate.com"
 ).replace(/\/$/, "");
 
-const STATIC_PATHS = [
+export const STATIC_PATHS = [
   "",
   "/suppliers",
   "/products",
   "/materials",
   "/ai-assistant",
   "/pricing",
-  "/blog",
   "/about",
   "/careers",
   "/early-access",
@@ -33,12 +38,19 @@ const STATIC_PATHS = [
   "/refund-and-protection-policy",
 ];
 
+/** Published products that name a supplier; the pages are English-only. */
+async function productIds(): Promise<string[]> {
+  const scraped = await listApprovedScrapedProducts().catch(() => []);
+  const listed = [...approvedPackProducts(), ...scraped].filter((p) => p.supplierId && !isNavigationTitle(p.name));
+  return [...new Set(listed.map((p) => p.id))];
+}
+
 function localeUrl(locale: string, path: string): string {
   const suffix = path === "" ? "" : path;
   return `${SITE_URL}/${locale}${suffix}`;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = locales.flatMap((locale) =>
@@ -68,14 +80,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  const blogRoutes: MetadataRoute.Sitemap = locales.flatMap((locale) =>
-    BLOG_POSTS.map((post) => ({
-      url: localeUrl(locale, `/blog/${post.slug}`),
+  // Articles and product pages are written in English only.
+  const blogRoutes: MetadataRoute.Sitemap = [
+    { url: localeUrl("en", "/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    ...BLOG_POSTS.map((post) => ({
+      url: localeUrl("en", `/blog/${post.slug}`),
       lastModified: new Date(post.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.6,
-    }))
-  );
+    })),
+  ];
 
-  return [...staticRoutes, ...supplierRoutes, ...logisticsRoutes, ...blogRoutes];
+  const productRoutes: MetadataRoute.Sitemap = (await productIds()).map((id) => ({
+    url: localeUrl("en", `/products/${encodeURIComponent(id)}`),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...supplierRoutes, ...logisticsRoutes, ...blogRoutes, ...productRoutes];
 }

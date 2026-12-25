@@ -17,6 +17,9 @@ import { getMaterialsWithPricing, type MaterialWithProvenance } from "@/lib/pric
 import { getCatalogMaterial, type MaterialCatalogEntry } from "@/data/material-catalog";
 import { parseRequirement, type ParsedRequirement } from "@/lib/ai/requirement-parser";
 import { matchSuppliers, type SupplierMatch } from "@/lib/ai/supplier-matching";
+import type { Attachment } from "@/lib/ai/attachment";
+import { listInMessage, matchRequest, readRequest, requestReply, type ClientRequest, type RequestBlock } from "@/lib/ai/request-list";
+import { loadMateCopy, localizeAnswer, type MateCopy } from "@/lib/ai/mate-copy";
 import { buildSourcingPlan, stageForIntent, type PlanStep, type WorkflowStageId } from "@/lib/ai/sourcing-plan";
 
 export const MAX_MESSAGE_LENGTH = 2000;
@@ -69,7 +72,8 @@ export type AiBlock =
   | { type: "supplier_matches"; requirement: string; matches: SupplierMatch[]; totalConsidered: number }
   | { type: "price_comparison"; rows: PriceRow[] }
   | { type: "material_intel"; materials: MaterialIntel[] }
-  | { type: "sourcing_plan"; steps: PlanStep[] };
+  | { type: "sourcing_plan"; steps: PlanStep[] }
+  | RequestBlock;
 
 export type RequirementSummary = {
   intent: ParsedRequirement["intent"];
@@ -160,10 +164,15 @@ function stateFor(req: ParsedRequirement): OrbState {
 export type AssistantInput = {
   message: string;
   history: { role: "user" | "assistant"; content: string }[];
+  attachment?: Attachment | null;
+  /** Language of the page. */
+  locale?: string;
+  /** English version of a suggested question, which the parser reads best. */
+  parseAs?: string;
 };
 
 /** Gather grounded blocks for a requirement. Never throws. */
-export async function gatherBlocks(req: ParsedRequirement): Promise<{ blocks: AiBlock[]; matches: SupplierMatch[] }> {
+export async function gatherBlocks(req: ParsedRequirement, copy: MateCopy): Promise<{ blocks: AiBlock[]; matches: SupplierMatch[] }> {
   const blocks: AiBlock[] = [];
   let matches: SupplierMatch[] = [];
 
@@ -213,7 +222,7 @@ export async function gatherBlocks(req: ParsedRequirement): Promise<{ blocks: Ai
   }
 
   if (req.intent === "sourcing_plan" || req.beginner) {
-    blocks.push({ type: "sourcing_plan", steps: buildSourcingPlan(req, matches.length) });
+    blocks.push({ type: "sourcing_plan", steps: buildSourcingPlan(req, matches.length, copy) });
   }
 
   return { blocks, matches };
@@ -260,6 +269,8 @@ RULES
 - Only call a supplier "verified" if the data says VERIFIED.
 - Never invent prices, lead times, MOQs, certifications or ratings. Reference values marked "REFERENCE seed value" must be described as indicative reference series, not live market prices.
 - The user interface already renders cards/tables for the data. Do not repeat every field — interpret it: what stands out, trade-offs, what to ask next.
+- Suppliers are already filtered by material and country. If a "gaps" note says a supplier is outside the requested place or does not mention the material, say so plainly.
+- If materials=none and the user named no product, say the cards are general listings for that place and ask which material or product they need.
 - Prefix your own general knowledge with "Generally," or "As a rule of thumb,".
 - For beginners, be concrete and encouraging: next 2–3 actions.
 - Plain text, short paragraphs or bullets, no markdown headings. Under 220 words.`;
@@ -278,9 +289,12 @@ export function composeDemoReply(req: ParsedRequirement, blocks: AiBlock[]): str
     const top = matches.matches[0];
     const verified = matches.matches.filter((m) => m.supplier.verified).length;
     parts.push(
-      `I checked ${matches.totalConsidered} listed suppliers and shortlisted ${matches.matches.length}${matText ? ` for ${matText}` : ""}${where}. ${top.supplier.name} ranks first because ${top.reasons.slice(0, 2).join(" and ").toLowerCase()}.` +
+      `I checked ${matches.totalConsidered} listed suppliers and shortlisted ${matches.matches.length}${matText ? ` for ${matText}` : ""}${where}. ${top.supplier.name} ranks first because it ${top.reasons.slice(0, 2).join(" and ").replace("Matches: ", "matches ").replace("Lists ", "lists ").replace("Rated ", "is rated ")}.` +
         (verified ? ` ${verified} of them ${verified === 1 ? "is" : "are"} verified by Suplymate.` : " None of them is independently verified yet, so treat their claims as supplier-provided."),
     );
+    if (!req.materials.length && !req.industries.length && !req.keywords.length) {
+      parts.push("These are general listings. Tell me which material or product you need and I will narrow them down.");
+    }
     const gaps = Array.from(new Set(matches.matches.flatMap((m) => m.gaps))).slice(0, 2);
     if (gaps.length) parts.push(`Gaps to close before you decide: ${gaps.join("; ").toLowerCase()}.`);
   } else if (["find_suppliers", "compare_suppliers", "rfq", "delivery"].includes(req.intent)) {
@@ -328,6 +342,19 @@ export function composeDemoReply(req: ParsedRequirement, blocks: AiBlock[]): str
   return parts.join("\n\n");
 }
 
+/** The answer in the visitor's language when no AI model wrote one. */
+function replyWithoutModel(blocks: AiBlock[], { t }: MateCopy): string {
+  const found = blocks.find((b) => b.type === "supplier_matches");
+  if (found?.type === "supplier_matches" && found.matches.length) {
+    return t("reply.shortlist", {
+      total: found.totalConsidered,
+      count: found.matches.length,
+      supplier: found.matches[0].supplier.name,
+    });
+  }
+  return t(blocks.length ? "reply.offline" : "reply.askMore");
+}
+
 export const ENGINE_NOTE_DEMO = "OpenAI key missing — demo narrative, real Suplymate data";
 
 /** Last OpenAI failure seen by this server instance (diagnostics for GET /api/ai). */
@@ -354,9 +381,45 @@ export function engineStatus(): EngineStatus {
   };
 }
 
+/** A list of items: suppliers per item instead of one shortlist for everything. */
+async function answerRequest(request: ClientRequest, fileName: string | null, { t }: MateCopy): Promise<AiResponse> {
+  const suppliers = await getSuppliersFromDb().catch(() => []);
+  const block = matchRequest(suppliers, request, fileName);
+  const { engine, engineNote } = engineStatus();
+  return {
+    reply: requestReply(block, t),
+    source: engine,
+    engineNote,
+    state: "searching",
+    stage: "matching",
+    requirement: {
+      intent: "find_suppliers",
+      materials: [],
+      industries: [],
+      quantity: t("reply.itemCount", { count: request.items.length }),
+      location: request.destination ?? request.sourceCountry,
+      beginner: false,
+    },
+    blocks: [block],
+  };
+}
+
 export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
-  const req = parseRequirement(input.message);
-  const { blocks, matches } = await gatherBlocks(req);
+  const copy = await loadMateCopy(input.locale);
+  return localizeAnswer(await answer(input, copy), copy);
+}
+
+async function answer(input: AssistantInput, copy: MateCopy): Promise<AiResponse> {
+  if (input.attachment) {
+    const request = await readRequest(input.attachment, input.message);
+    const found = await answerRequest(request, input.attachment.name, copy);
+    return request.items.length ? found : { ...found, reply: copy.t("reply.noItems"), blocks: [], stage: "requirement", state: "listening" };
+  }
+  const list = listInMessage(input.message);
+  if (list) return answerRequest(list, null, copy);
+
+  const req = parseRequirement(input.parseAs ?? input.message);
+  const { blocks, matches } = await gatherBlocks(req, copy);
   const stage = stageForIntent(req, matches.length > 0);
   const requirement: RequirementSummary = {
     intent: req.intent,
@@ -369,15 +432,21 @@ export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
   const base = { state: stateFor(req), stage, requirement, blocks };
 
   if (!isOpenAiConfigured()) {
-    return { reply: composeDemoReply(req, blocks), source: "demo", engineNote: ENGINE_NOTE_DEMO, ...base };
+    return { reply: copy.locale === "en" ? composeDemoReply(req, blocks) : replyWithoutModel(blocks, copy), source: "demo", engineNote: ENGINE_NOTE_DEMO, ...base };
   }
 
   const messages: ChatMessage[] = [{ role: "system", content: SYSTEM_PROMPT }];
   const grounded = describeBlocksForModel(blocks);
   messages.push({
     role: "system",
-    content: `SUPLYMATE DATA\n${grounded || "No matching supplier or material records for this request."}\n\nPARSED REQUIREMENT: intent=${req.intent}; materials=${requirement.materials.join(", ") || "none"}; quantity=${requirement.quantity ?? "n/a"}; location=${requirement.location ?? "n/a"}; beginner=${req.beginner}.`,
+    content: `SUPLYMATE DATA\n${grounded || "No matching supplier or material records for this request."}\n\nPARSED REQUIREMENT: intent=${req.intent}; materials=${requirement.materials.join(", ") || "none"}; quantity=${requirement.quantity ?? "n/a"}; location=${requirement.location ?? "n/a"}; country=${req.country ?? "n/a"}; beginner=${req.beginner}.`,
   });
+  if (copy.locale !== "en") {
+    messages.push({
+      role: "system",
+      content: `The page is in ${copy.language}. Answer in the language of the user's last message; if that is unclear, answer in ${copy.language}. Translate the supplier notes and material facts you use, but keep company names, grades and codes as written.`,
+    });
+  }
   for (const m of input.history.slice(-MAX_HISTORY_MESSAGES)) {
     messages.push({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_LENGTH) });
   }
@@ -396,7 +465,7 @@ export async function runAssistant(input: AssistantInput): Promise<AiResponse> {
     const note = describeOpenAiError(err);
     lastOpenAiFailure = { note, at: new Date() };
     return {
-      reply: `${composeDemoReply(req, blocks)}\n\n(Live AI narrative unavailable right now — this answer was composed from Suplymate data only.)`,
+      reply: copy.locale !== "en" ? replyWithoutModel(blocks, copy) : `${composeDemoReply(req, blocks)}\n\n(Live AI narrative unavailable right now — this answer was composed from Suplymate data only.)`,
       source: "fallback",
       engineNote: note,
       ...base,

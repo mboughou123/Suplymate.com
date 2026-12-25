@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
+import type { Locale } from "@/i18n/routing";
+import { buildPageAlternates } from "@/lib/locale-metadata";
 
 export async function generateMetadata({
   params,
@@ -12,6 +14,7 @@ export async function generateMetadata({
   return {
     title: t("contactTitle"),
     description: t("contactDescription"),
+    alternates: buildPageAlternates(locale as Locale, "/contact"),
   };
 }
 
@@ -26,7 +29,7 @@ export default async function ContactPage({
   const footer = await getTranslations("footer");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-16 sm:px-6 lg:px-8">
       <h1 className="font-display text-4xl font-bold text-ink">{t("title")}</h1>
       <p className="mt-6 text-lg leading-relaxed text-ink-muted">{t("intro")}</p>
 

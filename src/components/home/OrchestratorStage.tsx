@@ -239,7 +239,7 @@ export default function OrchestratorStage() {
         agent={agent}
         className="absolute left-1/2 top-[-6%] z-0 aspect-square w-[min(760px,130%)] -translate-x-1/2 opacity-70 [mask-image:radial-gradient(circle,black_40%,transparent_70%)]"
       />
-      <GhostPanel label={t("ghostLeft")} className="left-0 top-4 w-56 -rotate-1" />
+      <GhostPanel label={t("ghostLeft")} className="left-0 top-24 w-56 -rotate-1" />
       <GhostPanel label={t("ghostRight")} className="right-0 top-16 w-56 rotate-1" />
 
       <div ref={cardRef} className="relative mx-auto max-w-2xl text-center">

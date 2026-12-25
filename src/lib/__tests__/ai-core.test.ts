@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseRequirement } from "@/lib/ai/requirement-parser";
 import { composeDemoReply } from "@/lib/ai/aiService";
 import { matchSuppliers } from "@/lib/ai/supplier-matching";
+import { loadMateCopy } from "@/lib/ai/mate-copy";
 import { buildSourcingPlan, stageForIntent } from "@/lib/ai/sourcing-plan";
 import { detectMaterials, MATERIAL_CATALOG } from "@/data/material-catalog";
 import { materials } from "@/data/materials";
@@ -115,9 +116,9 @@ describe("supplier matching", () => {
   });
 
   it("never invents scores for missing data", () => {
-    const matches = matchSuppliers(pool, req);
+    const matches = matchSuppliers(pool, parseRequirement("Find steel suppliers"));
     const steel = matches.find((m) => m.supplier.id === "eu-steel");
-    // Relevant via category but no delivery data -> delivery is null, not a number.
+    // Makes the material but no delivery data -> delivery is null, not a number.
     expect(steel?.breakdown.delivery).toBeNull();
     expect(steel?.breakdown.price).toBeNull();
   });
@@ -194,12 +195,61 @@ describe("supplier matching", () => {
 });
 
 describe("sourcing plan", () => {
-  it("produces the 8-step workflow with actions", () => {
+  it("produces the 8-step workflow with actions", async () => {
     const req = parseRequirement("I'm starting a manufacturing company. What suppliers should I look for?");
-    const steps = buildSourcingPlan(req, 0);
+    const steps = buildSourcingPlan(req, 0, await loadMateCopy("en"));
     expect(steps).toHaveLength(8);
     expect(steps[0].title).toBe("Define requirements");
     expect(steps.some((s) => s.action?.href === "/suppliers")).toBe(true);
     expect(stageForIntent(req, false)).toBe("requirement");
+  });
+});
+
+describe("matching against the real catalogue", () => {
+  const top = async (q: string, n = 5) => {
+    const { getSuppliersFromDb } = await import("@/lib/data-service");
+    return matchSuppliers(await getSuppliersFromDb(), parseRequirement(q), n).map((m) => m.supplier);
+  };
+
+  it("finds the makers of a named material, not unrelated companies", async () => {
+    expect((await top("Find titanium suppliers")).map((s) => s.id)).toEqual(["ati"]);
+    for (const q of ["Find abrasion-resistant wear plate suppliers", "anti-abrasion steel", "Hardox 450 plate", "tôle anti-abrasion"]) {
+      expect((await top(q))[0]?.id).toBe("ssab");
+    }
+  });
+
+  it("covers every material in a multi-line request", async () => {
+    const ids = (await top("We need titanium plate, abrasion-resistant steel plate and stainless steel plate.")).map((s) => s.id);
+    expect(ids).toEqual(expect.arrayContaining(["ati", "ssab", "outokumpu"]));
+  });
+
+  it("puts suppliers in the requested country first, however it is typed", async () => {
+    for (const q of ["I need steel in india", "steel from Indian suppliers", "acier inoxydable en Inde", "STAINLESS PIPE INDIA", "I need a material in india"]) {
+      const found = await top(q);
+      expect(found.length, q).toBeGreaterThan(0);
+      expect(found.every((s) => s.country === "India"), q).toBe(true);
+    }
+  });
+});
+
+describe("places and materials in a request", () => {
+  it("reads the country in any case, language or as a city or state", () => {
+    expect(parseRequirement("copper cable in morocco").country).toBe("Morocco");
+    expect(parseRequirement("câbles en cuivre au Maroc").country).toBe("Morocco");
+    expect(parseRequirement("packaging suppliers in dubai").country).toBe("United Arab Emirates");
+    expect(parseRequirement("aluminum suppliers in California").country).toBe("United States");
+    expect(parseRequirement("please send us a quote for steel").country).toBeNull();
+  });
+
+  it("separates where to buy from where to deliver", () => {
+    expect(parseRequirement("steel from germany delivered to Mexico")).toMatchObject({ country: "Germany", isDestination: false });
+    expect(parseRequirement("10 tons of steel delivered to San Diego").isDestination).toBe(true);
+  });
+
+  it("does not read one material as two", () => {
+    const ids = (q: string) => parseRequirement(q).materials.map((m) => m.id);
+    expect(ids("stainless steel plate")).toEqual(["stainless-steel"]);
+    expect(ids("glass wool insulation")).toEqual(["insulation"]);
+    expect(ids("steel and stainless steel")).toEqual(["steel", "stainless-steel"]);
   });
 });

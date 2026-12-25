@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { Link } from "@/i18n/navigation";
 import { Star, Sparkles, Factory, Info, Database, Lock } from "lucide-react";
@@ -13,9 +13,11 @@ import type { PricingStatus } from "@/lib/pricing/types";
 import { getCatalogMaterial } from "@/data/material-catalog";
 import { priceCategoriesFor } from "@/data/price-categories";
 import { priceSymbol } from "@/lib/pricing/format";
+import { unitLabel } from "@/lib/unit-label";
 import MarketSummaryCard from "@/components/MarketSummaryCard";
 import PriceAlertForm from "@/components/PriceAlertForm";
-import { explainSignal } from "@/lib/market-intelligence";
+import { signalKey } from "@/lib/market-intelligence";
+import { localizeMaterial, materialName, type MaterialCopy } from "@/lib/material-copy";
 
 const PriceChart = dynamic(() => import("@/components/PriceChart"), {
   loading: () => (
@@ -31,13 +33,18 @@ type Range = 3 | 6 | 12;
 type Props = {
   initialMaterials: MaterialWithProvenance[];
   pricing: PricingStatus;
+  /** Material facts in the visitor's language; null in English. */
+  copy: MaterialCopy | null;
 };
 
 function pct(from: number, to: number): number {
   return from ? ((to - from) / from) * 100 : 0;
 }
 
-export default function MaterialsClient({ initialMaterials, pricing }: Props) {
+export default function MaterialsClient({ initialMaterials, pricing, copy }: Props) {
+  const page = useTranslations("materialsPage");
+  const unit = useTranslations("catalog.unit");
+  const locale = useLocale();
   const t = useTranslations("priceCharts");
   const searchParams = useSearchParams();
   const preselect = searchParams.get("m");
@@ -51,6 +58,12 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
   const [selectedId, setSelectedId] = useState(
     preselect && initialMaterials.some((m) => m.id === preselect) ? preselect : initialMaterials[0]?.id ?? "",
   );
+  const detailRef = useRef<HTMLDivElement>(null);
+  /** The phone list sits below the chart, so bring the chart back into view. */
+  const selectFromList = (id: string) => {
+    setSelectedId(id);
+    detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const [watchlist, setWatchlist] = useState<string[]>([]);
 
   useEffect(() => {
@@ -88,12 +101,13 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
     const q = search.toLowerCase().trim();
     if (!q) return true;
     const cat = getCatalogMaterial(m.id);
-    return m.name.toLowerCase().includes(q) || m.id.includes(q) || (cat?.aliases ?? []).some((a) => a.includes(q));
+    return m.name.toLowerCase().includes(q) || cat?.name.toLowerCase().includes(q) || m.id.includes(q) || (cat?.aliases ?? []).some((a) => a.includes(q));
   });
 
   const selected = initialMaterials.find((m) => m.id === selectedId) ?? initialMaterials[0];
-  const knowledge = selected ? getCatalogMaterial(selected.id) : undefined;
-  const signalInfo = selected ? explainSignal(selected) : null;
+  const catalogEntry = selected ? getCatalogMaterial(selected.id) : undefined;
+  const knowledge = catalogEntry && localizeMaterial(catalogEntry, copy);
+  const signal = selected ? signalKey(selected.signal) : null;
 
   const ranged = useMemo(() => {
     if (!selected) return null;
@@ -109,7 +123,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
   const hasLiveData = pricing.configured && initialMaterials.some((m) => m.isLive);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-6">
         <div
           className={`flex items-start gap-2 rounded-xl border px-4 py-3 text-xs ${
@@ -132,11 +146,11 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                     provider: pricing.providerName ?? pricing.provider ?? "provider",
                     minutes: pricing.refreshIntervalMinutes ?? 60,
                   })}
-            {pricing.lastError && <span className="block text-amber-800"> Provider error: {pricing.lastError}</span>}
+            {pricing.lastError && <span className="block text-amber-800"> {page("providerError", { error: pricing.lastError })}</span>}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&>button]:min-h-10 [&>button]:shrink-0 sm:[&>button]:min-h-0">
           <button
             type="button"
             onClick={() => selectCategory("all")}
@@ -155,7 +169,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                 category === c.id ? "border-navy bg-navy text-white" : "border-slate-200 bg-white text-ink-muted hover:border-slate-300"
               }`}
             >
-              {c.name}
+              {copy?.categories[c.id] ?? c.name}
             </button>
           ))}
         </div>
@@ -170,8 +184,8 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
 
         {selected && ranged && (
           <>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <Stat label={t("currentPrice")} value={`${priceSymbol(selected)}${selected.currentPrice.toLocaleString(undefined, { maximumFractionDigits: selected.currentPrice < 10 ? 3 : 0 })}`} sub={selected.unit} />
+            <div ref={detailRef} className="grid scroll-mt-20 grid-cols-2 gap-3 xl:grid-cols-4">
+              <Stat label={t("currentPrice")} value={`${priceSymbol(selected)}${selected.currentPrice.toLocaleString(locale, { maximumFractionDigits: selected.currentPrice < 10 ? 3 : 0 })}`} sub={unitLabel(selected.unit, unit)} />
               {selected.cadence === "monthly" ? (
                 <>
                   {/* Monthly benchmark series: no 24h figure exists, show month-over-month + yearly instead. */}
@@ -184,7 +198,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                   <Stat label={t("change30d")} value={`${selected.monthlyChange > 0 ? "+" : ""}${selected.monthlyChange.toFixed(1)}%`} tone={selected.monthlyChange} />
                 </>
               )}
-              <Stat label={`${t("changeRange")} (${range}M)`} value={`${rangeChange > 0 ? "+" : ""}${rangeChange.toFixed(1)}%`} tone={rangeChange} />
+              <Stat label={`${t("changeRange")} (${t(`range${range}m` as "range3m" | "range6m" | "range12m")})`} value={`${rangeChange > 0 ? "+" : ""}${rangeChange.toFixed(1)}%`} tone={rangeChange} />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -219,28 +233,31 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                   }`}
                 >
                   <Database className="h-3 w-3" aria-hidden />
-                  {selected.isLive ? selected.sourceLabel : t("reference")}
+                  {selected.isLive ? page("liveFrom", { provider: selected.sourceLabel.replace(/^Live from /, "") }) : t("reference")}
                 </span>
                 <span className="text-ink-dim">
-                  {t("lastUpdated")}: {selected.lastUpdatedAt ? new Date(selected.lastUpdatedAt).toLocaleString() : t("notAvailable")}
+                  {t("lastUpdated")}: {selected.lastUpdatedAt ? new Date(selected.lastUpdatedAt).toLocaleString(locale) : t("notAvailable")}
                 </span>
               </div>
             </div>
 
             <PriceChart material={ranged} />
 
-            {signalInfo && (
+            {signal && (
               <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm">
-                <p className="font-semibold text-ink">{t("signal", { label: signalInfo.label })}</p>
-                <p className="mt-1 text-xs text-ink-muted">{signalInfo.reason}</p>
+                <p className="font-semibold text-ink">{t("signal", { label: page(`signals.${signal}.label`) })}</p>
+                <p className="mt-1 text-xs text-ink-muted">{page(`signals.${signal}.reason`)}</p>
                 <p className="mt-2 text-[11px] text-ink-dim">
-                  {t("sourceUpdated", { source: signalInfo.source, date: signalInfo.lastUpdated })}
+                  {t("sourceUpdated", {
+                    source: selected.isLive ? page("sourceProvider", { provider: pricing.providerName ?? selected.source }) : page("sourceSeed"),
+                    date: (selected.lastUpdatedAt ?? new Date().toISOString()).slice(0, 10),
+                  })}
                 </p>
               </div>
             )}
 
-            {knowledge && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+            {knowledge && catalogEntry && (
+              <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="eyebrow text-cyan">{t("knowledgeTitle")}</p>
@@ -248,22 +265,22 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                     <p className="mt-1 text-sm text-ink-muted">{knowledge.summary}</p>
                   </div>
                   <div className="flex gap-2">
-                    <Link href={`/ai-assistant?q=${encodeURIComponent(`Tell me about ${knowledge.name}: properties, grades, alternatives and price considerations.`)}`} className="btn-accent px-3 py-2 text-xs">
+                    <Link href={`/ai-assistant?q=${encodeURIComponent(page("askQuestion", { name: knowledge.name }))}&as=${encodeURIComponent(`Tell me about ${catalogEntry.name}: properties, grades, alternatives and price considerations.`)}`} className="btn-accent px-3 py-2 text-xs">
                       <Sparkles className="h-3.5 w-3.5" aria-hidden />
                       {t("askAi", { name: knowledge.name })}
                     </Link>
-                    <Link href={`/suppliers?q=${encodeURIComponent(knowledge.name)}`} className="btn-secondary px-3 py-2 text-xs">
+                    <Link href={`/suppliers?q=${encodeURIComponent(catalogEntry.name)}`} className="btn-secondary px-3 py-2 text-xs">
                       <Factory className="h-3.5 w-3.5" aria-hidden />
                       {t("findSuppliers", { name: knowledge.name })}
                     </Link>
                   </div>
                 </div>
-                <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-5">
                   <KList title={t("properties")} items={knowledge.properties} />
                   <KList title={t("applications")} items={knowledge.applications} />
                   <KList title={t("grades")} items={knowledge.grades ?? []} />
                   <KList title={t("priceDrivers")} items={knowledge.priceDrivers} />
-                  <div className="sm:col-span-2">
+                  <div className="col-span-2">
                     <KList title={t("manufacturing")} items={knowledge.manufacturingNotes} />
                   </div>
                 </div>
@@ -274,11 +291,11 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                       const cat = getCatalogMaterial(a);
                       return cat && initialMaterials.some((m) => m.id === cat.id) ? (
                         <button key={a} type="button" onClick={() => setSelectedId(cat.id)} className="cursor-pointer rounded-md border border-slate-200 px-2 py-1 font-medium text-ink transition hover:border-cyan/50 hover:text-cyan">
-                          {cat.name}
+                          {materialName(cat.id, copy)}
                         </button>
                       ) : (
                         <span key={a} className="rounded-md border border-slate-100 bg-slate-50 px-2 py-1 text-ink-muted">
-                          {cat?.name ?? a}
+                          {materialName(a, copy)}
                         </span>
                       );
                     })}
@@ -308,7 +325,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
                 <button
                   type="button"
                   onClick={() => toggleWatch(m.id)}
-                  className="absolute right-2 top-2 cursor-pointer rounded p-1 text-ink-dim hover:text-cyan"
+                  className="absolute end-3 top-11 cursor-pointer rounded p-1 text-ink-dim hover:text-cyan"
                   aria-label={watchlist.includes(m.id) ? t("removeFromWatchlist") : t("addToWatchlist")}
                 >
                   <Star className={`h-4 w-4 ${watchlist.includes(m.id) ? "fill-cyan text-cyan" : ""}`} />
@@ -320,7 +337,7 @@ export default function MaterialsClient({ initialMaterials, pricing }: Props) {
 
         <div className="grid gap-2 sm:grid-cols-2 lg:hidden">
           {filtered.map((m) => (
-            <MarketSummaryCard key={m.id} material={m} selected={m.id === selectedId} onClick={() => setSelectedId(m.id)} />
+            <MarketSummaryCard key={m.id} material={m} selected={m.id === selectedId} onClick={() => selectFromList(m.id)} />
           ))}
         </div>
 
@@ -335,7 +352,9 @@ function Stat({ label, value, sub, tone }: { label: string; value: string; sub?:
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-card">
       <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{label}</p>
-      <p className={`mt-1 font-display text-xl font-bold tabular-nums ${color}`}>{value}</p>
+      <p className={`mt-1 font-display text-xl font-bold tabular-nums ${color}`}>
+        <span dir="ltr">{value}</span>
+      </p>
       {sub && <p className="text-xs text-ink-muted">{sub}</p>}
     </div>
   );

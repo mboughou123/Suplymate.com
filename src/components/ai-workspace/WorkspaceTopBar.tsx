@@ -7,13 +7,8 @@ import { LayoutDashboard, Factory, Atom, LogOut, Users } from "lucide-react";
 import { homeForRole } from "@/lib/roles";
 import type { EngineState } from "@/components/ai-workspace/types";
 
-const ENGINE_LABEL: Record<EngineState["source"], string> = {
-  openai: "Live AI + Suplymate data",
-  demo: "Demo narrative · real data",
-  fallback: "AI offline · real data",
-};
-
 export default function WorkspaceTopBar({ engine }: { engine: EngineState | null }) {
+  const t = useTranslations("mateWorkspace");
   const nav = useTranslations("navigation");
   const { data: session, status } = useSession();
   const home = homeForRole(session?.user?.role);
@@ -32,11 +27,11 @@ export default function WorkspaceTopBar({ engine }: { engine: EngineState | null
             title={engine?.note ?? undefined}
           >
             <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-            {engine ? ENGINE_LABEL[engine.source] : "Connecting…"}
+            {t(`engine.${engine?.source ?? "connecting"}`)}
           </span>
         </div>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Workspace">
+        <nav className="hidden items-center gap-1 md:flex" aria-label={t("workspace")}>
           <Link href={home} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">
             <LayoutDashboard className="h-4 w-4" aria-hidden /> {nav("dashboard")}
           </Link>
@@ -47,7 +42,7 @@ export default function WorkspaceTopBar({ engine }: { engine: EngineState | null
             <Users className="h-4 w-4" aria-hidden /> {nav("network")}
           </Link>
           <Link href="/materials" className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">
-            <Atom className="h-4 w-4" aria-hidden /> Materials
+            <Atom className="h-4 w-4" aria-hidden /> {t("materialsLink")}
           </Link>
         </nav>
 
@@ -73,7 +68,7 @@ export default function WorkspaceTopBar({ engine }: { engine: EngineState | null
                 {nav("login")}
               </Link>
               <Link href="/signup" className="rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-navy-deep transition hover:bg-sky-200">
-                Get started
+                {t("getStarted")}
               </Link>
             </>
           )}

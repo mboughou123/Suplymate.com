@@ -21,6 +21,20 @@ export function buildHreflangAlternates(pathname = ""): Record<string, string> {
   return languages;
 }
 
+/**
+ * For pages whose text exists only in English (blog articles, product pages):
+ * every locale URL names the English page as the main version, and no
+ * translations are advertised.
+ */
+export function buildEnglishOnlyAlternates(pathname: string): { canonical: string } {
+  return { canonical: localeAbsoluteUrl("en", pathname) };
+}
+
+/**
+ * Every indexable page must set its own `alternates`. The layout deliberately
+ * sets none: child pages inherit layout metadata, so a canonical there marks
+ * the whole site as a copy of the homepage.
+ */
 export function buildPageAlternates(
   locale: Locale,
   pathname = "",

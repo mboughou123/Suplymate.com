@@ -49,6 +49,7 @@
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   }
   html {
+    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
   body {
@@ -263,8 +264,25 @@
   }
 }
 
+/* Phones: iOS Safari zooms the page when a field under 16px gets focus. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  input:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+}
+
 /* RTL layout support (Arabic) — logical properties used elsewhere; these handle
    common Tailwind physical utilities that don't auto-flip. */
+/* "Onward" arrows point left when the page reads right to left. */
+[dir="rtl"] .lucide-arrow-right {
+  scale: -1 1;
+}
+
 [dir="rtl"] .animate-marquee {
   animation-direction: reverse;
 }
