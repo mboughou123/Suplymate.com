@@ -14,6 +14,7 @@
 // here so app code has a single import site.
 
 import { prisma } from "@/lib/prisma";
+import { readAllSupplierRows, readSupplierRow } from "@/lib/supplier-rows";
 import { computeTrustScore } from "@/lib/trust-score";
 import {
   type AdminSupplier,
@@ -133,14 +134,13 @@ function toDbData(s: AdminSupplier) {
 /** List all suppliers (DB rows merged with any overlay-only records). */
 export async function listAdminSuppliers(): Promise<AdminSupplier[]> {
   try {
-    const rows = await prisma.supplier.findMany({
-      orderBy: [{ createdAt: "desc" }],
-    });
+    const rows = await readAllSupplierRows();
     const mapped = rows.map((r) => mapRow(r as SupplierRow));
     const byId = new Map(mapped.map((s) => [s.id, s]));
     for (const [id, s] of overlay) if (!byId.has(id)) byId.set(id, s);
     return [...byId.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  } catch {
+  } catch (err) {
+    console.error(`[suppliers-store] supplier list unavailable: ${(err as Error).message}`);
     return [...overlay.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 }
@@ -149,7 +149,7 @@ export async function getAdminSupplier(id: string): Promise<AdminSupplier | null
   const slug = (id ?? "").trim();
   if (!slug) return null;
   try {
-    const row = await prisma.supplier.findUnique({ where: { id: slug } });
+    const row = await readSupplierRow(slug);
     if (row) return mapRow(row as SupplierRow);
   } catch {
     // ignore
@@ -219,29 +219,55 @@ export async function findDuplicates(
 /* Writes                                                              */
 /* ------------------------------------------------------------------ */
 
+/** A configured database rejected a write. Callers must report it, not hide it. */
+export class SupplierSaveError extends Error {
+  constructor(id: string, reason: string) {
+    super(`Supplier "${id}" was not saved: ${reason}`);
+    this.name = "SupplierSaveError";
+  }
+}
+
 async function persist(s: AdminSupplier): Promise<void> {
-  overlay.set(s.id, s);
   try {
     const data = toDbData(s);
     await prisma.supplier.upsert({
       where: { id: s.id },
       create: { id: s.id, ...data },
       update: data,
+      select: { id: true },
     });
   } catch (err) {
-    // DB unavailable / column missing — overlay holds the record this session.
-    // Log the failure (id + message only, never connection/secret details) so
-    // the issue is visible in server logs while staying resilient.
-    console.warn(
-      `[suppliers-store] DB write failed for "${s.id}"; using in-memory overlay. ` +
-        `Reason: ${(err as Error).message}`
-    );
+    // Log id + message only, never connection/secret details.
+    console.error(`[suppliers-store] DB write failed for "${s.id}": ${(err as Error).message}`);
+    // Without a database (local dev / demo) the overlay is the store. With one,
+    // keeping the record only in memory would lose it on the next restart.
+    if (process.env.DATABASE_URL) throw new SupplierSaveError(s.id, "the database did not accept it");
+  }
+  overlay.set(s.id, s);
+}
+
+/**
+ * Which of these ids already have a row. Saving upserts by id, so this check
+ * must not depend on the full supplier list being readable.
+ */
+async function existingIds(ids: string[]): Promise<Set<string>> {
+  try {
+    const rows = await prisma.supplier.findMany({ where: { id: { in: ids } }, select: { id: true } });
+    const wanted = new Set(ids);
+    return new Set(rows.map((r) => r.id).filter((id) => wanted.has(id)));
+  } catch (err) {
+    if (process.env.DATABASE_URL) {
+      throw new Error(`Could not check for existing suppliers, so nothing was saved: ${(err as Error).message}`);
+    }
+    return new Set();
   }
 }
 
 export type SaveResult = {
   saved: AdminSupplier[];
   skippedDuplicates: DuplicateMatch[];
+  /** Records the database refused; they are NOT stored anywhere. */
+  failed: AdminSupplier[];
 };
 
 /**
@@ -255,19 +281,26 @@ export async function saveSuppliers(
   const skipDuplicates = opts.skipDuplicates ?? true;
   const normalized = inputs.map(normalizeSupplierInput).filter((s) => s.name);
   const dupes = await findDuplicates(normalized);
+  const taken = skipDuplicates ? await existingIds(normalized.map((s) => s.id)) : new Set<string>();
 
   const saved: AdminSupplier[] = [];
   const skippedDuplicates: DuplicateMatch[] = [];
+  const failed: AdminSupplier[] = [];
   for (const s of normalized) {
-    const dup = dupes.get(s.id);
+    const dup: DuplicateMatch | undefined =
+      dupes.get(s.id) ?? (taken.has(s.id) ? { candidate: s, existingId: s.id, reason: "id" } : undefined);
     if (dup && skipDuplicates) {
       skippedDuplicates.push(dup);
       continue;
     }
-    await persist(s);
-    saved.push(s);
+    try {
+      await persist(s);
+      saved.push(s);
+    } catch {
+      failed.push(s);
+    }
   }
-  return { saved, skippedDuplicates };
+  return { saved, skippedDuplicates, failed };
 }
 
 export type SupplierPatch = Partial<
