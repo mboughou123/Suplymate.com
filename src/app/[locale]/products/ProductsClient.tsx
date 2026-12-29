@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCatalogNames } from "@/lib/use-catalog-names";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, Search, SlidersHorizontal, Loader2, PackageX } from "lucide-react";
 import PublicProductCard from "@/components/PublicProductCard";
+import CategoryFilterChips from "@/components/CategoryFilterChips";
 import LockedResultsPanel from "@/components/plan/LockedResultsPanel";
 import { useViewerEntitlements } from "@/lib/entitlements-client";
 import { splitByCategoryAllowance } from "@/lib/plan-gating";
@@ -12,6 +13,7 @@ import type {
   PublicProductCard as PublicProduct,
   CatalogueFacets,
 } from "@/lib/public-products";
+import { NO_CHOICE, type CategoryOptions } from "@/lib/filter-choice";
 import {
   EMPTY_PRODUCT_FILTERS,
   shouldFetchProductsOnFilterChange,
@@ -30,12 +32,15 @@ type Filters = ProductListFilters;
 
 const EMPTY_FILTERS: Filters = EMPTY_PRODUCT_FILTERS;
 
-function buildQuery(f: Filters, page: number, pageSize: number): string {
+function buildQuery(f: Filters, page: number, pageSize: number, locale: string): string {
   const p = new URLSearchParams();
   p.set("page", String(page));
   p.set("pageSize", String(pageSize));
+  p.set("locale", locale);
   if (f.search.trim()) p.set("search", f.search.trim());
   if (f.category) p.set("category", f.category);
+  if (f.type) p.set("type", f.type);
+  for (const id of f.attributes) p.append("attribute", id);
   if (f.supplierId) p.set("supplierId", f.supplierId);
   if (f.country) p.set("country", f.country);
   if (f.verifiedOnly) p.set("verifiedOnly", "1");
@@ -68,11 +73,13 @@ export default function ProductsClient({
   facets,
 }: Props) {
   const t = useTranslations("products");
+  const locale = useLocale();
   const names = useCatalogNames();
   const tErrors = useTranslations("errors");
   const [items, setItems] = useState<PublicProduct[]>(initialItems);
   const [total, setTotal] = useState(initialTotal);
   const [hasMore, setHasMore] = useState(initialHasMore);
+  const [categoryFilters, setCategoryFilters] = useState<CategoryOptions | null>(null);
   const [page, setPage] = useState(1);
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const [loading, setLoading] = useState(false);
@@ -99,26 +106,33 @@ export default function ProductsClient({
     async (f: Filters, nextPage: number, replace: boolean) => {
       setLoading(true);
       setError(null);
+      // Picks can follow each other fast: an answer to an older one is dropped.
+      const isStale = () => f !== activeFiltersRef.current;
       try {
-        const res = await fetch(`/api/products?${buildQuery(f, nextPage, pageSize)}`);
+        const res = await fetch(`/api/products?${buildQuery(f, nextPage, pageSize, locale)}`);
         if (!res.ok) throw new Error("bad response");
         const data = (await res.json()) as {
           items: PublicProduct[];
           total: number;
           hasMore: boolean;
+          categoryFilters: CategoryOptions | null;
         };
+        if (isStale()) return;
         setItems((prev) => (replace ? data.items : [...prev, ...data.items]));
         setTotal(data.total);
         setHasMore(data.hasMore);
+        setCategoryFilters(data.categoryFilters);
         setPage(nextPage);
       } catch {
-        setError(tErrors("generic"));
+        if (!isStale()) setError(tErrors("generic"));
       } finally {
-        setLoading(false);
-        setInitialLoad(false);
+        if (!isStale()) {
+          setLoading(false);
+          setInitialLoad(false);
+        }
       }
     },
-    [pageSize]
+    [pageSize, locale, tErrors]
   );
 
   // Debounced reload whenever filters change. Skip the mount refetch — page 1
@@ -159,6 +173,8 @@ export default function ProductsClient({
 
   const activeFilterCount =
     (filters.category ? 1 : 0) +
+    (filters.type ? 1 : 0) +
+    filters.attributes.length +
     (filters.supplierId ? 1 : 0) +
     (filters.country ? 1 : 0) +
     (filters.verifiedOnly ? 1 : 0) +
@@ -212,7 +228,7 @@ export default function ProductsClient({
               <label className="text-xs font-medium text-ink-muted">{t("category")}</label>
               <select
                 value={filters.category}
-                onChange={(e) => update("category", e.target.value)}
+                onChange={(e) => setFilters((prev) => ({ ...prev, category: e.target.value, ...NO_CHOICE }))}
                 className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm max-lg:bg-white max-lg:py-2.5 focus:border-mustard focus:outline-none"
               >
                 <option value="">{t("allCategories")}</option>
@@ -289,7 +305,15 @@ export default function ProductsClient({
         </aside>
 
         {/* Results */}
-        <div>
+        <div className="min-w-0">
+          {categoryFilters?.category === filters.category && (
+            <CategoryFilterChips
+              options={categoryFilters}
+              choice={filters}
+              onChange={(patch) => setFilters((prev) => ({ ...prev, ...patch }))}
+              className="mb-4"
+            />
+          )}
           <p className="mb-4 text-sm text-ink-muted lg:mb-6">
             {t("productCount", { count: total })}
             {activeFilterCount > 0 ? ` ${t("matchFilters")}` : ""}

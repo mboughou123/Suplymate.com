@@ -1,4 +1,7 @@
-export type ProductListFilters = {
+import { NO_CHOICE, type FilterChoice } from "@/lib/filter-choice";
+
+/** The type and attribute chips belong to the chosen category. */
+export type ProductListFilters = FilterChoice & {
   search: string;
   category: string;
   supplierId: string;
@@ -14,6 +17,7 @@ export const EMPTY_PRODUCT_FILTERS: ProductListFilters = {
   country: "",
   verifiedOnly: false,
   hasPrice: false,
+  ...NO_CHOICE,
 };
 
 export const PRODUCT_LIST_PAGE_SIZE = 12;

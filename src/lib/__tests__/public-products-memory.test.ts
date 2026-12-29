@@ -25,7 +25,8 @@ vi.mock("@/lib/prisma", () => ({
   },
 }));
 
-import { getPublicProductsPage } from "@/lib/public-products";
+import { getPublicProductsPage, type PublicProductsQuery } from "@/lib/public-products";
+import { productTags } from "@/lib/category-filters";
 import { packProducts } from "@/data/pack-catalog";
 
 describe("public catalogue (no-DB memory path)", () => {
@@ -51,5 +52,26 @@ describe("public catalogue (no-DB memory path)", () => {
   it("hasPrice filter drops RFQ-only listings", async () => {
     const page = await getPublicProductsPage({ page: 1, pageSize: 500, hasPrice: true });
     expect(page.items.every((c) => c.priceLabel && !/\$0\.00/.test(c.priceLabel))).toBe(true);
+  });
+
+  it("narrows a category by type and attribute, and offers what is left", async () => {
+    const list = (q: PublicProductsQuery = {}) =>
+      getPublicProductsPage({ page: 1, pageSize: 500, category: "Steel & Metals", locale: "fr", ...q });
+    const all = await list();
+    const plates = await list({ type: "metals/steel/plate" });
+    expect(plates.total).toBeGreaterThan(0);
+    expect(plates.total).toBeLessThan(all.total);
+    for (const card of plates.items) expect(productTags("Steel & Metals", card.name)).toContain("metals/steel/plate");
+    expect(plates.categoryFilters?.types.find((o) => o.id === "metals/steel/plate")?.name).toBe("Tôles fortes");
+
+    const attribute = plates.categoryFilters!.attributes[0]!.id;
+    const narrowed = await list({ type: "metals/steel/plate", attributes: [attribute] });
+    expect(narrowed.total).toBeGreaterThan(0);
+    expect(narrowed.total).toBeLessThan(plates.total);
+    const unknown = await list({ type: "metals/steel/plate", attributes: ["finish:nonsense"] });
+    expect(unknown.total).toBe(plates.total);
+
+    expect((await getPublicProductsPage({ category: "Machinery" })).categoryFilters).toBeNull();
+    expect((await getPublicProductsPage({ type: "metals/steel/plate" })).categoryFilters).toBeNull();
   });
 });

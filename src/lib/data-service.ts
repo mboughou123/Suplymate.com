@@ -19,6 +19,7 @@ import {
   mergePackSuppliers,
   overlayPackSupplier,
 } from "@/data/pack-catalog";
+import { withOwnProducts } from "@/data/supplier-own-products";
 
 // A supplier "has an image" if it carries a primary photo or any gallery image.
 // Image-bearing suppliers are surfaced first so empty/untrustworthy cards never
@@ -55,10 +56,11 @@ export function compareForDirectory(a: Supplier, b: Supplier): number {
 // generated directory only if it's somehow empty. The curated media packs
 // (phase-1 mills + daily expansions, all with local factory photos / logos /
 // certificate scans) are overlaid on top: matching ids get the pack media,
-// pack-only mills are appended.
+// pack-only mills are appended. Suppliers that only carry the default product
+// list of their category get the products read on their own website.
 const directoryFallback = mergePackSuppliers(
   outscraperSuppliers.length > 0 ? outscraperSuppliers : verifiedSuppliers
-);
+).map(withOwnProducts);
 
 // Every supplier known to the deterministic (DB-less) fallback path. The union
 // powers profile lookups and static params so links resolve whether the slug
@@ -178,7 +180,7 @@ async function loadSuppliers(): Promise<Supplier[]> {
     // sitemap entries exist either way.
     const inDb = new Set(rows.map((row) => row.id));
     const builtIn = directoryFallback.filter((s) => !inDb.has(s.id));
-    return mergePackSuppliers([...rows.map((row) => publicRow(mapSupplier(row))), ...builtIn])
+    return mergePackSuppliers([...rows.map((row) => withOwnProducts(publicRow(mapSupplier(row)))), ...builtIn])
       .filter(isPubliclyVisible)
       .sort(compareForDirectory);
   } catch {
@@ -213,7 +215,7 @@ export const getSupplierById = cache(
     try {
       const row = await readSupplierRow(slug);
       if (row) {
-        const mapped = publicRow(mapSupplier(row));
+        const mapped = withOwnProducts(publicRow(mapSupplier(row)));
         // Unreviewed or rejected imports must not be reachable by slug.
         if (!isPubliclyVisible(mapped)) return null;
         const pack = getPackSupplier(mapped.id);

@@ -7,6 +7,7 @@
 // build time, so nothing here depends on a database or a remote host.
 import catalog from "./generated/pack-catalog.json";
 import { officialSupplierLogo } from "./supplier-official-logos";
+import { withOwnProducts } from "./supplier-own-products";
 import type { Supplier } from "./suppliers";
 import type { ScrapedProduct } from "./scraped-products";
 
@@ -165,11 +166,11 @@ export function toDirectorySupplier(pack: PackSupplier): Supplier {
   void _overlay;
   void _host;
   const official = supplier.logoUrl ? undefined : officialSupplierLogo(pack.id);
-  return {
+  return withOwnProducts({
     ...supplier,
     ...(official ? { logoUrl: official.src } : {}),
     featuredProducts: featuredProductsFor(pack.id),
-  };
+  });
 }
 
 export function overlayPackSupplier(row: Supplier, pack: PackSupplier): Supplier {
@@ -183,6 +184,7 @@ export function overlayPackSupplier(row: Supplier, pack: PackSupplier): Supplier
     website: packRow.website ?? row.website,
     description: packRow.description ?? row.description,
     products: packRow.products.length ? packRow.products : row.products,
+    importedProducts: packRow.products.length ? packRow.importedProducts : row.importedProducts,
     logoUrl: packRow.logoUrl ?? row.logoUrl,
     // Curated local factory photos lead; remote Google Places photos follow.
     imageUrl: packRow.imageUrl ?? row.imageUrl,
