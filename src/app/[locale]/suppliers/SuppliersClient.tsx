@@ -14,6 +14,7 @@ import SupplierCardSkeleton from "@/components/SupplierCardSkeleton";
 import SupplierFilters, {
   type SupplierFilterState,
 } from "@/components/SupplierFilters";
+import { matchesChoice, NO_CHOICE, openOptions, type DirectoryFilters } from "@/lib/filter-choice";
 import { ChevronLeft, ChevronRight, SearchX } from "lucide-react";
 import { supplierHasUsableCardImage } from "@/lib/image-fallback";
 import {
@@ -31,6 +32,8 @@ import { splitByCategoryAllowance } from "@/lib/plan-gating";
 
 type Props = {
   initialSuppliers: ListingSupplier[];
+  /** Types and attributes per category; the homepage panel leaves them out. */
+  categoryFilters?: DirectoryFilters;
   /** Published media-library logo per logistics provider id. */
   providerLogos?: Record<string, string>;
   /** Published media-library photos per logistics provider id. */
@@ -48,6 +51,7 @@ const DEFAULT_FILTERS: SupplierFilterState = {
   minRating: 0,
   minReviews: 0,
   verifiedOnly: false,
+  ...NO_CHOICE,
 };
 
 const SECTOR_CHIPS = KEYWORD_SECTORS;
@@ -86,7 +90,7 @@ function reviewsOf(s: ListingSupplier): number {
   return s.googleReviews ?? s.reviewCount ?? 0;
 }
 
-export default function SuppliersClient({ initialSuppliers, providerLogos, providerPhotos, embedded = false }: Props) {
+export default function SuppliersClient({ initialSuppliers, categoryFilters, providerLogos, providerPhotos, embedded = false }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("suppliers");
   const tCommon = useTranslations("common");
@@ -117,7 +121,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
     [initialSuppliers]
   );
 
-  const filtered = useMemo(() => {
+  const candidates = useMemo(() => {
     const q = filters.search.toLowerCase().trim();
     return initialSuppliers
       .filter((s) => {
@@ -143,6 +147,18 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
         return a.name.localeCompare(b.name, "en");
       });
   }, [filters, initialSuppliers]);
+
+  // The type and attribute chips come last, and only those that lead to a supplier.
+  const { filtered, categoryOptions } = useMemo(() => {
+    const options = categoryFilters?.options.find((o) => o.category === filters.category);
+    if (!categoryFilters || !options) return { filtered: candidates };
+    // No known product: listed under the category, but under no type or attribute.
+    const productsOf = (s: ListingSupplier) => categoryFilters.tags[s.id] ?? [[]];
+    return {
+      filtered: candidates.filter((s) => productsOf(s).some((tags) => matchesChoice(tags, filters))),
+      categoryOptions: openOptions(options, candidates.map(productsOf), filters),
+    };
+  }, [candidates, categoryFilters, filters]);
 
   const showingProviders = filters.category === LOGISTICS_VALUE;
   const filteredProviders = useMemo(
@@ -291,6 +307,7 @@ export default function SuppliersClient({ initialSuppliers, providerLogos, provi
           ...SECTOR_CHIPS.map((i) => ({ value: `${SECTOR_PREFIX}${i.id}`, label: industry.has(i.id as never) ? industry(i.id as never) : i.name })),
           { value: LOGISTICS_VALUE, label: tLogistics("chipLabel") },
         ]}
+        categoryOptions={categoryOptions}
         countries={countries}
         onChange={patch}
         onReset={() => {

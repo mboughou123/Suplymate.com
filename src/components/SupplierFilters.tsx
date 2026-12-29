@@ -3,9 +3,12 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useCatalogNames } from "@/lib/use-catalog-names";
+import { NO_CHOICE, type CategoryOptions, type FilterChoice } from "@/lib/filter-choice";
+import CategoryFilterChips from "@/components/CategoryFilterChips";
 import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 
-export type SupplierFilterState = {
+/** The type and attribute chips belong to the chosen category. */
+export type SupplierFilterState = FilterChoice & {
   search: string;
   category: string;
   country: string;
@@ -19,6 +22,8 @@ type Props = {
   categories: string[];
   /** Extra sector chips whose `value` is matched by the parent's filter. */
   sectorChips?: { value: string; label: string }[];
+  /** Types and attributes to offer under the chosen category. */
+  categoryOptions?: CategoryOptions;
   countries: string[];
   onChange: (patch: Partial<SupplierFilterState>) => void;
   onReset: () => void;
@@ -38,6 +43,7 @@ export default function SupplierFilters({
   state,
   categories,
   sectorChips = [],
+  categoryOptions,
   countries,
   onChange,
   onReset,
@@ -69,6 +75,8 @@ export default function SupplierFilters({
 
   const activeFilters =
     (state.category !== "All" ? 1 : 0) +
+    (state.type ? 1 : 0) +
+    state.attributes.length +
     (state.country !== "All" ? 1 : 0) +
     (state.minRating > 0 ? 1 : 0) +
     (state.minReviews > 0 ? 1 : 0) +
@@ -107,7 +115,7 @@ export default function SupplierFilters({
           <button
             key={chip.value}
             type="button"
-            onClick={() => onChange({ category: chip.value })}
+            onClick={() => onChange({ category: chip.value, ...NO_CHOICE })}
             aria-pressed={state.category === chip.value}
             className={`min-h-10 rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:min-h-0 ${
               state.category === chip.value
@@ -119,6 +127,10 @@ export default function SupplierFilters({
           </button>
         ))}
       </div>
+
+      {categoryOptions && (
+        <CategoryFilterChips options={categoryOptions} choice={state} onChange={onChange} className="mt-3" />
+      )}
 
       {/* Dropdowns + toggles */}
       {compact && !hideSupplierFilters && (

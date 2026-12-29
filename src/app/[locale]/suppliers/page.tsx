@@ -6,6 +6,7 @@ import { getSuppliersFromDb } from "@/lib/data-service";
 import { getPublishedProviderLogos, getPublishedProviderPhotos } from "@/lib/media-store";
 import { publicSupplierStats } from "@/lib/sourced-facts";
 import { toListingSupplier } from "@/lib/supplier-listing";
+import { directoryFilters } from "@/lib/category-filters";
 import SuppliersClient from "./SuppliersClient";
 
 // Static + ISR: the directory is read-mostly (admin approvals land within the
@@ -77,7 +78,12 @@ export default async function SuppliersPage({
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-10 lg:px-8">
-        <SuppliersClient initialSuppliers={suppliers} providerLogos={providerLogos} providerPhotos={providerPhotos} />
+        <SuppliersClient
+          initialSuppliers={suppliers}
+          categoryFilters={directoryFilters(allSuppliers, locale)}
+          providerLogos={providerLogos}
+          providerPhotos={providerPhotos}
+        />
       </div>
     </div>
   );

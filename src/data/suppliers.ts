@@ -30,6 +30,8 @@ export type Supplier = {
   industry: Industry;
   location: string;
   products: string[];
+  /** Default list given at import, kept when `products` holds what the supplier's own website names. */
+  importedProducts?: string[];
   deliveryRegions: string[];
   moq: string;
   reliabilityScore: number;

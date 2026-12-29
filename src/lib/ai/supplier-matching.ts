@@ -116,10 +116,14 @@ const textCache = new WeakMap<Supplier, Texts>();
 function textsOf(s: Supplier): Texts {
   let texts = textCache.get(s);
   if (!texts) {
-    const products = [...sourcedProductNames(s), ...(s.featuredProducts ?? []).map((p) => p.name)];
+    // Mate still ranks on the catalogue lists: stockists name so many materials on
+    // their websites that they would push the mills making them off the shortlist.
+    const listed = s.importedProducts ?? s.products;
+    const sourced = sourcedProductNames({ products: listed, category: s.category });
+    const products = [...sourced, ...(s.featuredProducts ?? []).map((p) => p.name)];
     texts = {
       makes: fold([s.name, ...products].join(" | ")),
-      template: fold((s.products ?? []).join(" | ")),
+      template: fold((listed ?? []).join(" | ")),
       description: fold(s.description ?? ""),
       products,
     };

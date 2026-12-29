@@ -38,6 +38,8 @@ import { applyCommission, formatPrice, COMMISSION_RATE } from "@/config/commerce
 import type { Product, ProductCategory } from "@/data/products";
 import { PRODUCT_LIST_PAGE_SIZE } from "@/lib/products-query";
 import { displayImageUrl, readImageAttribution } from "@/lib/image-attribution";
+import { categoryOptions, productTags } from "@/lib/category-filters";
+import { matchesChoice, openOptions, type CategoryOptions } from "@/lib/filter-choice";
 
 export type PublicProductCard = {
   id: string;
@@ -67,6 +69,11 @@ export type PublicProductsQuery = {
   pageSize?: number;
   search?: string;
   category?: string;
+  /** Sub-category and attribute chips; they count only together with a category. */
+  type?: string;
+  attributes?: string[];
+  /** Language of the chip names. */
+  locale?: string;
   supplierId?: string;
   country?: string;
   verifiedOnly?: boolean;
@@ -86,6 +93,8 @@ export type PublicProductsResult = {
   pageSize: number;
   hasMore: boolean;
   facets: CatalogueFacets;
+  /** Chips that still lead to a product; null for a category without any. */
+  categoryFilters: CategoryOptions | null;
 };
 
 const DEFAULT_PAGE_SIZE = PRODUCT_LIST_PAGE_SIZE;
@@ -133,6 +142,18 @@ export function resolveCardImage(input: ProductImageInput): { imageUrl: string; 
   };
 }
 
+/** The products that carry the picked chips, and the chips that still lead to one. */
+function applyChips<P extends { name: string }>(q: PublicProductsQuery, options: CategoryOptions, products: P[]) {
+  // The ids come from the address, so only chips we know count, each once.
+  const picked = new Set(q.attributes);
+  const choice = { type: q.type ?? "", attributes: options.attributes.map((o) => o.id).filter((id) => picked.has(id)) };
+  const tagged = products.map((product) => ({ product, tags: productTags(options.category, product.name) }));
+  return {
+    matching: tagged.filter(({ tags }) => matchesChoice(tags, choice)).map(({ product }) => product),
+    open: openOptions(options, tagged.map(({ tags }) => [tags]), choice),
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* DB path (preferred; DB-level pagination)                            */
 /* ------------------------------------------------------------------ */
@@ -175,6 +196,11 @@ async function fromDb(q: PublicProductsQuery): Promise<PublicProductsResult | nu
     }
 
     const where = buildWhere(q);
+    // Chips are read from the product name, so the matching ids come first.
+    const options = categoryOptions(q.category, q.locale);
+    const all = options ? await prisma.scrapedProduct.findMany({ where, select: { id: true, name: true } }) : [];
+    const chips = options && applyChips(q, options, all);
+    if (chips && chips.matching.length < all.length) where.id = { in: chips.matching.map((p) => p.id) };
     const total = await prisma.scrapedProduct.count({ where });
     if (total === 0) return null; // allow the static fallback to populate dev
 
@@ -246,6 +272,7 @@ async function fromDb(q: PublicProductsQuery): Promise<PublicProductsResult | nu
       pageSize,
       hasMore: page * pageSize < total,
       facets,
+      categoryFilters: chips && chips.open,
     };
   } catch {
     return null;
@@ -375,6 +402,9 @@ async function fromMemory(q: PublicProductsQuery): Promise<PublicProductsResult>
     if (q.hasPrice && !c.priceLabel) return false;
     return true;
   });
+  const options = categoryOptions(q.category, q.locale);
+  const chips = options && applyChips(q, options, cards);
+  if (chips) cards = chips.matching;
 
   const total = cards.length;
   const page = clampPage(q.page);
@@ -391,7 +421,7 @@ async function fromMemory(q: PublicProductsQuery): Promise<PublicProductsResult>
     ],
   };
 
-  return { items, total, page, pageSize, hasMore: page * pageSize < total, facets };
+  return { items, total, page, pageSize, hasMore: page * pageSize < total, facets, categoryFilters: chips && chips.open };
 }
 
 /** Public catalogue page (DB-paginated; memory fallback for dev/no-DB). */
